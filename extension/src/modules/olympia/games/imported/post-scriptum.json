@@ -1,0 +1,38 @@
+{
+  "id": "post-scriptum",
+  "name": "Squad 44",
+  "eggs": ["Squad 44","Post Scriptum"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"key-value","path":"PostScriptum/ServerConfig/Server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Set the Name for the server in the Server Browser","default":"A new Squad44 Server!"},
+        {"at":"MaxPlayers","type":"number","min":1,"unit":"players","label":["Max Players","Spielerplätze"],"help":"Set the max players allowed on the server (minus reserved slots)","default":"80"},
+        {"at":"MaxTPS","type":"number","min":10,"unit":"tps","label":"Max TPS","help":"Set the maximum tickrate for the server (Set below 45 for best stability)","default":"40"},
+        {"at":"IsLANMatch","type":"switch","label":["LAN Mode","Nur im lokalen Netz"],"default":"false"},
+        {"at":"ShouldAdvertise","type":"switch","label":"Should Advertise","help":"Control visibility in the server browser - disabling removes the server from the Server Browser","default":"true"},
+        {"at":"NumReservedSlots","type":"number","label":"Number of Reserved Slots","help":"Number of reserved slots for admins within the Admins.cfg file with the 'reserved' group permission","default":"0"},
+        {"at":"MapRandom","type":"select","options":[["ALWAYS","Always"],["FIRST","First"],["NONE","None","Keine"]],"label":"Server Map Randomisation","help":"Set whether the server map rotation is randomised when the server starts. ALWAYS randomises all the maps in MapRotation.cfg, FIRST will select a first map at random from the list and proceed through the list in order."},
+        {"at":"RandomizeAtStart","type":"switch","label":"Randomize At Start","help":"Should the Map/Layer rotations list be randomized at start?","default":"true"},
+        {"at":"EnforceTeamBalance","type":"switch","label":"Enforce Team Balance","help":"Enable to force joining players to the side with less players, or randomly if teams are balanced","default":"true"},
+        {"at":"AllowTeamChanges","type":"switch","label":"Allow Team Change","help":"Completly Allow or Disallow Team change to all players. Only users with 'balance' permission within Admins.cfg can bypass this flag","default":"true"},
+        {"at":"PreventTeamChangeIfUnbalanced","type":"switch","label":"Prevent Team Change If Unbalanced","help":"If set to false, players can change teams regardless of team balance. Otherwise, the NumPlayersDiffForTeamChanges Value is used","default":"true"},
+        {"at":"NumPlayersDiffForTeamChanges","type":"number","label":"Max Allowed Difference in player count","help":"Maximum Allowed difference in player count between teams. This takes into account the team the player leaves and the team the player joins","default":"3"},
+        {"at":"RejoinSquadDelayAfterKick","type":"number","unit":"seconds","label":"Rejoin Squad Delay After Kick","help":"Sets the delay after which a player is allowed to rejoin a squad after being kicked.","default":"180"},
+        {"at":"MapVoting","type":"switch","label":"Map Voting","help":"Enable Map Voting at the end of a round","default":"true"},
+        {"at":"ServerMessageInterval","type":"number","unit":"seconds","label":"Server Message Interval","help":"Frequency in which the server displays the information inside the ServerMessages.cfg file as a broadcast to all players","default":"300"},
+        {"at":"TKAutoKickEnabled","type":"switch","label":"Team Kill Auto Kick Enabled","default":"True"},
+        {"at":"VehicleKitRequirementDisabled","type":"switch","label":"Vehicle Kit Requirement Disabled","help":"Toggle to disable vehicle kit requirement","default":"false"},
+        {"at":"AllowCommunityAdminAccess","type":"switch","label":"Allow Community Admin Access","help":"Enable QA Admin Access","default":"true"},
+        {"at":"AllowDevProfiling","type":"switch","label":"Offworld Developers only Admin","help":"Allow Offworld Industries QA Dev Profiling","default":"true"},
+        {"at":"AllowQA","type":"switch","label":"Allow QA","help":"Allow Offworld Industries QA","default":"true"},
+        {"at":"VehicleClaimingDisabled","type":"switch","label":"Vehicle Claiming Disabled","default":"false"}
+      ]
+    }
+  ]
+}

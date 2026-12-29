@@ -1,0 +1,74 @@
+{
+  "id": "stormworks",
+  "name": "Stormworks",
+  "eggs": ["Stormworks","Stormworks: Build and Rescue"],
+  "files": {
+    "server-config": {"format":"xml","path":["server_data/server_config.xml","server_config.xml"]}
+  },
+  "groups": [
+    {
+      "label": ["General","Allgemein"],
+      "fields": [
+        {"at":["server_data","admins","id[1]","@value"],"type":"text","label":"Primary Admin","help":"Sets the [Steam64 ID](https://steamid.io/) of the primary (first) admin on the server. Other admins (as well as authorized users and banned users) can be added in-game. See the [Stormworks Guide](https://discourse.cubecoders.com/docs?topic=5782?utm_source=ampcreate&utm_content=stormworks) for further information."},
+        {"at":["server_data","@name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as it appears in the server browser."},
+        {"at":["server_data","@save_name"],"type":"text","label":["Save Name","Name des Spielstands"],"help":"Sets the name of the world save, as shown in the file directory.","default":"autosave_server"},
+        {"at":["server_data","@password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Default is no password."},
+        {"at":["server_data","@max_players"],"type":"number","min":1,"max":32,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the number of players allowed to join the server at one time.","default":"10"},
+        {"at":["server_data","@despawn_on_leave"],"type":"switch","label":"Enable Player Despawn","help":"If enabled, players will despawn when they leave. This is recommended for public servers.","default":"false"},
+        {"at":["server_data","@physics_timestep"],"type":"select","options":[["0","Auto (default)"],["60","Low (60)"],["120","Medium (120)"],["180","High (180)"]],"label":"Physics Timestep","help":"Sets the physics resolution.","default":"0"},
+        {"at":["server_data","@wildlife_enabled"],"type":"switch","label":"Enable Wildlife","help":"If enabled, birds and fish spawn are simulated.","default":"true"},
+        {"at":["server_data","@fish_spawn_rate"],"type":"select","options":[["0","None","Keine"],["1","Low (default)","Niedrig (Standard)"],["2","Medium","Mittel"],["3","High","Hoch"]],"label":"Fish Spawn Rate","help":"Sets the rate of fish spawn around players. Requires Enable Wildlife to be set.","default":"1"}
+      ]
+    },
+    {
+      "label": ["World Creation","Neue Welt"],
+      "fields": [
+        {"at":["server_data","@seed"],"type":"text","label":["World Seed","Seed der Welt"],"help":"Sets the seed that will be used for the world generation. Empty = random."},
+        {"at":["server_data","@base_island"],"type":"select","options":[["data/tiles/island_24.xml","Airstrip Base"],["data/tiles/arctic_island_playerbase.xml","Arctic: Island Base"],["data/tiles/arctic_tile_22.xml","Arctic: Mainland Outpost"],["data/tiles/arctic_tile_12_oilrig.xml","Arctic: Oil Platform"],["data/tiles/island_15.xml","Creative Island"],["data/tiles/mega_island_15_2.xml","Fishing Village Dock"],["data/tiles/island_25.xml","Harbour Base"],["data/tiles/mega_island_2_6.xml","Harrison Airbase"],["data/tiles/test_tile.xml","Helicopter Base"],["data/tiles/island_33_tile_33.xml","Mainland Airstrip"],["data/tiles/island_34_military.xml","Military Base"],["data/tiles/island_43_multiplayer_base.xml","Multiplayer Base"],["data/tiles/mega_island_9_8.xml","North Harbor Dock"],["data/tiles/mega_island_12_6.xml","O'Neill Airbase"],["data/tiles/island12.xml","Starter Base (default)"],["data/tiles/island_33_tile_end.xml","Terminal Camodo"],["data/tiles/island_33_tile_32.xml","Terminal Spycakes"],["data/tiles/arid_island_11_14.xml","Arid DLC: Brainz Train Yard"],["data/tiles/arid_island_19_11.xml","Arid DLC: Clarke Airfield"],["data/tiles/arid_island_7_5.xml","Arid DLC: Ender Airfield"],["data/tiles/arid_island_26_14.xml","Arid DLC: FJ Warner Docks"],["data/tiles/arid_island_24_3.xml","Arid DLC: JSI Dock"],["data/tiles/arid_island_12_10.xml","Arid DLC: Mauve Train Yard"],["data/tiles/arid_island_19_12.xml","Arid DLC: Monkey Brain Launch Site"],["data/tiles/arid_island_5_14.xml","Arid DLC: North Meier Outpost"],["data/tiles/arid_island_6_7.xml","Arid DLC: Serpentine Trainyard"],["data/tiles/arid_island_8_15.xml","Arid DLC: Uran Wind Power Plant Docks"],["data/tiles/island_31_playerbase_combo.xml","Custom: Boat Base Small"],["data/tiles/island_30_playerbase_boat.xml","Custom: Boat Base Large"],["data/tiles/island_32_playerbase_heli.xml","Custom: Heli Base (structure workbench only)"],["data/tiles/oil_rig_playerbase.xml","Custom: Oil Rig Base (structure workbench only)"],["data/tiles/island_29_playerbase_submarine.xml","Custom: Submarine Base"]],"label":"Start Island","help":"Sets the player base that will be owned on start.","default":"data/tiles/island12.xml"},
+        {"at":["server_data","@starting_currency"],"type":"number","min":0,"label":"Starting Currency","help":"Sets the amount of money the players start with at world creation.","default":"20000"},
+        {"at":["server_data","@settings_menu"],"type":"switch","label":"Enable Settings Menu","help":"If set, enables the custom settings menu in-game (available only for admins if Lock Settings Menu is enabled). Otherwise, make sure to set all of the settings under the \"Stormworks - Gameplay\" menu since you won't be able to change them in-game.","default":"true"},
+        {"at":["server_data","@settings_menu_lock"],"type":"switch","label":"Lock Settings Menu","help":"If set, only admins can access the custom settings menu in-game (assuming it is enabled). Otherwise, all players will be able to access the menu if it is enabled.","default":"true"},
+        {"at":["server_data","@dlc_weapons"],"type":"switch","label":"Enable Search & Destroy DLC","help":"If set, enables Search & Destroy DLC content for a new world.","default":"false"},
+        {"at":["server_data","@dlc_arid"],"type":"switch","label":"Enable Industrial Frontier DLC","help":"If set, enables Industrial Frontier DLC content for a new world.","default":"false"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["server_data","@day_night_length"],"type":"select","options":[["1","1"],["10","10"],["20","20"],["30","30"],["40","40"],["50","50"],["60","60 (default)"],["70","70"],["80","80"],["90","90"],["100","100"],["110","110"],["120","120"]],"label":"Day & Night Length","help":"Sets the length of the day (in real-time minutes).","default":"60"},
+        {"at":["server_data","@sunrise"],"type":"number","min":0,"max":1,"label":"Sunrise Time","help":"Sets the sunrise time (as fraction of day & night length)","default":"0.25"},
+        {"at":["server_data","@sunset"],"type":"number","min":0,"max":1,"label":"Sunset Time","help":"Sets the sunset time (as fraction of day & night length)","default":"0.791"},
+        {"at":["server_data","@override_time"],"type":"switch","label":"Override Time","help":"If set, the option to override time will be enabled.","default":"false"},
+        {"at":["server_data","@override_weather"],"type":"switch","label":"Override Weather","help":"If set, the option to override weather (fog, wind, rain and snow) will be enabled.","default":"false"},
+        {"at":["server_data","@override_wind"],"type":"switch","label":"Override Wind Direction","help":"If set, the option to override the wind direction will be enabled.","default":"false"},
+        {"at":["server_data","@vehicle_damage"],"type":"switch","label":"Enable Vehicle Damage","help":"If enabled, vehicles can take damaged. Otherwise, they will be indestructible.","default":"true"},
+        {"at":["server_data","@engine_overheating"],"type":"switch","label":"Enable Engine Overheating","help":"If set, engine overheating simulation will be enabled, thereby allowing engine fires.","default":"true"},
+        {"at":["server_data","@player_damage"],"type":"switch","label":"Enable Player Damage","help":"If enabled, players can take damaged. Otherwise, they will be indestructible.","default":"true"},
+        {"at":["server_data","@npc_damage"],"type":"switch","label":"Enable NPC Damage","help":"If enabled, NPCs can take damaged. Otherwise, they will be indestructible.","default":"true"},
+        {"at":["server_data","@aggressive_animals"],"type":"switch","label":"Enable Aggressive Animals","help":"If enabled, aggressive animals can spawn.","default":"true"},
+        {"at":["server_data","@sea_monsters"],"type":"switch","label":"Enable Sea Monsters","help":"If enabled, sea monsters (aggressive monsters) can spawn.","default":"true"},
+        {"at":["server_data","@lightning"],"type":"switch","label":"Enable Lightning","help":"If enabled, allows lightning that can hit vehicles at some altitude.","default":"true"},
+        {"at":["server_data","@infinite_resources"],"type":"switch","label":"Enable Infinite Resources","help":"If enabled, removes money, fuel and minerals requirements for vehicle workbenches.","default":"false"},
+        {"at":["server_data","@infinite_batteries"],"type":"switch","label":"Enable Infinite Batteries","help":"If enabled, removes electric power requirments for vehicle components.","default":"false"},
+        {"at":["server_data","@infinite_fuel"],"type":"switch","label":"Enable Infinite Fuel","help":"If enabled, removes fuel and air requirements for vehicle components.","default":"false"},
+        {"at":["server_data","@infinite_ammo"],"type":"switch","label":"Enable Infinite Ammo","help":"If enabled, removes ammo requirements for weapons (requires DLC).","default":"false"},
+        {"at":["server_data","@ceasefire"],"type":"switch","label":"Enable Ceasefire","help":"If enabled, prevents weapon usage (requires DLC).","default":"false"},
+        {"at":["server_data","@unlock_components"],"type":"switch","label":"Unlock Components","help":"If enabled, the server starts with all vehicle components researched (that is, disables research).","default":"false"},
+        {"at":["server_data","@map_show_players"],"type":"switch","label":"Show Players On Map","help":"If enabled, the server displays player icons on the map.","default":"true"},
+        {"at":["server_data","@map_show_vehicles"],"type":"switch","label":"Show Vehicles On Map","help":"If enabled, the server displays player vehicle icons on the map.","default":"true"},
+        {"at":["server_data","@show_3d_waypoints"],"type":"switch","label":"Show 3D Waypoints","help":"If enabled, the server displays the player waypoint on the HUD.","default":"true"},
+        {"at":["server_data","@third_person"],"type":"switch","label":"Enable Third Person Player Camera","help":"If enabled, allows the third person camera for player characters.","default":"true"},
+        {"at":["server_data","@third_person_vehicle"],"type":"switch","label":"Third Person Vehicle Camera","help":"If enabled, allows the third person camera for player vehicles.","default":"true"},
+        {"at":["server_data","@show_name_plates"],"type":"switch","label":"Show Name Plates","help":"If enabled, the server displays player name plates above their characters.","default":"true"},
+        {"at":["server_data","@photo_mode"],"type":"switch","label":"Enable Photo Mode","help":"If enabled, allows players to enter photo mode.","default":"true"},
+        {"at":["server_data","@fast_travel"],"type":"switch","label":["Enable Fast Travel","Schnellreise"],"help":"If enabled, allows players to fast travel to bases.","default":"false"},
+        {"at":["server_data","@teleport_vehicle"],"type":"switch","label":"Enable Teleport Vehicles","help":"If enabled, allows workbench-spawned vehicles to be teleported back to bases.","default":"false"},
+        {"at":["server_data","@vehicle_spawn"],"type":"switch","label":"Enable Vehicle Spawning","help":"If enabled, allows authorized players to spawn vehicles and use the workbench.","default":"true"},
+        {"at":["server_data","@respawning"],"type":"switch","label":"Enable Respawning","help":"If enabled, allows players to respawn. Disable this setting for hardcore or MMO PvP servers.","default":"true"},
+        {"at":["server_data","@cleanup_vehicle"],"type":"switch","label":"Enable Vehicle Cleanup On Map","help":"If enabled, allows player vehicle cleanup using the map.","default":"true"},
+        {"at":["server_data","@clear_fow"],"type":"switch","label":"Clear Fog Of War","help":"If enabled, removes fog of war on the map (cannot be undone using the settings menu).","default":"false"},
+        {"at":["server_data","@unlock_all_islands"],"type":"switch","label":"Unlock All Islands","help":"If enabled, sets all bases to a purchased state (cannot be undone using the settings menu).","default":"false"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "necesse",
+  "name": "Necesse",
+  "eggs": ["Necesse"],
+  "actions": {"kick":"kick {player}","ban":"ban {player}","say":"say {text}","save":"save"},
+  "files": {
+    "server": {"format":"lua","strict":true,"path":"cfg/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"MOTD","type":"text","label":["MOTD","Willkommensnachricht"],"help":"Sets the message of the day that is displayed when players join. Use \\n for a new line","default":"Welcome to Necesse"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Empty = no password"},
+        {"at":"slots","type":"number","min":1,"max":250,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed to join the server at one time","default":"10"},
+        {"at":"pauseWhenEmpty","type":"switch","label":["Pause When Empty","Ohne Spieler pausieren"],"help":"If set, the server will pause when there are no connected players","default":"false"},
+        {"at":"language","type":"text","label":["Language","Sprache"],"help":"Sets the language of the server. Only used for occasional messages in the logs. Must be a valid two-letter [ISO 639-1 language code](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes)","default":"en"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"giveClientsPower","type":"switch","label":"Give Clients Power","help":"If set, clients will have much more power over what hits them, their position etc","default":"true"},
+        {"at":"maxClientLatencySeconds","type":"number","min":1,"label":"Maximum Client Latency","help":"Sets the maximum client latency allowed","default":"30"},
+        {"at":"unloadLevelsCooldown","type":"number","unit":"seconds","label":"Unload Levels Cooldown","help":"Sets the time that a level will stay loaded after the last player has left it","default":"30"},
+        {"at":"worldBorderSize","type":"number","min":-1,"label":"World Border Size","help":"Sets the maximum distance from spawn that players can travel. -1 = no border","default":"-1"},
+        {"at":"droppedItemsLifeMinutes","type":"number","min":0,"unit":"minutes","label":"Dropped Items Life","help":"Sets the time that dropped items will stay in the world. 0 = indefinite","default":"0"},
+        {"at":"unloadSettlements","type":"switch","label":"Unload Settlements","help":"If set, the server will unload player settlements","default":"false"},
+        {"at":"maxSettlementsPerPlayer","type":"number","min":-1,"unit":"settlements","label":"Maximum Settlements Per Player","help":"Sets the maximum number of settlements per player. -1 = infinite","default":"-1"},
+        {"at":"maxSettlersPerSettlement","type":"number","min":-1,"unit":"settlers","label":"Maximum Settlers Per Settlement","help":"Sets the maximum number of settlers per settlement. -1 = infinite","default":"-1"},
+        {"at":"jobSearchRange","type":"number","min":0,"label":"Job Search Range","help":"Sets the tile search range of settler jobs","default":"100"}
+      ]
+    }
+  ]
+}

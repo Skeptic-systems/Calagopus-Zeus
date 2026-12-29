@@ -1,0 +1,12 @@
+{
+  "id": "mindustry",
+  "name": "Mindustry",
+  "eggs": ["Mindustry"],
+  "actions": {"kick":"kick {player}","ban":"ban name {player}","op":"admin add {player}","deop":"admin remove {player}","say":"say {text}"},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

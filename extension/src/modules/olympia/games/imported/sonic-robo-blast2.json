@@ -1,0 +1,98 @@
+{
+  "id": "sonic-robo-blast2",
+  "name": "Sonic Robo Blast 2",
+  "eggs": ["Sonic Robo Blast 2","SRB2"],
+  "files": {
+    "adedserv": {"format":"cvar","path":["adedserv.cfg","srb2/adedserv.cfg"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"servername","type":"text","label":["Server Name","Servername"],"help":"Name shown in the server browser. Must be shorter than 32 characters"},
+        {"at":"masterserver","type":"text","label":"Master Server URL","help":"Master Server the server registers with when a room is set","default":"https://ds.ms.srb2.org/MS/0"},
+        {"at":"masterserver_update_rate","type":"number","min":2,"max":60,"unit":"minutes","label":"Master Server Update Rate","help":"How often the server refreshes its Master Server listing","default":"15"},
+        {"at":"maxplayers","type":"number","min":2,"max":32,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server at one time","default":"8"},
+        {"at":"allowjoin","type":"switch","bools":["Off","On"],"label":"Allow Joining","help":"If disabled, no new players can join the server","default":"On"},
+        {"at":"joindelay","type":"number","min":0,"max":3600,"unit":"seconds","label":"Join Delay","help":"Minimum time between join attempts before further joins are temporarily blocked. 0 disables the limit","default":"10"},
+        {"at":"rejointimeout","type":"number","min":0,"max":60,"unit":"minutes","label":"Rejoin Timeout","help":"How long a disconnected player keeps their slot to rejoin. 0 disables rejoining","default":"2"},
+        {"at":"showjoinaddress","type":"switch","bools":["Off","On"],"label":"Show Join Address","default":"On"},
+        {"at":"pausepermission","type":"select","options":[["Server","Server and admins"],["All","All players"]],"label":"Pause Permission","help":"Who is allowed to pause the game","default":"Server"},
+        {"at":"idleaction","type":"select","options":[["Spectate","Spectate"],["Kick","Kick","Kicken"]],"label":"Idle Action","help":"What happens to players who are idle for longer than Idle Time","default":"Spectate"},
+        {"at":"idletime","type":"number","min":0,"max":1440,"unit":"minutes","label":"Idle Time","help":"Time without input before Idle Action applies to a player. 0 disables idle handling","default":"3"},
+        {"at":"dedicatedidletime","type":"number","min":0,"max":3600,"unit":"seconds","label":"Dedicated Idle Time","help":"Time with no players after which the server pauses the game to save CPU. 0 disables idling","default":"10"},
+        {"at":"chatspamprotection","type":"switch","bools":["Off","On"],"label":"Chat Spam Protection","help":"If enabled, players who send chat messages too quickly are muted briefly","default":"On"},
+        {"at":"chatspamspeed","type":"number","min":0,"max":3500,"unit":"tics","label":"Chat Spam Speed","help":"Tics between messages before chat spam protection counts a message as spam (35 tics = 1 second)","default":"35"},
+        {"at":"chatspamburst","type":"number","min":0,"max":100,"unit":"messages","label":"Chat Spam Burst","help":"Number of quick messages allowed before chat spam protection kicks in","default":"3"}
+      ]
+    },
+    {
+      "label": ["Network","Netzwerk"],
+      "fields": [
+        {"at":"nettimeout","type":"number","min":5,"max":2100,"unit":"tics","label":"Net Timeout","help":"Time without packets before a player is dropped (35 tics = 1 second)","default":"350"},
+        {"at":"jointimeout","type":"number","min":175,"max":2100,"unit":"tics","label":"Join Timeout","help":"Time a joining player has to finish connecting (35 tics = 1 second)","default":"350"},
+        {"at":"maxping","type":"number","min":0,"max":1000,"unit":"ms","label":"Max Ping","help":"Players whose average ping stays above this for Ping Timeout are kicked. 0 disables the limit","default":"0"},
+        {"at":"pingtimeout","type":"number","min":8,"max":120,"unit":"seconds","label":"Ping Timeout","help":"How long a player may stay above Max Ping before being kicked","default":"10"},
+        {"at":"resynchattempts","type":"number","min":0,"max":20,"label":"Resynch Attempts","help":"Number of attempts to resynchronise a desynced player before they are kicked. 0 kicks immediately","default":"10"},
+        {"at":"blamecfail","type":"switch","bools":["Off","On"],"label":"Blame Consistency Failures","help":"If enabled, the server reports which player caused a consistency failure","default":"Off"}
+      ]
+    },
+    {
+      "label": "Downloads",
+      "fields": [
+        {"at":"maxsend","type":"number","min":0,"max":204800,"unit":"KB","label":"Max Download Size","help":"Largest total add-on size players may download from the server","default":"4096"},
+        {"at":"downloadspeed","type":"number","min":1,"max":300,"unit":"packets","label":"Download Speed","help":"Number of file packets sent per tic to downloading players","default":"16"},
+        {"at":"noticedownload","type":"switch","bools":["Off","On"],"label":"Notice Downloads","help":"If enabled, the console shows a message when a player downloads a file","default":"Off"},
+        {"at":"http_source","type":"text","label":"HTTP Download Source","help":"Optional web address players download add-ons from instead of the server, for faster downloads. Must end with a slash"}
+      ]
+    },
+    {
+      "label": ["Game Rules","Spielregeln"],
+      "fields": [
+        {"at":"advancemap","type":"select","options":[["Off","Same map"],["Next","Next map"],["Random","Random map"]],"label":"Advance Map","help":"What map to load after each round","default":"Next"},
+        {"at":"inttime","type":"number","min":0,"max":3600,"unit":"seconds","label":"Intermission Time","help":"Length of the intermission between rounds","default":"10"},
+        {"at":"playersforexit","type":"select","options":[["One","One"],["1/4","1/4"],["Half","Half"],["3/4","3/4"],["All","All","Alle"]],"label":"Players For Exit","help":"How many players must finish a Co-op level before it ends","default":"All"},
+        {"at":"exitmove","type":"switch","bools":["Off","On"],"label":"Exit Move","help":"If enabled, players who finished a Co-op level can keep moving while waiting for others","default":"On"},
+        {"at":"allowexitlevel","type":"switch","bools":["No","Yes"],"label":"Allow Exit Level","help":"If enabled, players can vote to exit the level with the exitlevel command","default":"No"},
+        {"at":"coopstarposts","type":"select","options":[["Per-player","Per-player"],["Shared","Shared"],["Teamwork","Teamwork"]],"label":"Co-op Starposts","help":"How starposts work in Co-op","default":"Per-player"},
+        {"at":"cooplives","type":"select","options":[["Infinite","Infinite"],["Per-player","Per-player"],["Avoid Game Over","Avoid Game Over"],["Single pool","Single pool"]],"label":"Co-op Lives","help":"How lives work in Co-op","default":"Avoid Game Over"},
+        {"at":"startinglives","type":"number","min":1,"max":99,"unit":"lives","label":"Starting Lives","help":"Number of lives each player starts with","default":"3"},
+        {"at":"respawndelay","type":"number","min":0,"max":30,"unit":"seconds","label":"Respawn Delay","help":"Time before a player respawns in competitive gametypes. 0 disables the delay","default":"3"},
+        {"at":"restrictskinchange","type":"switch","bools":["No","Yes"],"label":"Restrict Skin Change","help":"If enabled, players can only change character between rounds or as spectators","default":"Yes"},
+        {"at":"allowteamchange","type":"switch","bools":["No","Yes"],"label":"Allow Team Change","help":"If enabled, players can switch teams in team gametypes","default":"Yes"},
+        {"at":"allowseenames","type":"switch","bools":["No","Yes"],"label":"Allow See Names","help":"If enabled, players can see the names of other players","default":"Yes"},
+        {"at":"pointlimit","type":"number","min":0,"max":999999,"unit":"points","label":"Point Limit","help":"Points needed to win a round in competitive gametypes. 0 means no limit","default":"0"},
+        {"at":"timelimit","type":"number","min":0,"max":30,"unit":"minutes","label":["Time Limit","Zeitlimit"],"help":"Round length in competitive gametypes. 0 means no limit","default":"0"},
+        {"at":"basenumlaps","type":"number","min":0,"max":50,"unit":"laps","label":"Number Of Laps","help":"Laps per race in circuit maps. 0 uses the map's own lap count","default":"0"},
+        {"at":"countdowntime","type":"number","min":1,"max":9999,"unit":"seconds","label":"Countdown Time","help":"Time left for other players once the first player finishes a race","default":"60"},
+        {"at":"hidetime","type":"number","min":1,"max":9999,"unit":"seconds","label":"Hide Time","help":"Time hiders get before seekers are released in Tag and Hide and Seek","default":"30"},
+        {"at":"touchtag","type":"switch","bools":["Off","On"],"label":"Touch Tag","help":"If enabled, tagging in Tag and Hide and Seek is done by touching players","default":"Off"},
+        {"at":"autobalance","type":"switch","bools":["Off","On"],"label":"Auto Balance","help":"If enabled, teams are balanced automatically","default":"Off"},
+        {"at":"scrambleonchange","type":"select","options":[["Off","Off","Aus"],["Random","Random"],["Points","By points"]],"label":"Scramble On Change","help":"How teams are scrambled when the map changes","default":"Off"},
+        {"at":"friendlyfire","type":"switch","bools":["Off","On"],"label":["Friendly Fire","Eigenbeschuss"],"help":"If enabled, players can hurt their own teammates","default":"Off"},
+        {"at":"overtime","type":"switch","bools":["No","Yes"],"label":"Overtime","help":"If enabled, tied rounds go into overtime","default":"Yes"},
+        {"at":"specialrings","type":"switch","bools":["Off","On"],"label":"Special Rings","help":"If enabled, special weapon rings spawn in Match gametypes","default":"On"},
+        {"at":"powerstones","type":"switch","bools":["Off","On"],"label":"Emeralds","help":"If enabled, Chaos Emeralds spawn in Match gametypes","default":"On"},
+        {"at":"matchboxes","type":"select","options":[["Normal","Normal"],["Mystery","Mystery"],["Unchanging","Unchanging"],["None","None","Keine"]],"label":"Match Monitors","help":"How item monitors behave in Match gametypes","default":"Normal"},
+        {"at":"competitionboxes","type":"select","options":[["Normal","Normal"],["Mystery","Mystery"],["None","None","Keine"]],"label":"Competition Monitors","help":"How item monitors behave in Competition and Race","default":"Mystery"}
+      ]
+    },
+    {
+      "label": "Item Box Chances",
+      "fields": [
+        {"at":"tv_recycler","type":"number","min":0,"max":9,"label":"Recycler Chance","help":"Relative chance of the Recycler item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_teleporter","type":"number","min":0,"max":9,"label":"Teleporter Chance","help":"Relative chance of the Teleporter item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_superring","type":"number","min":0,"max":9,"label":"Super Ring Chance","help":"Relative chance of the Super Ring item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_supersneaker","type":"number","min":0,"max":9,"label":"Super Sneakers Chance","help":"Relative chance of the Super Sneakers item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_invincibility","type":"number","min":0,"max":9,"label":"Invincibility Chance","help":"Relative chance of the Invincibility item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_jumpshield","type":"number","min":0,"max":9,"label":"Whirlwind Shield Chance","help":"Relative chance of the Whirlwind Shield item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_watershield","type":"number","min":0,"max":9,"label":"Elemental Shield Chance","help":"Relative chance of the Elemental Shield item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_ringshield","type":"number","min":0,"max":9,"label":"Attraction Shield Chance","help":"Relative chance of the Attraction Shield item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_forceshield","type":"number","min":0,"max":9,"label":"Force Shield Chance","help":"Relative chance of the Force Shield item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_bombshield","type":"number","min":0,"max":9,"label":"Armageddon Shield Chance","help":"Relative chance of the Armageddon Shield item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_1up","type":"number","min":0,"max":9,"label":"1-Up Chance","help":"Relative chance of the 1-Up item in random monitors. 0 removes it","default":"5"},
+        {"at":"tv_eggman","type":"number","min":0,"max":9,"label":"Eggman Chance","help":"Relative chance of the Eggman item in random monitors. 0 removes it","default":"5"}
+      ]
+    }
+  ]
+}

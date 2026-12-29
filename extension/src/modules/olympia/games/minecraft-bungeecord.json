@@ -1,0 +1,27 @@
+{
+  "id": "minecraft-bungeecord",
+  "name": "BungeeCord",
+  "eggs": ["Bungeecord", "Waterfall", "Travertine", "FlameCord", "HexaCord"],
+  "query": { "protocol": "minecraft" },
+  "actions": { "say": "alert {text}", "reload": { "command": "greload", "label": ["Reload the configuration", "Konfiguration neu laden"] } },
+  "mods": [{ "id": "plugins", "source": "modrinth", "folder": "plugins", "loaders": ["waterfall", "bungeecord"] }],
+  "files": { "config": { "path": "config.yml", "format": "yaml" } },
+  "groups": [
+    {
+      "label": ["Proxy", "Proxy"],
+      "fields": [
+        { "at": ["listeners", "0", "motd"], "type": "text", "label": ["Message in the server list", "Text in der Serverliste"] },
+        { "at": ["listeners", "0", "max_players"], "type": "number", "min": 0, "label": ["Shown player slots", "Angezeigte Spielerplätze"] },
+        { "at": "player_limit", "type": "number", "min": -1, "label": ["Player limit", "Spielergrenze"], "help": ["-1 is no limit.", "-1 ist keine Grenze."], "default": "-1" },
+        { "at": "online_mode", "type": "switch", "label": ["Check accounts with Mojang", "Konten bei Mojang prüfen"], "default": "true" },
+        { "at": "ip_forward", "type": "switch", "label": ["Forward players to the servers", "Spielerdaten an die Server weitergeben"], "default": "false" },
+        { "at": ["listeners", "0", "force_default_server"], "type": "switch", "label": ["Always start on the default server", "Immer auf dem Standardserver beginnen"] },
+        { "at": ["listeners", "0", "ping_passthrough"], "type": "switch", "label": ["Show the server list entry of the servers", "Serverlisten-Eintrag der Server zeigen"] },
+        { "at": ["listeners", "0", "tab_list"], "type": "select", "label": ["Player list", "Spielerliste"], "options": [["GLOBAL_PING", "Everybody, with ping", "Alle, mit Ping"], ["GLOBAL", "Everybody", "Alle"], ["SERVER", "Players on the same server", "Spieler auf demselben Server"]] },
+        { "at": "connection_throttle", "type": "number", "min": -1, "unit": "ms", "label": ["Wait between two connections", "Pause zwischen zwei Verbindungen"], "default": "4000" },
+        { "at": "network_compression_threshold", "type": "number", "min": -1, "unit": "Bytes", "label": ["Compress packets from", "Pakete komprimieren ab"], "default": "256" },
+        { "at": "log_commands", "type": "switch", "label": ["Write commands into the log", "Befehle ins Log schreiben"], "default": "false" }
+      ]
+    }
+  ]
+}

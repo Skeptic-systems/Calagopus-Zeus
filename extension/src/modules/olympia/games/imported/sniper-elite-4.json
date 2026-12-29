@@ -1,0 +1,78 @@
+{
+  "id": "sniper-elite-4",
+  "name": "Sniper Elite 4",
+  "eggs": ["Sniper Elite 4"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "amp-server": {"format":"cvar","quote":false,"path":"amp_server.cfg"},
+    "amp-rcon": {"format":"cvar","quote":false,"path":"amp_rcon.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"Server.Name","type":"text","label":["Server Name","Servername"],"help":"Name shown in the server browser","file":"amp-server"},
+        {"at":"Server.MoTD","type":"text","label":"Message of the Day","help":"Message shown to players when they join","default":"Welcome to Sniper Elite 4","file":"amp-server"},
+        {"at":"Lobby.Password","type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Leave empty for a public server","file":"amp-server"},
+        {"at":"Settings.MaxLatency","type":"number","min":0,"unit":"ms","label":"Max Latency","help":"Players whose ping stays above this are kicked. Keep it lenient","default":"999","file":"amp-server"}
+      ]
+    },
+    {
+      "label": "Lobby",
+      "fields": [
+        {"at":"Lobby.StartTimer","type":"number","min":0,"max":99,"unit":"seconds","label":"Lobby Start Timer","help":"Countdown in the lobby before a match starts. 0 disables the automatic countdown","default":"90","file":"amp-server"},
+        {"at":"Lobby.AutoTriggerMapVote","type":"switch","bools":["0","1"],"label":"Map Vote","help":"Players vote on the next map when they return to the lobby. The first map still comes from the map rotation file (amp_maprotation.cfg)","default":"1","file":"amp-server"},
+        {"at":"Settings.DefaultTimeLimit","type":"number","min":0,"max":999,"unit":"minutes","label":"Default Time Limit","help":"Match time limit. A tl= value on a map rotation line overrides it. 0 means no limit","default":"20","file":"amp-server"},
+        {"at":"Settings.DefaultScoreLimit","type":"number","min":0,"max":99999,"label":"Default Score Limit","help":"Match score limit. An sl= value on a map rotation line overrides it. 0 means no limit","default":"0","file":"amp-server"}
+      ]
+    },
+    {
+      "label": ["Game Rules","Spielregeln"],
+      "fields": [
+        {"at":"Settings.RespawnTime","type":"number","min":0,"max":120,"unit":"seconds","label":"Respawn Time","help":"Seconds between dying and being allowed to respawn","default":"5","file":"amp-server"},
+        {"at":"Settings.SpawnProtectionTime","type":"number","min":0,"max":10,"unit":"seconds","label":"Spawn Protection Time","help":"Seconds of protection after spawning","default":"5","file":"amp-server"},
+        {"at":"Settings.PlayerHealth","type":"select","options":[["0","50%"],["1","100%"],["2","150%"],["3","200%"]],"label":"Player Health","help":"Player starting health","default":"1","file":"amp-server"},
+        {"at":"Settings.AmmoCount","type":"select","options":[["0","50%"],["1","100%"],["2","150%"],["3","200%"]],"label":"Ammo Count","help":"Player starting ammunition","default":"1","file":"amp-server"},
+        {"at":"Settings.WindStrength","type":"select","options":[["0","No wind"],["1","Light wind"],["2","Medium wind"],["3","Heavy wind"]],"label":"Wind Strength","help":"Wind affecting bullets","default":"0","file":"amp-server"},
+        {"at":"Settings.SecondaryWeapons","type":"switch","bools":["0","1"],"label":"Secondary Weapons","help":"Allow secondary weapons","default":"1","file":"amp-server"},
+        {"at":"Settings.Pistols","type":"switch","bools":["0","1"],"label":"Pistols","help":"Allow pistols","default":"1","file":"amp-server"},
+        {"at":"Settings.Grenades","type":"switch","bools":["0","1"],"label":"Grenades","help":"Allow grenades","default":"1","file":"amp-server"},
+        {"at":"Settings.LandMines","type":"switch","bools":["0","1"],"label":"Land Mines","help":"Allow land mines","default":"1","file":"amp-server"},
+        {"at":"Settings.TripMines","type":"switch","bools":["0","1"],"label":"Trip Mines","help":"Allow trip mines","default":"1","file":"amp-server"},
+        {"at":"Settings.S-Mines","type":"switch","bools":["0","1"],"label":"S-Mines","help":"Allow S-mines","default":"1","file":"amp-server"},
+        {"at":"Settings.TNT","type":"switch","bools":["0","1"],"label":"TNT","help":"Allow TNT","default":"1","file":"amp-server"},
+        {"at":"Settings.Panzerfausts","type":"switch","bools":["0","1"],"label":"Panzerfausts","help":"Allow panzerfausts","default":"0","file":"amp-server"},
+        {"at":"Settings.HealthItems","type":"switch","bools":["0","1"],"label":"Health Items","help":"Allow health items","default":"1","file":"amp-server"},
+        {"at":"Settings.BulletTrails","type":"switch","bools":["0","1"],"label":"Bullet Trails","help":"Show bullet trails","default":"1","file":"amp-server"},
+        {"at":"Settings.AimAssist","type":"switch","bools":["0","1"],"label":"Aim Assist","default":"1","file":"amp-server"},
+        {"at":"Settings.EmptyLungZoom","type":"switch","bools":["0","1"],"label":"Empty Lung Zoom","help":"Zoom in when holding breath (empty lung)","default":"1","file":"amp-server"},
+        {"at":"Settings.SniperScopeGlint","type":"switch","bools":["0","1"],"label":"Sniper Scope Glint","help":"Show glint from enemy sniper scopes","default":"1","file":"amp-server"},
+        {"at":"Settings.RadarThreats","type":"switch","bools":["0","1"],"label":"Radar Threats","help":"Show threats on the minimap","default":"1","file":"amp-server"},
+        {"at":"Settings.DamageIndicators","type":"switch","bools":["0","1"],"label":"Damage Indicators","help":"Show damage indicators","default":"1","file":"amp-server"},
+        {"at":"Settings.ShotTagging","type":"switch","bools":["0","1"],"label":"Shot Tagging","help":"Tag players who fire a shot","default":"0","file":"amp-server"},
+        {"at":"Settings.BinoTagging","type":"switch","bools":["0","1"],"label":"Binocular Tagging","help":"Allow tagging players with binoculars","default":"1","file":"amp-server"},
+        {"at":"Settings.ShowPlayersKiller","type":"switch","bools":["0","1"],"label":"Show Player's Killer","help":"Kill camera for short range kills","default":"1","file":"amp-server"},
+        {"at":"Settings.SpectatorOverview","type":"switch","bools":["0","1"],"label":"Spectator Overview","default":"1","file":"amp-server"},
+        {"at":"Settings.BulletCam","type":"switch","bools":["0","1"],"label":"Bullet Cam","help":"Kill camera for long range kills","default":"1","file":"amp-server"},
+        {"at":"Settings.Sprint","type":"switch","bools":["0","1"],"label":["Sprint","Sprinten"],"help":"Allow sprinting","default":"1","file":"amp-server"},
+        {"at":"Settings.MeleeKills","type":"switch","bools":["0","1"],"label":"Melee Kills","help":"Allow melee kills","default":"1","file":"amp-server"},
+        {"at":"Settings.BulletDrop","type":"switch","bools":["0","1"],"label":"Bullet Drop","help":"Enable bullet ballistics","default":"1","file":"amp-server"},
+        {"at":"Settings.FriendlyFire","type":"switch","bools":["0","1"],"label":["Friendly Fire","Eigenbeschuss"],"help":"Players can damage teammates","default":"0","file":"amp-server"},
+        {"at":"Settings.OneShotKills","type":"switch","bools":["0","1"],"label":"One Shot Kills","help":"Any hit kills","default":"0","file":"amp-server"},
+        {"at":"Settings.HeadshotsOnly","type":"switch","bools":["0","1"],"label":"Headshots Only","help":"Only headshots do damage","default":"0","file":"amp-server"},
+        {"at":"Settings.SingleBulletReload","type":"switch","bools":["0","1"],"label":"Single Bullet Reload","help":"Sniper rifles reload after each shot","default":"1","file":"amp-server"},
+        {"at":"Settings.ForceRespawn","type":"switch","bools":["0","1"],"label":["Force Respawn","Sofort wieder einsteigen"],"help":"Players respawn automatically","default":"0","file":"amp-server"},
+        {"at":"Settings.SideSwapping","type":"switch","bools":["0","1"],"label":"Side Swapping","help":"Players can swap teams","default":"0","file":"amp-server"},
+        {"at":"Settings.Autobalance","type":"switch","bools":["0","1"],"label":"Autobalance","help":"Balance teams automatically in team games","default":"1","file":"amp-server"},
+        {"at":"Settings.SuddenDeath","type":"switch","bools":["0","1"],"label":"Sudden Death","help":"Team games continue until one team takes the lead","default":"0","file":"amp-server"}
+      ]
+    },
+    {
+      "label": ["Remote Admin","Fernverwaltung"],
+      "fields": [
+        {"at":"Rcon.Password","type":"password","label":"Remote Admin Password","help":"Password for the remote admin web console. At most 31 characters; longer passwords are cut short by the server","file":"amp-rcon"}
+      ]
+    }
+  ]
+}

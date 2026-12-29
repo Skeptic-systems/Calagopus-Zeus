@@ -1,0 +1,44 @@
+{
+  "id": "portal-knights",
+  "name": "Portal Knights",
+  "eggs": ["Portal Knights"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server-config": {"format":"json","path":["dedicated_server/server_config.json","server_config.json"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["basicServerData","name"],"type":"text","label":["Server Name","Servername"],"help":"The name that your dedicated server will display."},
+        {"at":["basicServerData","saveFolderPath"],"type":"text","label":"Save Folder Path","help":"This is the location where save data will be written.","default":"./savedata"},
+        {"at":"gameplayMode","type":"select","options":[["Adventure","Adventure"],["Creative","Creative","Kreativ"]],"label":"Gameplay Mode","help":"The game play mode for the dedicated server.","default":"Adventure"},
+        {"at":"universeSize","type":"select","options":[["Small","Normal"],["Normal","Large"],["Large","Huge"]],"label":"Universe Size","help":"The universe size for the dedicated server.","default":"Normal"},
+        {"at":"universeId","type":"number","label":"Universe ID","help":"The world slot used when accessing this dedicated server.","default":"0"},
+        {"at":"hideConsoleWindow","type":"text","label":"Hide Console Window","default":"false"},
+        {"at":["admins","credentials","password"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Choose the password used to access your dedicated server by the Admin user group."},
+        {"at":["admins","canLogin"],"type":"switch","label":"Admin Can Login","help":"Defines whether Admins can log in.","default":"true"},
+        {"at":["admins","canKickPlayers"],"type":"switch","label":"Admin Can Kick Players","help":"Defines whether Admins can kick other players from the server.","default":"true"},
+        {"at":["admins","canModifyWorld"],"type":"switch","label":"Admin Can Modify World","help":"Defines whether Admins can mine/build blocks/props.","default":"true"},
+        {"at":["admins","canInteractWithCraftingStations"],"type":"switch","label":"Admin Can Interact With Crafting Stations","help":"Defines whether Admins can interact with crafting stations.","default":"true"},
+        {"at":["admins","canInteractWithChests"],"type":"switch","label":"Admin Can Interact With Chests","help":"Defines whether Admins can interact with chests. Should be used together with \"Admin Can Modify World\" in order to also prevent mining of chests.","default":"true"},
+        {"at":["admins","canInteractWithNPCs"],"type":"switch","label":"Admin Can Interact With NPCs","help":"Defines whether Admins can interact with NPCs.","default":"true"},
+        {"at":["users","credentials","password"],"type":"password","label":"User Password","help":"Choose the password used to access your dedicated server by the User user group."},
+        {"at":["users","canLogin"],"type":"switch","label":"User Can Login","help":"Defines whether Users can log in.","default":"true"},
+        {"at":["users","canKickPlayers"],"type":"switch","label":"User Can Kick Players","help":"Defines whether Users can kick other players from the server.","default":"false"},
+        {"at":["users","canModifyWorld"],"type":"switch","label":"User Can Modify World","help":"Defines whether Users can mine/build blocks/props.","default":"true"},
+        {"at":["users","canInteractWithCraftingStations"],"type":"switch","label":"User Can Interact With Crafting Stations","help":"Defines whether Users can interact with crafting stations.","default":"true"},
+        {"at":["users","canInteractWithChests"],"type":"switch","label":"User Can Interact With Chests","help":"Defines whether Users can interact with chests. Should be used together with \"User Can Modify World\" in order to also prevent mining of chests.","default":"true"},
+        {"at":["users","canInteractWithNPCs"],"type":"switch","label":"User Can Interact With NPCs","help":"Defines whether Users can interact with NPCs.","default":"true"},
+        {"at":["guests","credentials","password"],"type":"password","label":"Guest Password","help":"Choose the password used to access your dedicated server by the Guest user group."},
+        {"at":["guests","canLogin"],"type":"switch","label":"Guest Can Login","help":"Defines whether Guests can log in.","default":"false"},
+        {"at":["guests","canKickPlayers"],"type":"switch","label":"Guest Can Kick Players","help":"Defines whether Guests can kick other players from the server.","default":"false"},
+        {"at":["guests","canModifyWorld"],"type":"switch","label":"Guest Can Modify World","help":"Defines whether Guests can mine/build blocks/props.","default":"false"},
+        {"at":["guests","canInteractWithCraftingStations"],"type":"switch","label":"Guest Can Interact With Crafting Stations","help":"Defines whether Guests can interact with crafting stations.","default":"false"},
+        {"at":["guests","canInteractWithChests"],"type":"switch","label":"Guest Can Interact With Chests","help":"Defines whether Guests can interact with chests. Should be used together with \"Guest Can Modify World\" enabled in order to also prevent mining of chests.","default":"false"},
+        {"at":["guests","canInteractWithNPCs"],"type":"switch","label":"Guest Can Interact With NPCs","help":"Defines whether Guests can interact with NPCs.","default":"false"}
+      ]
+    }
+  ]
+}

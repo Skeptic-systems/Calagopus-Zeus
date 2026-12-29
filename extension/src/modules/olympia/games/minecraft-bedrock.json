@@ -1,0 +1,55 @@
+{
+  "id": "minecraft-bedrock",
+  "name": "Minecraft: Bedrock Edition",
+  "eggs": ["Vanilla Bedrock", "Vanilla Bedrock ARM64", "Bedrock", "Minecraft Bedrock", "LeviLamina", "Liteloader Bedrock Dedicated Server", "Endstone", "BDSx"],
+  "query": { "protocol": "bedrock" },
+  "connect": "minecraft://?addExternalServer=Server|{address}",
+  "actions": {
+    "kick": "kick \"{player}\"",
+    "op": "op \"{player}\"",
+    "deop": "deop \"{player}\"",
+    "say": "say {text}",
+    "day": { "command": "time set day", "label": ["Make it day", "Tag machen"] },
+    "night": { "command": "time set night", "label": ["Make it night", "Nacht machen"] },
+    "clear": { "command": "weather clear", "label": ["Clear weather", "Sonne scheinen lassen"] }
+  },
+  "lists": [
+    { "id": "whitelist", "path": "allowlist.json", "format": "json", "key": "name", "add": "allowlist add \"{player}\"", "remove": "allowlist remove \"{player}\"" }
+  ],
+  "files": { "server": { "path": "server.properties", "format": "key-value" } },
+  "groups": [
+    {
+      "label": ["Server", "Server"],
+      "fields": [
+        { "at": "server-name", "type": "text", "label": ["Server name", "Servername"], "default": "Dedicated Server" },
+        { "at": "max-players", "type": "number", "min": 1, "label": ["Player slots", "Spielerplätze"], "default": "10" },
+        { "at": "allow-list", "type": "switch", "label": ["Whitelist", "Whitelist"], "help": ["Only players on the list may join.", "Nur Spieler auf der Liste dürfen beitreten."], "default": "false" },
+        { "at": "online-mode", "type": "switch", "label": ["Check accounts with Xbox Live", "Konten bei Xbox Live prüfen"], "default": "true" },
+        { "at": "player-idle-timeout", "type": "number", "min": 0, "unit": ["min", "Min."], "label": ["Kick idle players after", "Untätige Spieler kicken nach"], "help": ["0 never kicks.", "0 kickt nie."], "default": "30" },
+        { "at": "enable-lan-visibility", "type": "switch", "label": ["Visible in the local network", "Im lokalen Netz sichtbar"], "default": "true" },
+        { "at": "texturepack-required", "type": "switch", "label": ["Texture pack is required", "Texturenpaket ist Pflicht"], "default": "false" }
+      ]
+    },
+    {
+      "label": ["Game", "Spiel"],
+      "fields": [
+        { "at": "gamemode", "type": "select", "label": ["Game mode", "Spielmodus"], "options": [["survival", "Survival", "Überleben"], ["creative", "Creative", "Kreativ"], ["adventure", "Adventure", "Abenteuer"]], "default": "survival" },
+        { "at": "force-gamemode", "type": "switch", "label": ["Reset the game mode when joining", "Spielmodus beim Beitreten zurücksetzen"], "default": "false" },
+        { "at": "difficulty", "type": "select", "label": ["Difficulty", "Schwierigkeit"], "options": [["peaceful", "Peaceful", "Friedlich"], ["easy", "Easy", "Einfach"], ["normal", "Normal", "Normal"], ["hard", "Hard", "Schwer"]], "default": "easy" },
+        { "at": "allow-cheats", "type": "switch", "label": ["Cheats", "Cheats"], "default": "false" },
+        { "at": "default-player-permission-level", "type": "select", "label": ["Rights of new players", "Rechte neuer Spieler"], "options": [["visitor", "Visitor", "Besucher"], ["member", "Member", "Mitglied"], ["operator", "Operator", "Operator"]], "default": "member" },
+        { "at": "level-name", "type": "text", "label": ["World name", "Name der Welt"], "help": ["Another name starts a new world or loads that one.", "Ein anderer Name lädt diese Welt oder erstellt eine neue."], "default": "Bedrock level" },
+        { "at": "level-seed", "type": "text", "label": ["Seed", "Seed"], "help": ["Only for worlds that do not exist yet.", "Gilt nur für Welten, die es noch nicht gibt."] }
+      ]
+    },
+    {
+      "label": ["Performance", "Leistung"],
+      "fields": [
+        { "at": "view-distance", "type": "number", "min": 5, "max": 96, "unit": ["chunks", "Chunks"], "label": ["View distance", "Sichtweite"], "default": "32" },
+        { "at": "tick-distance", "type": "number", "min": 4, "max": 12, "unit": ["chunks", "Chunks"], "label": ["Simulation distance", "Simulationsweite"], "default": "4" },
+        { "at": "max-threads", "type": "number", "min": 0, "label": ["Threads", "Threads"], "help": ["0 uses as many as possible.", "0 nutzt so viele wie möglich."], "default": "8" },
+        { "at": "compression-threshold", "type": "number", "min": 0, "max": 65535, "unit": "Bytes", "label": ["Compress packets from", "Pakete komprimieren ab"], "default": "1" }
+      ]
+    }
+  ]
+}

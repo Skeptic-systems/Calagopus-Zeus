@@ -1,0 +1,33 @@
+{
+  "id": "stormforge",
+  "name": "Stormforge",
+  "eggs": ["Stormforge"],
+  "files": {
+    "settings": {"format":"json","path":"settings.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"serverName","type":"text","label":["Server Name","Servername"]},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Password players must enter to join. Leave blank for an open server."},
+        {"at":"maxPlayers","type":"number","min":1,"max":8,"unit":"players","label":"Maximum Players","help":"Maximum number of players that may be connected at one time.","default":"8"},
+        {"at":"pauseWhenEmpty","type":"switch","label":["Pause When Empty","Ohne Spieler pausieren"],"help":"Pause the world when no players are connected.","default":"true"},
+        {"at":"localOnly","type":"switch","label":"Local Only","help":"Restrict the server to local connections.","default":"false"}
+      ]
+    },
+    {
+      "label": ["World","Welt"],
+      "fields": [
+        {"at":["worldSettings","name"],"type":"text","label":["World Name","Name der Welt"],"help":"Name of the world. Up to 24 characters. Only applies when a new world is created."},
+        {"at":["worldSettings","seed"],"type":"text","label":["World Seed","Seed der Welt"],"help":"Starting value for world generation. Leave blank for a random world. Only applies when a new world is created."},
+        {"at":["worldSettings","combatDifficulty"],"type":"select","options":[["Easy","Easy","Leicht"],["Casual","Casual"],["Normal","Normal"],["Hard","Hard","Schwer"]],"label":"Combat Difficulty","help":"How hard enemies hit. Only applies when a new world is created.","default":"Normal"},
+        {"at":["worldSettings","deathPenalty"],"type":"select","options":[["KeepAll","Keep All (keep all items on death)"],["DropRecoverable","Drop Resources (drop everything except tools, weapons, armor and food)"],["LoseAll","Drop All (all items dropped on death)"]],"label":["Death Penalty","Strafe beim Tod"],"help":"What a player drops on death. Only applies when a new world is created.","default":"DropRecoverable"},
+        {"at":["worldSettings","movingStormsDifficulty"],"type":"select","options":[["Normal","On"],["Off","Off","Aus"]],"label":"Moving Storms","help":"Roaming storms. On is the game's standard setting. Only applies when a new world is created.","default":"Normal"},
+        {"at":["worldSettings","resourceRate"],"type":"number","min":0.5,"max":3,"label":"Resource Rate","help":"Loot multiplier, from 0.5 to 3.0. Only applies when a new world is created.","default":"1"},
+        {"at":["worldSettings","enemyHealthScale"],"type":"number","min":0.5,"max":1.5,"label":"Enemy Health Scale","help":"Enemy health multiplier, from 0.5 to 1.5. Only applies when a new world is created.","default":"1"},
+        {"at":["worldSettings","durabilityLossScale"],"type":"select","options":[["0","Off","Aus"],["1","On"]],"label":"Durability","help":"Whether items lose durability with use. Only applies when a new world is created.","default":"1"}
+      ]
+    }
+  ]
+}

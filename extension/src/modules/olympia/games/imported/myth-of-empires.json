@@ -1,0 +1,13 @@
+{
+  "id": "myth-of-empires",
+  "name": "Myth of Empires",
+  "eggs": ["Myth of Empires"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

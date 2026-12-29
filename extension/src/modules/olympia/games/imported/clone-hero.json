@@ -1,0 +1,28 @@
+{
+  "id": "clone-hero",
+  "name": "Clone Hero",
+  "eggs": ["Clone Hero"],
+  "files": {
+    "settings": {"format":"ini","path":"settings.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["online","maxplayers"],"type":"number","min":1,"max":4,"label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed in a game","default":"4"},
+        {"at":["online","minrequiredplayers"],"type":"number","min":1,"max":4,"label":"Minimum Required Players","help":"Sets the minimum number of players required to start a game","default":"1"},
+        {"at":["online","onlyhostchoosesongs"],"type":"switch","bools":["0","1"],"label":"Only Host Chooses Songs","help":"If set, only the host can choose songs","default":"0"},
+        {"at":["online","maxspectators"],"type":"number","min":0,"label":"Maximum Spectators","help":"Sets the maximum number of spectators allowed in a game","default":"4"},
+        {"at":["online","servertickrate"],"type":"number","unit":"Hz","label":"Server Tick Rate","default":"30"},
+        {"at":["online","lowsongspeed"],"type":"number","min":5,"max":5000,"unit":"%","label":"Low Song Speed","help":"Sets the minimum song speed players can choose","default":"50"},
+        {"at":["online","maxsongspeed"],"type":"number","min":5,"max":5000,"unit":"%","label":"Maximum Song Speed","help":"Sets the maximum song speed players can choose","default":"250"},
+        {"at":["online","clientremovesongs"],"type":"switch","bools":["0","1"],"label":"Allow Clients To Removes Songs","help":"If set, clients can remove songs","default":"0"},
+        {"at":["online","songsperclient"],"type":"number","min":1,"max":25,"unit":"songs","label":"Songs Per Client","help":"Sets the number of songs each player can choose","default":"1"},
+        {"at":["redis","redis_enable"],"type":"switch","bools":["0","1"],"label":"Enable Redis Database Use","help":"If set, enables the use of a Redis database by the server","default":"0"},
+        {"at":["redis","redis_hostname"],"type":"text","label":"Redis Database Hostname","default":"localhost"},
+        {"at":["redis","redis_db_id"],"type":"number","label":"Redis Database ID","default":"0"},
+        {"at":["redis","redis_password"],"type":"password","label":"Redis Database Password","help":"Sets the password for Redis database authentication"}
+      ]
+    }
+  ]
+}

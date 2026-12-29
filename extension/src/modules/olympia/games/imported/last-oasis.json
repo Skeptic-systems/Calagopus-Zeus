@@ -1,0 +1,13 @@
+{
+  "id": "last-oasis",
+  "name": "Last Oasis",
+  "eggs": ["Last Oasis"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

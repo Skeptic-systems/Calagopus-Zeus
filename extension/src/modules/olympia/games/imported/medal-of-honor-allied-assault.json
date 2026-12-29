@@ -1,0 +1,47 @@
+{
+  "id": "medal-of-honor-allied-assault",
+  "name": "Medal of Honor: Allied Assault",
+  "eggs": ["Medal of Honor: Allied Assault","mohaa"],
+  "query": {"protocol":"quake3"},
+  "files": {
+    "server": {"format":"cvar","path":"main/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"set sv_hostname","type":"text","label":["Server Name","Servername"],"help":"Name shown in the server browser"},
+        {"at":"set g_password","type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Leave empty for a public server"},
+        {"at":"set sv_privateclients","type":"number","min":0,"max":64,"label":"Reserved Slots","help":"Number of slots reserved for players who join with the reserved slot password","default":"0"},
+        {"at":"set sv_privatepassword","type":"password","label":"Reserved Slot Password"},
+        {"at":"set sv_keywords","type":"text","label":"Keywords","help":"Keywords for server browsing tools that support filtering"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"set sv_maplist","type":"text","label":"Map Rotation","help":"Maps to rotate through, separated by spaces. Leave empty to restart the starting map when a game ends","default":"obj/obj_team1 obj/obj_team2 obj/obj_team3 obj/obj_team4"},
+        {"at":"set g_gametype","type":"select","options":[["1","Free for All"],["2","Team Deathmatch"],["3","Round-Based"],["4","Objective"],["5","Tug-of-War"],["6","Liberation"]],"label":"Game Type","help":"Game mode. Tug-of-War needs Spearhead and Liberation needs Breakthrough","default":"4"},
+        {"at":"set timelimit","type":"number","min":0,"max":999,"unit":"minutes","label":["Time Limit","Zeitlimit"],"help":"Minutes before the map ends. 0 means no limit","default":"10"},
+        {"at":"set fraglimit","type":"number","min":0,"max":9999,"label":"Frag Limit","help":"Score at which the player or team wins the map. 0 means no limit","default":"0"},
+        {"at":"set roundlimit","type":"number","min":0,"max":999,"unit":"minutes","label":"Round Limit","help":"Minutes per round in round-based and objective modes. 0 means no limit","default":"0"},
+        {"at":"set g_teamdamage","type":"select","options":[["0","Off","Aus"],["1","On"],["2","Reflected to attacker"],["3","On and reflected"]],"label":["Friendly Fire","Eigenbeschuss"],"help":"How damage to teammates is handled","default":"0"},
+        {"at":"set g_healthdrop","type":"switch","bools":["0","1"],"label":"Health Drop","help":"Players drop a health pack when killed","default":"1"},
+        {"at":"set sv_sprinton","type":"switch","bools":["0","1"],"label":"Sprinting","help":"Lets players run faster after running for a while","default":"1"},
+        {"at":"set g_teamkillwarn","type":"number","min":0,"max":100,"label":"Team Kill Warning","help":"Team kills before a player is warned","default":"3"},
+        {"at":"set g_teamkillkick","type":"number","min":0,"max":100,"label":"Team Kill Kick","help":"Team kills before a player is kicked","default":"5"},
+        {"at":"set g_teamswitchdelay","type":"number","min":0,"max":600,"unit":"seconds","label":"Team Switch Delay","help":"Seconds a player must wait before switching teams again","default":"15"},
+        {"at":"set g_allowjointime","type":"number","min":0,"max":600,"unit":"seconds","label":"Join Time","help":"Seconds into a round or objective match during which players can still join a team","default":"30"}
+      ]
+    },
+    {
+      "label": ["Advanced","Erweitert"],
+      "fields": [
+        {"at":"set g_inactivespectate","type":"number","min":0,"max":3600,"unit":"seconds","label":"Inactive Spectate Time","help":"Seconds before an inactive player is moved to spectator","default":"60"},
+        {"at":"set g_inactivekick","type":"number","min":0,"max":7200,"unit":"seconds","label":"Inactive Kick Time","help":"Seconds before an inactive player is kicked","default":"900"},
+        {"at":"set sv_floodprotect","type":"switch","bools":["0","1"],"label":"Flood Protection","help":"Makes players wait a second between chat messages and commands","default":"1"},
+        {"at":"set sv_maxping","type":"number","min":0,"max":9999,"unit":"ms","label":"Max Ping","help":"Highest ping allowed to join. 0 means no limit","default":"0"}
+      ]
+    }
+  ]
+}

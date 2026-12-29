@@ -1,0 +1,22 @@
+{
+  "id": "broke-protocol",
+  "name": "Broke Protocol",
+  "eggs": ["Broke Protocol"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "settings": {"format":"json","path":"settings.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"serverName","type":"text","label":["Server Name","Servername"],"help":"Sets the server name visible in the server list (up to 48 characters). Color codes supported"},
+        {"at":"map","type":"text","label":"Server Map","help":"Sets the map the server will load. Can be subscribed to on Steam or included in the \"Maps\" directory","default":"Default"},
+        {"at":"URL","type":"text","label":"Server URL","help":"Sets the URL displayed in the server list (up to 48 characters)"},
+        {"at":"players","type":"number","min":1,"label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server at one time (up to 255)","default":"32"},
+        {"at":"whitelist","type":"switch","label":["Enable Whitelist","Whitelist"],"help":"If enabled, only whitelisted players can join","default":"false"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "teamspeak3",
+  "name": "TeamSpeak 3",
+  "eggs": ["TeamSpeak 3","Teamspeak3 Server","TeamSpeak"],
+  "connect": "ts3server://{address}",
+  "files": {
+    "teamspeak3server": {"format":"key-value","path":"teamspeak3-server_win64/teamspeak3server.ini"}
+  },
+  "groups": [
+    {
+      "label": ["Server Updates","Updates"],
+      "fields": [
+        {"at":"ServerStream","type":"select","options":[["latest","Latest release (default)"],["specificversion","Specific version"]],"label":["Server Version","Version"],"help":"Sets the server version to install. If \"Specific version\" is selected, the version must be set under Specific Server Version Number. Update the server after changing this setting","default":"latest"},
+        {"at":"SpecificServerVersion","type":"text","label":"Specific Server Version Number","help":"Sets the [version number](https://files.teamspeak-services.com/releases/server/index.html) for a specific TeamSpeak 3 server version to install, if \"Specific version\" is selected under Server Version. Must be the full three number version identifier. Update the server after changing this setting"}
+      ]
+    },
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"machine_id","type":"text","label":"Machine ID","help":"Optional name of this server process to identify a group of servers with the same ID."},
+        {"at":"licensepath","type":"text","label":"License File Path","help":"The physical path where your license file is located. You must replace the existing \"licensekey.dat\" file with the one provided after purchasing. This file can be found in File Manager inside the instance."},
+        {"at":"query_protocols","type":"select","options":[["","none"],["http","HTTP"],["raw","Telnet"],["raw,http","Telnet, HTTP"],["raw,ssh","Telnet, SSH"],["raw,ssh,http","Telnet, SSH, HTTP"],["ssh","SSH"],["ssh,http","SSH, HTTP"]],"label":"Query Protocols","default":"raw"},
+        {"at":"query_timeout","type":"number","unit":"seconds","label":"Query Timeout","help":"Number of seconds before a query connection is disconnected because of user inactivity.","default":"300"},
+        {"at":"query_pool_size","type":"number","unit":"threads","label":"Query Pool Size (2-32)","help":"The number of threads to use for the query pool. Advanced users with large slot counts or high query usage may wish to try higher numbers here.","default":"2"},
+        {"at":"query_buffer_mb","type":"number","unit":"MB","label":"Query Buffer Size (1-20)","help":"Server Query connections have a combined maximum buffer size. When this limit is exceeded, the connection using the most memory is closed.","default":"20"},
+        {"at":"dbplugin","type":"select","options":[["ts3db_mariadb","MariaDB/MySQL"],["ts3db_postgresql","PostgreSQL"],["ts3db_sqlite3","SQLite3"]],"label":"DB Plugin","help":"Name of the database plugin library used by the server instance.","default":"ts3db_sqlite3"},
+        {"at":"dbpluginparameter","type":"text","label":"DB Plugin Parameter","help":"A custom parameter passed to the database plugin library. For example, the MariaDB database plugin supports a parameter to specify the physical path of the plugins configuration file."},
+        {"at":"dbsqlpath","type":"text","label":"DB SQL Path","help":"The physical path where your SQL script files are located.","default":"sql/"},
+        {"at":"dbsqlcreatepath","type":"text","label":"DB SQL Create Path","help":"The physical path where your SQL installation files are located. Note that this path will be added to the value of the 'dbsqlpath' parameter.","default":"create_sqlite/"},
+        {"at":"dbconnections","type":"number","unit":"connections","label":"DB Connections (2-100)","help":"The number of database connections used by the server. Please note that changing this value can have an affect on your servers performance. Possible values are 2-100.","default":"10"},
+        {"at":"logpath","type":"text","label":"Log Path","help":"The physical path where the server will create logfiles.","default":"logs/"},
+        {"at":"logquerycommands","type":"switch","bools":["0","1"],"label":"Log Query Commands","help":"The server will log every ServerQuery command executed by clients.","default":"0"},
+        {"at":"logquerytiminginterval","type":"switch","bools":["0","1"],"label":"Log Query Timing Interval","help":"Defines the number of seconds before ServerQuery command timing is reported.","default":"0"},
+        {"at":"dbclientkeepdays","type":"number","label":"DB Client Keep Days","help":"Defines how many days to keep unused client identities. Auto-pruning is triggered on every start and on every new month while the server is running.","default":"90"},
+        {"at":"logappend","type":"switch","bools":["0","1"],"label":"Log Append","help":"The server will not create a new logfile on every start. Instead, the log output will be appended to the previous logfile.","default":"0"},
+        {"at":"query_skipbruteforcecheck","type":"switch","bools":["0","1"],"label":"Skip Brute Force Check","help":"The server will skip and bruteforce protection for whitelisted Ip addresses for the ServerQuery interface.","default":"0"},
+        {"at":"http_proxy","type":"text","label":"HTTP Proxy","help":"If set, the server will use the specified proxy to contact the accounting server over http."},
+        {"at":"serverquerydocs_path","type":"text","label":"Server Query Docs Path","help":"Physical location where the server is looking for the documents used for the help command in ServerQuery.","default":"serverquerydocs/"},
+        {"at":"mmdbpath","type":"text","label":"MMDB Path","help":"Set to the path of an MMDB file to use this as a source for GeoIP lookups. Requires libmaxminddb installed, which can be found in most Linux distributions as a package. Windows users can use the .dll found in the redist folder."}
+      ]
+    }
+  ]
+}

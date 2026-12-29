@@ -1,0 +1,13 @@
+{
+  "id": "creativerse",
+  "name": "Creativerse",
+  "eggs": ["Creativerse"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

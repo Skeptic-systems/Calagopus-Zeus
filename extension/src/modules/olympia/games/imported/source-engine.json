@@ -1,0 +1,14 @@
+{
+  "id": "source-engine",
+  "name": "Source Engine",
+  "eggs": ["Source Engine","Custom Source Engine Game","Open Fortress","Team Fortress 2 Classic","Source Engine Game","SRCDS"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick \"{player}\"","say":"say {text}","map":{"command":"changelevel {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

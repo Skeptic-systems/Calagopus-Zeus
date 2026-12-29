@@ -1,0 +1,13 @@
+{
+  "id": "titanfall2",
+  "name": "Titanfall 2 (Northstar)",
+  "eggs": ["Titanfall 2 (Northstar)"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

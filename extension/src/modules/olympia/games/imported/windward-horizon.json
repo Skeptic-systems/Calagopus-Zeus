@@ -1,0 +1,13 @@
+{
+  "id": "windward-horizon",
+  "name": "Windward Horizon",
+  "eggs": ["Windward Horizon"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

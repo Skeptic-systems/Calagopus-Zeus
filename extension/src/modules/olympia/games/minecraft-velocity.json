@@ -1,0 +1,36 @@
+{
+  "id": "minecraft-velocity",
+  "name": "Velocity",
+  "eggs": ["Velocity", "Velocity-CTD"],
+  "query": { "protocol": "minecraft" },
+  "actions": { "reload": { "command": "velocity reload", "label": ["Reload the configuration", "Konfiguration neu laden"] } },
+  "mods": [{ "id": "plugins", "source": "modrinth", "folder": "plugins", "loaders": ["velocity"] }],
+  "files": { "velocity": { "path": "velocity.toml", "format": "toml" } },
+  "groups": [
+    {
+      "label": ["Proxy", "Proxy"],
+      "fields": [
+        { "at": "motd", "type": "text", "label": ["Message in the server list", "Text in der Serverliste"], "help": ["MiniMessage, for example <gold>Hello.", "MiniMessage, zum Beispiel <gold>Hallo."] },
+        { "at": "show-max-players", "type": "number", "min": 0, "label": ["Shown player slots", "Angezeigte Spielerplätze"], "help": ["Only the number in the server list, not a limit.", "Nur die Zahl in der Serverliste, keine Grenze."], "default": "500" },
+        { "at": "online-mode", "type": "switch", "label": ["Check accounts with Mojang", "Konten bei Mojang prüfen"], "default": "true" },
+        { "at": "force-key-authentication", "type": "switch", "label": ["Only players with a signed profile", "Nur Spieler mit signiertem Profil"], "default": "true" },
+        { "at": "player-info-forwarding-mode", "type": "select", "label": ["Forward players to the servers", "Spielerdaten an die Server weitergeben"], "options": [["none", "Not at all", "Gar nicht"], ["legacy", "Like BungeeCord", "Wie BungeeCord"], ["bungeeguard", "BungeeGuard", "BungeeGuard"], ["modern", "Modern (Velocity)", "Modern (Velocity)"]], "default": "none" },
+        { "at": "ping-passthrough", "type": "select", "label": ["Show the server list entry of the servers", "Serverlisten-Eintrag der Server zeigen"], "options": [["disabled", "Off", "Aus"], ["mods", "Mods", "Mods"], ["description", "Mods and text", "Mods und Text"], ["all", "Everything", "Alles"]], "default": "disabled" },
+        { "at": "enable-player-address-logging", "type": "switch", "label": ["Write addresses of players into the log", "Adressen der Spieler ins Log schreiben"], "default": "true" }
+      ]
+    },
+    {
+      "label": ["Connection", "Verbindung"],
+      "fields": [
+        { "at": ["advanced", "compression-threshold"], "type": "number", "min": -1, "unit": "Bytes", "label": ["Compress packets from", "Pakete komprimieren ab"], "default": "256" },
+        { "at": ["advanced", "login-ratelimit"], "type": "number", "min": 0, "unit": "ms", "label": ["Wait between two logins", "Pause zwischen zwei Anmeldungen"], "default": "3000" },
+        { "at": ["advanced", "connection-timeout"], "type": "number", "min": 0, "unit": "ms", "label": ["Give up connecting after", "Verbindungsaufbau abbrechen nach"], "default": "5000" },
+        { "at": ["advanced", "read-timeout"], "type": "number", "min": 0, "unit": "ms", "label": ["Disconnect without an answer after", "Ohne Antwort trennen nach"], "default": "30000" },
+        { "at": ["advanced", "haproxy-protocol"], "type": "switch", "label": ["HAProxy protocol", "HAProxy-Protokoll"], "default": "false" },
+        { "at": ["advanced", "failover-on-unexpected-server-disconnect"], "type": "switch", "label": ["Move players when a server crashes", "Spieler umleiten, wenn ein Server abstürzt"], "default": "true" },
+        { "at": ["advanced", "announce-proxy-commands"], "type": "switch", "label": ["Suggest proxy commands", "Proxy-Befehle vorschlagen"], "default": "true" },
+        { "at": ["query", "enabled"], "type": "switch", "label": ["Query", "Query"], "default": "false" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "skyrim-together-reborn",
+  "name": "Skyrim Together Reborn",
+  "eggs": ["Skyrim Together Reborn"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "stserver": {"format":"ini","path":"SkyrimTogetherReborn/config/STServer.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["general","bConsole"],"type":"text","label":"Enable Console","default":"true"},
+        {"at":["GameServer","sServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown on the server list"},
+        {"at":["LiveServices","bAnnounceServer"],"type":"switch","label":"Announce Server","help":"If enabled, the server will show on the server list, assuming no password is set","default":"false"},
+        {"at":["GameServer","sPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to connect to the server. Empty = disabled. If a password is set, the server will not show on the server list, and players must connect manually"},
+        {"at":["GameServer","sAdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the admin password, for potential future admin panels. Default is a strong, random password. Currently unused"},
+        {"at":["GameServer","uMaxPlayerCount"],"type":"number","unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect to the server at one time","default":"8"},
+        {"at":["Gameplay","uDifficulty"],"type":"select","options":[["0","Novice"],["1","Apprentice"],["2","Adept"],["3","Expert","Experte"],["4","Master (default)","Meister (Standard)"],["5","Legendary"]],"label":["Difficulty Level","Schwierigkeit"],"help":"Sets the server difficulty level, which is enforced on all clients","default":"4"},
+        {"at":["Gameplay","bEnablePvp"],"type":"switch","label":["Enable PvP","PvP"],"help":"If enabled, players can damage each other. Shouts on other players, like fus ro dah, also only work when this option is enabled","default":"false"},
+        {"at":["Gameplay","uTimeScale"],"type":"number","min":0,"max":1000,"label":"Time Scale","help":"Sets how fast in-game time progresses","default":"20"},
+        {"at":["Gameplay","fGoldLossFactor"],"type":"number","min":0,"max":1,"label":"Gold Loss Factor","help":"Sets how much gold a player loses when they die. 0 = no gold loss","default":"0"},
+        {"at":["Gameplay","bEnableItemDrops"],"type":"switch","label":"Enable Item Drops","help":"If set, dropping items in the world will be synced. Recommended to be disabled, as otherwise server crashes can occur","default":"false"},
+        {"at":["Gameplay","bEnableXpSync"],"type":"switch","label":"Enable XP Sync","help":"If set, the XP sync system will be enabled","default":"true"},
+        {"at":["Gameplay","bEnableDeathSystem"],"type":"switch","label":"Enable Death System","help":"If set, the custom death system will be enabled. Only disable this if you know what you're doing, and if you have a suitable death mod that replaces the mechanics. Reloading old saves every time you die will cause issues","default":"true"},
+        {"at":["Gameplay","bSyncPlayerHomes"],"type":"switch","label":"Sync Player Homes","help":"If enabled, chests in player homes will be synced. This option is disabled by default to allow players to use their home chests for long term storage. Beware however that long term storage is not consistent in STR","default":"false"},
+        {"at":["Gameplay","bEnableGreetings"],"type":"switch","label":"Enable Greetings","help":"If enabled, when a player walks close to an NPC, the NPC will start talking to the player with random dialogue. Enabling this setting can be annoying with dialogue sync implemented","default":"false"},
+        {"at":["ModPolicy","bAllowMO2"],"type":"switch","label":"Allow MO2","help":"If enabled, clients will be allowed to use Mod Organizer 2","default":"true"},
+        {"at":["ModPolicy","bAllowSKSE"],"type":"switch","label":"Allow SKSE","help":"If enabled, clients will be allowed to use SKSE","default":"true"},
+        {"at":["ModPolicy","bEnableModCheck"],"type":"switch","label":"Enable Mod Check","help":"If set, enables the [mod policy feature](https://wiki.tiltedphoques.com/tilted-online/guides/server-guide/linux-setup/explaining-benablemodcheck), requiring all clients to have the same mods loaded in the same order. To use this, set the mod load order in SkyrimTogetherReborn/Data/loadorder.txt","default":"false"},
+        {"at":["GameServer","bPremiumMode"],"type":"switch","label":"Enable Premium Mode","help":"If enabled, the server will run at a higher tickrate (60 instead of 30). Most networks should be able to run a server with this option enabled","default":"true"},
+        {"at":["general","sLogLevel"],"type":"select","options":[["info","Display all logged information (default)"],["warn","Display warnings and critical information only"],["error","Display critical information only"]],"label":["Log Level","Ausführlichkeit des Logs"],"help":"Sets the log level for the server console. Currently unused","default":"info"}
+      ]
+    }
+  ]
+}

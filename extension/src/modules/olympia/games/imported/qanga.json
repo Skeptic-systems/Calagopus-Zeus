@@ -1,0 +1,13 @@
+{
+  "id": "qanga",
+  "name": "QANGA",
+  "eggs": ["QANGA"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

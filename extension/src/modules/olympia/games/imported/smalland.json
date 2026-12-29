@@ -1,0 +1,13 @@
+{
+  "id": "smalland",
+  "name": "Smalland: Survive the Wilds",
+  "eggs": ["Smalland: Survive the Wilds"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

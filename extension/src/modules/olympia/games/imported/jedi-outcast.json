@@ -1,0 +1,13 @@
+{
+  "id": "jedi-outcast",
+  "name": "STAR WARS Jedi Knight II: Jedi Outcast",
+  "eggs": ["STAR WARS Jedi Knight II: Jedi Outcast"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

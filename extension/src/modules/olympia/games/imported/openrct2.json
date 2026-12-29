@@ -1,0 +1,30 @@
+{
+  "id": "openrct2",
+  "name": "OpenRCT2",
+  "eggs": ["OpenRCT2"],
+  "files": {
+    "config": {"format":"ini","path":["ServerData/config.ini","user-data/config.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["network","player_name"],"type":"text","label":"Player Name","default":"Server"},
+        {"at":["network","server_name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown publicly"},
+        {"at":["network","server_description"],"type":"text","label":["Server Description","Beschreibung"],"help":"Sets the description for the server as shown publiclly"},
+        {"at":["network","server_greeting"],"type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Sets the welcome message shown to clients when connecting"},
+        {"at":["network","default_password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password for players to join the server. Default is no password"},
+        {"at":["network","advertise"],"type":"switch","label":["Advertise Server","In der Serverliste zeigen"],"help":"If enabled, the server will be able to be advertised on the master server list","default":"true"},
+        {"at":["network","maxplayers"],"type":"number","unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"16"},
+        {"at":["network","known_keys_only"],"type":"switch","label":"Allow Known Keys Only","help":"If enabled, only connections from clients with known encryption keys will be allowed","default":"false"},
+        {"at":["network","pause_server_if_no_clients"],"type":"switch","label":"Pause Server When Empty","help":"If enabled, the server will be paused if no clients are connected","default":"false"},
+        {"at":["general","autosave"],"type":"select","options":[["0","Every minute"],["1","Every 5 minutes (default)"],["2","Every 15 minutes"],["3","Every 30 minutes"],["4","Every hour"],["5","Never"]],"label":["Autosave Interval","Automatisch speichern alle"],"help":"Sets how often the server autosaves","default":"1"},
+        {"at":["general","autosave_amount"],"type":"switch","label":"Autosave Limit","help":"Sets the maximum number of autosaves to retain","default":"false"},
+        {"at":["network","stay_connected"],"type":"switch","label":"Stay Connected On Desync","help":"If enabled, clients will remain connected to the server, even if an error/desync occurs","default":"true"},
+        {"at":["network","desync_debugging"],"type":"switch","label":"Enable Desync Debugging","help":"If set, debugging for desync issues will be enabled","default":"false"},
+        {"at":["network","log_chat"],"type":"switch","label":"Log Chat","help":"If enabled, chat messages will be logged","default":"false"},
+        {"at":["network","log_server_actions"],"type":"switch","label":"Log Server Actions","default":"false"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "id": "core-keeper",
+  "name": "Core Keeper",
+  "eggs": ["Core Keeper"],
+  "code": { "path": "GameID.txt", "label": ["Game ID", "Spiel-ID"] },
+  "hint": ["Core Keeper does not tell who is playing. Players join with the game ID.", "Core Keeper verrät nicht, wer spielt. Beigetreten wird mit der Spiel-ID."],
+  "variables": {
+    "WORLD_NAME": { "label": ["Name of the world", "Name der Welt"] },
+    "WORLD_MODE": { "label": ["Hard mode", "Schwerer Modus"], "help": ["Only counts when a world is created.", "Zählt nur, wenn eine Welt neu entsteht."] },
+    "WORLD_SEED": { "label": ["Seed of the world", "Seed der Welt"], "help": ["0 is random. Only counts when a world is created.", "0 ist zufällig. Zählt nur, wenn eine Welt neu entsteht."] },
+    "WORLD_INDEX": { "label": ["Number of the world", "Nummer der Welt"], "help": ["Another number starts a new world. The old one stays and comes back with its number.", "Eine andere Nummer beginnt eine neue Welt. Die alte bleibt und kommt mit ihrer Nummer zurück."] },
+    "MAX_PLAYERS": { "label": ["Player slots", "Spielerplätze"] },
+    "GAME_ID": { "label": ["Fixed game ID", "Feste Spiel-ID"], "help": ["At least 28 characters. Empty makes up its own.", "Mindestens 28 Zeichen. Leer denkt sich der Server selbst eine aus."] }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "id": "tachyons",
+  "name": "Tachyon",
+  "eggs": ["Tachyon","Tachyons"],
+  "files": {
+    "config": {"format":"key-value","path":"config.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"AUTOSAVE_TIME","type":"number","min":30,"unit":"seconds","label":["Autosave Interval","Automatisch speichern alle"],"help":"How often the server saves the game data","default":"300"},
+        {"at":"LEVEL_TIMEOUT_TIME","type":"number","min":0,"unit":"seconds","label":"Sector Unload Timeout","help":"How long a sector with no players stays loaded before it is saved and unloaded","default":"120"},
+        {"at":"ALLOW_SERVER_RESET","type":"switch","bools":["0","1"],"label":"Allow Server Reset From Game","help":"Lets players start a server reset from the in-game menu","default":"1"},
+        {"at":"SHOW_LOGS","type":"switch","bools":["0","1"],"label":"Extended Logs","help":"Shows extended server logging in the console","default":"1"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"UNIVERSE_WIDTH","type":"number","min":1,"unit":"sectors","label":"Universe Width","help":"Width of the universe in sectors. Only applies when a new universe is created","default":"600"},
+        {"at":"UNIVERSE_HEIGHT","type":"number","min":1,"unit":"sectors","label":"Universe Height","help":"Height of the universe in sectors. Only applies when a new universe is created","default":"600"},
+        {"at":"STAR_DENSITY","type":"number","min":0,"max":100,"unit":"%","label":"Star Density","help":"Percentage of stars in the universe during generation. Only applies when a new universe is created","default":"30"},
+        {"at":"HYPERSPACE_TIME","type":"number","min":0,"unit":"seconds","label":"Hyper-Space Time Per Sector","help":"Time spent in Hyper-Space per sector travelled","default":"5"},
+        {"at":"HYPERSPACE_TIME_LIMIT","type":"number","min":0,"unit":"seconds","label":"Hyper-Space Time Limit","help":"Maximum time a ship stays in Hyper-Space","default":"40"},
+        {"at":"RESPAWN_TIME","type":"number","min":0,"unit":"seconds","label":"Respawn Time","help":"How long a player waits before they can respawn","default":"20"},
+        {"at":"DEFAULT_EVENT_LEVEL","type":"number","min":0,"label":"Default Event Threat Level","default":"20"},
+        {"at":"SHIP_REPAIR_PRICE","type":"number","min":0,"unit":"scrap","label":"Ship Repair Price","help":"Scrap cost to repair 1 HP of ship hull","default":"5"},
+        {"at":"SYS_DROP_CHANCE","type":"number","min":0,"max":100,"unit":"%","label":"System Drop Chance","help":"Chance for each installed system to drop when a ship is destroyed","default":"5"},
+        {"at":"CARGO_DROP_CHANCE","type":"number","min":0,"max":100,"unit":"%","label":"Cargo Drop Chance","help":"Chance for each cargo unit to drop when a ship is destroyed","default":"100"},
+        {"at":"LOOSE_GUN_CHANCE","type":"number","min":0,"max":100,"unit":"%","label":"Handgun Loss Chance","help":"Chance to lose a bought handgun on death","default":"70"}
+      ]
+    },
+    {
+      "label": "Java",
+      "fields": [
+        {"at":"JavaVersion","type":"select","options":[["17","17 - LTS (default)"],["21","21 - LTS"],["25","25 - LTS"]],"label":"Java Version","help":"Sets the Eclipse Temurin Java version to install. Update the server after changing this setting","default":"17"},
+        {"at":"CustomJavaArgs","type":"text","label":"Additional Java Startup Parameters","help":"Additional Java arguments (not server arguments), such as -Xmx4G to set the maximum memory. Use with care"}
+      ]
+    }
+  ]
+}

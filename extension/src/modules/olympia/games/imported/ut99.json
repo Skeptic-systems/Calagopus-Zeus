@@ -1,0 +1,60 @@
+{
+  "id": "ut99",
+  "name": "Unreal Tournament 99",
+  "eggs": ["Unreal Tournament 99"],
+  "files": {
+    "-amp-unrealtournament": {"format":"ini","path":"System/_AMP_UnrealTournament.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Engine.GameInfo","ServerLogName"],"type":"text","label":"Server Log Name","default":"server.log","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameReplicationInfo","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server shown publicly","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameReplicationInfo","ShortName"],"type":"text","label":"Server Shortname","help":"Sets the shortname of the server shown publicly","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameReplicationInfo","AdminName"],"type":"text","label":"Server Admin Name","help":"Sets the name of the server admin shown publicly","file":"-amp-unrealtournament"},
+        {"at":["IpServer.UdpServerUplink","DoUplink"],"type":"switch","bools":["False","True"],"label":["Make Server Public","In der Serverliste zeigen"],"help":"If enabled, the server will be registered to the master servers and be publicly visible in the in-game browser","default":"True","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameInfo","GamePassword"],"type":"password","label":["Server Password","Passwort"],"help":"Password for players and spectators to connect to the server","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameInfo","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"In-game admin password","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameInfo","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server","default":"10","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameInfo","MaxSpectators"],"type":"number","unit":"spectators","label":["Spectator Limit","Zuschauerplätze"],"help":"Maximum number of spectators that may connect to the server","default":"2","file":"-amp-unrealtournament"},
+        {"at":["IpDrv.HTTPDownload","RedirectToURL"],"type":"text","label":"Redirection URL","help":"Sets the URL for a redirection website for clients to download required files. The URL must end in a slash","default":"http://uz.ut-files.com/","file":"-amp-unrealtournament"},
+        {"at":["UWeb.WebServer","bEnabled"],"type":"switch","bools":["False","True"],"label":"Enable Webserver","help":"If enabled, the server's webserver will operate","default":"True","file":"-amp-unrealtournament"},
+        {"at":["UTServerAdmin.UTServerAdmin","AdminUsername"],"type":"text","label":"Webserver Admin Username","default":"admin","file":"-amp-unrealtournament"},
+        {"at":["UTServerAdmin.UTServerAdmin","AdminPassword"],"type":"password","label":"Webserver Admin Password","help":"Sets the password of the admin user for the webserver. Change this after installing the server","file":"-amp-unrealtournament"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["Engine.GameInfo","bLowGore"],"type":"switch","bools":["False","True"],"label":"Low Gore","help":"If enabled, the server will have low gore levels","default":"False","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameInfo","bVeryLowGore"],"type":"switch","bools":["False","True"],"label":"Very Low Gore","help":"If enabled, the server will have very low gore levels","default":"False","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameInfo","bMuteSpectators"],"type":"switch","bools":["False","True"],"label":"Mute Spectators","help":"If enabled, spectators will be muted (cannot chat during the game)","default":"False","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameInfo","bNoCheating"],"type":"switch","bools":["False","True"],"label":"Prevent Cheats","help":"If enabled, cheats will not be allowed","default":"True","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameInfo","bAllowFOV"],"type":"switch","bools":["False","True"],"label":"Enable Field of View","default":"False","file":"-amp-unrealtournament"},
+        {"at":["Engine.GameInfo","GameSpeed"],"type":"number","label":"Game Speed","default":"1.000000","file":"-amp-unrealtournament"},
+        {"at":["Botpack.ChallengeBotInfo","Difficulty"],"type":"select","options":[["0.000000","Novice"],["1.000000","Average (Default)"],["2.000000","Experienced"],["3.000000","Skilled"],["4.000000","Adept"],["5.000000","Masterful"],["6.000000","Inhuman"],["7.000000","Godlike"]],"label":"Bot Difficulty Level","default":"1.000000","file":"-amp-unrealtournament"},
+        {"at":["Botpack.ChallengeBotInfo","bAdjustSkill"],"type":"switch","bools":["False","True"],"label":"Adjust Bot Skill Level","help":"If enabled, the skill level of bots will increase or decrease according to the skill level of players","default":"False","file":"-amp-unrealtournament"},
+        {"at":["Botpack.Assault","MinPlayers"],"type":"number","min":0,"label":"Assault: Minimum Players","help":"Minimum number of players for the Assault standard game type. Vacant slots will be filled with bots. 0 = no minimum","default":"0","file":"-amp-unrealtournament"},
+        {"at":["Botpack.Assault","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Assault: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Assault standard game type. 0 = start the game immediately","default":"10","file":"-amp-unrealtournament"},
+        {"at":["Botpack.Assault","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Assault: Time Limit","help":"Sets the game time limit for the Assault standard game type. 0 = no time limit","default":"0","file":"-amp-unrealtournament"},
+        {"at":["Botpack.CTFGame","MinPlayers"],"type":"number","min":0,"label":"Capture The Flag: Minimum Players","help":"Minimum number of players for the Capture the Flag standard game type. Vacant slots will be filled with bots. 0 = no minimum","default":"0","file":"-amp-unrealtournament"},
+        {"at":["Botpack.CTFGame","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Capture The Flag: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Capture the Flag standard game type. 0 = start the game immediately","default":"10","file":"-amp-unrealtournament"},
+        {"at":["Botpack.CTFGame","GoalTeamScore"],"type":"number","label":"Capture The Flag: Score Limit","help":"Sets the score limit (goal score) for the Capture the Flag standard game type. When reached by a team the game will end","default":"3","file":"-amp-unrealtournament"},
+        {"at":["Botpack.CTFGame","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Capture The Flag: Time Limit","help":"Sets the game time limit for the Capture the Flag standard game type. 0 = no time limit","default":"0","file":"-amp-unrealtournament"},
+        {"at":["Botpack.DeathMatchPlus","MinPlayers"],"type":"number","min":0,"label":"Deathmatch: Minimum Players","help":"Minimum number of players for the Deathmatch standard game type. Vacant slots will be filled with bots. 0 = no minimum","default":"0","file":"-amp-unrealtournament"},
+        {"at":["Botpack.DeathMatchPlus","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Deathmatch: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Deathmatch standard game type. 0 = start the game immediately","default":"10","file":"-amp-unrealtournament"},
+        {"at":["Botpack.DeathMatchPlus","FragLimit"],"type":"number","label":"Deathmatch: Frag Limit","help":"Sets the frag limit (or kill limit) for the Deathmatch standard game type. When reached by a player the game will end","default":"30","file":"-amp-unrealtournament"},
+        {"at":["Botpack.DeathMatchPlus","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Deathmatch: Time Limit","help":"Sets the game time limit for the Deathmatch standard game type. 0 = no time limit","default":"0","file":"-amp-unrealtournament"},
+        {"at":["Botpack.Domination","MinPlayers"],"type":"number","min":0,"label":"Domination: Minimum Players","help":"Minimum number of players for the Domination standard game type. Vacant slots will be filled with bots. 0 = no minimum","default":"0","file":"-amp-unrealtournament"},
+        {"at":["Botpack.Domination","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Domination: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Domination standard game type. 0 = start the game immediately","default":"10","file":"-amp-unrealtournament"},
+        {"at":["Botpack.Domination","GoalTeamScore"],"type":"number","label":"Domination: Score Limit","help":"Sets the score limit (goal score) for the Domination standard game type. When reached by a team the game will end","default":"100","file":"-amp-unrealtournament"},
+        {"at":["Botpack.Domination","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Domination: Time Limit","help":"Sets the game time limit for the Domination standard game type. 0 = no time limit","default":"0","file":"-amp-unrealtournament"},
+        {"at":["Botpack.TeamGamePlus","MinPlayers"],"type":"number","min":0,"label":"Team Deathmatch: Minimum Players","help":"Minimum number of players for the Team Deathmatch standard game type. Vacant slots will be filled with bots. 0 = no minimum","default":"0","file":"-amp-unrealtournament"},
+        {"at":["Botpack.TeamGamePlus","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Team Deathmatch: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Team Deathmatch standard game type. 0 = start the game immediately","default":"10","file":"-amp-unrealtournament"},
+        {"at":["Botpack.TeamGamePlus","FragLimit"],"type":"number","label":"Team Deathmatch: Frag Limit","help":"Sets the frag limit (or kill limit) for the Team Deathmatch standard game type. When reached by a team the game will end","default":"30","file":"-amp-unrealtournament"},
+        {"at":["Botpack.TeamGamePlus","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Team Deathmatch: Time Limit","help":"Sets the game time limit for the Team Deathmatch standard game type. 0 = no time limit","default":"0","file":"-amp-unrealtournament"}
+      ]
+    }
+  ]
+}

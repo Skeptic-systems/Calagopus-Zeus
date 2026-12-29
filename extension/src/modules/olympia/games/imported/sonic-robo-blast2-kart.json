@@ -1,0 +1,24 @@
+{
+  "id": "sonic-robo-blast2-kart",
+  "name": "Sonic Robo Blast 2 Kart",
+  "eggs": ["Sonic Robo Blast 2 Kart"],
+  "files": {
+    "kartserv": {"format":"cvar","path":"kartserv.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"showjoinaddress","type":"text","label":"Show Join Address","default":"on"},
+        {"at":"servername","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server browser. Limit 33 characters"},
+        {"at":"server_contact","type":"text","label":"Server Contact","help":"Sets the name of the server contact as shown in the server browser"},
+        {"at":"motd","type":"text","label":["MOTD","Willkommensnachricht"],"help":"Sets the message of the day (MOTD) shown to players when they connect to the server","default":"Welcome to the server!"},
+        {"at":"advertise","type":"switch","bools":["off","on"],"label":["Advertise Server","In der Serverliste zeigen"],"help":"If set, the server will advertise itself to the Master Server","default":"off"},
+        {"at":"room","type":"select","options":[["28","Casual"],["33","Standard"]],"label":"Master Server Room","help":"Sets the Master Server Room that the server will show in","default":"33"},
+        {"at":"CustomGametype","type":"text","label":"Custom Initial Gametype","help":"Sets a custom gametype to use for the Initial Gametype, if \"Custom\" is selected"},
+        {"at":"maxplayers","type":"number","min":2,"max":32,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"8"},
+        {"at":"CustomServerArgs","type":"text","label":"Additional Server Startup Parameters"}
+      ]
+    }
+  ]
+}

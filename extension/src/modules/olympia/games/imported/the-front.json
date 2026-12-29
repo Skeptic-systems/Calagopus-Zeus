@@ -1,0 +1,13 @@
+{
+  "id": "the-front",
+  "name": "The Front",
+  "eggs": ["The Front"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

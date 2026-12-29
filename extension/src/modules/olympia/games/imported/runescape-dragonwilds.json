@@ -1,0 +1,20 @@
+{
+  "id": "runescape-dragonwilds",
+  "name": "RuneScape: Dragonwilds",
+  "eggs": ["RuneScape: Dragonwilds"],
+  "files": {
+    "dedicatedserver": {"format":"ini","path":["RSDragonwilds/Saved/Config/LinuxServer/DedicatedServer.ini","RSDragonwilds/Saved/Config/WindowsServer/DedicatedServer.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/Dominion.DedicatedServerSettings","OwnerId"],"type":"text","label":"Owner ID","help":"Sets the server owner's RuneScape: Dragonwilds EOS Player ID. This can be found in-game at the bottom of the Settings Menu"},
+        {"at":["/Script/Dominion.DedicatedServerSettings","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the 'CREATED BY' name for the server shown in the client server list. Maximum 64 characters"},
+        {"at":["/Script/Dominion.DedicatedServerSettings","DefaultWorldName"],"type":"text","label":"Default World Name","help":"Sets the name of the default world that is created on start. This is shown as the server name in the client server list and is used for search. Case-sensitive. Maximum 64 characters","default":"World-12345"},
+        {"at":["/Script/Dominion.DedicatedServerSettings","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the admin password, allowing access to the Server Management tab in-game. Default is a secure random password"},
+        {"at":["/Script/Dominion.DedicatedServerSettings","WorldPassword"],"type":"password","label":"World Password","help":"Sets the password required to join the server. Empty = no password"}
+      ]
+    }
+  ]
+}

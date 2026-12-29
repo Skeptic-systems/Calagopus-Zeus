@@ -1,0 +1,82 @@
+{
+  "id": "automobilista2",
+  "name": "Automobilista 2",
+  "eggs": ["Automobilista 2"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"key-value","strict":true,"path":"server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"name","type":"text","label":["Server Name","Servername"],"help":"Name shown in the server browser. Also the default name of sessions hosted on the server"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Password needed to create or join sessions on the server. Leave empty for no password"},
+        {"at":"maxPlayerCount","type":"number","min":1,"max":64,"unit":"players","label":"Max Session Size","help":"Maximum size of sessions that can be created on the server. Above 16, 32-bit clients cannot join; the game does not support sessions larger than 32","default":"32"},
+        {"at":"secure","type":"switch","label":"Secure (VAC Check)","help":"Authenticates players with Steam to check for VAC bans","default":"true"},
+        {"at":"allowEmptyJoin","type":"switch","label":"Allow Empty Join","help":"Shows the server in the browser even when it is empty, so players can join and start a session on it. Must be on when the server controls the game setup","default":"true"},
+        {"at":"controlGameSetup","type":"switch","label":"Server Controls Game Setup","help":"Lets the server (through the HTTP or Lua API and the Default Session settings) control the session setup instead of the host player","default":"false"},
+        {"at":"logLevel","type":"select","options":[["debug","Debug"],["info","Info"],["warning","Warning"],["error","Error"]],"label":["Log Level","Ausführlichkeit des Logs"],"help":"Minimum severity of messages written to the console","default":"info"},
+        {"at":"eventsLogSize","type":"number","min":0,"unit":"events","label":"Events Log Size","help":"Number of gameplay events kept on the server. The oldest are discarded when the game logs more","default":"10000"}
+      ]
+    },
+    {
+      "label": ["Network","Netzwerk"],
+      "fields": [
+        {"at":"sleepWaiting","type":"number","min":1,"unit":"ms","label":"Idle Tick Delay","help":"Delay between server ticks while no session is hosted. Lower values reduce latency slightly at the cost of CPU","default":"50"},
+        {"at":"sleepActive","type":"number","min":1,"unit":"ms","label":"Active Tick Delay","help":"Delay between server ticks while a session is hosted. Lower values reduce latency slightly at the cost of CPU","default":"10"},
+        {"at":"sportsPlay","type":"switch","label":"Sports Play (LAN)","help":"Uses system sockets instead of Steam networking. Recommended only for offline LAN events; clients then join with the -sportsplay serverIp:hostPort switch","default":"false"}
+      ]
+    },
+    {
+      "label": "HTTP API",
+      "fields": [
+        {"at":"enableHttpApi","type":"switch","label":"Enable HTTP API","help":"Enables the built-in HTTP API and web tool on the HTTP API port. Access rules, users and groups are set in server.cfg","default":"false"},
+        {"at":"httpApiInterface","type":"text","label":"HTTP API Interface","help":"Interface name or IP the HTTP API listens on. Default 127.0.0.1 is local only; leave empty for all interfaces","default":"127.0.0.1"},
+        {"at":"httpApiLogLevel","type":"select","options":[["debug","Debug"],["info","Info"],["warning","Warning"],["error","Error"]],"label":"HTTP API Log Level","help":"Minimum severity of HTTP server messages. Cannot be more verbose than Log Level","default":"warning"}
+      ]
+    },
+    {
+      "label": "Lua API",
+      "fields": [
+        {"at":"enableLuaApi","type":"switch","label":"Enable Lua API","help":"Enables Lua add-ons on the server. The add-ons to load are listed in luaApiAddons in server.cfg; their configs are in lua_config","default":"true"}
+      ]
+    },
+    {
+      "label": "Default Session",
+      "fields": [
+        {"at":"ServerControlsTrack","type":"switch","bools":["0","1"],"label":"Server Controls Track","help":"Disables track selection for players. Used when a player joins the empty server from the browser, and as the starting setup when the server controls the game setup","default":"0"},
+        {"at":"ServerControlsVehicleClass","type":"switch","bools":["0","1"],"label":"Server Controls Vehicle Class","help":"Restricts players to vehicles from Vehicle Class ID. Combine with the FORCE_SAME_VEHICLE_CLASS session flag.","default":"0"},
+        {"at":"ServerControlsVehicle","type":"switch","bools":["0","1"],"label":"Server Controls Vehicle","help":"Restricts players to the vehicle in Vehicle Model ID. Combine with the FORCE_IDENTICAL_VEHICLES session flag.","default":"0"},
+        {"at":"GridSize","type":"number","min":1,"max":64,"unit":"cars","label":"Grid Size","help":"Total grid size including AI. Cannot exceed Max Session Size.","default":"24"},
+        {"at":"MaxPlayers","type":"number","min":1,"max":64,"unit":"players","label":["Max Players","Spielerplätze"],"help":"Maximum human players in a session. Slots up to Grid Size are left for AI.","default":"24"},
+        {"at":"PracticeLength","type":"number","min":0,"unit":"minutes","label":"Practice Length","help":"Practice session length. 0 = no practice.","default":"0"},
+        {"at":"QualifyLength","type":"number","min":0,"unit":"minutes","label":"Qualifying Length","help":"Qualifying session length. 0 = no qualifying.","default":"0"},
+        {"at":"RaceLength","type":"number","min":1,"unit":"laps","label":"Race Length","help":"Race length in laps.","default":"3"},
+        {"at":"Flags","type":"number","min":0,"label":"Session Flags","help":"Bitfield of session flags (sum of the flag values). The full list is at /api/list/flags/session on the HTTP API.","default":"656106"},
+        {"at":"OpponentDifficulty","type":"number","min":0,"max":100,"label":"AI Difficulty","help":"Difficulty of AI opponents, 0-100. Applies when Grid Size is larger than Max Players and FILL_SESSION_WITH_AI is set.","default":"50"},
+        {"at":"DamageType","type":"number","min":0,"label":"Damage Type","help":"Damage model. Values are listed at /api/list/enums/damage on the HTTP API.","default":"1"},
+        {"at":"TireWearType","type":"number","min":0,"label":"Tire Wear Type","help":"Tire wear rate. Values are listed at /api/list/enums/tire_wear on the HTTP API.","default":"8"},
+        {"at":"FuelUsageType","type":"number","min":0,"label":"Fuel Usage Type","help":"Fuel usage. Values are listed at /api/list/enums/fuel_usage on the HTTP API.","default":"2"},
+        {"at":"PenaltiesType","type":"number","min":0,"label":"Penalties Type","help":"Penalty system. Values are listed at /api/list/enums/penalties on the HTTP API.","default":"1"},
+        {"at":"AllowedViews","type":"select","options":[["0","Any"],["2","Cockpit/Helmet only"]],"label":"Allowed Views","help":"Camera views players may use.","default":"0"},
+        {"at":"TrackId","type":"number","label":"Track ID","help":"Track to use. IDs are listed at /api/list/tracks on the HTTP API.","default":"-1478712571"},
+        {"at":"VehicleClassId","type":"number","label":"Vehicle Class ID","help":"Vehicle class to use. IDs are listed at /api/list/vehicle_classes on the HTTP API.","default":"492525831"},
+        {"at":"VehicleModelId","type":"number","label":"Vehicle Model ID","help":"Vehicle to use when identical vehicles are forced. IDs are listed at /api/list/vehicles on the HTTP API.","default":"1323381033"},
+        {"at":"RaceDateHour","type":"number","min":0,"max":23,"unit":"h","label":"Race Start Hour","help":"Hour of day the race starts.","default":"11"},
+        {"at":"RaceWeatherSlots","type":"number","min":0,"max":4,"label":"Weather Slots","help":"Number of weather slots in use, 1-4. 0 = real weather.","default":"1"},
+        {"at":"RaceWeatherSlot1","type":"number","label":"Weather Slot 1","help":"Weather for slot 1. Values are listed at /api/list/enums/weather on the HTTP API.","default":"-934211870"},
+        {"at":"RaceWeatherSlot2","type":"number","label":"Weather Slot 2","help":"Weather for slot 2. Values are listed at /api/list/enums/weather on the HTTP API.","default":"-934211870"},
+        {"at":"RaceWeatherSlot3","type":"number","label":"Weather Slot 3","help":"Weather for slot 3. Values are listed at /api/list/enums/weather on the HTTP API.","default":"-934211870"},
+        {"at":"RaceWeatherSlot4","type":"number","label":"Weather Slot 4","help":"Weather for slot 4. Values are listed at /api/list/enums/weather on the HTTP API.","default":"-934211870"}
+      ]
+    },
+    {
+      "label": ["Steam Downloads","Steam-Downloads"],
+      "fields": [
+        {"at":"ServerBranch","type":"select","options":[["release","Release"],["beta","Beta"]],"label":"Server Branch","help":"Server build to install: the release server or the beta server. Update the server after switching","default":"release"}
+      ]
+    }
+  ]
+}

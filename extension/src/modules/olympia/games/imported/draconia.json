@@ -1,0 +1,29 @@
+{
+  "id": "draconia",
+  "name": "Draconia",
+  "eggs": ["Draconia"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "serversettings-dedicated-1": {"format":"ini","path":["Draconia/Saved/Config/LinuxServer/ServerSettings_Dedicated_1.ini","Draconia/Saved/Config/WindowsServer/ServerSettings_Dedicated_1.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/Draconia.DServerSettings","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets a password that players must enter to join the server. Leave blank for no password"},
+        {"at":["/Script/Draconia.DServerSettings","ServerAnnouncement"],"type":"text","label":"Server Announcement","help":"Sets the announcement shown to players on the server"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["/Script/Draconia.DServerSettings","TOD_OneDayInSec"],"type":"number","min":1,"unit":"seconds","label":["Day Length","Länge eines Tages"],"help":"Sets the length of one in-game day","default":"3600"},
+        {"at":["/Script/Draconia.DServerSettings","TOD_StartingTime"],"type":"number","min":0,"label":"Starting Time of Day","help":"Sets the in-game time of day when the server starts","default":"1200"},
+        {"at":["/Script/Draconia.DServerSettings","DefaultDecayRate"],"type":"number","min":0,"label":"Default Decay Rate","help":"Sets the default decay rate of buildings","default":"30240"},
+        {"at":["/Script/Draconia.DServerSettings","DefaultDecayDamage"],"type":"number","min":0,"label":"Default Decay Damage","help":"Sets the default damage that decay deals to buildings","default":"2.5"},
+        {"at":["/Script/Draconia.DServerSettings","DefaultDecayEnergy"],"type":"number","min":0,"label":"Default Decay Energy","help":"Sets the default decay energy of buildings","default":"1"}
+      ]
+    }
+  ]
+}

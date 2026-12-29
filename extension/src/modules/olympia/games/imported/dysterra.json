@@ -1,0 +1,56 @@
+{
+  "id": "dysterra",
+  "name": "Dysterra",
+  "eggs": ["Dysterra"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "ampserver": {"format":"json","path":"Dysterra/WorldSettings/AMPServer.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"WorldName","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server shown in the custom server list"},
+        {"at":"WorldInfo","type":"text","label":["Server Description","Beschreibung"],"help":"Sets the description shown for the server in the custom server list"},
+        {"at":"Password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password players need to join. Leave empty for no password"},
+        {"at":"MaxPlayers","type":"number","min":1,"max":100,"unit":"players","label":["Max Players","Spielerplätze"],"help":"Sets the maximum number of players that can join at once","default":"100"},
+        {"at":"AdminUsers","type":"list","label":"Admin Steam IDs","help":"Sets the SteamID64s of players who have admin rights on the server"},
+        {"at":"bAllowWorldVoiceChat","type":"switch","label":"World Voice Chat","help":"If enabled, players can use proximity voice chat","default":"true"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["ValueOverrides","GameTimeMultiplier"],"type":"number","min":1,"max":1000,"unit":"x","label":"Game Time Multiplier","help":"Sets how much faster in-game time passes than real time","default":"24"},
+        {"at":["ValueOverrides","PVPDamageMultiplier"],"type":"number","min":0,"max":100,"unit":"x","label":"PvP Damage Multiplier","help":"Sets the multiplier for damage dealt between players","default":"1"},
+        {"at":["ValueOverrides","PVEDamageMultiplier"],"type":"number","min":0,"max":100,"unit":"x","label":"PvE Damage Multiplier","help":"Sets the multiplier for damage dealt between players and NPCs","default":"1"},
+        {"at":["ValueOverrides","PlayerHPMultiplier"],"type":"number","min":0.1,"max":100,"unit":"x","label":"Player HP Multiplier","help":"Sets the multiplier for player health","default":"1"},
+        {"at":["ValueOverrides","VehiclePlayerDamageMultiplier"],"type":"number","min":0,"max":100,"unit":"x","label":"Vehicle Player Damage Multiplier","help":"Sets the multiplier for damage vehicles deal to players","default":"1"},
+        {"at":["ValueOverrides","NPCHPMultiplier"],"type":"number","min":0.1,"max":100,"unit":"x","label":"NPC HP Multiplier","help":"Sets the multiplier for NPC health","default":"1"},
+        {"at":["ValueOverrides","NPCCountMultiplier"],"type":"number","min":0,"max":100,"unit":"x","label":"NPC Count Multiplier","default":"1"},
+        {"at":["ValueOverrides","ResourceDropMultiplier"],"type":"number","min":0,"max":100,"unit":"x","label":"Resource Drop Multiplier","help":"Sets the multiplier for resources gathered","default":"1"},
+        {"at":["ValueOverrides","ResourceRegenMultiplier"],"type":"number","min":0,"max":100,"unit":"x","label":"Resource Regen Multiplier","help":"Sets the multiplier for resource respawn speed","default":"1"},
+        {"at":["ValueOverrides","ItemMaxStackMultiplier"],"type":"number","min":1,"max":100,"unit":"x","label":"Item Max Stack Multiplier","help":"Sets the multiplier for item stack sizes","default":"1"},
+        {"at":["ValueOverrides","BuildPartDamageMultiplier"],"type":"number","min":0,"max":100,"unit":"x","label":"Build Part Damage Multiplier","help":"Sets the multiplier for damage dealt to building parts","default":"1"},
+        {"at":["ValueOverrides","BuildPartCostRefundableTime"],"type":"number","min":0,"max":86400,"unit":"seconds","label":"Build Part Refund Time","help":"Sets how long after placing a building part it can be removed for a full refund","default":"600"},
+        {"at":["ValueOverrides","DemolishRefundMultiply"],"type":"number","min":0,"max":1,"unit":"x","label":"Demolish Refund Multiplier","help":"Sets the share of the cost refunded when demolishing a building part","default":"0.8"},
+        {"at":["ValueOverrides","MaxTeamSize"],"type":"number","min":1,"max":100,"unit":"players","label":"Max Team Size","help":"Sets the maximum number of players in a team","default":"4"},
+        {"at":["ValueOverrides","CharacterProtectSlotCount"],"type":"number","min":0,"max":100,"unit":"slots","label":"Protected Slot Count","help":"Sets how many inventory slots keep their items on death","default":"6"},
+        {"at":["ValueOverrides","RootableOtherCharacter"],"type":"switch","bools":["0","1"],"label":"Lootable Characters","help":"If enabled, players can loot other characters","default":"1"},
+        {"at":["ValueOverrides","UseEquipmentProtectMode"],"type":"switch","bools":["0","1"],"label":"Equipment Protect Mode","help":"If enabled, equipped items are protected on death","default":"1"},
+        {"at":["ValueOverrides","NotificationOtherPlayerDead"],"type":"switch","bools":["0","1"],"label":"Player Death Notifications","help":"If enabled, players are notified when other players die","default":"0"}
+      ]
+    },
+    {
+      "label": ["World","Welt"],
+      "fields": [
+        {"at":["ValueOverrides","Rain_Probability"],"type":"number","min":0,"max":1,"label":"Rain Probability","help":"Sets the chance of rain, from 0 to 1","default":"0"},
+        {"at":["ValueOverrides","World_Lifetime"],"type":"number","min":0,"max":999999999,"unit":"seconds","label":"World Lifetime","help":"Sets the lifetime of the world before it ends","default":"14515200"},
+        {"at":["ValueOverrides","World_MinLifetime"],"type":"number","min":0,"max":999999999,"unit":"seconds","label":"World Minimum Lifetime","default":"10368000"},
+        {"at":["ValueOverrides","World_MaxLifetime"],"type":"number","min":0,"max":999999999,"unit":"seconds","label":"World Maximum Lifetime","default":"30758400"},
+        {"at":["ValueOverrides","World_FinalCountdownTime"],"type":"number","min":0,"max":999999999,"unit":"seconds","label":"World Final Countdown Time","help":"Sets the length of the final countdown before the world ends","default":"259200"}
+      ]
+    }
+  ]
+}

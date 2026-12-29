@@ -1,0 +1,20 @@
+{
+  "id": "deadpoly",
+  "name": "DeadPoly",
+  "eggs": ["DeadPoly"],
+  "files": {
+    "game": {"format":"ini","path":["DeadPoly/Saved/Config/LinuxServer/Game.ini","DeadPoly/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Game/DeadPoly/BP_Game.BP_Game_C","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as it appears publicly. Do not use any special characters, or the server may not show up in the server list"},
+        {"at":["/Game/DeadPoly/BP_Game.BP_Game_C","Mode"],"type":"select","options":[["0","PvP"],["1","PvE"],["2","No Raid PvP"]],"label":["Game Mode","Spielmodus"],"default":"0"},
+        {"at":["/Game/DeadPoly/BP_Game.BP_Game_C","Private"],"type":"switch","bools":["False","True"],"label":"Make Server Private","help":"If set, the server will be made private, requiring players to use the direct connect option in-game to join via IP and port. Players will also need to be whitelisted in Game.ini","default":"False"},
+        {"at":["/Game/DeadPoly/BP_Game.BP_Game_C","TravelOff"],"type":"switch","bools":["False","True"],"label":"Disable Server Travel","help":"If set, no one can join or exit the server with gear. Note that this cannot be changed for a save after it is created","default":"False"},
+        {"at":["/Game/DeadPoly/BP_Game.BP_Game_C","PlayerSlots"],"type":"number","min":1,"max":50,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"20"}
+      ]
+    }
+  ]
+}

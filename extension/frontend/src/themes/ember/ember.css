@@ -1,0 +1,1844 @@
+/*
+ * Zeus Ember. Loaded only while the theme is on, and scoped to it as a whole.
+ *
+ *   1. Tokens       what the look of a person changes
+ *   2. Panel        the variables of Mantine and of the panel
+ *   3. Components    buttons, inputs, cards, tables, overlays
+ *   4. Navigation   top bar, sidebar, bar for phones, tabs
+ *   5. Dashboard    hero, totals, server cards
+ *   6. Server       console and backdrops
+ *   7. Sign-in
+ *
+ * `page` is the container of the panel. Its sizes are used instead of media queries, because pages
+ * can also be opened in a window inside of the panel.
+ */
+
+:root[data-mantine-color-scheme='dark'][data-theme-variant='zeus-ember'] {
+  /* 1. Tokens ------------------------------------------------------------------------------- */
+  --z-bg: #000000;
+  --z-panel: #050506;
+  --z-raised: #0a0a0b;
+  --z-raised-2: #161618;
+  --z-line: #f5f5f516;
+  --z-line-strong: #f5f5f52b;
+  --z-text: #f5f5f5;
+  --z-text-2: #b4b4ba;
+  --z-text-3: #85858c;
+  --z-red: #ff4d61;
+  --z-green: #5fd36b;
+  --z-amber: #f7b733;
+  --z-dot-off: #2a2a2e;
+  --z-accent: var(--zeus-accent, #ff4d61);
+  --z-accent-text: var(--zeus-accent-text, #ff4d61);
+
+  --z-radius-s: 8px;
+  --z-radius: 10px;
+  --z-radius-l: 12px;
+  --z-gap: 1.25rem;
+  --z-pad: 1.25rem;
+  --z-side: 1.5rem;
+
+  &[data-zeus-background='soft'] {
+    --z-bg: #0a0a0b;
+    --z-panel: #101012;
+    --z-raised: #161618;
+    --z-raised-2: #202023;
+    --z-dot-off: #333338;
+  }
+
+  &[data-zeus-background='graphite'] {
+    --z-bg: #151517;
+    --z-panel: #1b1b1e;
+    --z-raised: #222226;
+    --z-raised-2: #2c2c31;
+    --z-text-3: #9c9ca4;
+    --z-dot-off: #3d3d43;
+  }
+
+  &[data-zeus-corners='sharp'] {
+    --z-radius-s: 0px;
+    --z-radius: 0px;
+    --z-radius-l: 0px;
+  }
+
+  &[data-zeus-spacing='tight'] {
+    --z-gap: 0.75rem;
+    --z-pad: 0.9rem;
+    --z-side: 1rem;
+  }
+
+  /* 2. Panel -------------------------------------------------------------------------------- */
+  --mantine-color-dark-0: #dcdce0;
+  --mantine-color-dark-1: var(--z-text-2);
+  --mantine-color-dark-2: var(--z-text-3);
+  --mantine-color-dark-3: #5e5e65;
+  --mantine-color-dark-4: #2a2a2e;
+  --mantine-color-dark-5: var(--z-raised-2);
+  --mantine-color-dark-6: var(--z-raised);
+  --mantine-color-dark-7: var(--z-panel);
+  --mantine-color-dark-8: var(--z-bg);
+  --mantine-color-dark-9: var(--z-bg);
+  --mantine-color-body: var(--z-bg);
+  --mantine-color-text: var(--z-text);
+  --mantine-color-bright: #ffffff;
+  --mantine-color-dimmed: var(--z-text-3);
+  --mantine-color-placeholder: var(--z-text-3);
+  --mantine-color-default: var(--z-raised);
+  --mantine-color-default-hover: var(--z-raised-2);
+  --mantine-color-default-color: var(--z-text);
+  --mantine-color-default-border: var(--z-line-strong);
+  --mantine-color-disabled: var(--z-raised);
+  --mantine-color-disabled-border: var(--z-line);
+  --mantine-color-disabled-color: #5e5e65;
+  --mantine-color-error: var(--z-red);
+  --mantine-color-anchor: var(--z-accent-text);
+
+  /* The panel uses blue wherever it means "this one". Here that is the accent. */
+  --mantine-color-blue-0: color-mix(in srgb, var(--z-accent) 10%, white);
+  --mantine-color-blue-1: color-mix(in srgb, var(--z-accent) 25%, white);
+  --mantine-color-blue-2: color-mix(in srgb, var(--z-accent) 45%, white);
+  --mantine-color-blue-3: color-mix(in srgb, var(--z-accent-text) 70%, white);
+  --mantine-color-blue-4: var(--z-accent-text);
+  --mantine-color-blue-5: var(--z-accent);
+  --mantine-color-blue-6: var(--z-accent);
+  --mantine-color-blue-7: color-mix(in srgb, var(--z-accent) 88%, black);
+  --mantine-color-blue-8: color-mix(in srgb, var(--z-accent) 76%, black);
+  --mantine-color-blue-9: color-mix(in srgb, var(--z-accent) 64%, black);
+  --mantine-color-blue-filled: var(--z-accent);
+  --mantine-color-blue-filled-hover: color-mix(in srgb, var(--z-accent) 88%, white);
+  --mantine-color-blue-light: color-mix(in srgb, var(--z-accent) 13%, transparent);
+  --mantine-color-blue-light-hover: color-mix(in srgb, var(--z-accent) 20%, transparent);
+  --mantine-color-blue-light-color: var(--z-accent-text);
+  --mantine-color-blue-outline: var(--z-accent-text);
+  --mantine-color-blue-outline-hover: color-mix(in srgb, var(--z-accent) 8%, transparent);
+  --mantine-color-blue-text: var(--z-accent-text);
+  --mantine-primary-color-contrast: var(--zeus-on-accent, #0a0a0b);
+
+  --mantine-color-red-4: color-mix(in srgb, var(--z-red) 85%, white);
+  --mantine-color-red-5: var(--z-red);
+  --mantine-color-red-6: var(--z-red);
+  --mantine-color-red-filled: var(--z-red);
+  --mantine-color-red-light: color-mix(in srgb, var(--z-red) 13%, transparent);
+  --mantine-color-red-light-hover: color-mix(in srgb, var(--z-red) 20%, transparent);
+  --mantine-color-red-light-color: color-mix(in srgb, var(--z-red) 80%, white);
+  --mantine-color-red-text: color-mix(in srgb, var(--z-red) 85%, white);
+  --mantine-color-green-4: var(--z-green);
+  --mantine-color-green-5: var(--z-green);
+  --mantine-color-green-6: var(--z-green);
+  --mantine-color-green-filled: var(--z-green);
+  --mantine-color-green-light: color-mix(in srgb, var(--z-green) 13%, transparent);
+  --mantine-color-green-light-hover: color-mix(in srgb, var(--z-green) 20%, transparent);
+  --mantine-color-green-light-color: var(--z-green);
+  --mantine-color-green-text: var(--z-green);
+  --mantine-color-yellow-4: var(--z-amber);
+  --mantine-color-yellow-5: var(--z-amber);
+  --mantine-color-yellow-6: var(--z-amber);
+  --mantine-color-yellow-filled: var(--z-amber);
+  --mantine-color-yellow-light: color-mix(in srgb, var(--z-amber) 13%, transparent);
+  --mantine-color-yellow-light-color: var(--z-amber);
+  --mantine-color-yellow-text: var(--z-amber);
+  --mantine-color-gray-light: #f5f5f512;
+  --mantine-color-gray-light-hover: #f5f5f51c;
+  --mantine-color-gray-light-color: var(--z-text-2);
+
+  --mantine-radius-xs: calc(var(--z-radius-s) / 2);
+  --mantine-radius-sm: var(--z-radius-s);
+  --mantine-radius-md: var(--z-radius-l);
+  --mantine-radius-lg: var(--z-radius-l);
+  --mantine-radius-default: var(--z-radius-s);
+
+  --color-server-status-running: var(--z-green);
+  --color-server-status-offline: var(--z-text-3);
+  --color-server-status-starting: var(--z-amber);
+  --color-server-status-stopping: var(--z-amber);
+  --chart-grid-color: var(--z-line);
+  --chart-tick-color: var(--z-text-3);
+  --chart-series-1: var(--z-accent);
+  --chart-series-2: #d6d6dc;
+  --chart-series-3: #4cc9ff;
+  --chart-series-4: #f7b733;
+
+  --font-sans: 'Zeus Sans', system-ui, sans-serif;
+  --font-mono: 'Zeus Mono', ui-monospace, monospace;
+  color-scheme: dark;
+  scrollbar-color: #3a3a3f transparent;
+
+  body {
+    font-family: 'Zeus Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, var(--z-accent) 45%, transparent);
+    color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.02em;
+  }
+
+  code,
+  kbd,
+  pre {
+    font-family: 'Zeus Mono', ui-monospace, monospace;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--z-accent-text);
+    outline-offset: 2px;
+  }
+
+  /* 3. Components --------------------------------------------------------------------------- */
+  .zeus-dots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    max-width: none;
+    image-rendering: pixelated;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+
+    &[data-ready] {
+      opacity: 1;
+    }
+
+    &[data-small] {
+      image-rendering: auto;
+    }
+  }
+
+  .zeus-diamond {
+    display: inline-block;
+    flex: none;
+    width: 7px;
+    height: 7px;
+    background: var(--tone, var(--z-accent));
+    box-shadow: 0 0 10px 2px color-mix(in srgb, var(--tone, var(--z-accent)) 55%, transparent);
+    transform: rotate(45deg);
+  }
+
+  .zeus-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    min-width: 0;
+    height: 2.25rem;
+    padding: 0 0.95rem;
+    border: 1px solid var(--z-line-strong);
+    border-radius: var(--z-radius-s);
+    background: var(--z-raised);
+    color: var(--z-text);
+    font:
+      500 0.875rem / 1 'Zeus Sans',
+      system-ui,
+      sans-serif;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.15s,
+      border-color 0.15s;
+
+    > span {
+      overflow: hidden;
+      line-height: 1.3;
+      text-overflow: ellipsis;
+    }
+
+    &:hover {
+      border-color: #f5f5f545;
+      background: var(--z-raised-2);
+    }
+
+    &:disabled {
+      color: var(--z-text-3);
+      cursor: not-allowed;
+    }
+  }
+
+  .zeus-button-main {
+    border-color: transparent;
+    background: var(--z-text);
+    color: #0a0a0b;
+
+    &:hover {
+      border-color: transparent;
+      background: #ffffff;
+    }
+  }
+
+  .mantine-Button-root,
+  .mantine-ActionIcon-root {
+    font-weight: 500;
+  }
+
+  .mantine-Button-root:active,
+  .mantine-ActionIcon-root:active,
+  .zeus-button:active {
+    transform: translateY(1px);
+  }
+
+  .mantine-Card-root,
+  .mantine-Paper-root:not(.mantine-Notification-root) {
+    --paper-border-color: var(--z-line-strong);
+  }
+
+  .mantine-Card-root {
+    border-color: var(--z-line-strong);
+    background-color: var(--z-panel);
+  }
+
+  .mantine-Input-input,
+  .mantine-Input-wrapper {
+    --input-bd: var(--z-line-strong);
+    --input-bg: var(--z-raised);
+    --input-bd-focus: var(--z-accent-text);
+  }
+
+  .mantine-InputWrapper-label {
+    margin-bottom: 0.35rem;
+    font-weight: 500;
+  }
+
+  .mantine-InputWrapper-description {
+    color: var(--z-text-3);
+  }
+
+  .mantine-Switch-track {
+    border-color: transparent;
+  }
+
+  .mantine-Switch-thumb {
+    border-color: transparent;
+    background-color: #ffffff;
+
+    &::before {
+      display: none;
+    }
+  }
+
+  .mantine-Switch-input:not(:checked) + .mantine-Switch-track {
+    --switch-bg: #2a2a2e;
+
+    > .mantine-Switch-thumb {
+      background-color: #8a8a91;
+    }
+  }
+
+  /* Colour is for what needs attention, a number on a page of statistics does not. */
+  .mantine-ThemeIcon-root:not([data-variant='light']) {
+    border: 1px solid var(--z-line-strong);
+    background: var(--z-raised-2);
+    color: var(--z-text-2);
+  }
+
+  .mantine-Kbd-root {
+    border: 0;
+    background: transparent;
+    color: var(--z-text-3);
+    font-weight: 400;
+  }
+
+  .mantine-Badge-root {
+    border-radius: calc(var(--z-radius-s) * 0.75);
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .mantine-Avatar-placeholder {
+    border: 1px solid color-mix(in srgb, var(--z-accent) 45%, transparent);
+    background: color-mix(in srgb, var(--z-accent) 18%, black);
+    color: var(--z-accent-text);
+    font-weight: 600;
+  }
+
+  .mantine-Avatar-root {
+    --avatar-radius: var(--z-radius-s);
+  }
+
+  .mantine-Divider-root {
+    --divider-color: var(--z-line);
+  }
+
+  .mantine-Divider-label {
+    color: var(--z-text-3);
+    font-size: 0.8125rem;
+  }
+
+  .mantine-Table-table {
+    --table-border-color: var(--z-line);
+    --table-highlight-on-hover-color: #f5f5f50a;
+  }
+
+  .mantine-Table-th {
+    color: var(--z-text-3);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .mantine-Table-td {
+    padding-block: 0.6rem;
+  }
+
+  .mantine-Progress-root {
+    --progress-radius: 0;
+    background: transparent;
+  }
+
+  /* The same two rows of dots as on the server cards. */
+  .mantine-Progress-root[data-size='sm'],
+  .mantine-Card-section > .mantine-Progress-root {
+    height: 8px;
+    margin: 0 1rem 0.9rem;
+    background: var(--z-dot-off);
+    mask:
+      linear-gradient(90deg, #000 3px, transparent 0) 0 0 / 7px 100%,
+      linear-gradient(#000 3px, transparent 0 5px, #000 0);
+    mask-composite: intersect;
+  }
+
+  .mantine-Modal-content,
+  .mantine-Drawer-content {
+    border: 1px solid var(--z-line-strong);
+    background: var(--z-panel);
+  }
+
+  .mantine-Drawer-content {
+    border: 0;
+  }
+
+  .mantine-Modal-header,
+  .mantine-Drawer-header {
+    background: transparent;
+  }
+
+  .mantine-Modal-title {
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .mantine-Overlay-root {
+    --overlay-bg: rgb(0 0 0 / 0.72);
+  }
+
+  .mantine-Menu-dropdown,
+  .mantine-Popover-dropdown,
+  .mantine-Combobox-dropdown {
+    border-color: var(--z-line-strong);
+    background: var(--z-raised);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.6);
+  }
+
+  .mantine-Tooltip-tooltip {
+    border: 1px solid var(--z-line-strong);
+    background: var(--z-raised-2);
+    color: var(--z-text);
+    font-size: 0.8125rem;
+  }
+
+  .mantine-Notification-root {
+    border: 1px solid var(--z-line-strong);
+    background: var(--z-raised);
+  }
+
+  .page-enter > .mantine-Title-root:first-child,
+  :is(#admin-root, #server-root, #dashboard-root) .mantine-Title-root[data-order='1'] {
+    font-size: 2.5rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+  }
+
+  .page-enter,
+  :is(#admin-root, #server-root, #dashboard-root) {
+    .mantine-Title-root[data-order='1'] + .mantine-Text-root {
+      margin-top: 0.3rem;
+      color: var(--z-text-2);
+      font-size: 0.9375rem;
+    }
+  }
+
+  /* 4. Navigation --------------------------------------------------------------------------- */
+  div:has(> .zeus-top) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  div:has(> .zeus-top) > #dashboard-root {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%;
+
+    > div {
+      flex: 1;
+    }
+
+    /* In line with the bar above. The pages of Zeus use the whole width. */
+    > div:not(:has(.zeus-hero, .zx)) {
+      width: 100%;
+      max-width: 84rem;
+      margin-inline: auto;
+    }
+  }
+
+  .zeus-top {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    border-bottom: 1px solid var(--z-line);
+    background: color-mix(in srgb, var(--z-bg) 88%, transparent);
+    backdrop-filter: blur(14px);
+  }
+
+  .zeus-top-row {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    max-width: 84rem;
+    height: 4rem;
+    margin: 0 auto;
+    padding: 0 var(--z-side);
+
+    > nav {
+      display: none;
+      gap: 1.5rem;
+      align-items: center;
+    }
+  }
+
+  .zeus-logo {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+
+    > div {
+      width: auto;
+      height: auto;
+      margin: 0;
+    }
+
+    img {
+      width: auto;
+      height: 1.75rem;
+      max-width: 12rem;
+      object-fit: contain;
+    }
+
+    h1 {
+      font-size: 1.125rem;
+      font-weight: 600 !important;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+  }
+
+  .zeus-top-link {
+    display: inline-flex;
+    gap: 0.65rem;
+    align-items: center;
+    color: var(--z-text-3);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    transition: color 0.15s;
+
+    .zeus-diamond {
+      display: none;
+    }
+
+    &:hover {
+      color: var(--z-text-2);
+    }
+
+    &[data-active] {
+      color: var(--z-text);
+
+      .zeus-diamond {
+        display: inline-block;
+      }
+    }
+  }
+
+  /* Something is waiting behind this link. */
+  .zeus-top-count,
+  .zeus-tabs > [data-count]::before {
+    content: attr(data-count);
+    min-width: 1.15rem;
+    padding: 0 0.3rem;
+    border-radius: 99px;
+    background: var(--zeus-accent);
+    color: #000;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.15rem;
+    text-align: center;
+  }
+
+  .zeus-tabs > [data-count] {
+    position: relative;
+
+    &::before {
+      position: absolute;
+      top: -0.35rem;
+      left: calc(50% + 0.35rem);
+    }
+  }
+
+  .zeus-top-end {
+    display: flex;
+    gap: 0.35rem;
+    align-items: center;
+    margin-left: auto;
+
+    > .mantine-Button-root {
+      display: none;
+      width: 18rem;
+      height: 2.25rem;
+      margin: 0 0.6rem 0 0;
+      font-weight: 400;
+    }
+
+    /* How long the confirmed identity lasts. The panel made it for a column, not for a row. */
+    .mantine-Alert-root {
+      flex: none;
+      margin: 0 0 0 0.4rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: var(--z-radius-s);
+
+      .mantine-Alert-wrapper,
+      .mantine-Alert-body {
+        display: flex;
+        align-items: center;
+      }
+
+      .mantine-Alert-wrapper {
+        gap: 0.4rem;
+      }
+
+      .mantine-Alert-icon {
+        width: 1rem;
+        margin: 0;
+        font-size: 0.95rem;
+      }
+
+      .mantine-Alert-message > span {
+        font-size: 0;
+        white-space: nowrap;
+
+        > span {
+          font-size: 0.8125rem;
+        }
+      }
+    }
+
+    #sidebar-account-card {
+      gap: 0.1rem;
+      margin-left: 0.4rem;
+      padding: 0;
+      border: 0;
+      background: none;
+
+      span {
+        display: none;
+      }
+
+      .mantine-Avatar-root {
+        --avatar-size: 2.1rem;
+      }
+
+      .mantine-Avatar-placeholder {
+        display: flex;
+      }
+
+      .mantine-ActionIcon-root span {
+        display: flex;
+      }
+    }
+  }
+
+  .zeus-icon-link {
+    display: none;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: var(--z-radius-s);
+    color: var(--z-text-2);
+    font-size: 1.05rem;
+    transition:
+      background 0.15s,
+      color 0.15s;
+
+    &:hover,
+    &.active {
+      background: var(--z-raised-2);
+      color: var(--z-text);
+    }
+  }
+
+  .zeus-top-pages {
+    display: flex;
+    gap: 0.25rem;
+    max-width: 84rem;
+    margin: 0 auto;
+    padding: 0 calc(var(--z-side) - 0.75rem) 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    > * {
+      flex: none;
+      width: auto;
+    }
+
+    /* The AI already has a link in the row above. */
+    .mantine-Divider-root,
+    a[href='/account/ai'] {
+      display: none;
+    }
+
+    /* A row this long is easier to read without pictures. */
+    svg {
+      display: none;
+    }
+
+    .mantine-Button-root {
+      width: auto;
+      height: 2rem;
+      padding: 0 0.7rem;
+      color: var(--z-text-3);
+      font-size: 0.875rem;
+
+      &:hover {
+        background: transparent;
+        color: var(--z-text-2);
+      }
+
+      &.active {
+        background: var(--z-raised-2);
+        color: var(--z-text);
+      }
+    }
+  }
+
+  .zeus-nav-small {
+    > .mantine-Card-root {
+      display: none;
+    }
+
+    > div:not(.mantine-Card-root) {
+      height: auto;
+      margin: 1.25rem 1rem 0;
+    }
+
+    > div:empty {
+      display: none;
+    }
+  }
+
+  .zeus-tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 70;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+    padding: 0.55rem 0.5rem calc(0.55rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--z-line);
+    background: color-mix(in srgb, var(--z-bg) 92%, transparent);
+    backdrop-filter: blur(14px);
+
+    > * {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      align-items: center;
+      min-height: 2.75rem;
+      color: var(--z-text-3);
+      font-size: 0.75rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    svg {
+      font-size: 1.25rem;
+    }
+
+    > [data-active] {
+      color: var(--z-text);
+    }
+  }
+
+  div:has(> .zeus-tabs) > :is(#dashboard-root, #server-root) {
+    padding-bottom: 5rem;
+  }
+
+  /* The greeting says more than the title of the page. */
+  div:has(.zeus-hero) > .zeus-nav-small {
+    display: none;
+  }
+
+  .zeus-nav-server {
+    display: contents;
+
+    /* Its space cannot be taken away from here, so the title moves over it. */
+    > .lg\:hidden\! {
+      visibility: hidden;
+    }
+
+    > div.lg\:hidden {
+      position: relative;
+      z-index: 1;
+      margin: -3.5rem 1rem 0.5rem;
+    }
+  }
+
+  #sidebar-desktop {
+    top: 0;
+    flex: none;
+    height: 100vh;
+    margin: 0;
+    padding: 1rem 0.75rem 0.75rem;
+    border-width: 0 1px 0 0;
+    border-color: var(--z-line);
+    border-radius: 0;
+    background: var(--z-bg);
+  }
+
+  #sidebar-content {
+    > div:first-child > a:first-child > div {
+      height: auto;
+      margin: 0.15rem 0 0.6rem;
+      padding: 0 0.6rem;
+    }
+
+    > div:first-child > a:first-child img {
+      width: auto;
+      height: 1.75rem;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    > div:first-child > a:first-child h1 {
+      font-size: 1.125rem;
+      font-weight: 600 !important;
+    }
+
+    > div {
+      scrollbar-width: none;
+    }
+
+    a > .mantine-Button-root {
+      height: 2.35rem;
+      padding: 0 0.75rem;
+      color: var(--z-text-2);
+      font-size: 0.9375rem;
+      font-weight: 500;
+
+      .mantine-Button-label {
+        display: flex;
+        align-items: center;
+      }
+
+      svg {
+        width: 1.15rem;
+        margin-right: 0.75rem;
+        color: var(--z-text-3);
+        font-size: 1.05rem;
+      }
+
+      &:hover {
+        background: #f5f5f50a;
+        color: var(--z-text);
+      }
+
+      &.active {
+        background: var(--z-raised-2);
+        color: var(--z-text);
+
+        svg {
+          color: var(--z-text);
+        }
+
+        &::after {
+          position: absolute;
+          top: 50%;
+          right: 0.95rem;
+          width: 7px;
+          height: 7px;
+          margin-top: -3.5px;
+          background: var(--z-accent);
+          box-shadow: 0 0 10px 2px color-mix(in srgb, var(--z-accent) 55%, transparent);
+          content: '';
+          transform: rotate(45deg);
+        }
+      }
+    }
+
+    .mantine-Alert-root {
+      padding: 0.6rem 0.75rem;
+      font-size: 0.8125rem;
+
+      .mantine-Alert-message > span > span {
+        white-space: nowrap;
+      }
+    }
+
+    #sidebar-account-card {
+      border-width: 1px 0 0;
+      border-color: var(--z-line);
+      border-radius: 0;
+      background: none;
+    }
+  }
+
+  .sub-navigation {
+    --tab-border-color: transparent;
+  }
+
+  .sub-navigation .sub-navigation-list {
+    gap: 1.5rem;
+  }
+
+  .sub-navigation .sub-navigation-tab {
+    padding: 0.5rem 0;
+    border: 0;
+    background: transparent;
+    color: var(--z-text-3);
+    font-size: 0.9375rem;
+    font-weight: 500;
+
+    &:hover {
+      background: transparent;
+      color: var(--z-text-2);
+    }
+
+    .mantine-Tabs-tabSection[data-position='left'] {
+      display: none;
+    }
+
+    &[data-active] {
+      background: transparent;
+      color: var(--z-text);
+    }
+
+    &[data-active]::before {
+      position: static;
+      display: inline-block;
+      flex: none;
+      width: 7px;
+      height: 7px;
+      margin: 0 0.75rem 0 0.2rem;
+      border: 0;
+      border-radius: 0;
+      background: var(--z-accent);
+      box-shadow: 0 0 10px 2px color-mix(in srgb, var(--z-accent) 55%, transparent);
+      content: '';
+      transform: rotate(45deg);
+    }
+  }
+
+  .sub-navigation .sub-navigation-panel {
+    padding: 1rem 0 0;
+    border: 0;
+  }
+
+  .sub-navigation-menu-item[data-active] {
+    color: var(--z-accent-text);
+  }
+
+  /* 5. Dashboard ---------------------------------------------------------------------------- */
+  div:has(> .zeus-hero) {
+    position: relative;
+    margin: 0 auto;
+    padding: 0;
+
+    > div:not(.zeus-hero, .page-enter) {
+      display: none;
+    }
+
+    > .page-enter {
+      padding: 1.25rem var(--z-side) 2rem;
+    }
+  }
+
+  .zeus-hero {
+    position: relative;
+  }
+
+  .zeus-hero-stage {
+    position: relative;
+    overflow: hidden;
+
+    .zeus-dots {
+      mask-image: linear-gradient(#000 70%, transparent);
+    }
+  }
+
+  .zeus-hero-picture {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 14.5rem;
+  }
+
+  .zeus-hero-text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 13.5rem 1.25rem 1.25rem;
+
+    h1 {
+      max-width: 34rem;
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.045em;
+      line-height: 1.08;
+    }
+
+    p {
+      max-width: 34rem;
+      margin-top: 0.6rem;
+      color: var(--z-text-2);
+      font-size: 1rem;
+    }
+  }
+
+  .zeus-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    max-width: 100%;
+    margin-top: 1.25rem;
+
+    > a {
+      max-width: 18rem;
+    }
+  }
+
+  .zeus-totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-block: 1px solid var(--z-line);
+  }
+
+  .zeus-total {
+    min-width: 0;
+    padding: 0.9rem 1.25rem 1rem;
+
+    &:nth-child(even) {
+      border-left: 1px solid var(--z-line);
+    }
+
+    &:nth-child(n + 3) {
+      border-top: 1px solid var(--z-line);
+    }
+
+    p {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem 0.5rem;
+      justify-content: space-between;
+      color: var(--z-text-3);
+      font-size: 0.8125rem;
+    }
+
+    p span:last-child {
+      font-family: 'Zeus Mono', monospace;
+    }
+
+    b {
+      color: var(--z-text);
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+  }
+
+  .zeus-total-chart {
+    position: relative;
+    height: 32px;
+    margin-top: 0.6rem;
+    overflow: hidden;
+  }
+
+  .zeus-view {
+    position: absolute;
+    top: calc(100% + 1.875rem);
+    right: var(--z-side);
+    z-index: 2;
+    display: none;
+    padding: 2px;
+    border: 1px solid var(--z-line-strong);
+    border-radius: var(--z-radius-s);
+    background: var(--z-raised);
+
+    button {
+      display: grid;
+      place-items: center;
+      width: 2rem;
+      height: calc(2.25rem - 6px);
+      border-radius: calc(var(--z-radius-s) * 0.7);
+      color: var(--z-text-3);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--z-text);
+      }
+
+      &[aria-pressed='true'] {
+        background: #242427;
+        color: var(--z-text);
+      }
+    }
+  }
+
+  .grid:has(> .zeus-card-slot, > * > .zeus-card-slot, > * > * > .zeus-card-slot) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    gap: var(--z-gap);
+  }
+
+  &[data-zeus-cards='compact'] .grid:has(.zeus-card) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  }
+
+  &[data-zeus-cards='list'] .grid:has(.zeus-card) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+  }
+
+  .zeus-card-slot {
+    min-width: 0;
+    height: 100%;
+  }
+
+  .zeus-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border: 1px solid var(--z-line-strong);
+    border-radius: var(--z-radius-l);
+    background: var(--z-panel);
+    transition: border-color 0.2s;
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--tone, #f5f5f5) 45%, var(--z-line-strong));
+    }
+
+    &[data-selected] {
+      border-color: var(--z-text);
+      box-shadow: 0 0 0 1px var(--z-text);
+    }
+  }
+
+  .zeus-card-picture {
+    position: relative;
+    flex: none;
+    height: 12rem;
+    overflow: hidden;
+
+    .zeus-dots {
+      mask-image: linear-gradient(#000 72%, transparent);
+    }
+  }
+
+  .zeus-chip,
+  .zeus-state {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    height: 1.65rem;
+    padding: 0 0.65rem;
+    border: 1px solid var(--z-line-strong);
+    border-radius: calc(var(--z-radius-s) * 0.85);
+    background: color-mix(in srgb, var(--z-panel) 86%, transparent);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  .zeus-card-players {
+    position: absolute;
+    z-index: 2;
+    top: 2.7rem;
+    right: 0.65rem;
+    font-variant-numeric: tabular-nums;
+
+    svg {
+      width: 0.7rem;
+      color: var(--z-text-3);
+    }
+
+    small {
+      margin-left: -0.2rem;
+      color: var(--z-text-3);
+      font-size: inherit;
+      font-weight: 400;
+    }
+  }
+
+  .zeus-card-egg {
+    position: absolute;
+    top: 0.65rem;
+    left: 0.65rem;
+    max-width: calc(100% - 8.5rem);
+
+    > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  .zeus-card:not([data-on]) .zeus-diamond {
+    border: 1px solid var(--z-text-3);
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .zeus-state {
+    color: var(--z-text-3);
+
+    i {
+      width: 7px;
+      height: 7px;
+      border: 1px solid currentcolor;
+      border-radius: 50%;
+    }
+
+    &[data-state='running'] {
+      color: var(--z-green);
+
+      i {
+        background: currentcolor;
+      }
+    }
+
+    &:is([data-state='starting'], [data-state='stopping']) {
+      color: var(--z-amber);
+
+      i {
+        background: currentcolor;
+        animation: zeus-pulse 1.2s ease-in-out infinite;
+      }
+    }
+  }
+
+  .zeus-card > .zeus-state {
+    position: absolute;
+    top: 0.65rem;
+    right: 0.65rem;
+  }
+
+  .zeus-card-head {
+    min-width: 0;
+    padding: 0.5rem var(--z-pad) 0;
+
+    h3 {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      padding-right: 4.5rem;
+      color: var(--z-text);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.3;
+
+      > span:first-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      svg {
+        color: var(--z-text-3);
+        font-size: 0.875rem;
+      }
+    }
+  }
+
+  .zeus-card-address {
+    margin-top: 0.2rem;
+    overflow: hidden;
+    color: var(--z-text-3);
+    font-family: 'Zeus Mono', monospace;
+    font-size: 0.8125rem;
+
+    .zeus-copy {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      max-width: 100%;
+      cursor: copy;
+
+      > span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+
+      &:hover {
+        color: var(--z-text);
+      }
+    }
+  }
+
+  .zeus-card-foot {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 5.5rem;
+    padding: 0.85rem var(--z-pad) var(--z-pad);
+
+    > * {
+      width: 100%;
+    }
+  }
+
+  .zeus-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .zeus-metric {
+    min-width: 0;
+
+    dt {
+      color: var(--z-text-3);
+      font-size: 0.8125rem;
+    }
+
+    dd {
+      margin: 0.15rem 0 0.45rem;
+      overflow: hidden;
+      color: var(--z-text-3);
+      font-family: 'Zeus Mono', monospace;
+      font-size: 0.75rem;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    b {
+      color: var(--z-text);
+      font-size: 0.8125rem;
+      font-weight: 500;
+    }
+
+    &[data-tight] b {
+      color: var(--z-amber);
+    }
+  }
+
+  .zeus-meter {
+    --share: calc(var(--lit) / var(--dots) * 100%);
+
+    display: block;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, var(--meter, var(--tone, var(--z-accent))) var(--share), var(--z-dot-off) 0);
+    mask:
+      linear-gradient(90deg, #000 3px, transparent 0) 0 0 / calc(100% / var(--dots)) 100%,
+      linear-gradient(#000 3px, transparent 0 5px, #000 0);
+    mask-composite: intersect;
+  }
+
+  .zeus-card-notice {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    color: var(--z-text-3);
+    font-size: 0.875rem;
+  }
+
+  .zeus-card-off {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--z-text-3);
+    font-size: 0.875rem;
+  }
+
+  .zeus-card-tools {
+    position: absolute;
+    top: 12.45rem;
+    right: calc(var(--z-pad) - 0.35rem);
+    display: flex;
+    gap: 0.15rem;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.15s;
+
+    :is(.zeus-card:hover, .zeus-card:focus-within, .zeus-card[data-selected]) > & {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: none) {
+    .zeus-card-tools {
+      opacity: 1;
+    }
+  }
+
+  .zeus-select {
+    display: grid;
+    place-items: center;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0 0.3rem;
+    border: 1px solid var(--z-text-3);
+    border-radius: calc(var(--z-radius-s) / 2);
+    color: transparent;
+    font-size: 0.7rem;
+    cursor: pointer;
+
+    &:hover {
+      border-color: var(--z-text);
+    }
+
+    &[aria-pressed='true'] {
+      border-color: var(--z-text);
+      background: var(--z-text);
+      color: #0a0a0b;
+    }
+  }
+
+  .zeus-card-compact {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+
+    .zeus-card-picture {
+      height: 5.75rem;
+    }
+
+    .zeus-card-egg,
+    > .zeus-state {
+      display: none;
+    }
+
+    > .zeus-state {
+      top: 0.6rem;
+      right: auto;
+      left: 0.6rem;
+      display: inline-flex;
+      height: auto;
+      padding: 0.3rem;
+      gap: 0;
+      font-size: 0;
+    }
+
+    .zeus-card-head {
+      align-self: center;
+      padding: 0 var(--z-pad) 0 0.6rem;
+
+      h3 {
+        padding-right: 3.6rem;
+        font-size: 1.0625rem;
+      }
+    }
+
+    .zeus-card-foot {
+      grid-column: 1 / -1;
+      min-height: 4.6rem;
+      padding-top: 0.5rem;
+    }
+
+    .zeus-card-tools {
+      top: 1.35rem;
+      right: 0.6rem;
+    }
+
+    .zeus-card-players {
+      top: 3.4rem;
+    }
+  }
+
+  .zeus-card-list {
+    flex-direction: row;
+    align-items: center;
+
+    /* Before the values, so that the columns of all rows stay in line. */
+    .zeus-card-players {
+      position: static;
+      flex: none;
+      margin-right: 0.75rem;
+
+      ~ .zeus-card-tools {
+        order: 1;
+      }
+    }
+
+    &:has(.zeus-card-players) :is(.zeus-card-foot, .zeus-state) {
+      order: 1;
+    }
+
+    /* A phone has no room next to the name: the picture carries it. */
+    @media (max-width: 35.99rem) {
+      .zeus-card-players {
+        position: absolute;
+        top: auto;
+        right: auto;
+        bottom: 0.4rem;
+        left: 0.4rem;
+        margin: 0;
+      }
+    }
+
+    .zeus-card-picture {
+      align-self: stretch;
+      width: 6.5rem;
+      height: auto;
+      min-height: 4.25rem;
+
+      .zeus-dots {
+        mask-image: none;
+      }
+    }
+
+    .zeus-card-egg {
+      display: none;
+    }
+
+    .zeus-card-head {
+      flex: 1;
+      padding: 0.6rem 1rem;
+
+      h3 {
+        padding: 0;
+        font-size: 1.0625rem;
+      }
+    }
+
+    .zeus-card-foot {
+      display: none;
+      flex: none;
+      width: 27rem;
+      min-height: 0;
+      padding: 0.6rem 1rem;
+    }
+
+    > .zeus-state {
+      position: static;
+      flex: none;
+      margin-right: 0.9rem;
+    }
+
+    .zeus-card-tools {
+      position: static;
+      display: none;
+      flex: none;
+      justify-content: flex-end;
+      width: 5.5rem;
+      padding-right: 0.75rem;
+    }
+  }
+
+  /* 6. Server ------------------------------------------------------------------------------- */
+  :is(#server-root, #admin-root) {
+    position: relative;
+    isolation: isolate;
+    background: none;
+  }
+
+  .zeus-backdrop {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: 11rem;
+    overflow: hidden;
+    pointer-events: none;
+    mask-image: linear-gradient(#000 55%, transparent);
+
+    &[data-size='large'] {
+      height: 17.5rem;
+    }
+
+    &[data-size='small'] {
+      opacity: 0.75;
+    }
+
+    /* Tabs and buttons of the admin pages lie on top of it. */
+    &[data-size='admin'] {
+      height: 16rem;
+      opacity: 0.5;
+      mask-image: linear-gradient(#000 30%, transparent), linear-gradient(90deg, transparent 35%, #000 70%);
+      mask-composite: intersect;
+    }
+  }
+
+  .recharts-surface {
+    mask:
+      linear-gradient(#000 0 0) 0 0 / 4px 4px,
+      linear-gradient(#000 0 0) 0 0 / 4px 4px;
+    mask-image: conic-gradient(#000 25%, transparent 0), conic-gradient(#000 25%, transparent 0);
+    mask-position:
+      0 0,
+      2px 2px;
+    mask-size: 4px 4px;
+  }
+
+  /* The bar above the terminal: the only row that holds the state of the connection. */
+  .mantine-Card-root > .mb-2.text-xs:first-child:has(+ .min-h-0) {
+    margin: -0.5rem -0.5rem 0.5rem;
+    padding: 0.6rem 0.9rem;
+    border-bottom: 1px solid var(--z-line);
+  }
+
+  .xterm {
+    font-variant-ligatures: none;
+  }
+
+  /* Room for the island between the name of the server and its buttons. */
+  #console-infobar {
+    margin-top: 11.5rem;
+    box-shadow: none;
+  }
+
+  @container page (width < 30rem) {
+    .zeus-top-row:has(.mantine-Alert-root) .zeus-logo h1 {
+      display: none;
+    }
+  }
+
+  @container page (width < 64rem) {
+    .zeus-backdrop {
+      top: -4.5rem;
+    }
+
+    .zeus-backdrop[data-size='large'] {
+      height: 18rem;
+      mask-image: linear-gradient(#000 80%, transparent);
+    }
+  }
+
+  /* 7. Sign-in ------------------------------------------------------------------------------ */
+  .zeus-sign-in {
+    position: relative;
+    min-height: 100dvh;
+    overflow: hidden;
+    background: var(--z-bg);
+
+    > aside {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 15rem;
+      overflow: hidden;
+      mask-image: linear-gradient(#000 60%, transparent);
+
+      > div {
+        display: none;
+      }
+    }
+
+    > main {
+      position: relative;
+      min-width: 0;
+      padding-top: 12.5rem;
+
+      > * {
+        min-height: 0;
+      }
+    }
+  }
+
+  /* From here on: more room. Written last, so that it wins over the small layout above. ------- */
+  @container page (width >= 48rem) {
+    .zeus-totals {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .zeus-total:nth-child(n + 2) {
+      border-top: 0;
+      border-left: 1px solid var(--z-line);
+    }
+
+    .zeus-view {
+      display: flex;
+    }
+
+    div:has(> .zeus-hero) .sub-navigation {
+      position: relative;
+    }
+
+    div:has(> .zeus-hero) .sub-navigation-panel > .mantine-Group-root:first-child {
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin: 0;
+    }
+
+    /* Room for the buttons that switch between the card layouts. */
+    div:has(> .zeus-hero > .zeus-view) .sub-navigation-panel > .mantine-Group-root:first-child {
+      right: 7.5rem;
+    }
+
+    .zeus-card-list .zeus-card-tools {
+      display: flex;
+    }
+
+    .zeus-sign-in {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+
+      > main {
+        display: grid;
+        align-items: center;
+        padding-top: 0;
+      }
+
+      > aside {
+        position: relative;
+        height: auto;
+        border-right: 1px solid var(--z-line);
+        mask-image: none;
+
+        > div {
+          position: absolute;
+          inset: auto 0 0;
+          display: block;
+          padding: 3rem;
+          background: linear-gradient(transparent, var(--z-bg) 75%);
+        }
+
+        h2 {
+          font-size: 2.75rem;
+          font-weight: 600;
+          letter-spacing: -0.045em;
+          line-height: 1.1;
+        }
+
+        p {
+          max-width: 32rem;
+          margin-top: 0.75rem;
+          color: var(--z-text-2);
+          font-size: 1.0625rem;
+        }
+      }
+    }
+  }
+
+  @container page (width >= 64rem) {
+    .zeus-top-row {
+      gap: 1.75rem;
+    }
+
+    .zeus-logo {
+      flex: none;
+    }
+
+    .zeus-top-row > nav,
+    .zeus-top-end > .mantine-Button-root {
+      display: flex;
+    }
+
+    .zeus-icon-link {
+      display: grid;
+    }
+
+    .zeus-nav-small,
+    .zeus-tabs {
+      display: none;
+    }
+
+    div:has(> .zeus-tabs) > :is(#dashboard-root, #server-root) {
+      padding-bottom: 0;
+    }
+
+    div:has(> .zeus-hero) {
+      max-width: 84rem;
+      border-inline: 1px solid var(--z-line);
+    }
+
+    .zeus-hero-picture {
+      inset: 0;
+      height: auto;
+    }
+
+    .zeus-hero-stage {
+      min-height: 19.5rem;
+
+      .zeus-dots {
+        mask-image: none;
+      }
+    }
+
+    .zeus-hero-text {
+      justify-content: center;
+      min-height: 19.5rem;
+      padding: 1.5rem var(--z-side);
+
+      h1 {
+        max-width: 27rem;
+        font-size: 3.4rem;
+      }
+
+      p {
+        max-width: 27rem;
+      }
+    }
+
+    .zeus-total {
+      padding-inline: var(--z-side);
+
+      p {
+        flex-direction: row;
+      }
+    }
+
+    .zeus-card-list .zeus-card-foot {
+      display: flex;
+    }
+
+    #console-infobar {
+      position: static;
+      margin-top: 0;
+      padding-block: 1.25rem 2rem;
+      background: none;
+
+      > .mantine-Card-root {
+        padding: 0 !important;
+        overflow: visible;
+        border: 0;
+        background: none;
+      }
+
+      .mantine-Group-root {
+        align-items: flex-start;
+      }
+
+      .mantine-Title-root[data-order='1'] {
+        font-size: 3rem;
+      }
+
+      p {
+        margin: 0.35rem 0 0.75rem;
+        color: var(--z-text-2) !important;
+        font-size: 1rem;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .zeus-dots,
+    .zeus-card,
+    .zeus-state i {
+      animation: none;
+      transition: none;
+    }
+  }
+}
+
+@keyframes zeus-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}

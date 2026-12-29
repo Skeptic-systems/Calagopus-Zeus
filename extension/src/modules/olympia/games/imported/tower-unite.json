@@ -1,0 +1,23 @@
+{
+  "id": "tower-unite",
+  "name": "Tower Unite",
+  "eggs": ["Tower Unite"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "towerserver": {"format":"ini","path":["Tower/Saved/Config/TowerServer.ini","Tower/Saved/Config/LinuxServer/TowerServer.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/TowerNetworking.DedicatedServerOptions","ServerTitle"],"type":"text","label":"Server Title","file":"towerserver"},
+        {"at":["/Script/TowerNetworking.DedicatedServerOptions","SteamLoginToken"],"type":"password","label":"Steam Game Server Login Token (GSLT)","help":"Sets a [Steam Game Server Login Token](https://steamcommunity.com/dev/managegameservers) for the server, to register the server to your Steam account and allow it to appear in the Tower Unite Condo list","file":"towerserver"},
+        {"at":["/Script/TowerNetworking.DedicatedServerOptions","TowerLoginToken"],"type":"password","label":"Tower Login Token","help":"Sets a [Tower Login Token](https://moderation.towerunite.com/manage_game_servers.php) for the server, to allow the server to connect to the Tower Unite Condo list. The server must comply with the [Condo Rules](https://forums.pixeltailgames.com/t/how-to-report-condos/41126)","file":"towerserver"},
+        {"at":["/Script/TowerNetworking.DedicatedServerOptions","MaxPlayers"],"type":"number","min":2,"max":64,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"32","file":"towerserver"},
+        {"at":["/Script/TowerNetworking.DedicatedServerOptions","CondoAutoSave"],"type":"switch","bools":["False","True"],"label":"Enable Auto Save","help":"If set, enables the auto save system, which periodically saves the condo data after changes have been made","default":"True","file":"towerserver"},
+        {"at":["/Script/TowerNetworking.DedicatedServerOptions","CondoBackupsEnabled"],"type":"switch","bools":["False","True"],"label":"Enable Backups","help":"If set, enables the backup save system, which creates a backup every time the condo is saved","default":"True","file":"towerserver"}
+      ]
+    }
+  ]
+}

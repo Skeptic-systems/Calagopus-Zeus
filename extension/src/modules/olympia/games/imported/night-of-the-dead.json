@@ -1,0 +1,89 @@
+{
+  "id": "night-of-the-dead",
+  "name": "Night of the Dead",
+  "eggs": ["Night of the Dead"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "serversettings": {"format":"ini","path":"LF/Saved/Config/ServerSettings.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["ServerSettings","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server to be displayed on the server list","file":"serversettings"},
+        {"at":["SystemSettings","DefaultMessageOfTheDay"],"type":"text","label":["Message Of The Day","Nachricht des Tages"],"help":"Sets the message of the day (MOTD) displayed when players join","default":"Welcome to NOTD!","file":"serversettings"},
+        {"at":["ServerSettings","Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server. Default is no password","file":"serversettings"},
+        {"at":["SystemSettings","IngameAdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password for in-game admin commands. Default is no password","file":"serversettings"},
+        {"at":["ServerSettings","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server","default":"16","file":"serversettings"},
+        {"at":["SystemSettings","SaveName"],"type":"text","label":["Save Name","Name des Spielstands"],"help":"Sets the name of the world directory to load, or to create if it does not already exist","default":"world","file":"serversettings"},
+        {"at":["SystemSettings","SaveIntervalHour"],"type":"number","unit":"in-game hours","label":"Save Interval","help":"Sets the save interval for the server. 1 in-game hour = 5 minutes in real time","default":"1","file":"serversettings"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["GameSettings","Difficulty"],"type":"select","options":[["Peaceful","Peaceful"],["Easy","Easy","Leicht"],["Normal","Normal"],["Hard","Hard","Schwer"],["Survival","Survival"],["Challenge","Challenge"],["Legend","Legend"],["Custom","Custom","Eigene Einstellungen"]],"label":["Game Difficulty","Schwierigkeit"],"help":"Sets the game difficulty level. If Custom is selected, server parameters can be set under Custom Difficulty Settings","default":"Normal","file":"serversettings"},
+        {"at":["GameSettings/General","NoWave"],"type":"switch","bools":["0","1"],"label":"Disable Wave","help":"If set, there will be no wave","default":"0","file":"serversettings"},
+        {"at":["GameSettings/General","NoSpawnBuildingBlocker"],"type":"switch","bools":["0","1"],"label":"Activate Building Forbidden Area","default":"0","file":"serversettings"},
+        {"at":["GameSettings/General","NoZombieRespawn"],"type":"switch","bools":["0","1"],"label":"Disable Zombie Respawn","help":"If set, zombies will not respawn","default":"0","file":"serversettings"},
+        {"at":["GameSettings/General","NaturalObjectRespawn"],"type":"switch","bools":["0","1"],"label":"Enable Natural Objects Respawn","default":"0","file":"serversettings"},
+        {"at":["GameSettings/General","SyntheticObjectRespawn"],"type":"switch","bools":["0","1"],"label":"Enable Synthetic Objects Respawn","default":"0","file":"serversettings"},
+        {"at":["GameSettings/General","NoGeneratorTrouble"],"type":"switch","bools":["0","1"],"label":"Disable Generator Breakdown","help":"If set, generators will not break down","default":"0","file":"serversettings"},
+        {"at":["GameSettings/General","NoDeathResearchDrop"],"type":"switch","bools":["0","1"],"label":"Disable Research Loss On Death","help":"If set, research will not be lost on death","default":"0","file":"serversettings"},
+        {"at":["GameSettings/General","DropItemsOnExit"],"type":"switch","bools":["0","1"],"label":"Enable Item Drop On Exit","default":"0","file":"serversettings"},
+        {"at":["GameSettings/General","NoTeamKill"],"type":"switch","bools":["0","1"],"label":"Disable Team Kill","default":"1","file":"serversettings"},
+        {"at":["GameSettings/General","UsePlayerBuildingCorrode"],"type":"switch","bools":["0","1"],"label":"Enable Building Decay","help":"If set, building decay will occur after 5 days of inactivity","default":"0","file":"serversettings"},
+        {"at":["GameSettings/General","MaxWaveSpawnCount"],"type":"select","options":[["50","50"],["100","100"],["200","200 (default)"],["400","400"],["800","800"],["2000","2000"]],"label":"Wave Zombie Amount Limit","default":"200","file":"serversettings"}
+      ]
+    },
+    {
+      "label": ["Custom Difficulty","Eigene Schwierigkeit"],
+      "fields": [
+        {"at":["GameSettings/Basic","NormalZombieHealth"],"type":"number","min":0,"max":100,"label":"Light Zombie HP","default":"17","file":"serversettings"},
+        {"at":["GameSettings/Basic","SpecialZombieHealth"],"type":"number","min":0,"max":100,"label":"Heavy Zombie HP","default":"17","file":"serversettings"},
+        {"at":["GameSettings/Basic","GiantZombieHealth"],"type":"number","min":0,"max":100,"label":"Giant Zombie HP","default":"17","file":"serversettings"},
+        {"at":["GameSettings/Basic","BossZombieHealth"],"type":"number","min":0,"max":100,"label":"Unique Zombie HP","default":"17","file":"serversettings"},
+        {"at":["GameSettings/Basic","ZombieDamage"],"type":"number","min":0,"max":100,"label":"Zombie Damage","default":"25","file":"serversettings"},
+        {"at":["GameSettings/Basic","ZombieMovementSpeed"],"type":"number","min":0,"max":100,"label":"Zombie Movement Speed","default":"37","file":"serversettings"},
+        {"at":["GameSettings/Basic","WorldZombieSpawn"],"type":"number","min":0,"max":100,"label":"World Zombie Spawn Amount","default":"25","file":"serversettings"},
+        {"at":["GameSettings/Basic","WaveZombieHealth"],"type":"number","min":0,"max":100,"label":"Wave Zombie HP","default":"25","file":"serversettings"},
+        {"at":["GameSettings/Basic","WaveNormalZombieAmount"],"type":"number","min":0,"max":100,"label":"Light Zombie Amount","help":"Sets the light zombie wave amount","default":"44","file":"serversettings"},
+        {"at":["GameSettings/Basic","WaveSpecialZombieAmount"],"type":"number","min":0,"max":100,"label":"Heavy Zombie Amount","help":"Sets the heavy zombie wave amount","default":"18","file":"serversettings"},
+        {"at":["GameSettings/Basic","WaveGiantZombieAmount"],"type":"number","min":0,"max":100,"label":"Giant Zombie Amount","help":"Sets the giant zombie wave amount","default":"21","file":"serversettings"},
+        {"at":["GameSettings/Basic","AnimalHealth"],"type":"number","min":0,"max":100,"label":"Animal HP","default":"17","file":"serversettings"},
+        {"at":["GameSettings/Basic","AnimalDamage"],"type":"number","min":0,"max":100,"label":"Animal Attack Damage","default":"18","file":"serversettings"},
+        {"at":["GameSettings/Basic","WorldNormalZombieRespawnTime"],"type":"select","options":[["30","30"],["60","60"],["120","120 (default)"],["180","180"],["240","240"]],"label":"Light Zombie Respawn Time","default":"120","file":"serversettings"},
+        {"at":["GameSettings/Basic","WorldSpecialZombieRespawnTime"],"type":"select","options":[["120","120"],["300","300"],["600","600 (default)"],["900","900"],["1200","1200"]],"label":"Heavy Zombie Respawn Time","default":"600","file":"serversettings"},
+        {"at":["GameSettings/Basic","WorldGiantZombieRespawnTime"],"type":"select","options":[["120","120"],["300","300"],["600","600 (default)"],["900","900"],["1200","1200"]],"label":"Giant Zombie Respawn Time","default":"600","file":"serversettings"},
+        {"at":["GameSettings/Advanced","NoExperienceLoss"],"type":"switch","bools":["0","1"],"label":"Disable XP Loss On Death","help":"If set, no experience will be lost on death","default":"0","file":"serversettings"},
+        {"at":["GameSettings/Advanced","NoDeathItemDrop"],"type":"switch","bools":["0","1"],"label":"Disable Item Drop On Death","help":"If set, no items will be dropped on death","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","NoDeathEquipmentItemDrop"],"type":"switch","bools":["0","1"],"label":"Disable Equipment Drop On Death","help":"If set, no equipment will be dropped on death","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","ResearchDataConsumption"],"type":"number","min":0,"max":100,"label":"Research Data Consumption","default":"50","file":"serversettings"},
+        {"at":["GameSettings/Advanced","FishSpeed"],"type":"number","min":0,"max":100,"label":"Fish Speed","default":"66","file":"serversettings"},
+        {"at":["GameSettings/Advanced","FishingGaugeDecrease"],"type":"number","min":0,"max":100,"label":"Fish Power","default":"40","file":"serversettings"},
+        {"at":["GameSettings/Advanced","SuperiorOrHigherEquipmentGainMultiplier"],"type":"number","min":0,"max":100,"label":"High-Grade Equipment Drop Rate","default":"40","file":"serversettings"},
+        {"at":["GameSettings/Advanced","BuildingHit"],"type":"number","min":0,"max":100,"label":"Building HP","default":"90","file":"serversettings"},
+        {"at":["GameSettings/Advanced","TrapDamage"],"type":"number","min":0,"max":100,"label":"Trap Attack Damage","default":"66","file":"serversettings"},
+        {"at":["GameSettings/Advanced","ResourcesReturnedAfterBuildingDestroyed"],"type":"number","min":0,"max":100,"label":"Materials Return Rate","help":"Sets the materials return rate after building destruction","default":"30","file":"serversettings"},
+        {"at":["GameSettings/Advanced","AmountOfExperienceGained"],"type":"select","options":[["1","1 (default)"],["2","2"],["3","3"],["4","4"],["5","5"]],"label":"Experience Gain Amount","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","ResourceAcquisition"],"type":"select","options":[["1","1 (default)"],["2","2"],["3","3"]],"label":"Resources Acquisition Amount","help":"Sets the amount of resources acquired","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","InitialFoodAmount"],"type":"select","options":[["0","0"],["1","1"],["2","2"],["5","5"],["10","10 (default)"],["12","12"],["15","15"]],"label":"Initial Food Amount","default":"10","file":"serversettings"},
+        {"at":["GameSettings/Advanced","NaturalObjectRespawnTime"],"type":"select","options":[["240","240"],["360","360"],["480","480"],["600","600"],["720","720 (default)"],["840","840"],["960","960"]],"label":"Natural Objects Respawn Time","default":"720","file":"serversettings"},
+        {"at":["GameSettings/Advanced","SyntheticObjectRespawnTime"],"type":"select","options":[["240","240"],["360","360"],["480","480"],["600","600"],["720","720 (default)"],["840","840"],["960","960"]],"label":"Synthetic Objects Respawn Time","default":"720","file":"serversettings"},
+        {"at":["GameSettings/Advanced","FarmResourceOutput"],"type":"select","options":[["1","1"],["2","2"],["1.25","1.25 (default)"],["1.5","1.5"],["1.75","1.75"]],"label":"Farm Resource Production Amount","default":"1.25","file":"serversettings"},
+        {"at":["GameSettings/Advanced","MachineResourceOutput"],"type":"select","options":[["1","1"],["2","2"],["0.5","0.5"],["1.5","1.5 (default)"],["2.5","2.5"]],"label":"Machine Resource Production Amount","default":"1.5","file":"serversettings"},
+        {"at":["GameSettings/Advanced","AnimalTrapTime"],"type":"select","options":[["1","1 (default)"],["2","2"],["0.5","0.5"],["1.5","1.5"],["2.5","2.5"]],"label":"Animal Trap Time","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","FarmResourceProductionTime"],"type":"select","options":[["1","1 (default)"],["0.5","0.5"],["1.5","1.5"]],"label":"Farm Resource Production Time","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","MachineResourceProductionTime"],"type":"select","options":[["1","1 (default)"],["0.5","0.5"],["1.5","1.5"]],"label":"Machine Resource Production Time","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","ElectricGeneration"],"type":"select","options":[["1","1 (default)"],["2","2"],["0.5","0.5"],["1.5","1.5"],["2.5","2.5"]],"label":"Power Generated","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","ElectricConsumption"],"type":"select","options":[["1","1 (default)"],["0.5","0.5"],["1.5","1.5"]],"label":"Power Consumption","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","ElectricOvercurrentLimit"],"type":"select","options":[["1","1 (default)"],["2","2"],["0.5","0.5"],["1.5","1.5"],["2.5","2.5"]],"label":"Power Limit","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Advanced","ElectricStandbyPower"],"type":"select","options":[["1","1 (default)"],["0.5","0.5"],["1.5","1.5"]],"label":"Standby Power","default":"1","file":"serversettings"},
+        {"at":["GameSettings/Detail","OneDayTime"],"type":"select","options":[["60","60"],["120","120"],["180","180"],["240","240 (default)"],["300","300"],["360","360"],["420","420"]],"label":"Times Per Day","default":"240","file":"serversettings"},
+        {"at":["GameSettings/Detail","UnlockAllBuilding"],"type":"select","options":[["0","0"],["1","1"]],"label":"Unlock All Buildings","default":"0","file":"serversettings"},
+        {"at":["GameSettings/Detail","Hardcore"],"type":"switch","bools":["0","1"],"label":"Enable Hardcore","help":"If set, hardcore mode will be enabled","default":"0","file":"serversettings"}
+      ]
+    }
+  ]
+}

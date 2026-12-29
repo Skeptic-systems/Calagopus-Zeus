@@ -1,0 +1,41 @@
+{
+  "id": "windrose",
+  "name": "Windrose",
+  "eggs": ["Windrose"],
+  "files": {
+    "serverdescription": {"format":"json","path":"R5/ServerDescription.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["ServerDescription_Persistent","InviteCode"],"type":"text","label":"Invite Code","help":"Sets the invite code used to search for the server in-game, if the Connection Mode is set to 'P2P Connection'. Must contain between 1 and 32 alphanumeric characters. Case-sensitive. Empty or not valid = a new invite code will be generated at server start (which can be imported from 'R5/ServerDescription.json' into this setting for persistence)","file":"serverdescription"},
+        {"at":["ServerDescription_Persistent","WorldIslandId"],"type":"text","label":"World Island ID","help":"Sets the ID of an existing world to load on server start. It must match the ID in that world's 'WorldDescription.json' file. Empty = new world created on start - you MUST import the world ID generated for that world from 'R5/ServerDescription.json' into this setting for that world to load on next start","file":"serverdescription"},
+        {"at":["ServerDescription_Persistent","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server. Helpful if invite codes look similar","file":"serverdescription"},
+        {"at":["ServerDescription_Persistent","IsPasswordProtected"],"type":"switch","label":"Enable Password Protection","help":"If set, the password set under Server Password will be required to join the server","default":"false","file":"serverdescription"},
+        {"at":["ServerDescription_Persistent","Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Enable Password Protection must be set for this to take effect","file":"serverdescription"},
+        {"at":["ServerDescription_Persistent","MaxPlayerCount"],"type":"number","min":1,"max":10,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time. More than 4 players may cause performance issues, particularly when deploying large frigates","default":"8","file":"serverdescription"},
+        {"at":["ServerDescription_Persistent","UseDirectConnection"],"type":"select","options":[["false","P2P Connection (default)"],["true","Direct Port Connection"]],"label":"Connection Mode","help":"Sets the connection mode - either via a P2P connection using the ICE protocol (no ports required), or via a direct port connection on the Game Port","default":"false","file":"serverdescription"},
+        {"at":["ServerDescription_Persistent","UserSelectedRegion"],"type":"select","options":[["","Automatic selection (default)"],["SEA","SEA"],["CIS","CIS"],["EU","EU and NA"]],"label":"P2P Connection Service Region","help":"Sets the P2P connection service region to use, if the Connection Mode is set to 'P2P Connection'. 'Automatic selection' is based on latency from the server","file":"serverdescription"},
+        {"at":["ServerDescription_Persistent","AutoLoadLatestBackupIfHasBroken"],"type":"switch","label":"Load From Backup If Broken","help":"If set, on launch the server will try to restore broken save files from backups, as described in 'SaveWorkflow.md'","default":"true","file":"serverdescription"}
+      ]
+    },
+    {
+      "label": "WindrosePlus",
+      "fields": [
+        {"at":["rcon","enabled"],"type":"switch","label":["Enable RCON","RCON"],"help":"If set, the Windrose+ RCON will be enabled","default":"true","file":"serverdescription"},
+        {"at":["rcon","password"],"type":"password","label":["RCON Password","RCON-Passwort"],"help":"Sets the password for the Windrose+ RCON. This password is also used for the Windrose+ dashboard login. Default is a strong random password. Blank = disabled","file":"serverdescription"},
+        {"at":["query","enabled"],"type":"switch","label":"Enable Server Query","help":"If set, Windrose+ server query responses will be enabled","default":"true","file":"serverdescription"},
+        {"at":["query","interval_ms"],"type":"number","min":0,"unit":"milliseconds","label":"Server Query Interval","help":"Sets the interval for server query responses. Lower values provide more frequent updates but increase server load","default":"5000","file":"serverdescription"},
+        {"at":["admin","steam_ids"],"type":"list","label":"Server Admins","help":"Sets a list of [Steam64 IDs](https://steamid.io/) of server admins. Admins can run all wp.* commands without the Windrose+ RCON","file":"serverdescription"},
+        {"at":["features","unlock_all_ships"],"type":"switch","label":"Unlock All Ships","default":"false","file":"serverdescription"},
+        {"at":["features","unlock_all_recipes"],"type":"switch","label":"Unlock All Recipes","default":"false","file":"serverdescription"},
+        {"at":["multipliers","xp"],"type":"number","min":0.1,"max":100,"label":["XP Multiplier","Erfahrung"],"help":"Sets the experience gain multiplier. 1.0 = default, 2.0 = double XP","default":"1.0","file":"serverdescription"},
+        {"at":["multipliers","loot"],"type":"number","min":0.1,"max":100,"label":"Loot Multiplier","help":"Sets the loot drop rate multiplier. 1.0 = default, 2.0 = double loot","default":"1.0","file":"serverdescription"},
+        {"at":["multipliers","craft_efficiency"],"type":"number","min":0.1,"max":100,"label":"Craft Efficiency Multiplier","help":"Sets the crafting efficiency multiplier. 2.0 = half the normal crafting cost (lower ingredient counts), 0.5 = double the normal crafting cost (higher ingredient counts)","default":"1.0","file":"serverdescription"},
+        {"at":["multipliers","cooking_speed"],"type":"number","min":0.1,"max":100,"label":"Cooking Speed Multiplier","help":"Sets the cooking/fermentation/smelting speed multiplier. 2.0 = twice as fast","default":"1.0","file":"serverdescription"},
+        {"at":["multipliers","harvest_yield"],"type":"number","min":0.1,"max":100,"label":"Harvest Yield Multiplier","help":"Sets the amount of resources gathered from harvesting. 2.0 = double yield","default":"1.0","file":"serverdescription"}
+      ]
+    }
+  ]
+}

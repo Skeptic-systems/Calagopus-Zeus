@@ -1,0 +1,41 @@
+{
+  "id": "urban-terror",
+  "name": "Urban Terror",
+  "eggs": ["Urban Terror"],
+  "query": {"protocol":"quake3"},
+  "actions": {"say":"say {text}","kick":"kick \"{player}\"","map":{"command":"map {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "server": {"format":"cvar","prefix":"set","path":"q3ut4/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": ["Server Updates","Updates"],
+      "fields": [
+        {"at":"AcceptLicence","type":"text","label":"Accept Urban Terror Licence","help":"Urban Terror is covered by the id Software Quake III Arena SDK limited use licence (QIIIA_Game_Source_License.doc in q3ut4, also shown at https://www.urbanterror.info). Enter Yes to accept it. The server can't be downloaded until you do"}
+      ]
+    },
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"sv_hostname","type":"text","label":["Server Name","Servername"],"help":"Name shown in the server browser"},
+        {"at":"sv_joinmessage","type":"text","label":"Join Message","help":"Message shown to players when they join","default":"Welcome to this server, have fun!"},
+        {"at":"sv_maxclients","type":"number","min":1,"max":32,"label":["Max Players","Spielerplätze"],"help":"Maximum number of players that can connect","default":"16"},
+        {"at":"g_password","type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Leave empty for a public server"},
+        {"at":"rconpassword","type":"password","label":["RCON Password","RCON-Passwort"],"help":"Password for remote administration. Leave empty to disable RCON"},
+        {"at":"PublicServer","type":"switch","bools":["1","2"],"label":"Public Server","help":"If set, the server is announced to the Urban Terror master servers. Otherwise it is LAN only","default":"2"},
+        {"at":"HunkMegs","type":"select","options":[["128","128"],["160","160"],["192","192"],["256","256"]],"label":"Hunk Memory","help":"Memory reserved by the engine. Raise it if large custom maps fail to load","default":"128"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"StartMap","type":"text","label":"Starting Map","help":"Map loaded when the server starts. Later maps follow q3ut4/mapcycle.txt","default":"ut4_casa"},
+        {"at":"g_gametype","type":"select","options":[["0","Free For All"],["1","Last Man Standing"],["3","Team Deathmatch"],["4","Team Survivor"],["5","Follow the Leader"],["6","Capture and Hold"],["7","Capture the Flag"],["8","Bomb Mode"],["9","Jump"],["10","Freeze Tag"],["11","Gun Game"]],"label":"Game Type","help":"Game mode to play","default":"3"},
+        {"at":"timelimit","type":"number","min":0,"max":999,"unit":"minutes","label":["Time Limit","Zeitlimit"],"help":"Minutes before the map ends. 0 means no limit","default":"10"},
+        {"at":"g_friendlyfire","type":"select","options":[["0","Off","Aus"],["1","On, kick after too many team kills"],["2","On, no kicking"]],"label":["Friendly Fire","Eigenbeschuss"],"help":"Whether players can damage teammates","default":"1"},
+        {"at":"bot_enable","type":"switch","bools":["0","1"],"label":"Enable Bots","help":"Allows bots on the server. Takes effect on restart","default":"1"},
+        {"at":"bot_minplayers","type":"number","min":0,"max":16,"label":"Minimum Players (Bots)","help":"Bots are added until this many players are on the server. Requires Enable Bots","default":"0"}
+      ]
+    }
+  ]
+}

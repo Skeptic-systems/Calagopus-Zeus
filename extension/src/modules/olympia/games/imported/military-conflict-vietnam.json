@@ -1,0 +1,33 @@
+{
+  "id": "military-conflict-vietnam",
+  "name": "Military Conflict: Vietnam",
+  "eggs": ["Military Conflict: Vietnam"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"cvar","path":"vietnam/cfg/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"rcon_password","type":"text","label":["RCON Password","RCON-Passwort"]},
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"sv_region","type":"select","options":[["0","East Coast US"],["1","West Coast US"],["2","South America","Südamerika"],["3","Europe","Europa"],["4","Asia","Asien"],["5","Australia"],["6","Middle East","Naher Osten"],["7","Africa","Afrika"],["255","World"],["-1","No region"]],"label":["Server Region","Region"],"help":"Sets the server region shown in the server list","default":"-1"},
+        {"at":"sv_lan","type":"switch","bools":["0","1"],"label":["LAN Server","Nur im lokalen Netz"],"help":"If enabled, the server will operate as a LAN server: no heartbeat, no authentication, and no non-class C addresses","default":"0"},
+        {"at":"sv_pure","type":"select","options":[["0","Apply rules in 'pure_server_minimal.txt' only"],["1","Apply rules in 'pure_server_full.txt' and then 'pure_server_whitelist.txt'"],["2","Apply rules in 'pure_server_full.txt'"],["-1","Do not restrict client files"]],"label":["Pure Server Mode","Nur unveränderte Spieldateien"],"help":"Sets whether clients are only allowed to use certain files","default":"-1"},
+        {"at":"sv_cheats","type":"switch","bools":["0","1"],"label":["Enable Cheats","Cheats"],"help":"If set, cheat commands will be allowed on the server","default":"0"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"mp_friendlyfire","type":"switch","bools":["0","1"],"label":["Enable Friendly Fire","Eigenbeschuss"],"help":"If set, friendly fire will be enabled (teammates can cause damage to other teammates)","default":"0"},
+        {"at":"mp_timelimit","type":"number","min":0,"unit":"minutes","label":"Map Time Limit","help":"Sets the time in minutes before the map changes. 0 means no limit","default":"0"},
+        {"at":"sv_voiceenable","type":"switch","bools":["0","1"],"label":["Enable Voice Communication","Sprachchat"],"default":"1"},
+        {"at":"sv_alltalk","type":"switch","bools":["0","1"],"label":["Allow All Talk","Beide Teams hören sich"],"help":"If enabled, players can communicate with all other players, with no team restrictions","default":"0"}
+      ]
+    }
+  ]
+}

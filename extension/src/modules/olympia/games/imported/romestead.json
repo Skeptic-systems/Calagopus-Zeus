@@ -1,0 +1,22 @@
+{
+  "id": "romestead",
+  "name": "Romestead",
+  "eggs": ["Romestead"],
+  "files": {
+    "config": {"format":"json","path":"config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"AutoCreateAndLoadWorld","type":"text","label":"Create New World","default":"true"},
+        {"at":"AutoStartWorldName","type":"text","label":["World Name","Name der Welt"],"help":"Sets the name of the world to load when the server starts. A new world will be generated if it does not already exist","default":"world"},
+        {"at":"AutoCreateWorldSize","type":"select","options":[["0","Small"],["1","Standard"],["2","Large"]],"label":["World Size","Größe der Welt"],"help":"Sets the size for generation of a new world. A large world requires at least 8GB of RAM to generate","default":"1"},
+        {"at":"AutoCreateWorldSeed","type":"text","label":["World Seed","Seed der Welt"],"help":"Sets the seed for generation of a new world. Empty = random seed"},
+        {"at":"Password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Empty = no password"},
+        {"at":"MaxPlayers","type":"number","min":1,"max":8,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"8"},
+        {"at":"EnableCheats","type":"switch","label":["Enable Cheats","Cheats"],"help":"If set, cheats will be enabled on the server. Not currently used","default":"false"}
+      ]
+    }
+  ]
+}

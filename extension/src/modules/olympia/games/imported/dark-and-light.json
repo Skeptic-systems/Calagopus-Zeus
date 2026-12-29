@@ -1,0 +1,18 @@
+{
+  "id": "dark-and-light",
+  "name": "Dark and Light",
+  "eggs": ["Dark and Light"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "gameusersettings": {"format":"ini","path":["DNL/Saved/Config/LinuxServer/GameUserSettings.ini","DNL/Saved/Config/WindowsServer/GameUserSettings.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"SessionName","type":"text","label":["Server Name","Servername"],"help":"Name shown in the server browser","file":"gameusersettings"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "mount-and-blade2-coop",
+  "name": "Mount & Blade II: Bannerlord Co-op",
+  "eggs": ["Mount & Blade II: Bannerlord Co-op"],
+  "files": {
+    "server-config": {"format":"json","path":"data/server-config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"password","type":"password","label":"Server password","help":"Password required for players to join. Empty means no password. Applied on the next Start. This is not your Steam password."},
+        {"at":"saveName","type":"text","label":"Campaign save","help":"Letters, digits, _ and - only. Copy both .sav and matching .json when importing a campaign.","default":"saveauto1"},
+        {"at":"autosaveMinutes","type":"number","min":1,"max":1440,"label":"Autosave minutes","help":"Minutes between automatic campaign saves (1–1440). Applied on the next Start.","default":"5"},
+        {"at":"steam","type":"switch","label":"Register server in Steam","help":"Enable Steam advertising when Steam API is available to the running server. SteamCMD download login alone does not provide it. Off means direct connect only. Applied on the next Start.","default":"false"}
+      ]
+    }
+  ]
+}

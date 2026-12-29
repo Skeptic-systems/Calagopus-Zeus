@@ -1,0 +1,23 @@
+{
+  "id": "wesnoth",
+  "name": "The Battle for Wesnoth",
+  "eggs": ["The Battle for Wesnoth"],
+  "files": {
+    "server": {"format":"key-value","quote":true,"path":"server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ReleaseSeries","type":"select","options":[["wesnoth-1.18","1.18 (Stable)"],["wesnoth","1.19 (Development)"]],"label":"Release Series","help":"Wesnoth release series to install. Players can only join with a client from the same series. Update the server after changing this setting","default":"wesnoth-1.18"},
+        {"at":"motd","type":"text","label":["Message Of The Day","Nachricht des Tages"],"help":"Shown to players when they enter the lobby"},
+        {"at":"passwd","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Password for in-game server administration with /query admin <password>. Empty = admin commands disabled"},
+        {"at":"versions_accepted","type":"text","label":"Accepted Client Versions","help":"Comma-separated client versions allowed to join, wildcards allowed (e.g. 1.18.*). Empty = the installed server's own release series"},
+        {"at":"connections_allowed","type":"number","min":1,"label":"Connections Per IP","help":"Maximum number of simultaneous connections from one IP address","default":"5"},
+        {"at":"max_messages","type":"number","min":1,"label":"Flood Limit Messages","help":"Number of chat messages a player may send within the flood limit period before being muted","default":"4"},
+        {"at":"messages_time_period","type":"number","min":1,"unit":"seconds","label":"Flood Limit Period","help":"Time period for the flood limit","default":"10"},
+        {"at":"save_replays","type":"switch","bools":["no","yes"],"label":"Save Replays","help":"Saves replays of finished games to the replays folder","default":"no"}
+      ]
+    }
+  ]
+}

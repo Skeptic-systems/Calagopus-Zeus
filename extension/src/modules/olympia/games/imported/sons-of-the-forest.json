@@ -1,0 +1,54 @@
+{
+  "id": "sons-of-the-forest",
+  "name": "Sons Of The Forest",
+  "eggs": ["Sons Of The Forest"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "dedicatedserver": {"format":"json","path":["serverconfig/dedicatedserver.cfg","saves/dedicatedserver.cfg"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Name of the server visible in the server list, and in the Steam contacts."},
+        {"at":"MaxPlayers","type":"number","unit":"players","label":["Max Players","Spielerplätze"],"help":"The maximum number of players allowed simultaneously on the server.","default":"8"},
+        {"at":"Password","type":"password","label":["Password","Passwort"],"help":"Adds a password to make your server \"private\". Upon connection, this password will be requested before the client can proceed."},
+        {"at":"LanOnly","type":"switch","label":"LAN Only","help":"Allows or restricts the server visibility to LAN only.","default":"false"},
+        {"at":"SaveSlot","type":"number","label":"Save Slot","help":"When creating a new save, this number will be the id of the save.","default":"1"},
+        {"at":"SaveMode","type":"select","options":[["Continue","Continue"],["New","New"]],"label":"Save Mode","help":"\"Continue\" will create a new save if it doesn’t exist, or load it if it exists. \"New\" will create a new game and overwrite any game save on the SaveSlot. The save will be overwritten as long as the mode is set to \"New\"."},
+        {"at":"GameMode","type":"select","options":[["Normal","Normal"],["Hard","Hard","Schwer"],["Hardsurvival","Hard Survival"],["Peaceful","Peaceful"],["Custom","Custom","Eigene Einstellungen"]],"label":["Game Mode","Spielmodus"],"help":"Sets the game mode when creating a new save. This is ignored if loading a save. If set to \"Custom\", set the custom game mode settings under the Gameplay tab."},
+        {"at":"SaveInterval","type":"number","unit":"seconds","label":"Save Interval","help":"How often the game server automatically saves the game to SaveSlot, in seconds.","default":"600"},
+        {"at":"IdleDayCycleSpeed","type":"number","unit":"multiplier","label":"Idle Day Cycle Speed","help":"A multiplier to how quickly the time passes compared to normal gameplay when the server is considered idle (no player connected).","default":"0.0"},
+        {"at":"IdleTargetFramerate","type":"number","unit":"fps","label":"Idle Target Framerate","help":"Target framerate of the server when it’s considered idle (no player connected).","default":"5"},
+        {"at":"ActiveTargetFramerate","type":"number","unit":"fps","label":"Active Target Framerate","help":"Target framerate of the server when it’s NOT considered idle (one or more player connected).","default":"60"},
+        {"at":"LogFilesEnabled","type":"switch","label":"Log Files Enabled","help":"Defines if the logs will be written to files.","default":"true"},
+        {"at":"TimestampLogFilenames","type":"switch","label":"Timestamp Log Filenames","help":"Every server start will create a new timestamped file. If disabled, the previous log will be overwritten.","default":"true"},
+        {"at":"TimestampLogEntries","type":"switch","label":"Timestamp Log Entries","help":"Enables each log entry written to file to be timestamped.","default":"true"},
+        {"at":"SkipNetworkAccessibilityTest","type":"switch","label":"Skip Network Accessibility Test","help":"Skips a port test that can cause the server to fail to start. This test can be a sign of incorrect port forwarding, but sometimes has false positives.","default":"true"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["GameSettings","Gameplay","TreeRegrowth"],"type":"switch","label":"Tree Regrowth","help":"Enable automatic tree regrowth, triggered when sleeping.","default":"true"},
+        {"at":["GameSettings","Structure","Damage"],"type":"switch","label":"Structure Damage","help":"Allow buildings to be damaged.","default":"true"},
+        {"at":["CustomGameModeSettings","GameSetting","Vail","EnemySpawn"],"type":"switch","label":"Enemy Spawn","help":"Enable enemies spawning.","default":"true"},
+        {"at":["CustomGameModeSettings","GameSetting","Vail","EnemyHealth"],"type":"select","options":[["Low","Low","Niedrig"],["Normal","Normal"],["High","High","Hoch"]],"label":"Enemy Health","help":"Adjust enemy starting health.","default":"Normal"},
+        {"at":["CustomGameModeSettings","GameSetting","Vail","EnemyDamage"],"type":"select","options":[["Low","Low","Niedrig"],["Normal","Normal"],["High","High","Hoch"]],"label":"Enemy Damage","help":"Adjust damage enemies can do.","default":"Normal"},
+        {"at":["CustomGameModeSettings","GameSetting","Vail","EnemyArmour"],"type":"select","options":[["Low","Low","Niedrig"],["Normal","Normal"],["High","High","Hoch"]],"label":"Enemy Armour","help":"Adjust enemies armour strength.","default":"Normal"},
+        {"at":["CustomGameModeSettings","GameSetting","Vail","EnemyAggression"],"type":"select","options":[["Low","Low","Niedrig"],["Normal","Normal"],["High","High","Hoch"]],"label":"Enemy Aggression","help":"Adjust enemy aggression level.","default":"Normal"},
+        {"at":["CustomGameModeSettings","GameSetting","Vail","AnimalSpawnRate"],"type":"select","options":[["Low","Low","Niedrig"],["Normal","Normal"],["High","High","Hoch"]],"label":"Animal Spawn Rate","help":"Adjust animal spawn rate.","default":"Normal"},
+        {"at":["CustomGameModeSettings","GameSetting","Environment","StartingSeason"],"type":"select","options":[["Spring","Spring"],["Summer","Summer"],["Autumn","Autumn"],["Winter","Winter"]],"label":"Starting Season","help":"Set environmental starting season.","default":"Spring"},
+        {"at":["CustomGameModeSettings","GameSetting","Environment","SeasonLength"],"type":"select","options":[["Short","Short","Kurz"],["Default","Default","Standard"],["Long","Long","Lang"],["Realistic","Realistic"]],"label":"Season Length","help":"Adjust season length.","default":"Default"},
+        {"at":["CustomGameModeSettings","GameSetting","Environment","DayLength"],"type":"select","options":[["Short","Short","Kurz"],["Default","Default","Standard"],["Long","Long","Lang"],["Realistic","Realistic"]],"label":["Day Length","Länge eines Tages"],"help":"Adjust day length.","default":"Default"},
+        {"at":["CustomGameModeSettings","GameSetting","Environment","PrecipitationFrequency"],"type":"select","options":[["Low","Low","Niedrig"],["Default","Default","Standard"],["High","High","Hoch"]],"label":"Precipitation Frequency","help":"Adjust the frequency of rain and snow.","default":"Default"},
+        {"at":["CustomGameModeSettings","GameSetting","Survival","ConsumableEffects"],"type":"select","options":[["Normal","Normal"],["Hard","Hard","Schwer"]],"label":"Consumable Effects","help":"Enable damage taken when low hydration and low fullness.","default":"Normal"},
+        {"at":["CustomGameModeSettings","GameSetting","Survival","PlayerStatsDamage"],"type":"select","options":[["Off","Off","Aus"],["Normal","Normal"],["Hard","Hard","Schwer"]],"label":"Player Stats Damage","help":"Enable damage from each bad or rotten food and drink.","default":"Normal"},
+        {"at":["CustomGameModeSettings","GameSetting","Survival","ColdPenalties"],"type":"select","options":[["Off","Off","Aus"],["Normal","Normal"],["Hard","Hard","Schwer"]],"label":"Cold Penalties","help":"Adjusts the severity that cold will affect health and stamina regeneration.","default":"Normal"},
+        {"at":["CustomGameModeSettings","GameSetting","Survival","ReducedFoodInContainers"],"type":"switch","label":"Reduced Food In Containers","help":"Reduces the amount of food found in containers.","default":"false"},
+        {"at":["CustomGameModeSettings","GameSetting","Survival","SingleUseContainers"],"type":"switch","label":"Single Use Containers","help":"Containers can only be opened once.","default":"false"}
+      ]
+    }
+  ]
+}

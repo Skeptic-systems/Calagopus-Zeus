@@ -1,0 +1,119 @@
+{
+  "id": "ballisticng",
+  "name": "BallisticNG",
+  "eggs": ["BallisticNG"],
+  "files": {
+    "dedicatedserver": {"format":"key-value","path":"DedicatedServer.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"Protocol","type":"select","options":[["ip","IP"],["steam","Steam"]],"label":"Connection Protocol","help":"Protocol to use for hosting. The Steam backend needs the server to be signed in to Steam, otherwise it falls back to IP","default":"ip"},
+        {"at":"AdminPassword","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Password that lets connected players log in from the in-game console and run server commands with svrexec. Leave blank to disable"},
+        {"at":"SteamType","type":"select","options":[["private","Private"],["friends","Friends","Freunde"],["public","Public","Öffentlich"],["invisible","Invisible"]],"label":"Steam Lobby Type","help":"Visibility of the Steam lobby when using the Steam connection protocol","default":"friends"},
+        {"at":"SteamListing","type":"text","label":["Server Name","Servername"],"help":"Name of the server shown in the Steam lobby browser"},
+        {"at":"UPNP","type":"switch","label":["Enable UPnP","UPnP"],"help":"Asks the router to forward the server port automatically. Leave off when the port is forwarded manually or the host has no UPnP router","default":"false"},
+        {"at":"MaxPlayers","type":"number","min":1,"max":16,"label":["Player Limit","Spielerplätze"],"help":"Maximum number of players allowed on the server at one time","default":"16"},
+        {"at":"NetHitDetectMode","type":"select","options":[["ServerAuthoritative","Server Authoritative"],["ReceiverTrusted","Receiver Trusted"],["SenderTrusted","Sender Trusted"]],"label":"Hit Detection Mode","help":"How projectile weapon hits are registered","default":"ServerAuthoritative"},
+        {"at":"Gamemode","type":"select","options":[["Race","Race"],["Online Team Race","Team Race"],["Knockout","Knockout"],["Eliminator","Eliminator"],["Rush Hour","Rush Hour"],["Upsurge","Upsurge"]],"label":"Default Gamemode","help":"Gamemode the server uses by default. The game falls back to Race when it cannot use the chosen gamemode at startup; players can still vote for other gamemodes","default":"Race"}
+      ]
+    },
+    {
+      "label": "Lobby",
+      "fields": [
+        {"at":"LobbyResultsScreenTime","type":"number","min":0,"unit":"seconds","label":"Results Screen Time","help":"How long result screens are shown","default":"10"},
+        {"at":"LobbyRaceFinishedCountdownTime","type":"number","min":0,"unit":"seconds","label":"Race Finished Countdown","help":"How long the server waits before forcing the race to finish once the first player is done","default":"30"},
+        {"at":"LobbyCountdownTime","type":"number","unit":"seconds","label":"Lobby Countdown","help":"Wait time between races. A negative number disables the countdown, so players need to votestart to begin the race","default":"60"},
+        {"at":"LobbyReportRate","type":"number","unit":"seconds","label":"Lobby Report Rate","help":"How often event progress is reported to players in the lobby. A negative number disables reporting","default":"5"},
+        {"at":"LobbyAllowShieldBar","type":"switch","label":"Allow Shield Bar","help":"Lets clients show the contender shield bar HUD","default":"true"},
+        {"at":"LobbyPauseAutopilot","type":"switch","label":"Pause Autopilot","help":"Turns on the autopilot when a player pauses the game","default":"true"}
+      ]
+    },
+    {
+      "label": ["Votes","Abstimmungen"],
+      "fields": [
+        {"at":"LobbyVoteTime","type":"number","min":1,"unit":"seconds","label":"Vote Time","help":"How long votes run for","default":"20"},
+        {"at":"LobbyVoteKickPercent","type":"number","min":0,"unit":"%","label":"Vote Kick Percentage","help":"Percentage of players that must vote to kick a player. Set above 100 to disable this vote","default":"50"},
+        {"at":"LobbyVoteSkipPercent","type":"number","min":0,"unit":"%","label":"Vote Skip Percentage","help":"Percentage of players that must vote to skip the current track. Set above 100 to disable this vote","default":"50"},
+        {"at":"LobbyVoteTrackPercent","type":"number","min":0,"unit":"%","label":"Vote Track Percentage","help":"Percentage of players that must vote to change the track. Set above 100 to disable this vote","default":"50"},
+        {"at":"LobbyVoteGamemodePercent","type":"number","min":0,"unit":"%","label":"Vote Gamemode Percentage","help":"Percentage of players that must vote to change the gamemode. Set above 100 to disable this vote","default":"50"},
+        {"at":"LobbyVoteStartPercent","type":"number","min":0,"unit":"%","label":"Vote Start Percentage","help":"Percentage of players that must vote to start the game. Set above 100 to disable this vote","default":"50"},
+        {"at":"LobbyVoteEndPercent","type":"number","min":0,"unit":"%","label":"Vote End Percentage","help":"Percentage of players that must vote to end the current race. Set above 100 to disable this vote","default":"50"},
+        {"at":"LobbyLockVoteTrack","type":"switch","label":"Lock Track Votes To Roster","help":"Only allows track votes for tracks in the server's track list","default":"false"}
+      ]
+    },
+    {
+      "label": "Bots",
+      "fields": [
+        {"at":"LobbyBotsEnabled","type":"switch","label":"Bots Enabled","help":"Fills empty grid slots with bots","default":"true"},
+        {"at":"LobbyBotsDifficulty","type":"select","options":[["novice","Novice"],["experienced","Experienced"],["expert","Expert","Experte"],["elite","Elite"],["hardcore","Hardcore"]],"label":"Bot Difficulty","default":"novice"},
+        {"at":"LobbyBotsCount","type":"number","min":0,"max":15,"label":"Bot Count","default":"15"},
+        {"at":"LobbyBotRoster","type":"text","label":"Bot Roster","help":"Ship whose roster the bots use. Case sensitive; invalid names fall back to gtek. The in-game content explorer (F9) lists valid ships","default":"gtek"},
+        {"at":"LobbyBotRosterPeers","type":"switch","label":"Bot Roster From Players","help":"Bases the bot roster on the ships of connected players instead of the Bot Roster setting","default":"false"},
+        {"at":"LobbyMingleBotRoster","type":"switch","label":"Mingle Bot Roster","help":"Picks bot ships at random from the categories players are using. Needs Bot Roster From Players","default":"false"},
+        {"at":"AiSpeedMultiplier","type":"number","min":0,"label":"Bot Speed Multiplier","default":"1"},
+        {"at":"BotNamesFile","type":"text","label":"Bot Names File","help":"Path to a plain text file with one bot name per line, absolute or relative to the game folder. Leave blank for the default names"}
+      ]
+    },
+    {
+      "label": "Race",
+      "fields": [
+        {"at":"PhysicsModel","type":"select","options":[["Classic","Classic","Klassisch"],["Modern","Modern"],["Floorhugger","Floorhugger"]],"label":"Physics Model","help":"Ship physics model","default":"Classic"},
+        {"at":"BoostMechanic","type":"select","options":[["None","None","Keine"],["Afterburner","Afterburner"],["Turbo","Turbo"],["Mixed","Mixed"]],"label":"Boost Mechanic","default":"Afterburner"},
+        {"at":"RecoveryMechanic","type":"select","options":[["None","None","Keine"],["Pitlane","Pitlane"],["Absorb","Absorb"],["Mixed","Mixed"]],"label":"Recovery Mechanic","help":"Shield recovery mechanic","default":"Pitlane"},
+        {"at":"SpeedClass","type":"select","options":[["Toxic","Toxic"],["Apex","Apex"],["Halberd","Halberd"],["Spectre","Spectre"],["Zen","Zen"]],"label":"Speed Class","default":"Toxic"},
+        {"at":"HyperSpeed","type":"switch","label":"Hyper Speed","help":"Ships fly at 1.3x top speed","default":"false"},
+        {"at":"DragMode","type":"switch","label":"Drag Mode","help":"Turns on drag mode physics","default":"false"},
+        {"at":"SpeedMultiplier","type":"number","min":0,"label":"Speed Multiplier","help":"Speed multiplier for all ships","default":"1"},
+        {"at":"GlideMode","type":"switch","label":"Glide Mode","help":"Turns on the glide mode physics cheat","default":"false"},
+        {"at":"Ballistic64","type":"switch","label":"Ballistic64","help":"Turns on the Ballistic64 physics cheat","default":"false"},
+        {"at":"ExtraLaps","type":"number","min":0,"label":"Extra Laps","help":"Number of laps added to the speed class","default":"0"},
+        {"at":"MirrorMode","type":"switch","label":"Mirror Mode","help":"Mirrors the tracks","default":"false"},
+        {"at":"VirtualMode","type":"switch","label":"Virtual Mode","help":"Turns on the virtual environment","default":"false"},
+        {"at":"Speedpads","type":"switch","label":"Speed Pads","help":"Turns on speed pads","default":"true"},
+        {"at":"ShipCollisions","type":"switch","label":"Ship Collisions","help":"Ships collide with each other. Not recommended","default":"false"},
+        {"at":"Respawns","type":"switch","label":"Respawns","help":"Destroyed ships respawn","default":"true"},
+        {"at":"InstantTrackRecovery","type":"switch","label":"Instant Track Recovery","help":"Recovers ships to the track instantly instead of using the rescue droid","default":"false"},
+        {"at":"BarrelRolls","type":"switch","label":"Barrel Rolls","help":"Turns on barrel rolls in 2159","default":"false"},
+        {"at":"Sideshifts","type":"switch","label":"Sideshifts","help":"Turns on side shifts in 2159","default":"false"},
+        {"at":"EliminatorTargetScore","type":"number","min":1,"label":"Eliminator Target Score","help":"Score needed to win in Eliminator","default":"550"},
+        {"at":"UpsurgeTargetZone","type":"number","min":1,"label":"Upsurge Target Zone","help":"Zone needed to win in Upsurge","default":"40"}
+      ]
+    },
+    {
+      "label": ["Weapons and Damage","Waffen und Schaden"],
+      "fields": [
+        {"at":"Weapons","type":"switch","label":"Weapons","help":"Turns on weapons","default":"true"},
+        {"at":"ForceWeapons","type":"switch","label":"Force Weapons","help":"Gives weapons to all ships","default":"false"},
+        {"at":"WeaponBlacklists","type":"text","label":"Weapon Blacklist","help":"Comma-separated list of weapon names to disable"},
+        {"at":"WeaponPadTime","type":"number","min":0,"label":"Weapon Pad Cooldown Multiplier","default":"1"},
+        {"at":"DamageMode","type":"select","options":[["none","None","Keine"],["normal","Normal"],["double","Double"]],"label":"Damage Mode","default":"normal"},
+        {"at":"WeaponDamageMultiplier","type":"number","min":0,"label":"Weapon Damage Multiplier","help":"Multiplier for damage dealt by weapons","default":"1"},
+        {"at":"CollisionDamageMultiplier","type":"number","min":0,"label":"Collision Damage Multiplier","help":"Multiplier for damage dealt by wall collisions","default":"1"}
+      ]
+    },
+    {
+      "label": ["Content and Mods","Inhalte und Mods"],
+      "fields": [
+        {"at":"StandardShips","type":"switch","label":"Standard Ships","help":"Allows standard ships in the selection roster","default":"true"},
+        {"at":"PrototypeShips","type":"switch","label":"Prototype Ships","help":"Allows prototype ships in the selection roster","default":"true"},
+        {"at":"HighendShips","type":"switch","label":"High-end Ships","help":"Allows high-end ships in the selection roster","default":"true"},
+        {"at":"CustomShips","type":"switch","label":"Custom Ships","help":"Allows custom ships in the selection roster","default":"true"},
+        {"at":"Tracks","type":"text","label":"Tracks","help":"Comma-separated list of tracks for the server roster, for example \"Cassandra\", \"Zephyr Ridge\". Names are case sensitive. Leave blank to use all tracks"},
+        {"at":"RandomTracks","type":"switch","label":"Random Tracks","help":"Picks tracks at random. Turn off to play the track list in order","default":"true"},
+        {"at":"LuaModules","type":"text","label":"Lua Modules","help":"Comma-separated list of Lua script paths to load, absolute or relative to the game folder, for example \"SvrScripts/RandomLobby.lua\""},
+        {"at":"AllowLuaLobbyConfig","type":"switch","label":"Allow Lua Lobby Config","help":"Lets Lua scripts change lobby settings","default":"true"},
+        {"at":"Codemods","type":"text","label":"Code Mods","help":"Comma-separated list of code mod folder names to load. Case sensitive"},
+        {"at":"AllowCodemods","type":"switch","label":"Allow Code Mods","help":"Allows code mods on the server. Always off on Steam servers","default":"false"},
+        {"at":"CodeModPolicy","type":"select","options":[["AllowMatching","Allow Matching"],["MustMatch","Must Match"],["AllowAll","Allow All"]],"label":"Code Mod Policy","help":"How the server handles client code mods","default":"AllowMatching"}
+      ]
+    },
+    {
+      "label": ["Steam Downloads","Steam-Downloads"],
+      "fields": [
+        {"at":"ServerBranch","type":"select","options":[["public","Public","Öffentlich"],["development","Development"]],"label":"Server Branch","help":"Steam branch to install. Update the server after switching branches","default":"public"}
+      ]
+    }
+  ]
+}

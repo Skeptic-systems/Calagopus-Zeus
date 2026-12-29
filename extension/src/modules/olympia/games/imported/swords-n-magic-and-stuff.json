@@ -1,0 +1,23 @@
+{
+  "id": "swords-n-magic-and-stuff",
+  "name": "Swords 'n Magic and Stuff",
+  "eggs": ["Swords 'n Magic and Stuff"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["SNM2020/Saved/Config/LinuxServer/Game.ini","SNM2020/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Game/Blueprints/GameModes/BP_GameInstance.BP_GameInstance_C","DedSrv_OwnerSteamID"],"type":"text","label":"Server Owner/Admin","help":"Sets the [Steam64 ID](https://steamid.io/) of the server owner/admin","file":"game"},
+        {"at":["/Game/Blueprints/GameModes/BP_GameInstance.BP_GameInstance_C","DedSrv_Name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server. Must be between 2 and 5 UNIQUE words (no duplicates, case insensitive). See 'SNM2020/Saved/Logs/Allowed-Words.txt' for approved words. Empty = random name on each start","default":"Swords 'n Magic Server","file":"game"},
+        {"at":["/Game/Blueprints/GameModes/BP_GameInstance.BP_GameInstance_C","DedSrv_Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password for players to join the server. Default is no password","file":"game"},
+        {"at":["/Game/Blueprints/GameModes/BP_GameInstance.BP_GameInstance_C","DedSrv_MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"16","file":"game"},
+        {"at":["/Game/Blueprints/GameModes/BP_GameInstance.BP_GameInstance_C","DedSrv_DaysUntilReset"],"type":"number","min":1,"unit":"days","label":"Days Until Reset","help":"Sets the number of days between resets. 1 = HIGHLY recommended (otherwise strange errors may occur). If 1, and the server is started less than 3 hours before the Reset Time Of Day, it will reset on the next day (ie up to 27 hours later)","default":"1","file":"game"},
+        {"at":["/Game/Blueprints/GameModes/BP_GameInstance.BP_GameInstance_C","DedSrv_ResetTimeOfDay"],"type":"text","label":"Reset Time Of Day","help":"Sets the local time of day when the server will reset. Format: HH:MM (in 24 hours format). Example: midnight = 00:00","default":"00:00","file":"game"}
+      ]
+    }
+  ]
+}

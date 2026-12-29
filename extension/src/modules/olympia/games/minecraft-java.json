@@ -1,0 +1,159 @@
+{
+  "id": "minecraft-java",
+  "name": "Minecraft: Java Edition",
+  "eggs": [
+    "Minecraft", "Vanilla Minecraft", "Paper", "Spigot", "Bukkit", "CraftBukkit", "Purpur", "Purpur-Geyser-Floodgate", "Pufferfish", "Folia",
+    "Leaf", "Leaves", "CanvasMC", "Arclight", "Magma", "MohistMC", "Mohist", "Ketting", "Youer", "Fabric", "Quilt", "Forge", "Forge Minecraft",
+    "Forge Enhanced", "NeoForge", "SpongeForge", "Sponge (SpongeVanilla)", "SpongeVanilla", "Sponge", "CurseForge Generic", "Modrinth Generic",
+    "CurseForge", "Modrinth", "FTB Server", "Feed the Beast", "Technic", "Tekkit", "Tekkit 2", "Tekkit Classic", "Tekkit Legends", "Tekkit SMP",
+    "Hexxit", "Blightfall", "Attack of the B-Team", "GregTech:New Horizons", "GTNH", "The 1.12.2 Pack", "The 1.7.10 Pack", "Glowstone",
+    "All the Mods", "Better Minecraft", "RLCraft", "Pixelmon", "VanillaCord"
+  ],
+  "query": { "protocol": "minecraft" },
+  "actions": {
+    "kick": "kick {player}",
+    "ban": "ban {player}",
+    "op": "op {player}",
+    "deop": "deop {player}",
+    "say": "say {text}",
+    "save": "save-all",
+    "day": { "command": "time set day", "label": ["Make it day", "Tag machen"] },
+    "night": { "command": "time set night", "label": ["Make it night", "Nacht machen"] },
+    "clear": { "command": "weather clear", "label": ["Clear weather", "Sonne scheinen lassen"] }
+  },
+  "lists": [
+    { "id": "admins", "path": "ops.json", "format": "json", "key": "name", "add": "op {player}", "remove": "deop {player}" },
+    { "id": "whitelist", "path": "whitelist.json", "format": "json", "key": "name", "add": "whitelist add {player}", "remove": "whitelist remove {player}" },
+    { "id": "bans", "path": "banned-players.json", "format": "json", "key": "name", "add": "ban {player}", "remove": "pardon {player}" }
+  ],
+  "mods": [
+    { "id": "plugins", "source": "modrinth", "folder": "plugins" },
+    { "id": "mods", "source": "modrinth", "folder": "mods", "shared": true }
+  ],
+  "resets": [
+    {
+      "id": "world",
+      "label": ["New world", "Neue Welt"],
+      "text": ["The world with everything built in it, the Nether and the End are deleted. Plugins, settings and lists stay. If a seed is set, the same landscape comes back.", "Die Welt mit allem, was gebaut wurde, der Nether und das Ende werden gelöscht. Plugins, Einstellungen und Listen bleiben. Ist ein Seed eingetragen, entsteht dieselbe Landschaft wieder."],
+      "folder": "/",
+      "files": ["{level}", "{level}_nether", "{level}_the_end"],
+      "setting": { "name": "level", "file": "server", "at": "level-name", "default": "world" }
+    }
+  ],
+  "files": {
+    "server": { "path": "server.properties", "format": "properties" },
+    "bukkit": { "path": "bukkit.yml", "format": "yaml", "optional": true, "strict": true },
+    "spigot": { "path": "spigot.yml", "format": "yaml", "optional": true, "strict": true },
+    "paper": { "path": "config/paper-global.yml", "format": "yaml", "optional": true, "strict": true },
+    "world": { "path": "config/paper-world-defaults.yml", "format": "yaml", "optional": true, "strict": true },
+    "purpur": { "path": "purpur.yml", "format": "yaml", "optional": true, "strict": true }
+  },
+  "groups": [
+    {
+      "label": ["Server", "Server"],
+      "fields": [
+        { "at": "motd", "type": "text", "lines": 2, "label": ["Message in the server list", "Text in der Serverliste"], "help": ["Colours with §, two lines at most.", "Farben mit §, höchstens zwei Zeilen."], "default": "A Minecraft Server" },
+        { "at": "max-players", "type": "number", "min": 1, "max": 100000, "label": ["Player slots", "Spielerplätze"], "default": "20" },
+        { "at": "white-list", "type": "switch", "label": ["Whitelist", "Whitelist"], "help": ["Only players on the list may join.", "Nur Spieler auf der Liste dürfen beitreten."], "default": "false" },
+        { "at": "enforce-whitelist", "type": "switch", "label": ["Kick players who are not on the whitelist", "Spieler ohne Whitelist-Eintrag sofort kicken"], "default": "false" },
+        { "at": "online-mode", "type": "switch", "label": ["Check accounts with Mojang", "Konten bei Mojang prüfen"], "help": ["Off lets anybody join with any name. Behind a proxy it has to be off.", "Ausgeschaltet kann jeder mit jedem Namen beitreten. Hinter einem Proxy muss es aus sein."], "default": "true" },
+        { "at": "player-idle-timeout", "type": "number", "min": 0, "unit": ["min", "Min."], "label": ["Kick idle players after", "Untätige Spieler kicken nach"], "help": ["0 never kicks.", "0 kickt nie."], "default": "0" },
+        { "at": "hide-online-players", "type": "switch", "label": ["Hide the names of players in the server list", "Spielernamen in der Serverliste verbergen"], "default": "false" },
+        { "at": "enable-query", "type": "switch", "label": ["Query", "Query"], "help": ["Lets the panel see the names of all players, not only of twelve.", "Damit sieht das Panel die Namen aller Spieler, nicht nur von zwölf."], "default": "false" }
+      ]
+    },
+    {
+      "label": ["Game", "Spiel"],
+      "fields": [
+        { "at": "difficulty", "type": "select", "label": ["Difficulty", "Schwierigkeit"], "options": [["peaceful", "Peaceful", "Friedlich"], ["easy", "Easy", "Einfach"], ["normal", "Normal", "Normal"], ["hard", "Hard", "Schwer"]], "default": "easy" },
+        { "at": "gamemode", "type": "select", "label": ["Game mode", "Spielmodus"], "options": [["survival", "Survival", "Überleben"], ["creative", "Creative", "Kreativ"], ["adventure", "Adventure", "Abenteuer"], ["spectator", "Spectator", "Zuschauer"]], "default": "survival" },
+        { "at": "force-gamemode", "type": "switch", "label": ["Reset the game mode when joining", "Spielmodus beim Beitreten zurücksetzen"], "default": "false" },
+        { "at": "hardcore", "type": "switch", "label": ["Hardcore", "Hardcore"], "help": ["Whoever dies can only watch.", "Wer stirbt, kann nur noch zuschauen."], "default": "false" },
+        { "at": "pvp", "type": "switch", "present": true, "label": ["Players can hurt each other", "Spieler können sich verletzen"], "default": "true" },
+        { "at": "allow-flight", "type": "switch", "label": ["Allow flying", "Fliegen erlauben"], "help": ["Needed by some mods, otherwise players are kicked for flying.", "Manche Mods brauchen das, sonst werden Spieler fürs Fliegen gekickt."], "default": "false" },
+        { "at": "allow-nether", "type": "switch", "present": true, "label": ["Nether", "Nether"], "default": "true" },
+        { "at": "spawn-monsters", "type": "switch", "present": true, "label": ["Monsters", "Monster"], "default": "true" },
+        { "at": "spawn-animals", "type": "switch", "present": true, "label": ["Animals", "Tiere"], "default": "true" },
+        { "at": "spawn-npcs", "type": "switch", "present": true, "label": ["Villagers", "Dorfbewohner"], "default": "true" },
+        { "at": "enable-command-block", "type": "switch", "present": true, "label": ["Command blocks", "Befehlsblöcke"], "default": "false" },
+        { "at": "spawn-protection", "type": "number", "min": 0, "unit": ["blocks", "Blöcke"], "label": ["Protected area around the spawn", "Geschützter Bereich um den Spawn"], "default": "16" }
+      ]
+    },
+    {
+      "label": ["World", "Welt"],
+      "fields": [
+        { "at": "level-name", "type": "text", "label": ["World folder", "Ordner der Welt"], "help": ["Another name starts a new world or loads that one.", "Ein anderer Name lädt diese Welt oder erstellt eine neue."], "default": "world" },
+        { "at": "level-seed", "type": "text", "label": ["Seed", "Seed"], "help": ["Only for worlds that do not exist yet.", "Gilt nur für Welten, die es noch nicht gibt."] },
+        { "at": "level-type", "type": "select", "label": ["World type", "Welttyp"], "options": [["minecraft:normal", "Normal", "Normal"], ["minecraft:flat", "Flat", "Flach"], ["minecraft:large_biomes", "Large biomes", "Große Biome"], ["minecraft:amplified", "Amplified", "Zerklüftet"]], "default": "minecraft:normal" },
+        { "at": "generate-structures", "type": "switch", "label": ["Villages and other structures", "Dörfer und andere Bauwerke"], "default": "true" },
+        { "at": "max-world-size", "type": "number", "min": 1, "max": 29999984, "unit": ["blocks", "Blöcke"], "label": ["Largest radius of the world", "Größter Radius der Welt"], "default": "29999984" }
+      ]
+    },
+    {
+      "label": ["Performance", "Leistung"],
+      "fields": [
+        { "at": "view-distance", "type": "number", "min": 2, "max": 32, "unit": ["chunks", "Chunks"], "label": ["View distance", "Sichtweite"], "help": ["What players see. Costs memory and bandwidth.", "Was Spieler sehen. Kostet Speicher und Bandbreite."], "default": "10" },
+        { "at": "simulation-distance", "type": "number", "min": 2, "max": 32, "unit": ["chunks", "Chunks"], "label": ["Simulation distance", "Simulationsweite"], "help": ["Where plants grow and mobs move. Costs CPU.", "Wo Pflanzen wachsen und Tiere laufen. Kostet CPU."], "default": "10" },
+        { "at": "entity-broadcast-range-percentage", "type": "number", "min": 10, "max": 1000, "unit": "%", "label": ["Distance at which entities are sent", "Entfernung, ab der Wesen gesendet werden"], "default": "100" },
+        { "at": "max-tick-time", "type": "number", "min": -1, "unit": "ms", "label": ["Stop the server when a tick takes longer than", "Server beenden, wenn ein Tick länger dauert als"], "help": ["-1 never stops it.", "-1 beendet ihn nie."], "default": "60000" },
+        { "at": "network-compression-threshold", "type": "number", "min": -1, "unit": "Bytes", "label": ["Compress packets from", "Pakete komprimieren ab"], "default": "256" },
+        { "at": "sync-chunk-writes", "type": "switch", "label": ["Write chunks synchronously", "Chunks synchron schreiben"], "default": "true" }
+      ]
+    },
+    {
+      "label": ["Resource pack", "Ressourcenpaket"],
+      "fields": [
+        { "at": "resource-pack", "type": "text", "label": ["Address", "Adresse"], "help": ["Direct link to a zip file.", "Direkter Link zu einer Zip-Datei."] },
+        { "at": "resource-pack-sha1", "type": "text", "label": ["SHA-1 of the file", "SHA-1 der Datei"] },
+        { "at": "resource-pack-prompt", "type": "text", "label": ["Question to the players", "Frage an die Spieler"] },
+        { "at": "require-resource-pack", "type": "switch", "label": ["Kick players who refuse it", "Spieler kicken, die es ablehnen"], "default": "false" }
+      ]
+    },
+    {
+      "label": ["Rights and remote access", "Rechte und Fernzugriff"],
+      "fields": [
+        { "at": "op-permission-level", "type": "select", "label": ["Rights of operators", "Rechte der Operatoren"], "options": [["1", "1: build in the spawn area", "1: im Spawn bauen"], ["2", "2: cheats and command blocks", "2: Cheats und Befehlsblöcke"], ["3", "3: manage players", "3: Spieler verwalten"], ["4", "4: everything", "4: alles"]], "default": "4" },
+        { "at": "function-permission-level", "type": "select", "label": ["Rights of functions", "Rechte von Funktionen"], "options": [["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"]], "default": "2" },
+        { "at": "broadcast-console-to-ops", "type": "switch", "label": ["Show console commands to operators", "Konsolenbefehle den Operatoren zeigen"], "default": "true" },
+        { "at": "enforce-secure-profile", "type": "switch", "label": ["Only players with a signed profile", "Nur Spieler mit signiertem Profil"], "default": "true" },
+        { "at": "prevent-proxy-connections", "type": "switch", "label": ["Block VPN connections", "VPN-Verbindungen blockieren"], "default": "false" },
+        { "at": "enable-rcon", "type": "switch", "label": ["RCON", "RCON"], "default": "false" },
+        { "at": "rcon.password", "type": "password", "label": ["RCON password", "RCON-Passwort"] }
+      ]
+    },
+    {
+      "label": ["Bukkit and Spigot", "Bukkit und Spigot"],
+      "fields": [
+        { "file": "bukkit", "at": ["settings", "allow-end"], "type": "switch", "label": ["The End", "Das Ende"], "default": "true" },
+        { "file": "bukkit", "at": ["settings", "connection-throttle"], "type": "number", "min": -1, "unit": "ms", "label": ["Wait between two connections", "Pause zwischen zwei Verbindungen"], "help": ["-1 behind a proxy.", "-1 hinter einem Proxy."], "default": "4000" },
+        { "file": "bukkit", "at": ["spawn-limits", "monsters"], "type": "number", "min": 0, "label": ["Most monsters per player", "Höchstzahl Monster pro Spieler"], "default": "70" },
+        { "file": "bukkit", "at": ["spawn-limits", "animals"], "type": "number", "min": 0, "label": ["Most animals per player", "Höchstzahl Tiere pro Spieler"], "default": "10" },
+        { "file": "bukkit", "at": ["ticks-per", "autosave"], "type": "number", "min": 0, "unit": "Ticks", "label": ["Save the world every", "Welt speichern alle"], "help": ["20 ticks are a second.", "20 Ticks sind eine Sekunde."], "default": "6000" },
+        { "file": "spigot", "at": ["settings", "bungeecord"], "type": "switch", "label": ["Behind a BungeeCord proxy", "Hinter einem BungeeCord-Proxy"], "default": "false" },
+        { "file": "spigot", "at": ["settings", "restart-on-crash"], "type": "switch", "label": ["Restart after a crash", "Nach einem Absturz neu starten"], "default": "true" },
+        { "file": "spigot", "at": ["messages", "whitelist"], "type": "text", "label": ["Message without a place on the whitelist", "Nachricht ohne Whitelist-Eintrag"] },
+        { "file": "spigot", "at": ["messages", "server-full"], "type": "text", "label": ["Message when the server is full", "Nachricht bei vollem Server"] },
+        { "file": "spigot", "at": ["world-settings", "default", "mob-spawn-range"], "type": "number", "min": 1, "unit": ["chunks", "Chunks"], "label": ["Mobs appear within", "Monster erscheinen im Umkreis von"], "default": "8" },
+        { "file": "spigot", "at": ["world-settings", "default", "merge-radius", "item"], "type": "number", "min": 0, "unit": ["blocks", "Blöcke"], "label": ["Join items on the ground within", "Gegenstände am Boden zusammenfassen im Umkreis von"] },
+        { "file": "spigot", "at": ["world-settings", "default", "item-despawn-rate"], "type": "number", "min": 1, "unit": "Ticks", "label": ["Items disappear after", "Gegenstände verschwinden nach"], "default": "6000" }
+      ]
+    },
+    {
+      "label": ["Paper", "Paper"],
+      "fields": [
+        { "file": "paper", "at": ["proxies", "velocity", "enabled"], "type": "switch", "label": ["Behind a Velocity proxy", "Hinter einem Velocity-Proxy"], "default": "false" },
+        { "file": "paper", "at": ["proxies", "velocity", "secret"], "type": "password", "label": ["Velocity secret", "Velocity-Geheimnis"] },
+        { "file": "paper", "at": ["unsupported-settings", "allow-permanent-block-break-exploits"], "type": "switch", "label": ["Allow breaking bedrock", "Grundgestein abbauen erlauben"], "default": "false" },
+        { "file": "paper", "at": ["unsupported-settings", "allow-piston-duplication"], "type": "switch", "label": ["Allow duplicating with pistons", "Duplizieren mit Kolben erlauben"], "default": "false" },
+        { "file": "world", "at": ["anticheat", "anti-xray", "enabled"], "type": "switch", "label": ["Hide ores from X-ray", "Erze vor X-Ray verbergen"], "default": "false" },
+        { "file": "world", "at": ["anticheat", "anti-xray", "engine-mode"], "type": "select", "label": ["How ores are hidden", "Wie Erze verborgen werden"], "options": [["1", "Replace with stone", "Durch Stein ersetzen"], ["2", "Add fake ores", "Falsche Erze hinzufügen"], ["3", "Fake ores, less data", "Falsche Erze, weniger Daten"]], "default": "1" },
+        { "file": "world", "at": ["chunks", "max-auto-save-chunks-per-tick"], "type": "number", "min": 1, "label": ["Chunks saved per tick", "Gespeicherte Chunks pro Tick"], "default": "24" },
+        { "file": "world", "at": ["environment", "disable-thunder"], "type": "switch", "label": ["No thunderstorms", "Keine Gewitter"], "default": "false" },
+        { "file": "world", "at": ["environment", "optimize-explosions"], "type": "switch", "label": ["Faster explosions", "Schnellere Explosionen"], "default": "false" },
+        { "file": "world", "at": ["entities", "spawning", "per-player-mob-spawns"], "type": "switch", "label": ["Count mobs for every player", "Monster für jeden Spieler einzeln zählen"], "default": "true" },
+        { "file": "world", "at": ["entities", "behavior", "disable-chest-cat-detection"], "type": "switch", "label": ["Open chests with a cat on them", "Truhen trotz Katze öffnen"], "default": "false" },
+        { "file": "purpur", "at": ["settings", "use-alternate-keepalive"], "type": "switch", "label": ["Kick fewer players with a bad connection (Purpur)", "Spieler mit schlechter Verbindung seltener kicken (Purpur)"], "default": "false" }
+      ]
+    }
+  ]
+}

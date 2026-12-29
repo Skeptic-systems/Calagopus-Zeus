@@ -1,0 +1,24 @@
+{
+  "id": "fivem-enhanced",
+  "name": "FiveM Enhanced",
+  "eggs": ["FiveM Enhanced"],
+  "query": {"protocol":"fivem"},
+  "actions": {"kick":"clientkick {id} Kicked"},
+  "files": {
+    "server": {"format":"cvar","path":["server.cfg","server-data/server.cfg"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"sv_licenseKey","type":"password","label":"Cfx.re Server Registration Key","help":"Sets the [Cfx.re server registration key](https://portal.cfx.re/servers/registration-keys) required to run the server"},
+        {"at":"steam_webApiKey","type":"password","label":"Steam Web API Key","help":"Sets the [Steam Web API key](https://steamcommunity.com/login/home/?goto=%2Fdev%2Fapikey) required to allow for Steam identifiers to be returned by the server"},
+        {"at":"sv_maxClients","type":"number","min":1,"max":2048,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"32"},
+        {"at":"sv_syncTickRate","type":"number","min":1,"max":120,"unit":"Hz","label":"Sync Tick Rate","help":"Sets the tick rate of the sync thread. Higher values reduce latency but use more CPU","default":"60"},
+        {"at":"onesync_population","type":"switch","label":"Enable OneSync Population","help":"If enabled, NPCs and vehicles will be spawned on the server","default":"true"},
+        {"at":"onesync_distanceCullVehicles","type":"switch","label":"Enable OneSync Vehicle Distance Culling","help":"If enabled, player-occupied vehicles will be subject to distance culling","default":"false"},
+        {"at":"onesync_forceMigration","type":"switch","label":"Enable OneSync Forced Migration","help":"If set, any entity that has not received any clone sync updates for over a certain period will be migrated to any other nearby player","default":"true"}
+      ]
+    }
+  ]
+}

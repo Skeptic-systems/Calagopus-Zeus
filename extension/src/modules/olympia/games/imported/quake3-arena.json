@@ -1,0 +1,13 @@
+{
+  "id": "quake3-arena",
+  "name": "Quake III Arena",
+  "eggs": ["Quake III Arena","Quake 3","Quake III"],
+  "query": {"protocol":"quake3"},
+  "actions": {"say":"say {text}","kick":"kick \"{player}\"","map":{"command":"map {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

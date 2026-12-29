@@ -1,0 +1,544 @@
+.zg {
+  .zg-dim {
+    color: var(--x-dim);
+    font-size: 0.875rem;
+  }
+
+  select option {
+    background: var(--mantine-color-body);
+    color: var(--x-text);
+  }
+}
+
+.zg-empty,
+.zg-pad {
+  padding: 1.1rem 1.25rem;
+}
+
+/* Players */
+
+.zg-count {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1.5rem 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--x-line);
+
+  p {
+    font-size: 0.875rem;
+  }
+
+  p:first-child {
+    font-size: 1.5rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+
+  b {
+    color: var(--x-dim);
+    font-size: 3.25rem;
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
+
+  &[data-on] b {
+    color: var(--x-text);
+  }
+}
+
+.zg-bar {
+  height: 4px;
+  margin-top: 0.85rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--x-active);
+
+  i {
+    display: block;
+    height: 100%;
+    background: var(--x-accent);
+    transition: width 0.4s;
+  }
+}
+
+.zg-players {
+  max-height: 36rem;
+  overflow-y: auto;
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    padding: 0.8rem 1.25rem;
+  }
+
+  li + li {
+    border-top: 1px solid var(--x-line);
+  }
+
+  b {
+    overflow-wrap: anywhere;
+    font-weight: 500;
+  }
+
+  span {
+    color: var(--x-dim);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zg-player-actions {
+    display: flex;
+    gap: 1rem;
+    margin-left: auto;
+  }
+}
+
+.zg-facts {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1.1rem 1.25rem;
+  font-size: 0.875rem;
+
+  > div {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: space-between;
+  }
+
+  dt {
+    flex: none;
+    color: var(--x-dim);
+  }
+
+  dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    text-align: right;
+  }
+}
+
+.zg-join {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.zg-actions {
+  display: grid;
+  gap: 0.85rem;
+  padding: 1.1rem 1.25rem;
+}
+
+.zg-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+
+  &:empty {
+    display: none;
+  }
+}
+
+.zg-send {
+  display: flex;
+  gap: 0.6rem;
+
+  .zx-button {
+    height: 2.35rem;
+  }
+}
+
+/* Lists */
+
+.zg-lists {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.zg-entries {
+  max-height: 24rem;
+  overflow-y: auto;
+
+  li {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1.25rem;
+    border-bottom: 1px solid var(--x-line);
+  }
+
+  span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Settings */
+
+.zg-settings {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+
+  aside {
+    display: grid;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+
+  aside nav {
+    display: flex;
+    gap: 0.35rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  aside nav button {
+    display: flex;
+    flex: none;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.25rem;
+    padding: 0.35rem 0.8rem;
+    border-radius: var(--x-radius-s);
+    color: var(--x-dim);
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-align: left;
+
+    &:hover {
+      color: var(--x-text);
+    }
+
+    &[aria-current] {
+      background: var(--x-active);
+      color: var(--x-text);
+    }
+  }
+
+  small {
+    color: var(--x-dim);
+    font-size: 0.75rem;
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+  }
+
+  nav .zx-diamond {
+    color: var(--x-accent);
+  }
+}
+
+.zg-stack {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.zg .zg-search {
+  flex: none;
+  justify-content: flex-start;
+  height: 2.35rem;
+  padding: 0 0.8rem;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius-s);
+  background: var(--x-raised);
+
+  input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+.zg .zg-note {
+  padding: 0.9rem 1.25rem;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius);
+  background: var(--x-panel);
+}
+
+.zg-row {
+  position: relative;
+
+  h3,
+  p {
+    overflow-wrap: anywhere;
+  }
+
+  h3 + p {
+    margin-top: 0.2rem;
+  }
+
+  p + p {
+    margin-top: 0.35rem;
+  }
+
+  &[data-changed]::before {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: var(--x-accent);
+    content: '';
+  }
+}
+
+.zg-unit,
+.zg-secret {
+  position: relative;
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+
+  > span {
+    flex: none;
+    color: var(--x-dim);
+    font-size: 0.8125rem;
+  }
+}
+
+.zg-secret {
+  .zx-input {
+    padding-right: 2.75rem;
+  }
+
+  button {
+    position: absolute;
+    right: 0.85rem;
+  }
+}
+
+.zg-save {
+  position: sticky;
+  z-index: 5;
+  bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8rem 0.9rem 0.8rem 1.25rem;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius);
+  background: color-mix(in srgb, var(--mantine-color-default) 92%, var(--mantine-color-body));
+  box-shadow: 0 12px 32px rgb(0 0 0 / 30%);
+
+  p {
+    color: var(--x-text);
+  }
+}
+
+/* Mods */
+
+.zg-shop .zg-installed {
+  order: -1;
+
+  .zg-mods {
+    max-height: 26rem;
+    overflow-y: auto;
+  }
+}
+
+.zg-shop-head {
+  flex-wrap: wrap;
+  padding-block: 0.6rem;
+
+  .zg-version {
+    width: 6.5rem;
+  }
+}
+
+.zg-mods {
+  transition: opacity 0.15s;
+
+  &[data-old] {
+    opacity: 0.55;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 0.6rem 1rem;
+    align-items: center;
+    padding: 0.9rem 1.25rem;
+  }
+
+  li[data-small] {
+    gap: 0.6rem 0.85rem;
+    padding-block: 0.65rem;
+  }
+
+  li + li {
+    border-top: 1px solid var(--x-line);
+  }
+
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  p {
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .zg-summary {
+    display: -webkit-box;
+    margin: 0.15rem 0 0.3rem;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+}
+
+.zg-picture {
+  display: grid;
+  align-self: start;
+  width: 3rem;
+  height: 3rem;
+  overflow: hidden;
+  place-items: center;
+  border-radius: var(--x-radius-s);
+  background: var(--x-raised);
+  color: var(--x-dim);
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  [data-small] > & {
+    align-self: center;
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+}
+
+.zg-mod-actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.zg .zg-icon {
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+}
+
+.zg-more {
+  display: flex;
+  justify-content: center;
+  padding: 1rem;
+  border-top: 1px solid var(--x-line);
+}
+
+.zg .zg-foot {
+  border-top: 1px solid var(--x-line);
+  font-size: 0.8125rem;
+}
+
+.zg-missing {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+
+  .zx-button {
+    margin-top: 0.6rem;
+  }
+}
+
+/* Starting over */
+
+.zg-reset .zx-row-control {
+  justify-items: start;
+}
+
+.zg-ask {
+  display: grid;
+  gap: 0.85rem;
+}
+
+/* Administration */
+
+.zg-eggs {
+  max-height: 46rem;
+  overflow-y: auto;
+
+  .zx-row {
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 18rem);
+  }
+
+  .zx-row-control {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+.zg-games {
+  max-height: 34rem;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+  font-size: 0.875rem;
+
+  li {
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: 0.4rem 1.25rem;
+  }
+
+  span:last-child {
+    flex: none;
+    color: var(--x-dim);
+    font-size: 0.8125rem;
+  }
+}
+
+@container page (width >= 60rem) {
+  .zg-settings {
+    grid-template-columns: 14rem minmax(0, 1fr);
+
+    aside {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100dvh - 2rem);
+    }
+
+    aside nav {
+      flex-direction: column;
+      overflow-y: auto;
+    }
+  }
+
+  .zg-settings .zg-save {
+    grid-column: 2;
+  }
+
+  .zg-row {
+    grid-template-columns: minmax(0, 1.3fr) minmax(14rem, 1fr);
+  }
+}
+
+@container page (width >= 64rem) {
+  .zg-shop .zg-installed {
+    order: 0;
+  }
+
+  .zg-shop .zg-save {
+    grid-column: 1 / -1;
+  }
+}

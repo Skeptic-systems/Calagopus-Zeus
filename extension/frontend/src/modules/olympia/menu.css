@@ -1,0 +1,4 @@
+/* The menu of the panel is built before it is known whether a server is a game. */
+html:not([data-zeus-game]) a[href^='/server/'][href$='/game'] {
+  display: none;
+}

@@ -1,1 +1,65 @@
 # Zeus
+
+```
+       __
+      / /
+     / /__
+    /__  /     Z E U S
+      / /      for Calagopus
+     /_/
+```
+
+Zeus extends the [Calagopus Panel](https://github.com/calagopus/panel). Pick what you need:
+
+- **Ember theme**: a dark look with a pixel island for every game. Admins set the default, users can make it their own.
+- **AI chat**: Codex manages servers right from the panel, with a ChatGPT subscription instead of an API key.
+- **Game support**: players, settings, whitelists and wipes for 285 games, plus one-click mods for Minecraft, ARK, Rust, Valheim and Satisfactory.
+
+## Install
+
+On Ubuntu or Debian, on the host of the panel:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Zeus/main/install.sh | sudo bash
+```
+
+The installer finds the panel, with or without Docker, and asks what to install. Run it again to change
+your choice. To remove Zeus, put `-s -- --remove` at the end.
+
+| | Docker | Without Docker |
+| --- | --- | --- |
+| How it works | Uses the `heavy` image, and switches to it if you agree | Builds the panel with Zeus in `/opt/zeus` |
+| Free disk space | 10 GB | 15 GB |
+
+Zeus needs panel 1.3.0. Until that is released, the installer offers the nightly version.
+
+## Updates
+
+New versions show up in the panel under **Admin > Updates** and are installed there with one click.
+
+## Good to know
+
+- The AI runs **as root on the host**. In Yolo mode everyone who may use the chat controls the host. In
+  Permission mode users only reach the panel, with their own rights.
+- Connect the AI under **Admin > AI > Connection**.
+- Searching mods for ARK: Survival Ascended needs a free CurseForge key (**Admin > Games**).
+- If custom CSS broke the panel, open it with `?zeus-safe` at the end of the address.
+
+## Screenshots
+
+![Dashboard](docs/images/dashboard.png)
+![Console](docs/images/console.png)
+![Mods](docs/images/mods.png)
+
+## Development
+
+```sh
+node scripts/sync.mjs <panel-folder> --watch   # copy the extension into a clone of the panel
+node scripts/pack.mjs                          # build dist/dev_skeptic_zeus.c7s.zip
+```
+
+A higher version in `extension/Cargo.toml` on `main` becomes a release. How to add themes, features and
+games is in [docs/development.md](docs/development.md).
+
+Game data is based on the [AMP templates](https://github.com/CubeCoders/AMPTemplates) (MIT). Fonts are under
+the SIL Open Font License, icons are from Phosphor (MIT).

@@ -1,0 +1,17 @@
+{
+  "id": "mount-and-blade-warband",
+  "name": "Mount & Blade: Warband",
+  "eggs": ["Mount & Blade: Warband"],
+  "files": {
+    "amp-start": {"format":"cvar","quote":false,"path":"amp_start.txt"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"read_command_file","type":"text","label":"Game Mode File"},
+        {"at":"set_pass","type":"password","label":"Regular Player Password","help":"Sets the password for regular (non-premium) players to join the server"}
+      ]
+    }
+  ]
+}

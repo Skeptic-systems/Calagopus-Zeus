@@ -1,0 +1,103 @@
+{
+  "id": "mxbikes",
+  "name": "MX Bikes",
+  "eggs": ["MX Bikes"],
+  "files": {
+    "dedicated": {"format":"ini","path":"dedicated.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["save","directory"],"type":"text","label":"Saves Directory","default":"saves","file":"dedicated"},
+        {"at":["pause","directory"],"type":"text","label":"Pause Directory","default":"saves","file":"dedicated"},
+        {"at":["replay","directory"],"type":"text","label":"Replays Directory","default":"replays","file":"dedicated"},
+        {"at":["export","directory"],"type":"text","label":"Results Directory","default":"results","file":"dedicated"},
+        {"at":["log","file"],"type":"text","label":["Log File","Logdatei"],"default":"logs.txt","file":"dedicated"},
+        {"at":["connection","whitelist"],"type":"text","label":"Whitelist Filename","default":"whitelist.txt","file":"dedicated"},
+        {"at":["connection","blacklist"],"type":"text","label":"Blacklist Filename","default":"blacklist.txt","file":"dedicated"},
+        {"at":["windows","compatibility"],"type":"number","label":"Windows Compatibility","default":"0","file":"dedicated"},
+        {"at":["connection","name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server to display in the server list","file":"dedicated"},
+        {"at":["connection","motd"],"type":"text","label":["Server MOTD","Willkommensnachricht"],"help":"Sets the welcome message to display to players when joining. Use '/r' to split over multiple lines","default":"Welcome to my server!","file":"dedicated"},
+        {"at":["connection","location"],"type":"text","label":"Server Location","help":"Sets information about the server location","file":"dedicated"},
+        {"at":["connection","password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Default is no password","file":"dedicated"},
+        {"at":["connection","admin_password"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password required to join the server. Default is no password","file":"dedicated"},
+        {"at":["connection","maxclient"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect to the server at one time","default":"20","file":"dedicated"},
+        {"at":["connection","bandwidth"],"type":"select","options":[["0","Very low"],["1","Low","Niedrig"],["2","Medium","Mittel"],["3","High","Hoch"],["4","Very high"]],"label":"Server Bandwidth","default":"2","file":"dedicated"},
+        {"at":["remote_admin","enable"],"type":"switch","bools":["0","1"],"label":"Enable Remote Admin","help":"If enabled, the [remote admin](http://forum.mx-bikes.com/index.php?topic=3891.0) server will be enabled","default":"0","file":"dedicated"},
+        {"at":["remote_admin","password"],"type":"password","label":"Remote Admin Password","help":"Sets the password required to connect to remote admin. Default is no password","file":"dedicated"},
+        {"at":["connection","max_ping"],"type":"number","min":0,"unit":"milliseconds","label":"Client Ping Limit","help":"Sets the ping limit for clients. 0 = no limit","default":"0","file":"dedicated"},
+        {"at":["polls","disable"],"type":"switch","bools":["0","1"],"label":"Disable Polls","default":"0","file":"dedicated"},
+        {"at":["polls","disable_during_races"],"type":"switch","bools":["0","1"],"label":"Polls Disable During Races","default":"0","file":"dedicated"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["event","name"],"type":"text","label":"Event Name","file":"dedicated"},
+        {"at":["event","tracks_shuffle"],"type":"select","options":[["0","No shuffling"],["1","Shuffle at start only"],["2","Shuffle at end of list"]],"label":"Tracks Shuffle Mode","default":"0","file":"dedicated"},
+        {"at":["event","category"],"type":"text","label":"Allowed Bike Categories","help":"Sets the allowed bike categories. Empty = Open. Multiple categories can be set, separated by a slash, such as: MX1/MX2","file":"dedicated"},
+        {"at":["event","allowed_bikes"],"type":"text","label":"Allowed Bikes","help":"Sets a list of IDs of allowed bikes, separated by a slash. For example: 350xf/450xf","file":"dedicated"},
+        {"at":["rating","class"],"type":"select","options":[["","No rating (default)"],["A","2000+"],["B","1600-1999"],["C","1200-1599"],["D","800-1199"]],"label":"Rating Class","file":"dedicated"},
+        {"at":["race","open_practice"],"type":"switch","bools":["0","1"],"label":"Enable Open Practice","help":"If enabled, the identified race settings following will be ignored","default":"0","file":"dedicated"},
+        {"at":["race","format"],"type":"switch","bools":["0","1"],"label":"Replace Qualify Race","help":"If enabled, the qualify race will be replaced by a qualify practice session, and the pre-qualify session will be skipped","default":"0","file":"dedicated"},
+        {"at":["race","quick_race"],"type":"switch","bools":["0","1"],"label":"Enable Quick Race","help":"If enabled, the sighting lap and all sessions except for Warm-up and Race 2 will be skipped","default":"0","file":"dedicated"},
+        {"at":["race","practice_length"],"type":"number","min":0,"unit":"minutes","label":"Practice Session Length","help":"Sets the length of the practice session. 0 = skipped","default":"20","file":"dedicated"},
+        {"at":["race","prequalify_length"],"type":"number","min":0,"unit":"minutes","label":"Pre-qualify Session Length","help":"Sets the length of the pre-qualify session. 0 = skipped","default":"20","file":"dedicated"},
+        {"at":["race","qualifypractice_length"],"type":"number","min":0,"unit":"minutes","label":"Qualify Practice Session Length","help":"Sets the length of the qualify practice session. 0 = skipped","default":"3","file":"dedicated"},
+        {"at":["race","warmup_length"],"type":"number","min":0,"unit":"minutes","label":"Warmup Session Length","help":"Sets the length of the warmup session. 0 = skipped","default":"20","file":"dedicated"},
+        {"at":["race","sighting_lap"],"type":"switch","bools":["0","1"],"label":"Enable Sighting Lap","default":"0","file":"dedicated"},
+        {"at":["race","race_length_format"],"type":"select","options":[["0","Percentage of full length + 2 laps"],["1","Timed race + extra lap"],["2","Laps"]],"label":"Race Length Format","default":"0","file":"dedicated"},
+        {"at":["race","race_length"],"type":"number","min":0,"max":100,"unit":"%","label":"Race Length Percentage","help":"Sets the percentage of a full length for the race length, if the relevant Race Length Format is selected","default":"100","file":"dedicated"},
+        {"at":["race","race_minutes"],"type":"number","min":0,"label":"Race Length Period","help":"Sets the length of a timed race, if the relevant Race Length Format is selected","default":"5","file":"dedicated"},
+        {"at":["race","race_extralaps"],"type":"number","min":0,"label":"Race Length Extra Laps","help":"Sets the number of extra laps for timed races, if the relevant Race Length Format is selected","default":"2","file":"dedicated"},
+        {"at":["race","race_laps"],"type":"number","min":0,"label":"Race Length Laps","help":"Sets the number of laps for lap-based races","default":"5","file":"dedicated"},
+        {"at":["race","restart_delay"],"type":"number","min":0,"unit":"seconds","label":"Restart Delay","help":"Sets the server restart time. 0 = no restart","default":"300","file":"dedicated"},
+        {"at":["race","raceover_length"],"type":"number","min":0,"unit":"seconds","label":"Race Over Length","default":"180","file":"dedicated"},
+        {"at":["race","pause"],"type":"switch","bools":["0","1"],"label":"Enable Event Pause","help":"If enabled, the event will be paused and saved at the end of the specified Event Pause Session","default":"0","file":"dedicated"},
+        {"at":["race","pause_session"],"type":"select","options":[["practice","Practice"],["prequalify","Pre-qualify"],["qualifypractice","Qualify practice"],["qualify","Qualify"],["warmup","Warmup"],["race1","Race 1"],["race2","Race 2"]],"label":"Event Pause Session","help":"Sets the session after which the event will be paused and saved, if Event Pause is enabled","default":"practice","file":"dedicated"},
+        {"at":["race","resume"],"type":"text","label":"Resume Event Filename","help":"Sets the name of the file to load to resume an event","file":"dedicated"},
+        {"at":["race","save"],"type":"switch","bools":["0","1"],"label":"Enable Event Save","help":"If enabled, the event will be saved at the end of the specified Event Save Session. If Event Pause is enabled, this setting will be ignored","default":"0","file":"dedicated"},
+        {"at":["race","save_session"],"type":"select","options":[["practice","Practice"],["prequalify","Pre-qualify"],["qualifypractice","Qualify practice"],["qualify","Qualify"],["warmup","Warmup"],["race1","Race 1"],["race2","Race 2"]],"label":"Event Save Session","help":"Sets the session after which the event will be saved, if Event Save is enabled (and Event Pause is disabled)","default":"practice","file":"dedicated"},
+        {"at":["weather","realistic"],"type":"switch","bools":["0","1"],"label":"Enable Realistic Weather","help":"If enabled, the weather will be realistic, and the following weather settings will be ignored","default":"0","file":"dedicated"},
+        {"at":["weather","conditions"],"type":"select","options":[["0","Sunny"],["1","Cloudy"],["2","Rainy"]],"label":"Weather Conditions","help":"Sets the weather conditions. Ignored if Realistic Weather is enabled","default":"0","file":"dedicated"},
+        {"at":["weather","temperature"],"type":"number","unit":"°C","label":"Weather Temperature","help":"Sets the air temperature. Ignored if Realistic Weather is enabled","default":"20","file":"dedicated"},
+        {"at":["weather","wind_direction"],"type":"select","options":[["0","North"],["1","North-east"],["2","East"],["3","South-east"],["4","South"],["5","South-west"],["6","West"],["7","North-west"]],"label":"Wind Direction","help":"Sets the wind direction. Ignored if Realistic Weather is enabled","default":"0","file":"dedicated"},
+        {"at":["weather","wind_speed"],"type":"number","min":0,"unit":"metres/second","label":"Wind Speed","help":"Sets the wind speed. Ignored if Realistic Weather is enabled","default":"1","file":"dedicated"},
+        {"at":["weather","track_conditions"],"type":"select","options":[["0","Dry"],["1","Wet"]],"label":"Track Conditions","help":"Sets the track conditions. Ignored if Realistic Weather is enabled","default":"0","file":"dedicated"},
+        {"at":["hardcore","force_cockpit"],"type":"switch","bools":["0","1"],"label":"Force Cockpit","help":"If enabled, the cockpit view will be forced","default":"0","file":"dedicated"},
+        {"at":["hardcore","no_aids"],"type":"switch","bools":["0","1"],"label":"Disable Aids","help":"If enabled, no driving aids will be allowed","default":"0","file":"dedicated"},
+        {"at":["hardcore","limited_tyre_sets"],"type":"switch","bools":["0","1"],"label":"Limit Tyre Sets","default":"0","file":"dedicated"},
+        {"at":["hardcore","force_particles"],"type":"switch","bools":["0","1"],"label":"Ban For Roost Changes","help":"If enabled, players having their roost removed/altered will be banned for cheating","default":"0","file":"dedicated"},
+        {"at":["hardcore","force_vieweffects"],"type":"switch","bools":["0","1"],"label":"Ban For Tear-off Changes","help":"If enabled, players having their tear-offs removed/altered will be banned for cheating","default":"0","file":"dedicated"},
+        {"at":["hardcore","force_leanhelp"],"type":"switch","bools":["0","1"],"label":"Force Lean Help","help":"If enabled, connected players will be forced to 'leanhelp=1'","default":"0","file":"dedicated"},
+        {"at":["reset","type"],"type":"select","options":[["0","No bike reset delay"],["1","Fixed time reset delay"],["2","Reset delay based on distance of rider from bike"],["3","Reset delay based on distance of crash speed"]],"label":"Reset Delay Mode","help":"Sets the bike reset delay mode","default":"0","file":"dedicated"},
+        {"at":["reset","time"],"type":"number","unit":"milliseconds","label":"Reset Delay Time","help":"Sets the reset delay time, if the Reset Delay Mode is set to 'Fixed time reset delay'","default":"100","file":"dedicated"},
+        {"at":["collisions","disable"],"type":"switch","bools":["0","1"],"label":"Disable Collisions","help":"If sets, collisions between bikes will be disabled","default":"1","file":"dedicated"},
+        {"at":["collisions","max_ping"],"type":"number","min":0,"unit":"milliseconds","label":"Collision Ping Limit","help":"Set the ping over which collisions will be disabled (but high-ping clients will still collide with low-ping ones). 0 = collisions are never disabled","default":"0","file":"dedicated"},
+        {"at":["deformation","scale"],"type":"number","min":0,"max":1,"label":"Deformation Scale","help":"Sets the terrain deformation scale. 0 = disabled","default":"0","file":"dedicated"},
+        {"at":["deformation","auto_reset"],"type":"switch","bools":["0","1"],"label":"Enable Deformation Auto Reset","help":"If enabled, terrain deformation will be reset at the beginning of each session","default":"0","file":"dedicated"},
+        {"at":["dynamic_surface","disable"],"type":"switch","bools":["0","1"],"label":"Disable Dynamic Track Surfaces","default":"0","file":"dedicated"},
+        {"at":["dynamic_surface","persistent"],"type":"switch","bools":["0","1"],"label":"Enable Persistent Dynamic Track Surfaces","help":"If enabled, dynamic track surfaces will not be reset between events","default":"0","file":"dedicated"},
+        {"at":["connection","chat_disable"],"type":"switch","bools":["0","1"],"label":"Disable Chat","help":"If set, chat (except for admin messages) will be disabled","default":"0","file":"dedicated"}
+      ]
+    },
+    {
+      "label": "Data",
+      "fields": [
+        {"at":["export","results"],"type":"select","options":[["","None","Keine"],["html","HTML"],["xml","XML"],["both","Both HTML and XML"]],"label":"Results Export Format","help":"Specifies the format for exporting results. If set, it will automatically export results at the end of the last session","file":"dedicated"},
+        {"at":["export","units"],"type":"select","options":[["0","Metric units"],["1","US units"],["2","UK units"]],"label":"Results Export Units","default":"0","file":"dedicated"},
+        {"at":["export","prefix"],"type":"text","label":"Results Filename Prefix","help":"Sets the filename prefix for exported results","file":"dedicated"},
+        {"at":["export","incremental"],"type":"switch","bools":["0","1"],"label":"Export Incremental Results","help":"If enabled, results will be exported at the end of each session","default":"0","file":"dedicated"},
+        {"at":["export","contacts"],"type":"select","options":[["0","None","Keine"],["1","Contacts between bikes"],["2","Contacts between bikes and with walls"]],"label":"Export Contacts Mode","help":"Specifies the contacts to include in the exported results","default":"0","file":"dedicated"},
+        {"at":["replay","save"],"type":"switch","bools":["0","1"],"label":"Automatically Save Replays","help":"If enabled, the server will automatically save the full replay at the end of the race","default":"0","file":"dedicated"},
+        {"at":["replay","prefix"],"type":"text","label":"Replay Filename Prefix","help":"Sets the filename prefix for saved replays","file":"dedicated"},
+        {"at":["live","enable"],"type":"select","options":[["0","Disabled (default)","Aus (Standard)"],["1","Send to Live Port"],["2","Send to file"]],"label":"Live Data Mode","help":"Sets the [live timing](http://forum.mx-bikes.com/index.php?topic=233.0) mode","default":"0","file":"dedicated"},
+        {"at":["live","password"],"type":"password","label":"Live Data Password","help":"Sets the password required to connect to the Live Port. Default is no password","file":"dedicated"},
+        {"at":["live","file"],"type":"text","label":"Live Data Filename","help":"Sets the name of the file to write live timing data to, if the relevant Live Timing Mode is set","default":"race_data.txt","file":"dedicated"},
+        {"at":["live","track_position"],"type":"switch","bools":["0","1"],"label":"Live Data Track Position","help":"If enabled, the track centreline and all bike positions will be written to the live timing data file, if the relevant Live Timing Mode is set","default":"0","file":"dedicated"},
+        {"at":["live","contacts"],"type":"select","options":[["0","None","Keine"],["1","Contacts between bikes"],["2","Contacts between bikes and with walls"]],"label":"Live Data Contacts Mode","help":"Specifies the contacts to write to the live timing data file, if the relevant Live Timing Mode is set","default":"0","file":"dedicated"}
+      ]
+    }
+  ]
+}

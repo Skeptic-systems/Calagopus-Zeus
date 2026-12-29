@@ -1,0 +1,70 @@
+{
+  "id": "call-of-dutybo1",
+  "name": "Call of Duty: Black Ops",
+  "eggs": ["Call of Duty: Black Ops","Plutonium T5"],
+  "query": {"protocol":"quake3"},
+  "files": {
+    "dedicated": {"format":"cvar","path":["plutonium/storage/t5/dedicated.cfg","game/main/dedicated.cfg","Plutonium/storage/t5/dedicated.cfg"],"prefix":"set"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"rcon_password","type":"text","label":["RCON Password","RCON-Passwort"],"file":"dedicated"},
+        {"at":"rcon_localhost_bypass","type":"number","label":"Localhost RCON Rate Limit Bypass","default":"1","file":"dedicated"},
+        {"at":"rcon_prints","type":"number","label":"RCON Console Activity","default":"1","file":"dedicated"},
+        {"at":"con_displayRconOutput","type":"number","label":"RCON Command Output","default":"1","file":"dedicated"},
+        {"at":"g_logSync","type":"number","label":"Buffer Full Log","default":"1","file":"dedicated"},
+        {"at":"g_log","type":"text","label":["Log File Name","Name der Logdatei"],"default":"logs\\games.log","file":"dedicated"},
+        {"at":"ServerKey","type":"password","label":"Server Key","help":"Sets the [server key](https://platform.plutonium.pw/serverkeys) required to run the server. This also sets the server name. A Plutonium account must be at least one week old to create a key, and game ownership must be [verified](https://forum.plutonium.pw/topic/32250/an-update-on-game-ownership-verification)","file":"dedicated"},
+        {"at":"g_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server. Default is no password","file":"dedicated"},
+        {"at":"gametype","type":"select","options":[["ctf","Capture the Flag"],["dm","Deathmatch / Free-for-all (default)"],["dem","Demolition"],["dom","Domination"],["koth","Headquarters"],["sab","Sabotage"],["sd","Search & Destroy"],["tdm","Team Deathmatch"]],"label":"Initial Game Type (Multiplayer)","help":"Sets the game type to start the server with in Multiplayer mode. This setting will be overridden if map rotation is configured. Settings for each game type can be set in 'dedicated.cfg'","default":"dm","file":"dedicated"},
+        {"at":"g_gametype","type":"select","options":[["ctf","Capture the Flag"],["dm","Deathmatch / Free-for-all (default)"],["dem","Demolition"],["dom","Domination"],["koth","Headquarters"],["sab","Sabotage"],["sd","Search & Destroy"],["tdm","Team Deathmatch"]],"label":"Initial Game Type (Multiplayer)","help":"Sets the game type to start the server with in Multiplayer mode. This setting will be overridden if map rotation is configured. Settings for each game type can be set in 'dedicated.cfg'","default":"dm","file":"dedicated"},
+        {"at":"map_name","type":"text","label":"Initial Map","help":"Sets the map to start the server with. See 'dedicated.cfg' or 'dedicated_sp.cfg' (as applicable) for map names. This setting will be overridden if map rotation is configured","default":"mp_nuked","file":"dedicated"},
+        {"at":"rcon_rate_limit","type":"number","min":0,"max":10000,"unit":"milliseconds","label":"RCON Rate Limit","help":"Sets the RCON rate limit (per IP). Localhost RCON commands are not rate limited","default":"500","file":"dedicated"},
+        {"at":"sv_floodProtect","type":"number","min":0,"label":"Chat Spam Protection","help":"Sets the chat spam protection level","default":"4","file":"dedicated"},
+        {"at":"sv_kickBanTime","type":"number","min":0,"unit":"seconds","label":"Kick Ban Duration","help":"Sets the duration before a kicked player can rejoin the server","default":"300","file":"dedicated"},
+        {"at":"sv_privateClients","type":"number","min":0,"unit":"slots","label":"Private Reserved Slots (Multiplayer)","default":"0","file":"dedicated"},
+        {"at":"sv_privatePassword","type":"password","label":"Private Slot Password (Multiplayer)","help":"Sets the password needed to use a private reserved slot","file":"dedicated"},
+        {"at":"sv_pure","type":"switch","bools":["0","1"],"label":"Match Data Verification (Multiplayer)","help":"If set, match data verification between client and server will be enabled","default":"0","file":"dedicated"},
+        {"at":"sv_reconnectlimit","type":"number","min":0,"label":"Reconnect Limit (Multiplayer)","help":"Sets the number of times a player can attempt to reconnect","default":"3","file":"dedicated"},
+        {"at":"sv_zombietime","type":"number","min":0,"unit":"seconds","label":"Idle Timeout (Multiplayer)","help":"Sets the idle time period before a player is kicked","default":"2","file":"dedicated"},
+        {"at":"sv_timeout","type":"number","min":0,"unit":"seconds","label":"Connection Timeout (Multiplayer)","help":"Sets the timeout period for connection attempts or interruptions","default":"15","file":"dedicated"},
+        {"at":"scr_allowFileIo","type":"switch","bools":["0","1"],"label":"Allow File IO","help":"If set, GSC scripts will be allowed to interact with files on the OS filesystem in a special scriptdata folder","default":"1","file":"dedicated"},
+        {"at":"scr_kill_infinite_loops","type":"switch","bools":["0","1"],"label":"Kill Infinite Loops","help":"If set, the game will be allowed to kill threads in the GSC engine it thinks are malfunctioning","default":"1","file":"dedicated"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"sv_voice","type":"switch","bools":["0","1"],"label":["Enable Voice Chat","Sprachchat"],"default":"1","file":"dedicated"},
+        {"at":"sv_voicequality","type":"number","min":0,"max":9,"label":"Server Voice Chat Quality","help":"Sets the server voice quality level","default":"3","file":"dedicated"},
+        {"at":"g_inactivity","type":"number","min":0,"label":"Kick Idle Players","help":"If set, idle/AFK players will be auto-kicked from the server after the specified time","default":"190","file":"dedicated"},
+        {"at":"g_playerCollision","type":"select","options":[["0","Everybody (default)"],["1","Enemies"],["2","Nobody"]],"label":"Player Collision Mode","help":"Sets who players collide with","default":"0","file":"dedicated"},
+        {"at":"g_playerEjection","type":"select","options":[["0","Everybody (default)"],["1","Enemies"],["2","Nobody"]],"label":"Player Ejection Mode","help":"Sets from whom players are ejected","default":"0","file":"dedicated"},
+        {"at":"sv_disableClientConsole","type":"switch","bools":["0","1"],"label":"Disable Client Console","help":"Enables or disables players' ability to access server commands","default":"0","file":"dedicated"},
+        {"at":"bullet_penetration_affected_by_team","type":"switch","bools":["0","1"],"label":"Enable Team To Affect Bullet Penetration","help":"If enabled, team members will affect bullet penetration","default":"1","file":"dedicated"},
+        {"at":"g_fixBulletDamageDupe","type":"switch","bools":["0","1"],"label":"Fix Bullet Damage Duplication","help":"If enabled, the issue where players that are clipped inside each other receive duplicate bullet damage will be fixed","default":"0","file":"dedicated"},
+        {"at":"g_patchRocketJumps","type":"switch","bools":["0","1"],"label":"Allow Rocket Jumps","help":"If enabled, upward knockback from rocket shots will be enabled","default":"1","file":"dedicated"},
+        {"at":"g_fix_viewkick_dupe","type":"switch","bools":["0","1"],"label":"Fix Viewkick Duplication","help":"If set, an issue where viewkick is doubled will be fixed","default":"0","file":"dedicated"},
+        {"at":"g_playerCollisionEjectSpeed","type":"number","min":0,"max":32000,"label":"Player Collision Ejection Speed","help":"Sets the speed at which players are ejected from each other","default":"25","file":"dedicated"},
+        {"at":"sv_allowFriendlyThrowback","type":"switch","bools":["0","1"],"label":"Allow Friendly Grenade Throwback","help":"If set, throwing back friendly grenades will be allowed","default":"1","file":"dedicated"},
+        {"at":"cg_hudGrenadeIconShowFriendly","type":"switch","bools":["0","1"],"label":"Show Friendly Grenades On HUD","default":"1","file":"dedicated"},
+        {"at":"g_fix_entity_leaks","type":"switch","bools":["0","1"],"label":"Fix Entity Leaks","help":"If set, various engine-related issues where entities leak will be fixed","default":"0","file":"dedicated"},
+        {"at":"g_allowVote","type":"switch","bools":["0","1"],"label":"Allow Voting (Multiplayer)","default":"0","file":"dedicated"},
+        {"at":"sv_doubleCoDPoints","type":"switch","bools":["0","1"],"label":"Double CoD Points (Multiplayer)","help":"Enables earning double CoD Points for finished matches","default":"1","file":"dedicated"},
+        {"at":"party_minplayers","type":"number","min":1,"unit":"players","label":"Minimum Players In Pre-Match Lobby (Multiplayer)","help":"Sets the minimum number of players required in the pre-match lobby","default":"2","file":"dedicated"},
+        {"at":"scr_xpscale","type":"number","min":0,"label":"XP Scale (Multiplayer)","help":"Sets the XP multiplier for round-end scores","default":"1","file":"dedicated"},
+        {"at":"scr_wagerbet","type":"number","min":0,"label":"Wager Bet Amount (Multiplayer)","help":"Sets the cost to connect to a wager gamemode","default":"100","file":"dedicated"},
+        {"at":"sv_sayname","type":"text","label":"Server Say Name (Multiplayer)","help":"Sets the name that server-side 'say' commands show up as","default":"Console","file":"dedicated"},
+        {"at":"g_voiceChatTalkingDuration","type":"number","min":0,"unit":"milliseconds","label":"Voice Chat Duration (Multiplayer)","help":"Sets the duration a player can use voice chat","default":"500","file":"dedicated"},
+        {"at":"voice_deadChat","type":"switch","bools":["0","1"],"label":"Allow Dead Player Voice Chat (Multiplayer)","default":"1","file":"dedicated"},
+        {"at":"voice_global","type":"switch","bools":["0","1"],"label":"Enable Global Voice Chat (Multiplayer)","default":"0","file":"dedicated"},
+        {"at":"sp_minplayers","type":"number","min":1,"max":4,"unit":"players","label":"Minimum Starting Players (Zombies)","help":"Sets the minimum players needed to start the game. Do NOT set this higher than the Player Limit!","default":"1","file":"dedicated"},
+        {"at":"g_sp_fix_damage_overflow","type":"switch","bools":["0","1"],"label":"Fix Unkillable Zombies Bug (Zombies)","help":"If set, fixes the unkillable zombies in traps bug","default":"1","file":"dedicated"},
+        {"at":"perk_weapRateEnhanced","type":"switch","bools":["0","1"],"label":"Use Enhanced Weapon Rate (Zombies)","help":"If set, Doubletap 2.0 will be used instead of the old (vanilla) Doubletap","default":"0","file":"dedicated"},
+        {"at":"g_fix_tesla_bug","type":"switch","bools":["0","1"],"label":"Fix Tesla Bug (Zombies)","help":"If setm a GSC issue where health is set but not max health will be fixed","default":"0","file":"dedicated"}
+      ]
+    }
+  ]
+}

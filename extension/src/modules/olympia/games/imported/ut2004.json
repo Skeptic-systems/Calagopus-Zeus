@@ -1,0 +1,78 @@
+{
+  "id": "ut2004",
+  "name": "Unreal Tournament 2004",
+  "eggs": ["Unreal Tournament 2004"],
+  "files": {
+    "ut2004": {"format":"ini","path":"System/UT2004.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Engine.GameReplicationInfo","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server shown publicly"},
+        {"at":["Engine.GameReplicationInfo","ShortName"],"type":"text","label":"Server Shortname","help":"Sets the shortname of the server shown publicly"},
+        {"at":["Engine.GameReplicationInfo","AdminName"],"type":"text","label":"Server Admin Name","help":"Sets the name of the server admin shown publicly"},
+        {"at":["Engine.GameReplicationInfo","MessageOfTheDay"],"type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Player welcome message (MOTD)","default":"Welcome to UT2004"},
+        {"at":["IpDrv.MasterServerUplink","DoUplink"],"type":"switch","bools":["False","True"],"label":["Make Server Public","In der Serverliste zeigen"],"help":"If enabled, the server will be registered to the master server and be publicly visible in the in-game browser","default":"True"},
+        {"at":["IpDrv.MasterServerUplink","ServerBehindNAT"],"type":"switch","bools":["False","True"],"label":"Server Behind NAT","help":"Enable this setting if your server is on a NATed network, to ensure it shows the correct ping in the master server browser","default":"False"},
+        {"at":["Engine.AccessControl","GamePassword"],"type":"password","label":["Server Password","Passwort"],"help":"Password for players and spectators to connect to the server"},
+        {"at":["Engine.GameInfo","AccessControlClass"],"type":"select","options":[["Engine.AccessControl","Standard"],["XAdmin.AccessControlIni","xAdmin"]],"label":"Admin Mode","help":"Sets the server admin mode - either Standard (single admin user) or xAdmin (multiple admin users). xAdmin users must be configured in xAdmin.ini","default":"Engine.AccessControl"},
+        {"at":["Engine.AccessControl","AdminPassword"],"type":"password","label":"Standard Admin Password","help":"In-game and webserver admin password (for Standard admin mode)"},
+        {"at":["Engine.GameInfo","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server","default":"16"},
+        {"at":["Engine.GameInfo","MaxSpectators"],"type":"number","unit":"spectators","label":["Spectator Limit","Zuschauerplätze"],"help":"Maximum number of spectators that may connect to the server","default":"2"},
+        {"at":["Engine.GameInfo","bChangeLevels"],"type":"switch","bools":["False","True"],"label":"Auto Rotate Maps","default":"True"},
+        {"at":["IpDrv.HTTPDownload","RedirectToURL"],"type":"text","label":"Redirection URL","help":"Sets the URL for a redirection website for clients to download required files. The URL must end in a slash","default":"http://uz.ut-files.com/"},
+        {"at":["UWeb.WebServer","bEnabled"],"type":"switch","bools":["False","True"],"label":"Enable Webserver","help":"If enabled, the server's webserver will operate","default":"True"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["Engine.GameInfo","GoreLevel"],"type":"number","label":"Gore Level","help":"Sets the level of gore displayed in-game","default":"2"},
+        {"at":["Engine.BroadcastHandler","bMuteSpectators"],"type":"switch","bools":["False","True"],"label":"Mute Spectators","help":"If enabled, spectators will be muted (cannot chat during the game)","default":"False"},
+        {"at":["Engine.GameInfo","MaxIdleTime"],"type":"number","min":0,"unit":"seconds","label":"Kick Idle Players","help":"If enabled, idle players will be kicked after the set interval. 0 = no idle kicking","default":"0"},
+        {"at":["UnrealGame.UnrealMPGameInfo","MinPlayers"],"type":"number","min":0,"label":"Minimum Players","help":"Minimum number of players for all standard game types. Vacant slots will be filled with bots, unless bots are disabled. 0 = no minimum","default":"0"},
+        {"at":["Engine.GameInfo","bNoBots"],"type":"switch","bools":["False","True"],"label":"Disable Bots","help":"If enabled, bots will not join the server","default":"False"},
+        {"at":["Engine.GameInfo","GameDifficulty"],"type":"select","options":[["0.000000","Novice"],["1.000000","Average (Default)"],["2.000000","Experienced"],["3.000000","Skilled"],["4.000000","Adept"],["5.000000","Masterful"],["6.000000","Inhuman"],["7.000000","Godlike"]],"label":"Bot Difficulty Level","default":"1.000000"},
+        {"at":["UT2k4Assault.ASGameInfo","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Assault: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Assault standard game type. 0 = start the game immediately","default":"5"},
+        {"at":["UT2k4Assault.ASGameInfo","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Assault: Time Limit","help":"Sets the game time limit for the Assault standard game type. 0 = no time limit","default":"20"},
+        {"at":["UT2k4Assault.ASGameInfo","RoundLimit"],"type":"number","min":1,"label":"Assault: Round Limit","help":"Sets the number of pairs of rounds a game lasts for the Assault standard game type","default":"1"},
+        {"at":["UT2k4Assault.ASGameInfo","RoundTimeLimit"],"type":"number","min":1,"unit":"minutes","label":"Assault: Round Time Limit","help":"Sets the time period a round lasts for the Assault standard game type","default":"10"},
+        {"at":["UT2k4Assault.ASGameInfo","PracticeTimeLimit"],"type":"number","min":0,"unit":"seconds","label":"Assault: Practice Time Limit","help":"Sets the time period the practice round lasts for the Assault standard game type","default":"60"},
+        {"at":["XGame.xBombingRun","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Bombing Run: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Bombing Run standard game type. 0 = start the game immediately","default":"5"},
+        {"at":["XGame.xBombingRun","GoalScore"],"type":"number","min":0,"label":"Bombing Run: Score Limit","help":"Sets the score limit (goal score) for the Bombing Run standard game type. When reached by a team the game will end. 0 = no score limit","default":"15"},
+        {"at":["XGame.xBombingRun","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Bombing Run: Time Limit","help":"Sets the game time limit for the Bombing Run standard game type. 0 = no time limit","default":"20"},
+        {"at":["XGame.xCTFGame","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Capture The Flag: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Capture The Flag standard game type. 0 = start the game immediately","default":"5"},
+        {"at":["XGame.xCTFGame","GoalScore"],"type":"number","min":0,"label":"Capture The Flag: Score Limit","help":"Sets the score limit (goal score) for the Capture the Flag standard game type. When reached by a team the game will end. 0 = no score limit","default":"3"},
+        {"at":["XGame.xCTFGame","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Capture The Flag: Time Limit","help":"Sets the game time limit for the Capture the Flag standard game type. 0 = no time limit","default":"20"},
+        {"at":["XGame.xDeathMatch","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Deathmatch: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Deathmatch standard game type. 0 = start the game immediately","default":"5"},
+        {"at":["XGame.xDeathMatch","GoalScore"],"type":"number","min":0,"label":"Deathmatch: Score Limit","help":"Sets the score limit (goal score) for the Deathmatch standard game type. When reached by a player the game will end. 0 = no score limit","default":"25"},
+        {"at":["XGame.xDeathMatch","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Deathmatch: Time Limit","help":"Sets the game time limit for the Deathmatch standard game type. 0 = no time limit","default":"20"},
+        {"at":["XGame.xDoubleDom","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Double Domination: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Double Domination standard game type. 0 = start the game immediately","default":"5"},
+        {"at":["XGame.xDoubleDom","GoalScore"],"type":"number","min":0,"label":"Double Domination: Score Limit","help":"Sets the score limit (goal score) for the Double Domination standard game type. When reached by a team the game will end. 0 = no score limit","default":"3"},
+        {"at":["XGame.xDoubleDom","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Double Domination: Time Limit","help":"Sets the game time limit for the Double Domination standard game type. 0 = no time limit","default":"20"},
+        {"at":["XGame.xDoubleDom","TimeToScore"],"type":"number","min":0,"unit":"seconds","label":"Double Domination: Time To Score","help":"Sets how long a team needs to hold both domination points before scoring","default":"10"},
+        {"at":["SkaarjPack.Invasion","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Invasion: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Invasion standard game type. 0 = start the game immediately","default":"5"},
+        {"at":["SkaarjPack.Invasion","GoalScore"],"type":"number","min":0,"label":"Invasion: Score Limit","help":"Sets the score limit (goal score) for the Invasion standard game type. When reached by a player the game will end. 0 = no score limit","default":"60"},
+        {"at":["SkaarjPack.Invasion","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Invasion: Time Limit","help":"Sets the game time limit for the Invasion standard game type. 0 = no time limit","default":"20"},
+        {"at":["SkaarjPack.Invasion","MaxLives"],"type":"number","min":0,"label":"Invasion: Maximum Lives","help":"Sets the number of lives a player has before they are out of the game for the Invasion standard game type","default":"4"},
+        {"at":["SkaarjPack.Invasion","InitialWave"],"type":"number","min":0,"max":16,"label":"Invasion: Initial Wave","help":"Specifies the first wave of incoming monsters","default":"0"},
+        {"at":["SkaarjPack.Invasion","FinalWave"],"type":"number","min":0,"max":16,"label":"Invasion: Final Wave","help":"Specifies the final wave of incoming monsters that must be completed to finish the game","default":"16"},
+        {"at":["BonusPack.xLastManStandingGame","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Last Man Standing: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Last Man Standing standard game type. 0 = start the game immediately","default":"5"},
+        {"at":["BonusPack.xLastManStandingGame","GoalScore"],"type":"number","min":0,"label":"Last Man Standing: Score Limit","help":"Sets the score limit (goal score) for the Last Man Standing standard game type. When reached by a player the game will end. 0 = no score limit","default":"25"},
+        {"at":["BonusPack.xLastManStandingGame","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Last Man Standing: Time Limit","help":"Sets the game time limit for the Last Man Standing standard game type. 0 = no time limit","default":"0"},
+        {"at":["BonusPack.xLastManStandingGame","MaxLives"],"type":"number","min":0,"label":"Last Man Standing: Maximum Lives","help":"Sets the number of lives a player has before they are out of the game for the Last Man Standing standard game type","default":"4"},
+        {"at":["BonusPack.xMutantGame","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Mutant: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Mutant standard game type. 0 = start the game immediately","default":"5"},
+        {"at":["BonusPack.xMutantGame","GoalScore"],"type":"number","min":0,"label":"Mutant: Score Limit","help":"Sets the score limit (goal score) for the Mutant standard game type. When reached by a player the game will end. 0 = no score limit","default":"20"},
+        {"at":["BonusPack.xMutantGame","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Mutant: Time Limit","help":"Sets the game time limit for the Mutant standard game type. 0 = no time limit","default":"20"},
+        {"at":["BonusPack.xMutantGame","bEnableBottomFeeder"],"type":"switch","bools":["False","True"],"label":"Mutant: Enable Bottom Feeder","help":"If enabled, the player with the lowest score can kill other players for the Mutant standard game type","default":"True"},
+        {"at":["XGame.xTeamGame","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Team Deathmatch: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Team Deathmatch standard game type. 0 = start the game immediately","default":"5"},
+        {"at":["XGame.xTeamGame","GoalScore"],"type":"number","min":0,"label":"Team Deathmatch: Score Limit","help":"Sets the score limit (goal score) for the Team Deathmatch standard game type. When reached by a team the game will end. 0 = no score limit","default":"25"},
+        {"at":["XGame.xTeamGame","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Team Deathmatch: Time Limit","help":"Sets the game time limit for the Team Deathmatch standard game type. 0 = no time limit","default":"60"},
+        {"at":["Onslaught.ONSOnslaughtGame","NetWait"],"type":"number","min":0,"unit":"seconds","label":"Onslaught: Player Wait Period","help":"Sets how long to wait for players before spawning bots for the Onslaught standard game type. 0 = start the game immediately","default":"15"},
+        {"at":["Onslaught.ONSOnslaughtGame","GoalScore"],"type":"number","min":0,"label":"Onslaught: Score Limit","help":"Sets the score limit (goal score) for the Onslaught standard game type. When reached by a player the game will end. 0 = no score limit","default":"3"},
+        {"at":["Onslaught.ONSOnslaughtGame","TimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Onslaught: Time Limit","help":"Sets the game time limit for the Onslaught standard game type. 0 = no time limit","default":"20"}
+      ]
+    }
+  ]
+}

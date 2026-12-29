@@ -1,0 +1,56 @@
+{
+  "id": "miscreated",
+  "name": "Miscreated",
+  "eggs": ["Miscreated"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "hosting": {"format":"key-value","quote":true,"path":"hosting.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"mis_gameserverid","type":"number","min":1,"max":65535,"label":"Server ID","help":"Sets a unique numeric identifier for the server","default":"100"},
+        {"at":"sv_motd","type":"text","label":["Message Of The Day","Nachricht des Tages"],"help":"Sets the message of the day (MOTD) displayed when players join","default":"Welcome to Miscreated!"},
+        {"at":"sv_url","type":"text","label":"Server URL","help":"Sets the URL displayed when players join (essentially a second MOTD line)"},
+        {"at":"sv_steamWebAPIKey","type":"password","label":"Steam Web API Key","help":"Sets the [Steam Web API key](https://steamcommunity.com/dev/apikey) for the server. This will enable the No Banned Accounts setting to block Steam accounts with bans from connecting to the server"},
+        {"at":"custommap","type":"text","label":"Custom Map Name","help":"If 'Custom' map is selected, sets the name of the map. The map directory must be included in GameSDK/Levels"},
+        {"at":"http_password","type":"password","label":"RCON/Admin Password","help":"Sets the RCON password. RCON must be enabled to connect"},
+        {"at":"sv_noBannedAccounts","type":"switch","bools":["0","1"],"label":"No Banned Accounts","help":"If set, any banned steam accounts or accounts with a private profile will not be allowed to join. Requires a Steam Web API key to be set","default":"0"},
+        {"at":"sv_msg_conn","type":"switch","bools":["0","1"],"label":"Announce Connections","help":"If set, player connections will be announced in chat (whitelisted server feature only)","default":"0"},
+        {"at":"sv_msg_death","type":"switch","bools":["0","1"],"label":"Announce Deaths","help":"If set, player deaths will be announced in chat (whitelisted server feature only)","default":"0"},
+        {"at":"g_pinglimit","type":"number","min":0,"label":["Ping Limit","Höchster Ping"],"help":"Sets the maximum ping a player can have before being kicked from the server. 0 = disabled","default":"1000"},
+        {"at":"g_pingLimitTimer","type":"number","min":0,"unit":"seconds","label":"Ping Limit Timer","help":"Sets the time interval after which a player will be kicked if they are over the specified ping limit","default":"15"},
+        {"at":"sv_maxuptime","type":"number","min":0,"max":24,"unit":"hours","label":"Maximum Server Uptime","help":"Sets the maximum server uptime until a restart occurs. Default is 24 hours for a whitelisted server, and 12 hours otherwise","default":"12"},
+        {"at":"steam_inventory_enable","type":"switch","bools":["0","1"],"label":"Enable Steam Inventory","help":"If set, the Steam inventory (kiosk system) will be configured","default":"1"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"g_gameRules_bases","type":"select","options":[["0","No bases"],["1","Restricted zones (default)"],["2","Bases everywhere"]],"label":"Base Rules","help":"Sets the base placement rules for the server (whitelisted server feature only)","default":"1"},
+        {"at":"g_gameRules_Camera","type":"select","options":[["0","First and third person (default)"],["1","First person only"],["2","Third person only in vehicle"]],"label":"Camera Rules","default":"0"},
+        {"at":"wm_disable","type":"switch","bools":["0","1"],"label":"Disable Weather","help":"If set, the weather management system will be disabled","default":"0"},
+        {"at":"wm_timeScale","type":"number","label":"Day Speed Multiplier","default":"1"},
+        {"at":"wm_timeScaleWeather","type":"number","label":"Weather Speed Multiplier","default":"1"},
+        {"at":"wm_timeScaleNight","type":"number","label":"Night Speed Multiplier","help":"Sets the night speed multiplier (relative to day)","default":"4"},
+        {"at":"wm_timeOffset","type":"text","label":"Server Time Offset","help":"Sets the server time offset to system time. Negative = random offset. Use 24-x for real negative offsets (as positive numbers)","default":"0"},
+        {"at":"wm_forceTime","type":"number","min":-1,"max":24,"label":"Forced Server Time","help":"Sets the server time to a specific 24-hour time. -1 = disabled","default":"-1"},
+        {"at":"g_playerHealthRegen","type":"number","label":"Health Regeneration Speed","default":"0.111"},
+        {"at":"g_playerFoodDecay","type":"number","label":"Food Decay Speed","default":"0.2777"},
+        {"at":"g_playerFoodDecaySprinting","type":"number","label":"Sprinting Food Decay Speed","help":"Sets the food decay speed when sprinting","default":"0.34722"},
+        {"at":"g_playerWaterDecay","type":"number","label":"Water Decay Speed","default":"0.4861"},
+        {"at":"g_playerWaterDecaySprinting","type":"number","label":"Sprinting Water Decay Speed","help":"Sets the water decay speed when sprinting","default":"0.607638"},
+        {"at":"g_playerInfiniteStamina","type":"switch","bools":["0","1"],"label":"Enable Infinite Stamina","default":"0"},
+        {"at":"g_craftingSpeedMultiplier","type":"number","label":"Crafting Speed Multiplier","default":"1"},
+        {"at":"asm_disable","type":"switch","bools":["0","1"],"label":"Disable AI Spawn Manager","help":"If set, the AI spawner manager system will be disabled","default":"0"},
+        {"at":"asm_percent","type":"number","min":0,"max":90,"label":"AI Spawn Location Percentage","help":"Sets the AI spawner location percentage, which helps control the AI spawn density","default":"33"},
+        {"at":"asm_maxMultiplier","type":"number","min":0,"max":5,"label":"AI Spawn Maximum Multiplier","default":"1"},
+        {"at":"asm_hordeCooldown","type":"number","min":0,"unit":"seconds","label":"Minimum Horde Cooldown","help":"Sets the minimum cooldown on spawning hordes","default":"900"},
+        {"at":"pcs_maxCorpses","type":"number","min":0,"label":"Maximum Player Corpses","default":"20"},
+        {"at":"pcs_maxCorpseTime","type":"number","min":0,"unit":"seconds","label":"Maximum Player Corpse Despawn Time","help":"Sets the maximum time before a player corpse will despawn","default":"1200"}
+      ]
+    }
+  ]
+}

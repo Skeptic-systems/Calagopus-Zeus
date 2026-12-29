@@ -1,0 +1,16 @@
+{
+  "id": "rfactor2",
+  "name": "rFactor 2",
+  "eggs": ["rFactor 2"],
+  "files": {
+    "multiplayer": {"format":"json","path":"UserData/player/Multiplayer.JSON"}
+  },
+  "groups": [
+    {
+      "label": ["Content","Inhalte"],
+      "fields": [
+        {"at":"WorkshopItems","type":"text","label":"Workshop Items","help":"Comma-separated Steam Workshop item IDs (the number after id= in the item address) to download and install on update. Include the mod package item and every car, track and other component it needs","file":"multiplayer"}
+      ]
+    }
+  ]
+}

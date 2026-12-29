@@ -1,0 +1,38 @@
+{
+  "id": "aska",
+  "name": "ASKA",
+  "eggs": ["ASKA"],
+  "files": {
+    "server-properties": {"format":"key-value","path":"server properties.txt"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"save id","type":"text","label":"Save ID","help":"Sets the ID of a save file in the 'server' directory to load. The ID comes after 'savegame_' in the save file name. Empty = new save (the save ID that is populated in 'server properties.txt' for a new save can be imported from that file into this setting)"},
+        {"at":"display name","type":"text","label":"Display Name","help":"Sets the server name displayed in the session list for new saves. For old saves the name is taken from the save itself. May be overridden by Server Name Override"},
+        {"at":"server name","type":"text","label":"Server Name Override","help":"If not empty, overrides the server name displayed in the session list"},
+        {"at":"seed","type":"text","label":"Seed","help":"Sets the seed for a new save"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server"},
+        {"at":"authentication token","type":"password","label":"Game Server Login Token (GSLT)","help":"Sets the [Steam Game Server Login Token](https://steamcommunity.com/dev/managegameservers) to authenticate the server. Use app ID 1898300 when generating the token"},
+        {"at":"region","type":"text","label":"Region","help":"Sets the region for the server. Leave as Default to ping the best region","default":"default"},
+        {"at":"keep server world alive","type":"switch","label":"Keep Server World Alive","help":"If set, the world will continue updating even without players","default":"false"},
+        {"at":"autosave style","type":"select","options":[["disabled","Disabled","Aus"],["every morning","Every morning (default)"],["every 5 minutes","Every 5 minutes"],["every 10 minutes","Every 10 minutes"],["every 15 minutes","Every 15 minutes"],["every 20 minutes","Every 20 minutes"]],"label":["Autosave Interval","Automatisch speichern alle"],"default":"every morning"},
+        {"at":"mode","type":"select","options":[["normal","Normal"],["custom","Custom","Eigene Einstellungen"]],"label":"Gameplay Mode","help":"Set to Normal for the standard way of playing or to Custom to customize certain aspects of gameplay","default":"normal"},
+        {"at":"terrain aspect","type":"select","options":[["smooth","Smooth"],["normal","Normal"],["rocky","Rocky"]],"label":"Terrain Aspect","help":"Sets the terrain aspect. Only works in Custom gameplay mode","default":"normal"},
+        {"at":"terrain height","type":"select","options":[["flat","Flat"],["normal","Normal"],["varied","Varied"]],"label":"Terrain Height","help":"Sets the terrain height. Only works in Custom gameplay mode","default":"normal"},
+        {"at":"starting season","type":"select","options":[["spring","Spring"],["summer","Summer"],["autumn","Autumn"],["winter","Winter"]],"label":"Starting Season","help":"Sets the starting season. Only works in Custom gameplay mode","default":"spring"},
+        {"at":"year length","type":"select","options":[["minimum","Minimum"],["reduced","Reduced"],["default","Default","Standard"],["extended","Extended"],["maximum","Maximum"]],"label":"Year Length","help":"Sets the year length. Only works in Custom gameplay mode","default":"default"},
+        {"at":"precipitation","type":"select","options":[["0","0 (sunny)"],["1","1"],["2","2"],["3","3 (default)"],["4","4"],["5","5"],["6","6 (soggy)"]],"label":"Precipitation","help":"Sets the precipitation level. Only works in Custom gameplay mode","default":"3"},
+        {"at":"day length","type":"select","options":[["minimum","Minimum"],["reduced","Reduced"],["default","Default","Standard"],["extended","Extended"],["maximum","Maximum"]],"label":["Day Length","Länge eines Tages"],"help":"Sets the day length. Only works in Custom gameplay mode","default":"default"},
+        {"at":"structure decay","type":"select","options":[["low","Low","Niedrig"],["medium","Medium (default)","Mittel (Standard)"],["high","High","Hoch"]],"label":"Structure Decay","help":"Sets the structure decay rate. Only works in Custom gameplay mode","default":"medium"},
+        {"at":"invasion difficulty","type":"select","options":[["off","Off","Aus"],["easy","Easy","Leicht"],["normal","Normal"],["hard","Hard","Schwer"]],"label":"Invasion Difficulty","help":"Sets the invasion difficulty. Only works in Custom gameplay mode","default":"normal"},
+        {"at":"monster density","type":"select","options":[["off","Off","Aus"],["low","Low","Niedrig"],["medium","Medium (default)","Mittel (Standard)"],["high","High","Hoch"]],"label":"Monster Density","help":"Sets the monster density. Only works in Custom gameplay mode","default":"medium"},
+        {"at":"monster population","type":"select","options":[["low","Low","Niedrig"],["medium","Medium (default)","Mittel (Standard)"],["high","High","Hoch"]],"label":"Monster Population","help":"Sets the monster population. Only works in Custom gameplay mode","default":"medium"},
+        {"at":"wulfar population","type":"select","options":[["low","Low","Niedrig"],["medium","Medium (default)","Mittel (Standard)"],["high","High","Hoch"]],"label":"Wulfar Population","help":"Sets the wulfar population. Only works in Custom gameplay mode","default":"medium"},
+        {"at":"herbivore population","type":"select","options":[["low","Low","Niedrig"],["medium","Medium (default)","Mittel (Standard)"],["high","High","Hoch"]],"label":"Herbivore Population","help":"Sets the herbivore population. Only works in Custom gameplay mode","default":"medium"},
+        {"at":"bear population","type":"select","options":[["low","Low","Niedrig"],["medium","Medium (default)","Mittel (Standard)"],["high","High","Hoch"]],"label":"Bear Population","help":"Sets the bear population. Only works in Custom gameplay mode","default":"medium"}
+      ]
+    }
+  ]
+}

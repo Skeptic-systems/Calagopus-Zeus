@@ -1,0 +1,91 @@
+{
+  "id": "primal-carnage-extinction",
+  "name": "Primal Carnage: Extinction",
+  "eggs": ["Primal Carnage: Extinction"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "defaultgame": {"format":"ini","path":"PrimalCarnageGame/Config/DefaultGame.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Engine.GameReplicationInfo","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Name of the server as shown in the server browser","file":"defaultgame"},
+        {"at":["OnlineSubsystemSteamworks.OnlineSubsystemSteamworks","bUseVAC"],"type":"switch","label":"Enable Valve Anti-Cheat","help":"Enables Valve Anti-Cheat (VAC) on the server","default":"true","file":"defaultgame"},
+        {"at":["CrashReporting","bEnabled"],"type":"switch","label":"Send Crash Reports","help":"Sends crash reports to the developers","default":"True","file":"defaultgame"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["PrimalCarnageGame.PCBaseInWorldGameInfo","bDisableDamage"],"type":"switch","label":"Disable Damage","help":"Players take no damage","default":"false","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseInWorldGameInfo","bDisableKilling"],"type":"switch","label":"Disable Killing","help":"Players cannot be killed","default":"false","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseInWorldGameInfo","bDisableMapRotation"],"type":"switch","label":"Disable Map Rotation","help":"Stays on the starting map instead of rotating through the map list","default":"False","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseInWorldGameInfo","bRandomRotation"],"type":"switch","label":"Random Map Rotation","help":"Picks the next map from the rotation at random","default":"true","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseInWorldGameInfo","bAllowVoting"],"type":"switch","label":"Allow Map Voting","help":"Lets players vote on the next map","default":"False","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseGameInfo","bKickIdlers"],"type":"switch","label":"Kick Idle Players","help":"Kicks players who stay idle","default":"true","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseGameInfo","bUseAggressiveKick"],"type":"switch","label":"Aggressive Idle Kick","help":"Uses a stricter check when kicking idle players","default":"true","file":"defaultgame"},
+        {"at":["Engine.GameInfo","bKickLiveIdlers"],"type":"switch","label":"Kick Idle Live Players","help":"Kicks players who stay idle while alive","default":"true","file":"defaultgame"},
+        {"at":["Engine.GameInfo","MaxIdleTime"],"type":"number","min":0,"unit":"seconds","label":"Max Idle Time","help":"How long a player may stay idle before being kicked","default":"240","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseInWorldGameInfo","bShouldKickForSuicides"],"type":"switch","label":"Kick For Suicides","help":"Kicks players who commit suicide repeatedly","default":"true","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseInWorldGameInfo","ConsecutiveSuicidesForKick"],"type":"number","min":1,"unit":"suicides","label":"Suicides Before Kick","help":"Number of consecutive suicides before a player is kicked","default":"3","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseInWorldGameInfo","UseClassStatTracking"],"type":"switch","label":"Class Stat Tracking","help":"Tracks per-class player stats","default":"True","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseGameInfo","LivesPerTeam"],"type":"number","min":0,"unit":"lives","label":"Lives Per Team","help":"Number of lives each team has in modes that use team lives","default":"30","file":"defaultgame"}
+      ]
+    },
+    {
+      "label": "Bots",
+      "fields": [
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","bAllowBots"],"type":"switch","label":"Allow Bots","help":"Fills the server with bots in the Team Deathmatch with Bots game mode","default":"false","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","BotFillMode"],"type":"select","options":[["BFM_Fill","Fill"],["BFM_Additive","Additive"]],"label":"Bot Fill Mode","help":"Fill keeps players plus bots at the desired player count and removes bots as players join. Additive always keeps the additive bot count on top of the players","default":"BFM_Fill","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","DesiredPlayerCount"],"type":"number","min":0,"unit":"players","label":"Desired Player Count","help":"Total players plus bots to keep in Fill mode. 0 = fill to the player limit","default":"0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","AdditiveBotCount"],"type":"number","min":0,"unit":"bots","label":"Additive Bot Count","help":"Number of bots to keep on top of the players in Additive mode","default":"4","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","MaxBots"],"type":"number","min":0,"unit":"bots","label":"Max Bots","help":"Maximum number of bots. 0 = no cap beyond the desired player count and player limit","default":"0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","BotUpdateInterval"],"type":"number","min":0,"unit":"seconds","label":"Bot Update Interval","help":"Seconds between bot count updates","default":"2.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","BotRespawnDelay"],"type":"number","min":0,"unit":"seconds","label":"Bot Respawn Delay","help":"Seconds before a bot respawns","default":"5.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","NumberOfRoundsUntilGTTC"],"type":"number","min":0,"unit":"rounds","label":"Rounds Until Get To The Chopper","help":"Bot match rounds played before switching to a Get To The Chopper round. 0 = never","default":"0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","BotHumanAimErrorYaw"],"type":"number","min":0,"label":"Human Bot Aim Error (Yaw)","help":"Horizontal aim spread of human bots (about 182 = 1 degree). Higher values make them miss more","default":"2400","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","BotHumanAimErrorPitch"],"type":"number","min":0,"label":"Human Bot Aim Error (Pitch)","help":"Vertical aim spread of human bots (about 182 = 1 degree). Higher values make them miss more","default":"1500","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","BotHumanEngageRange"],"type":"number","min":0,"unit":"units","label":"Human Bot Engage Range","help":"Maximum distance at which human bots open fire. 0 = weapon default","default":"8000.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","BotHumanRefireDelay"],"type":"number","min":0,"unit":"seconds","label":"Human Bot Refire Delay","help":"Minimum seconds between human bot fire bursts","default":"0.85","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamBotMatchGame","SeekHealingHealthPct"],"type":"number","min":0,"max":1,"label":"Bot Heal Threshold","help":"Health fraction below which an idle bot goes looking for healing (0-1)","default":"0.3","file":"defaultgame"}
+      ]
+    },
+    {
+      "label": ["Game Modes","Spielmodi"],
+      "fields": [
+        {"at":["PrimalCarnageGame.PCTeamDeathmatchGame","NumberOfRoundsUntilGTTC"],"type":"number","min":0,"unit":"rounds","label":"TDM: Rounds Until Get To The Chopper","help":"Team Deathmatch rounds played before switching to a Get To The Chopper round. 0 = never","default":"6","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamDeathmatchGame","AutoBalanceCheckDelay"],"type":"number","min":0,"unit":"seconds","label":"TDM: Auto-Balance Check Delay","help":"Seconds between team balance checks in Team Deathmatch","default":"45.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCTeamDeathmatchGame","AutoBalanceWarnDelay"],"type":"number","min":0,"unit":"seconds","label":"TDM: Auto-Balance Warning Delay","help":"Seconds of warning before players are moved to balance teams in Team Deathmatch","default":"30.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCGetToTheChopperGame","NumberOfRoundsUntilTDM"],"type":"number","min":0,"unit":"rounds","label":"GTTC: Rounds Until Team Deathmatch","help":"Get To The Chopper rounds played before switching back to Team Deathmatch","default":"2","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCGetToTheChopperGame","TeamSizeDifference"],"type":"number","min":0,"unit":"players","label":"GTTC: Team Size Difference","help":"Largest allowed difference in team size in Get To The Chopper","default":"1","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCGetToTheChopperGame","AutoBalanceCheckDelay"],"type":"number","min":0,"unit":"seconds","label":"GTTC: Auto-Balance Check Delay","help":"Seconds between team balance checks in Get To The Chopper","default":"60.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCGetToTheChopperGame","AutoBalanceWarnDelay"],"type":"number","min":0,"unit":"seconds","label":"GTTC: Auto-Balance Warning Delay","help":"Seconds of warning before players are moved to balance teams in Get To The Chopper","default":"30.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCHuntGame","MaxLives"],"type":"number","min":1,"unit":"lives","label":"Hunt: Max Lives","help":"Lives per player in Hunt","default":"1","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCHuntGame","HuntRaptorDeathTimePenalty"],"type":"number","min":0,"unit":"seconds","label":"Hunt: Raptor Death Time Penalty","help":"Time penalty when the hunt raptor dies","default":"30","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCHuntGame","HealthPercentageModifier"],"type":"number","min":0,"unit":"%","label":"Hunt: Health Percentage Modifier","help":"Hunt raptor health scaling per player","default":"15.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCHuntGame","MaxHuntRaptorHealth"],"type":"number","min":1,"label":"Hunt: Max Raptor Health","default":"4000.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCHuntGame","bTransformHuntRaptorInPlace"],"type":"switch","label":"Hunt: Transform Raptor In Place","help":"The hunt raptor transforms where the player stands instead of respawning","default":"true","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseGameInfo","CteEggCount"],"type":"number","min":1,"unit":"eggs","label":"CTE: Egg Count","help":"Number of eggs in Capture The Egg","default":"2","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseGameInfo","MinimumCtePlayers"],"type":"number","min":1,"unit":"players","label":"CTE: Minimum Players","help":"Players needed before a Capture The Egg match starts","default":"2","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseGameInfo","bAllowFiringWhileCarryEgg"],"type":"switch","label":"CTE: Allow Firing While Carrying Egg","help":"Egg carriers can still fire weapons","default":"true","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseGameInfo","bAllowHumanEggCarrierRun"],"type":"switch","label":"CTE: Human Egg Carriers Can Run","help":"Humans carrying an egg can sprint","default":"false","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCBaseGameInfo","bAllowDinosaurEggCarrierRun"],"type":"switch","label":"CTE: Dinosaur Egg Carriers Can Run","help":"Dinosaurs carrying an egg can sprint","default":"false","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCCaptureTheEggGame","TeamSizeDifference"],"type":"number","min":0,"unit":"players","label":"CTE: Team Size Difference","help":"Largest allowed difference in team size in Capture The Egg","default":"1","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCCaptureTheEggGame","AutoBalanceCheckDelay"],"type":"number","min":0,"unit":"seconds","label":"CTE: Auto-Balance Check Delay","help":"Seconds between team balance checks in Capture The Egg","default":"30.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCCaptureTheEggGame","AutoBalanceWarnDelay"],"type":"number","min":0,"unit":"seconds","label":"CTE: Auto-Balance Warning Delay","help":"Seconds of warning before players are moved to balance teams in Capture The Egg","default":"15.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCCaptureTheEggGame","PreparationTimeDinos"],"type":"number","min":0,"unit":"seconds","label":"CTE: Dinosaur Preparation Time","help":"Preparation time for dinosaurs at the start of a Capture The Egg round","default":"25.0","file":"defaultgame"},
+        {"at":["PrimalCarnageGame.PCCaptureTheEggGame","PreparationTimeHumans"],"type":"number","min":0,"unit":"seconds","label":"CTE: Human Preparation Time","help":"Preparation time for humans at the start of a Capture The Egg round","default":"25.0","file":"defaultgame"}
+      ]
+    },
+    {
+      "label": ["Network","Netzwerk"],
+      "fields": [
+        {"at":["IpDrv.TcpNetDriver","NetServerMaxTickRate"],"type":"number","min":10,"unit":"Hz","label":"Server Tick Rate","help":"Maximum server tick rate for internet games","default":"60","file":"defaultgame"},
+        {"at":["IpDrv.TcpNetDriver","MaxClientRate"],"type":"number","min":2600,"unit":"bytes/s","label":"Max Client Rate","help":"Maximum bandwidth per LAN client","default":"32000","file":"defaultgame"},
+        {"at":["IpDrv.TcpNetDriver","MaxInternetClientRate"],"type":"number","min":2600,"unit":"bytes/s","label":"Max Internet Client Rate","help":"Maximum bandwidth per internet client","default":"32000","file":"defaultgame"}
+      ]
+    }
+  ]
+}

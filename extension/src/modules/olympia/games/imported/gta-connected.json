@@ -1,0 +1,26 @@
+{
+  "id": "gta-connected",
+  "name": "GTA Connected",
+  "eggs": ["GTA Connected","Grand Theft Auto Connected"],
+  "files": {
+    "server": {"format":"xml","path":"server.xml"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["server","maxplayers"],"type":"number","label":["Max Players","Spielerplätze"]},
+        {"at":["server","logpath"],"type":"text","label":"Log Path","default":"server.log"},
+        {"at":["server","servername"],"type":"text","label":["Server Name","Servername"],"help":"The server name shown in the server browser"},
+        {"at":["server","game"],"type":"select","options":[["gta:iii","GTA III"],["gta:vc","GTA Vice City"],["gta:sa","GTA San Andreas"],["gta:iv","GTA IV"]],"label":"Game","help":"The game the server runs for. Players need the matching game installed","default":"gta:iii"},
+        {"at":["server","gamemode"],"type":"text","label":["Game Mode","Spielmodus"],"help":"Custom text identifying the game mode, shown in the server browser","default":"Free Roam"},
+        {"at":["server","serverbrowser"],"type":"switch","label":"Show in Server Browser","help":"Lists the server in the public GTA Connected server browser","default":"true"},
+        {"at":["server","password"],"type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Leave blank for none"},
+        {"at":["server","minclientversion"],"type":"text","label":"Minimum Client Version","help":"The oldest client version allowed to connect","default":"1.7.0"},
+        {"at":["server","duplicatenames"],"type":"switch","label":"Allow Duplicate Names","help":"Allows several players to use the same name","default":"false"},
+        {"at":["server","iv_gamemode"],"type":"number","min":-1,"max":30,"label":"GTA IV Game Mode","help":"The built-in GTA IV game mode ID. See the [GTA IV game modes](https://wiki.gtaconnected.com/Resources/GTAIV/GameModes) list. Only used when the game is GTA IV","default":"16"},
+        {"at":["server","iv_episode"],"type":"select","options":[["0","Main Story"],["1","The Lost and Damned"],["2","The Ballad of Gay Tony"],["-1","Any (each player chooses)"]],"label":"GTA IV Episode","help":"The GTA IV episode to use. Only used when the game is GTA IV","default":"-1"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "zombie-survival-game-online",
+  "name": "Zombie Survival Game Online",
+  "eggs": ["Zombie Survival Game Online"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "serverconfig": {"format":"json","path":"ZSGO/Content/DedicatedServer/ServerConfig.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Name of the server as shown in the server browser","file":"serverconfig"},
+        {"at":"WorldName","type":"text","label":["World Name","Name der Welt"],"default":"Zombie Survival Game Online","file":"serverconfig"},
+        {"at":"ServerPassword","type":"password","label":["Server Password","Passwort"],"help":"Password players must enter to join. 'NoConfiguredPassword' (the game's default) means no password","file":"serverconfig"},
+        {"at":"MaxPlayers","type":"number","min":1,"max":100,"unit":"players","label":["Max Players","Spielerplätze"],"help":"Maximum number of players that can be connected at once","default":"4","file":"serverconfig"},
+        {"at":"ServerMap","type":"text","label":"Server Map","help":"Map loaded by the server","default":"MainLevel","file":"serverconfig"},
+        {"at":"ValveAntiCheat","type":"switch","label":"Valve Anti-Cheat","help":"If enabled, the server is VAC-secured","default":"true","file":"serverconfig"},
+        {"at":"LAN","type":"switch","label":"LAN Only","help":"If enabled, the server only accepts players on the local network","default":"false","file":"serverconfig"},
+        {"at":"AdvertiseServer","type":"switch","label":["Advertise Server","In der Serverliste zeigen"],"help":"If enabled, the server is listed in the in-game server browser","default":"true","file":"serverconfig"},
+        {"at":"IsGSLTUsed","type":"switch","label":"Use Steam Game Server Token","help":"If enabled, the server logs in with the Steam Game Server Login Token below","default":"false","file":"serverconfig"},
+        {"at":"SteamGSLT","type":"password","label":"Steam Game Server Token","help":"Steam Game Server Login Token (GSLT) for app 2268560, created at https://steamcommunity.com/dev/managegameservers. Only used if 'Use Steam Game Server Token' is enabled","file":"serverconfig"}
+      ]
+    },
+    {
+      "label": ["Players","Spieler"],
+      "fields": [
+        {"at":["globalPlayerSettings","bAllowPVP"],"type":"switch","label":["Allow PvP","PvP erlauben"],"help":"If enabled, players can damage each other","default":"true","file":"serverconfig"},
+        {"at":["globalPlayerSettings","bAllowPVE"],"type":"switch","label":"Allow PvE","help":"If enabled, players can fight AI","default":"true","file":"serverconfig"},
+        {"at":["globalPlayerSettings","bKeepLootOnDeath"],"type":"switch","label":"Keep Loot On Death","help":"If enabled, players keep their inventory when they die","default":"false","file":"serverconfig"},
+        {"at":["globalPlayerSettings","hungerDrainModifier"],"type":"number","min":0,"unit":"x","label":"Hunger Drain Modifier","help":"Multiplier for how fast hunger drains","default":"1","file":"serverconfig"},
+        {"at":["globalPlayerSettings","thirstDrainModifier"],"type":"number","min":0,"unit":"x","label":"Thirst Drain Modifier","help":"Multiplier for how fast thirst drains","default":"1","file":"serverconfig"},
+        {"at":["globalPlayerSettings","staminaDrainModifier"],"type":"number","min":0,"unit":"x","label":"Stamina Drain Modifier","help":"Multiplier for how fast stamina drains","default":"1","file":"serverconfig"},
+        {"at":["globalPlayerSettings","damageModifier"],"type":"number","min":0,"unit":"x","label":"Damage Modifier","help":"Multiplier for damage dealt","default":"1","file":"serverconfig"}
+      ]
+    },
+    {
+      "label": ["AI and Loot","KI und Beute"],
+      "fields": [
+        {"at":["aISpawnSettings","bZombieSpawningEnabled"],"type":"switch","label":"Zombie Spawning","help":"If enabled, zombies spawn in the world","default":"true","file":"serverconfig"},
+        {"at":["aISpawnSettings","bScavSpawningEnabled"],"type":"switch","label":"Scav Spawning","help":"If enabled, scavs spawn in the world","default":"true","file":"serverconfig"},
+        {"at":["aISpawnSettings","aISpawnProfile"],"type":"text","label":"AI Spawn Profile","help":"Name of the AI spawn profile to use","default":"Default","file":"serverconfig"},
+        {"at":["globalLootSettings","lootSpawnModifier"],"type":"number","min":0,"unit":"x","label":"Loot Spawn Modifier","help":"Multiplier for the amount of loot that spawns","default":"1","file":"serverconfig"}
+      ]
+    },
+    {
+      "label": ["Raiding","Überfälle"],
+      "fields": [
+        {"at":["raidSettings","bAllowRaiding"],"type":"switch","label":"Allow Raiding","help":"If enabled, players can raid other players' bases","default":"true","file":"serverconfig"},
+        {"at":["raidSettings","bDoorOnlyRaiding"],"type":"switch","label":"Door-Only Raiding","help":"If enabled, only doors can be damaged during raids","default":"false","file":"serverconfig"},
+        {"at":["raidSettings","bC4OnlyRaiding"],"type":"switch","label":"C4-Only Raiding","help":"If enabled, base parts can only be damaged with C4","default":"false","file":"serverconfig"},
+        {"at":["raidSettings","buildPartDamageMultiplier"],"type":"number","min":0,"unit":"x","label":"Build Part Damage Multiplier","help":"Multiplier for damage dealt to base parts","default":"1","file":"serverconfig"}
+      ]
+    },
+    {
+      "label": ["Time and Weather","Zeit und Wetter"],
+      "fields": [
+        {"at":["worldWeatherSettings","bSimulateTimePassage"],"type":"switch","label":"Simulate Time Passage","help":"If enabled, the time of day advances","default":"true","file":"serverconfig"},
+        {"at":["worldWeatherSettings","timeSpeed"],"type":"number","min":0,"unit":"x","label":"Time Speed","help":"Multiplier for how fast time passes","default":"1","file":"serverconfig"},
+        {"at":["worldWeatherSettings","dayLength"],"type":"number","min":1,"unit":"minutes","label":["Day Length","Länge eines Tages"],"default":"20","file":"serverconfig"},
+        {"at":["worldWeatherSettings","nightLength"],"type":"number","min":1,"unit":"minutes","label":"Night Length","default":"10","file":"serverconfig"},
+        {"at":["worldWeatherSettings","bAlwaysWinter"],"type":"switch","label":"Always Winter","help":"If enabled, the world is always in winter","default":"false","file":"serverconfig"}
+      ]
+    }
+  ]
+}

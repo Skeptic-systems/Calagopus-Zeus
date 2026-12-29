@@ -1,0 +1,45 @@
+{
+  "id": "ragemp",
+  "name": "RAGE:MP",
+  "eggs": ["RAGE:MP","Rage.MP","RageMP"],
+  "files": {
+    "conf": {"format":"json","path":"conf.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"announce","type":"switch","label":"Announce Server","help":"If set, the server will be announced to the master list so that it is visible in the server browser","default":"false"},
+        {"at":"name","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that is shown in the server browser. Use [] for tags, such as: 'Beast [Serious Roleplay]'"},
+        {"at":"gamemode","type":"select","options":[["roleplay","Roleplay"],["freeroam","Free Roam"],["deathmatch","Deathmatch"],["teamdeathmatch","Team Deathmatch"],["race","Race"],["drift","Drift"],["derby","Derby"],["trucking","Trucking"],["copsandrobbers","Cops and Robbers"],["gangwar","Gang War"]],"label":["Game Mode","Spielmodus"],"help":"Sets the game mode to run on the server","default":"freeroam"},
+        {"at":"encryption","type":"switch","label":"Enable Encryption","help":"If set, connections to the server will be encrypted","default":"false"},
+        {"at":"maxplayers","type":"number","unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"100"},
+        {"at":"stream-distance","type":"number","label":"Stream Distance","help":"Sets the distance on the X,Y plane that server entities will stream in for connected players","default":"500.0"},
+        {"at":"language","type":"text","label":"Server Language","help":"Sets the language of the server. Must be a string. For example, 'us' will display the United States flag on the server's name","default":"us"},
+        {"at":"sync-rate","type":"number","unit":"milliseconds","label":"Sync Rate","help":"Sets the time interval for the server to synchronize its entities","default":"40"},
+        {"at":"resource-scan-thread-limit","type":"number","label":"Resource Scan Thread Limit","help":"Sets the maximum number of threads used for resource scanning","default":"1"},
+        {"at":"max-ping","type":"number","label":["Maximum Ping","Höchster Ping"],"help":"Sets the maximum ping allowed for clients connecting to the server","default":"500"},
+        {"at":"min-fps","type":"number","unit":"fps","label":"Minimum Framerate","help":"Sets the minimum framerate required for clients connecting to the server. 0 = no minimum","default":"0"},
+        {"at":"max-packet-loss","type":"number","min":-1,"label":"Maximum Packet Loss","help":"Sets the maximum packet loss allowed for clients connecting to the server. -1 = no limit","default":"-1"},
+        {"at":"allow-cef-debugging","type":"switch","label":"Allow CEF Debugging","help":"If set, clients will be able to debug the server's CEF pages","default":"false"},
+        {"at":"enable-nodejs","type":"switch","label":"Enable NodeJS","help":"If set, NodeJS will be enabled serverside","default":"true"},
+        {"at":"csharp","type":"switch","bools":["disabled","true"],"label":"Enable CSharp","help":"Sets whether the server will be using the C# bridge plugin","default":"disabled"},
+        {"at":"enable-http-security","type":"switch","label":"Enable HTTP Security","help":"If set, an extra security layer will be enabled to avoid the server being flooded by fake HTTP requests","default":"false"},
+        {"at":"voice-chat","type":"switch","label":["Enable Voice Chat","Sprachchat"],"default":"false"},
+        {"at":"voice-chat-sample-rate","type":"select","options":[["8000","8000"],["16000","16000"],["24000","24000"],["48000","48000"]],"label":"Voice Chat Sample Rate","default":"8000"},
+        {"at":"create-fastdl-snapshot","type":"switch","label":"Create FastDL Snapshot","help":"If set, clientside packages will be generated to a folder to be downloadable and used with the FastDL Host URL","default":"false"},
+        {"at":"server-side-weapons-only-mode","type":"switch","label":"Allow Server Side Weapons Only","help":"If set, only weapons that are given from serverside will be synced","default":"true"},
+        {"at":"api-threading-debugging","type":"switch","label":"API Threading Debugging","help":"If set, every usage of the API out of a proper thread will be reported. Use only for debugging","default":"false"},
+        {"at":"fqdn","type":"text","label":"Server FQDN","help":"Sets a fully qualified domain name for the server. When used, players won't notice any server IP change, including the re-utilisation of downloaded packages"},
+        {"at":"resources-compression-level","type":"number","min":-9,"label":"Resources Compression Level","help":"Sets the resources compression level. Use 0 for a local server, or a higher value for bandwidth optimisation. Use -9 for fast compression","default":"1"},
+        {"at":"synchronization-extrapolation-multiplier","type":"number","label":"Synchronization Extrapolation Multiplier","help":"Sets the vehicle synchronization prediction disabling possible latency offset","default":"0.0"},
+        {"at":"http-threads","type":"number","unit":"connections","label":"HTTP Threads","help":"Sets how many concurrent connections will be handled at the same time, with the rest queued. Increasing this setting will increase bandwidth usage","default":"50"},
+        {"at":"trigger-compression-logging","type":"switch","label":"Enable Trigger Compression Logging","help":"If set, the compression rates of all outgoing client event triggers with the dictionary the server has been initialized with will be logged","default":"false"},
+        {"at":"trigger-compression-training","type":"switch","label":"Enable Trigger Compression Training","help":"If set, dictionary training will be enabled. The server will take data from all triggers and flush them to the file specified under Trigger Compression Dictionary","default":"false"},
+        {"at":"trigger-compression-dictionary","type":"text","label":"Trigger Compression Dictionary","help":"Sets the name of the file to load/save the compression dictionary"},
+        {"at":"disable-client-packages-ram-cache","type":"switch","label":"Disable Client Packages RAM Cache","help":"If set, resources will not be cached in memory and instead will be streamed from storage","default":"false"},
+        {"at":"client-packages-shared-folder","type":"text","label":"Client Packages Shared Folder","help":"Sets a shared folder name so that the same client resources can be used across different servers. The Server FQDN must be a subdomain of the shared folder name, such as foo.domain.com, bar.domain.com => domain.com"}
+      ]
+    }
+  ]
+}

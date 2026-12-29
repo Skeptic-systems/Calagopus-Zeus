@@ -1,0 +1,14 @@
+{
+  "id": "counter-strike-2",
+  "name": "Counter-Strike 2",
+  "eggs": ["Counter-Strike 2","CS2"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick \"{player}\"","say":"say {text}","map":{"command":"changelevel {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

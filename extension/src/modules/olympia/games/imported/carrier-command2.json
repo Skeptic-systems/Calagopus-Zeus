@@ -1,0 +1,30 @@
+{
+  "id": "carrier-command2",
+  "name": "Carrier Command 2",
+  "eggs": ["Carrier Command 2"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server-config": {"format":"xml","path":"server_config.xml"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["data","@game_data_path"],"type":"text","label":"Game Data Path","default":"rom_0"},
+        {"at":["data","@server_name"],"type":"text","label":["Server Name","Servername"]},
+        {"at":["data","@password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password to connect to the server. Default is no password"},
+        {"at":["data","@save_name"],"type":"text","label":["Save Name","Name des Spielstands"],"help":"Sets the name of a save in the 'saved_games' directory to load when the server is started"},
+        {"at":["data","@max_players"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect to the server at one time","default":"4"},
+        {"at":["data","@island_count"],"type":"number","unit":"islands","label":"Island Count","help":"Sets the number of islands to spawn on the server. Warning: more than 64 will cause the client to crash when zooming in on the map","default":"16"},
+        {"at":["data","@team_count_human"],"type":"number","label":"Human Team Count","default":"1"},
+        {"at":["data","@team_count_ai"],"type":"number","label":"AI Team Count","help":"Sets the number of AI teams to spawn","default":"1"},
+        {"at":["data","@island_count_per_team"],"type":"number","unit":"islands","label":"Island Count Per Team","help":"Sets the number of starting islands per team","default":"1"},
+        {"at":["data","@carrier_count_per_team"],"type":"number","label":"Carrier Count Per Team","default":"1"},
+        {"at":["data","@base_difficulty"],"type":"number","min":1,"max":4,"label":"Base Difficulty","help":"Sets the minimum shield difficulty an island can have","default":"1"},
+        {"at":["data","@loadout_type"],"type":"select","options":[["0","Default","Standard"],["1","Minimal"],["2","Complete"]],"label":"Loadout Type","default":"0"},
+        {"at":["data","@blueprints"],"type":"select","options":[["0","Default","Standard"],["1","None","Keine"],["2","All","Alle"]],"label":"Blueprints","default":"0"}
+      ]
+    }
+  ]
+}

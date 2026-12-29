@@ -1,0 +1,13 @@
+{
+  "id": "soulmask",
+  "name": "Soulmask",
+  "eggs": ["Soulmask"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

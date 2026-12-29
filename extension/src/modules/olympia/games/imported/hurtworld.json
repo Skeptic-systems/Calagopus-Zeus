@@ -1,0 +1,21 @@
+{
+  "id": "hurtworld",
+  "name": "Hurtworld",
+  "eggs": ["Hurtworld"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "autoexec": {"format":"cvar","quote":false,"path":"autoexec.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"host","type":"number","label":"Game Port","default":"12871"},
+        {"at":"map","type":"text","label":["Map","Karte"],"help":"Sets the map to load on the server","default":"nullius"},
+        {"at":"uMod","type":"switch","label":"Install uMod","help":"If enabled, auto-installs uMod when the server is updated","default":"false"},
+        {"at":"CustomConVars","type":"text","label":"Additional Launch Console Variables"}
+      ]
+    }
+  ]
+}

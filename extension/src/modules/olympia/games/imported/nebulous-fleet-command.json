@@ -1,0 +1,13 @@
+{
+  "id": "nebulous-fleet-command",
+  "name": "NEBULOUS: Fleet Command",
+  "eggs": ["NEBULOUS: Fleet Command"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

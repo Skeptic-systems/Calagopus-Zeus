@@ -1,0 +1,104 @@
+{
+  "id": "saleblazers",
+  "name": "Saleblazers",
+  "eggs": ["Saleblazers"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "dedicatedserverconfig": {"format":"json","path":"DedicatedServerConfig.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["LobbyConfig","HostOptions","Lobby_Name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the server name shown in the server browser","default":"Dedicated Server"},
+        {"at":["LobbyConfig","HostOptions","Lobby_Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password players need to join. Leave empty for no password"},
+        {"at":["LobbyConfig","HostOptions","Lobby_Capacity"],"type":"number","min":1,"max":20,"unit":"players","label":["Max Players","Spielerplätze"],"help":"Sets the maximum number of players. The developer notes that more than 8 players can be unstable","default":"8"},
+        {"at":["LobbyConfig","HostOptions","Lobby_SaveName"],"type":"text","label":"World Save Name","help":"Sets the name of the world save the server creates or loads (1 to 20 characters)","default":"New Normal World"},
+        {"at":["LobbyConfig","bAdvertiseServer"],"type":"switch","label":["Advertise Server","In der Serverliste zeigen"],"help":"If enabled, the server is listed in the server browser","default":"true"},
+        {"at":["LoginConfig","bAnonymousAccount"],"type":"switch","label":"Anonymous Steam Login","help":"If enabled, the server logs into Steam anonymously. Disable this only when you set a Game Server Login Token","default":"true"},
+        {"at":["LoginConfig","GSLT"],"type":"password","label":"Game Server Login Token (GSLT)","help":"Sets a [Steam Game Server Login Token](https://steamcommunity.com/dev/managegameservers) so the server keeps a persistent identity. Use app ID 1419850 when generating the token"},
+        {"at":["AdminConfig","AdminSteamIDs"],"type":"list","label":"Admin Steam IDs","help":"Sets the SteamID64s of players who have admin rights on the server"},
+        {"at":["LobbyConfig","AutoSaveIntervalSeconds"],"type":"number","min":60,"unit":"seconds","label":["Autosave Interval","Automatisch speichern alle"],"help":"Sets the time between automatic saves","default":"600"},
+        {"at":["MessageConfig","AutoBroadcastMessages"],"type":"list","label":"Auto Broadcast Messages","help":"Sets messages the server broadcasts to players automatically"},
+        {"at":["LobbyConfig","HostOptions","Lobby_CloudCharacters"],"type":"switch","bools":["False","True"],"label":"Server-Saved Characters","help":"If enabled, players must create a new character that is saved on this server and can only be used here","default":"False"},
+        {"at":["LobbyConfig","HostOptions","Lobby_PermissionsActive"],"type":"switch","bools":["False","True"],"label":"Permissions System","help":"If enabled, the global and area permission system is active","default":"False"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["LobbyConfig","HostOptions","Lobby_FriendlyFire"],"type":"switch","bools":["False","True"],"label":["Friendly Fire","Eigenbeschuss"],"help":"If enabled, players can damage each other","default":"False"},
+        {"at":["LobbyConfig","HostOptions","Lobby_NoDeathboxDrop"],"type":"switch","bools":["False","True"],"label":"No Deathbox Drop","help":"If enabled, players drop nothing when they die","default":"False"},
+        {"at":["LobbyConfig","HostOptions","Lobby_PacifistMode"],"type":"switch","bools":["False","True"],"label":"Pacifist Mode","help":"If enabled, enemies only attack after being attacked","default":"False"},
+        {"at":["LobbyConfig","HostOptions","Lobby_PeacefulNight"],"type":"switch","bools":["False","True"],"label":"Peaceful Night","help":"If enabled, ghouls do not spawn near players and shops at night","default":"False"},
+        {"at":["LobbyConfig","HostOptions","Lobby_EnemyDamageMod"],"type":"number","min":0,"unit":"x","label":"Enemy Damage Multiplier","help":"Sets the multiplier for damage enemies deal","default":"0.68"},
+        {"at":["LobbyConfig","HostOptions","Lobby_PlayerDamageMod"],"type":"number","min":0,"unit":"x","label":["Player Damage Multiplier","Schaden der Spieler"],"help":"Sets the multiplier for damage players deal","default":"1.6"},
+        {"at":["LobbyConfig","HostOptions","Lobby_HitStunModifier"],"type":"number","min":0,"unit":"x","label":"Hit Stun Multiplier","help":"Sets the multiplier for hit stun duration","default":"1.35"},
+        {"at":["LobbyConfig","HostOptions","Lobby_ItemDensityMod"],"type":"number","min":0,"unit":"x","label":"Item Density Multiplier","help":"Sets the multiplier for how many items spawn in containers","default":"0.5"},
+        {"at":["LobbyConfig","HostOptions","Lobby_PlayerXPGainMod"],"type":"number","min":0,"unit":"x","label":"Player XP Gain Multiplier","help":"Sets the multiplier for player experience gain","default":"1"},
+        {"at":["LobbyConfig","HostOptions","Lobby_TotemUnlockMod"],"type":"number","min":0,"unit":"x","label":"Totem Unlock Cost Multiplier","help":"Sets the multiplier for the cost of unlocking teleportation totems","default":"2"},
+        {"at":["LobbyConfig","HostOptions","Lobby_RebirthCostMod"],"type":"number","min":0,"label":"Rebirth Cost","help":"Sets the cost of Telemed rebirth after death","default":"15"},
+        {"at":["LobbyConfig","HostOptions","Lobby_ResearchCost"],"type":"number","min":0,"unit":"x","label":"Research Cost Multiplier","help":"Sets the multiplier for research prices","default":"1"},
+        {"at":["LobbyConfig","HostOptions","Lobby_HungerThirstRateMod"],"type":"number","min":0,"unit":"x","label":"Hunger and Thirst Rate Multiplier","help":"Sets the multiplier for how fast hunger and thirst drain","default":"1"},
+        {"at":["LobbyConfig","HostOptions","Lobby_LethalHungerThirst"],"type":"switch","bools":["False","True"],"label":"Lethal Hunger and Thirst","help":"If enabled, players can die from hunger and thirst","default":"False"},
+        {"at":["LobbyConfig","HostOptions","Lobby_LethalCold"],"type":"switch","bools":["False","True"],"label":"Lethal Cold","help":"If enabled, players can die from the cold","default":"False"},
+        {"at":["LobbyConfig","HostOptions","Lobby_BuildingIntegrity"],"type":"switch","bools":["False","True"],"label":"Building Integrity","help":"If enabled, building height is limited by structural supports","default":"True"},
+        {"at":["LobbyConfig","HostOptions","Lobby_ItemDurability"],"type":"switch","bools":["False","True"],"label":"Item Durability","help":"If enabled, items lose durability with use","default":"True"},
+        {"at":["LobbyConfig","HostOptions","Lobby_ArmorDurability"],"type":"switch","bools":["False","True"],"label":"Armor Durability","help":"If enabled, armor loses durability when a player dies","default":"False"},
+        {"at":["LobbyConfig","HostOptions","Lobby_LocalMapDiscovery"],"type":"switch","bools":["False","True"],"label":"Local Map Discovery","help":"If enabled, each player uncovers the map individually","default":"False"}
+      ]
+    },
+    {
+      "label": "Shop",
+      "fields": [
+        {"at":["LobbyConfig","HostOptions","Lobby_InvincibleShop"],"type":"switch","bools":["False","True"],"label":"Invincible Shop","help":"If enabled, shop items cannot be damaged","default":"True"},
+        {"at":["LobbyConfig","HostOptions","Lobby_ShopXPGainMod"],"type":"number","min":0,"unit":"x","label":"Shop XP Gain Multiplier","help":"Sets the multiplier for shop experience gain","default":"1"},
+        {"at":["LobbyConfig","HostOptions","Lobby_CustomerBudgetMod"],"type":"number","min":0,"unit":"x","label":"Customer Budget Multiplier","help":"Sets the multiplier for how much money customers bring","default":"1"},
+        {"at":["LobbyConfig","HostOptions","Lobby_CustomerNeedMod"],"type":"number","min":0,"unit":"x","label":"Customer Need Multiplier","help":"Sets the multiplier for how fast customer needs drain","default":"1"},
+        {"at":["LobbyConfig","HostOptions","Lobby_CustomerRatingMod"],"type":"number","min":0,"unit":"x","label":"Customer Rating Multiplier","help":"Sets how harshly customers rate the shop","default":"1"}
+      ]
+    },
+    {
+      "label": ["Global Permissions","Globale Rechte"],
+      "fields": [
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bCanManagePermissions"],"type":"switch","label":"Manage Permissions","help":"If enabled, players can change global permissions by default","default":"true"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bCanManageAssignments"],"type":"switch","label":"Manage Assignments","help":"If enabled, players can assign and remove global roles by default","default":"true"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bCanKick"],"type":"switch","label":"Kick Players","help":"If enabled, players can kick other players by default","default":"true"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bCanBan"],"type":"switch","label":"Ban Players","help":"If enabled, players can ban other players by default","default":"true"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bCanUnBan"],"type":"switch","label":"Unban Players","help":"If enabled, players can unban players by default","default":"true"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bCanManageAreas"],"type":"switch","label":"Manage Areas","help":"If enabled, players can bypass area permissions by default","default":"true"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bCanClaimAreas"],"type":"switch","label":"Claim Areas","help":"If enabled, players can claim areas by default","default":"true"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bBanTotemTeleportation"],"type":"switch","label":"Block Totem Teleportation","help":"If enabled, players cannot teleport between totems by default","default":"false"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","totemTeleportationCooldown"],"type":"number","min":0,"unit":"seconds","label":"Totem Teleportation Cooldown","help":"Sets the cooldown between totem teleports","default":"0"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bannedCraftStations"],"type":"number","min":0,"label":"Banned Crafting Stations","help":"Sets which crafting stations players cannot use, as the bit flag value the game uses. 0 = none","default":"0"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bBanMapPing"],"type":"switch","label":"Block Map Pings","help":"If enabled, players cannot ping the map by default","default":"false"},
+        {"at":["GlobalPermissionConfig","DefaulPermissions","bBanWorldPing"],"type":"switch","label":"Block World Pings","help":"If enabled, players cannot ping in the world by default","default":"false"},
+        {"at":["GlobalPermissionConfig","bOverrideControllability"],"type":"switch","label":"Override Player-Controllable Permissions","help":"If enabled, only the permissions in the list below can be changed by players","default":"false"},
+        {"at":["GlobalPermissionConfig","ControllablePermissions"],"type":"list","label":"Player-Controllable Permissions","help":"Sets which global permissions players can change when the override above is enabled"}
+      ]
+    },
+    {
+      "label": ["Area Permissions","Rechte in Gebieten"],
+      "fields": [
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanManagePermissions"],"type":"switch","label":"Manage Permissions","help":"If enabled, players can change area permissions in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanManageAssignments"],"type":"switch","label":"Manage Assignments","help":"If enabled, players can assign area roles in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanInteract"],"type":"switch","label":"Interact","help":"If enabled, players can interact with items in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanPickup"],"type":"switch","label":"Pick Up","help":"If enabled, players can pick up items in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanPlace"],"type":"switch","label":"Place","help":"If enabled, players can place items in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanBuild"],"type":"switch","label":"Build","help":"If enabled, players can place building pieces in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanDismantle"],"type":"switch","label":"Dismantle","help":"If enabled, players can dismantle building pieces in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanAccessContainer"],"type":"switch","label":"Access Containers","help":"If enabled, players can open containers in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanFastTravel"],"type":"switch","label":"Fast Travel","help":"If enabled, players can teleport to totems in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanThrow"],"type":"switch","label":"Throw","help":"If enabled, players can throw items in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanDamagePlayer"],"type":"switch","label":"Damage Players","help":"If enabled, players can damage players (needs Friendly Fire) in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanDamageAI"],"type":"switch","label":"Damage AI","help":"If enabled, players can damage NPCs and enemies in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanDamageItem"],"type":"switch","label":"Damage Items","help":"If enabled, players can damage items in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","bCanDamageShop"],"type":"switch","label":"Damage Shop","help":"If enabled, players can damage shop items in claimed areas by default","default":"true"},
+        {"at":["AreaPermissionConfig","DefaulPermissions","shopManagementLevel"],"type":"number","min":0,"max":5,"label":"Shop Management Level","help":"Sets the default shop management level players have in claimed areas, as the number the game uses","default":"5"},
+        {"at":["AreaPermissionConfig","bOverrideControllability"],"type":"switch","label":"Override Player-Controllable Permissions","help":"If enabled, only the permissions in the list below can be changed by area owners","default":"false"},
+        {"at":["AreaPermissionConfig","ControllablePermissions"],"type":"list","label":"Player-Controllable Permissions","help":"Sets which area permissions area owners can change when the override above is enabled"}
+      ]
+    }
+  ]
+}

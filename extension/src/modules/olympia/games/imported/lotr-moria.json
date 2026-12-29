@@ -1,0 +1,43 @@
+{
+  "id": "lotr-moria",
+  "name": "The Lord of the Rings: Return to Moria",
+  "eggs": ["The Lord of the Rings: Return to Moria"],
+  "files": {
+    "moriaserverconfig": {"format":"ini","path":"MoriaServerConfig.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Console","Enabled"],"type":"text","label":"Enable Console","default":"false"},
+        {"at":["World","Name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the world to load, or to create if it does not exist. This will also be the server name that is displayed publicly. Note that apostrophes in the name may cause loading issues"},
+        {"at":["World","OptionalWorldFilename"],"type":"text","label":"World Filename","help":"Sets an optional file name of the world to load. Helpful if you have multiple worlds with the same name"},
+        {"at":["Main","OptionalPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Default is no password"},
+        {"at":["Host","ListenAddress"],"type":"text","label":"Binding IP Address","help":"Sets the local IP address to bind the server to. Normally keep this setting empty, which will result in the server binding to all network interfaces. Otherwise, specify an IPv4 or IPv6 address that is configured on the host to bind to"},
+        {"at":["Host","AdvertiseAddress"],"type":"select","options":[["auto","Auto (default)"],["local","Local (LAN only)"]],"label":"Advertised IP Address","help":"Sets the server IP address reported to clients. Normally keep this set as 'Auto', however if there is an issue with automatic detection of your public IP address, then select 'Specific address' and configure Specific Advertise Address accordingly","default":"auto"},
+        {"at":["Host","InitialConnectionRetryTime"],"type":"number","unit":"seconds","label":"Initial Connection Retry Time","help":"Sets the initial connection retry time - if the server fails to host on launch, this is the maximum time to retry","default":"60"},
+        {"at":["Host","AfterDisconnectionRetryTime"],"type":"number","unit":"seconds","label":"After Disconnection Retry Time","help":"Sets the retry time after disconnection - if the hosted session drops, this is the maximum time to try to rehost","default":"600"},
+        {"at":["Performance","ServerFPS"],"type":"number","unit":"fps","label":"Server Tickrate","help":"Sets the tickrate for the server. Typically leave this at 60 - higher values are unlikely to improve the server","default":"60"},
+        {"at":["Performance","LoadedAreaLimit"],"type":"number","min":4,"max":32,"label":"Loaded Area Limit","help":"Sets the maximum number of areas to keep loaded at once. This number greatly impacts memory, CPU usage and bandwidth. The default of 12 generally supports 8 player sessions well","default":"12"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["World.Create","Type"],"type":"select","options":[["campaign","Campaign (default)"],["sandbox","Sandbox"]],"label":"World Creation Type","default":"campaign"},
+        {"at":["World.Create","Seed"],"type":"text","label":"World Creation Seed","help":"Sets the seed for world creation. Specify 'random' to generate a random seed, or otherwise use a specific integer","default":"random"},
+        {"at":["World.Create.OptionalDLC","Array"],"type":"text","label":"Optional DLCs For New Worlds","help":"Comma-separated list of DLCs enabled when creating a new world. Once a DLC is enabled for a world, it cannot be disabled","default":"DurinsFolk"},
+        {"at":["World.Create.UpgradeOptionalDLC","Array"],"type":"text","label":"Upgrade Optional DLCs For Existing Worlds","help":"Comma-separated list of DLCs to apply when upgrading worlds without them. Once a DLC is enabled for a world, it cannot be disabled"},
+        {"at":["World.Create.Difficulty","Preset"],"type":"select","options":[["story","Story"],["solo","Solo"],["normal","Normal (default)","Normal (Standard)"],["hard","Hard","Schwer"],["custom","Custom","Eigene Einstellungen"]],"label":["Difficulty Level","Schwierigkeit"],"help":"Sets the difficulty level for world creation. If 'Custom' is selected, set the difficulty settings accordingly","default":"normal"},
+        {"at":["World.Create.Difficulty.Custom","CombatDifficulty"],"type":"select","options":[["verylow","Very low"],["low","Low","Niedrig"],["default","Default","Standard"],["high","High","Hoch"],["veryhigh","Very high"]],"label":"Custom Combat Difficulty","help":"Sets the base enemy damage and hit points. Only applicable to the 'Custom' Difficulty Level","default":"default"},
+        {"at":["World.Create.Difficulty.Custom","EnemyAggression"],"type":"select","options":[["verylow","Very low"],["low","Low","Niedrig"],["default","Default","Standard"],["high","High","Hoch"],["veryhigh","Very high"]],"label":"Custom Enemy Aggression","help":"Sets how often enemies attack and how many will attack at once. Only applicable to the 'Custom' Difficulty Level","default":"high"},
+        {"at":["World.Create.Difficulty.Custom","SurvivalDifficulty"],"type":"select","options":[["verylow","Very low"],["low","Low","Niedrig"],["default","Default","Standard"],["high","High","Hoch"],["veryhigh","Very high"]],"label":"Custom Survival Difficulty","help":"Sets the streangth of various buffs, the speed a dwarf succumbs to despair and the decay rates of stamina, energy and hunger. Only applicable to the 'Custom' Difficulty Level","default":"default"},
+        {"at":["World.Create.Difficulty.Custom","MiningDrops"],"type":"select","options":[["verylow","Very low"],["low","Low","Niedrig"],["default","Default","Standard"],["high","High","Hoch"],["veryhigh","Very high"]],"label":"Custom Mining Drops","help":"Sets the volume of ore that drops from each vein. Only applicable to the 'Custom' Difficulty Level","default":"default"},
+        {"at":["World.Create.Difficulty.Custom","WorldDrops"],"type":"select","options":[["verylow","Very low"],["low","Low","Niedrig"],["default","Default","Standard"],["high","High","Hoch"],["veryhigh","Very high"]],"label":"Custom World Drops","help":"Sets the drop rates of rewards for defeating orcs and enemies. Only applicable to the 'Custom' Difficulty Level","default":"default"},
+        {"at":["World.Create.Difficulty.Custom","HordeFrequency"],"type":"select","options":[["verylow","Very low"],["low","Low","Niedrig"],["default","Default","Standard"],["high","High","Hoch"],["veryhigh","Very high"]],"label":"Custom Horde Frequency","help":"Sets how often noisy actions will trigger a horde of orcs. Only applicable to the 'Custom' Difficulty Level","default":"default"},
+        {"at":["World.Create.Difficulty.Custom","SiegeFrequency"],"type":"select","options":[["verylow","Very low"],["low","Low","Niedrig"],["default","Default","Standard"],["high","High","Hoch"],["veryhigh","Very high"]],"label":"Custom Siege Frequency","help":"Sets how often orcs will target and attack a dwarf base. Only applicable to the 'Custom' Difficulty Level","default":"default"},
+        {"at":["World.Create.Difficulty.Custom","PatrolFrequency"],"type":"select","options":[["verylow","Very low"],["low","Low","Niedrig"],["default","Default","Standard"],["high","High","Hoch"],["veryhigh","Very high"]],"label":"Custom Patrol Frequency","help":"Sets the how often orc and enemy groups spawn. Only applicable to the 'Custom' Difficulty Level","default":"default"}
+      ]
+    }
+  ]
+}

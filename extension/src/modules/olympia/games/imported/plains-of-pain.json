@@ -1,0 +1,18 @@
+{
+  "id": "plains-of-pain",
+  "name": "Plains of Pain",
+  "eggs": ["Plains of Pain"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"json","path":["configs/server.json","configs/default.json"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"serverName","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that will appear in the server list"}
+      ]
+    }
+  ]
+}

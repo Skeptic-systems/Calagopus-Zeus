@@ -1,0 +1,29 @@
+{
+  "id": "stationeers",
+  "name": "Stationeers",
+  "eggs": ["Stationeers","Stationeers (BepInEx)"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick {player}","ban":"ban {player}","say":"say {text}","save":"save"},
+  "files": {
+    "setting": {"format":"xml","path":"setting.xml"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["SettingData","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server to be displayed on the server list"},
+        {"at":["SettingData","ServerVisible"],"type":"switch","label":["Make Server Public","In der Serverliste zeigen"],"help":"If enabled, the server will be visible in the in-game server list","default":"true"},
+        {"at":["SettingData","ServerPassword"],"type":"text","label":["Server Password","Passwort"]},
+        {"at":["SettingData","ServerAuthSecret"],"type":"password","label":"Server Auth Secret","help":"Sets the authorisation secret to allow server commands to be run from a client. Requires the same \"ServerAuthSecret\" to be set on the client"},
+        {"at":["SettingData","ServerMaxPlayers"],"type":"number","min":1,"max":20,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"The maximum number of players allowed on the server","default":"10"},
+        {"at":["SettingData","AutoSave"],"type":"switch","label":"Enable Autosave","help":"If enabled, the world will be autosaved at the interval set under \"Autosave Interval\"","default":"true"},
+        {"at":["SettingData","SaveInterval"],"type":"number","unit":"seconds","label":["Autosave Interval","Automatisch speichern alle"],"help":"Sets how frequently the server will save the world if autosave is enabled","default":"300"},
+        {"at":["SettingData","MaxAutoSaves"],"type":"number","min":1,"unit":"slots","label":"Max Autosaves","help":"The maximum number of autosave slots to keep before overwriting the oldest file","default":"5"},
+        {"at":["SettingData","AutoPauseServer"],"type":"switch","label":"Enable Autopause","help":"If enabled, the server will be paused when no player is connected","default":"true"},
+        {"at":["SettingData","UPNPEnabled"],"type":"switch","label":["Enable UPnP","UPnP"],"help":"If enabled, the server will attempt to configure automatic port forwarding on a compatible router","default":"false"},
+        {"at":["SettingData","UseSteamP2P"],"type":"switch","label":"Allow SteamP2P Connections","help":"If enabled, the server will allow SteamP2P connections. Recommended to keep disabled","default":"false"}
+      ]
+    }
+  ]
+}

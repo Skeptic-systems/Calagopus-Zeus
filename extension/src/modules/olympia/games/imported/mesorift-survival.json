@@ -1,0 +1,47 @@
+{
+  "id": "mesorift-survival",
+  "name": "Mesorift Survival",
+  "eggs": ["Mesorift Survival"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "customconfig": {"format":"ini","path":["MesoRift_Survival/Saved/Config/LinuxServer/CustomConfig.ini","MesoRift_Survival/Saved/Config/WindowsServer/CustomConfig.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","ServerName"],"type":"text","label":["Server Name","Servername"]},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","STEAMSERVERNAME"],"type":"text","label":"Steam Server Browser Name","help":"Sets the name of the server as shown in the Steam server browser"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","ServerDescription"],"type":"text","label":["Server Description","Beschreibung"],"default":"Survival server"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password players need to join the server. Leave empty for no password"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","MaxPlayerCount"],"type":"number","min":1,"max":128,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"32"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","ServerAdminSteamIDs"],"type":"text","label":"Admin Steam IDs","help":"Comma-separated list of SteamID64s of players who get admin rights on the server (open the admin menu in game with Num 0)"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","SteamIDBanList"],"type":"text","label":"Banned Steam IDs","help":"Comma-separated list of SteamID64s of players who are banned from the server"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","Region"],"type":"text","label":"Region","help":"Sets the region shown for the server","default":"EU"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","RemainingTime"],"type":"number","min":0,"unit":"seconds","label":"Restart Warning Time","default":"21600"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","MapName"],"type":"text","label":["Map","Karte"],"help":"Sets the map the server loads","default":"Tropical Island"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","PvPEnabled"],"type":"switch","bools":["False","True"],"label":["Enable PvP","PvP"],"help":"If set, players can damage each other","default":"True"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","AllowBaseRaiding"],"type":"switch","bools":["False","True"],"label":"Allow Base Raiding","help":"If set, players can damage and destroy other players' bases","default":"True"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","OnlyFirstPerson"],"type":"switch","bools":["False","True"],"label":"First Person Only","help":"If set, players are limited to the first-person camera. Do not enable together with Third Person Only","default":"False"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","OnlyThirdPerson"],"type":"switch","bools":["False","True"],"label":"Third Person Only","help":"If set, players are limited to the third-person camera. Do not enable together with First Person Only","default":"False"}
+      ]
+    },
+    {
+      "label": ["Dinosaurs","Dinosaurier"],
+      "fields": [
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","RaptorMaxSpawn"],"type":"number","min":0,"max":500,"unit":"dinos","label":"Raptor Max Spawns","help":"Sets the maximum number of Raptor that can be spawned on the map at one time","default":"55"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","BrachiosaurusMaxSpawn"],"type":"number","min":0,"max":500,"unit":"dinos","label":"Brachiosaurus Max Spawns","help":"Sets the maximum number of Brachiosaurus that can be spawned on the map at one time","default":"55"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","TRexMaxSpawn"],"type":"number","min":0,"max":500,"unit":"dinos","label":"T-Rex Max Spawns","help":"Sets the maximum number of T-Rex that can be spawned on the map at one time","default":"20"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","StegosaurusMaxSpawn"],"type":"number","min":0,"max":500,"unit":"dinos","label":"Stegosaurus Max Spawns","help":"Sets the maximum number of Stegosaurus that can be spawned on the map at one time","default":"10"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","TricMaxSpawn"],"type":"number","min":0,"max":500,"unit":"dinos","label":"Triceratops Max Spawns","help":"Sets the maximum number of Triceratops that can be spawned on the map at one time","default":"10"},
+        {"at":["/Game/Server_BL/Bp_Server_SettingsINI.Bp_Server_SettingsINI_C","AnkyloMaxSpawn"],"type":"number","min":0,"max":500,"unit":"dinos","label":"Ankylosaurus Max Spawns","help":"Sets the maximum number of Ankylosaurus that can be spawned on the map at one time","default":"10"}
+      ]
+    }
+  ]
+}

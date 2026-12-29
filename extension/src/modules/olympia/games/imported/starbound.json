@@ -1,0 +1,51 @@
+{
+  "id": "starbound",
+  "name": "Starbound",
+  "eggs": ["Starbound","OpenStarbound"],
+  "query": {"protocol":"source"},
+  "files": {
+    "starbound-server": {"format":"json","path":"storage/starbound_server.config"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"runQueryServer","type":"text","label":"Query Enabled","default":"true"},
+        {"at":"runRconServer","type":"text","label":"RCON Enabled","default":"true"},
+        {"at":"rconServerTimeout","type":"number","label":"RCON Timeout","default":"0"},
+        {"at":"serverName","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as it appears in the server browser"},
+        {"at":"clientIPJoinable","type":"switch","label":"Client IP Joinable","help":"If set, clients can join using the server's IP address","default":"false"},
+        {"at":"clientP2PJoinable","type":"switch","label":"Client P2P Joinable","help":"If set, clients can join using P2P","default":"true"},
+        {"at":"maxPlayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect to the server at one time","default":"8"},
+        {"at":"bannedIPs","type":"list","label":"Banned IPs","help":"List of banned IP addresses that cannot connect to the server"},
+        {"at":"bannedUuids","type":"list","label":"Banned Player IDs","help":"List of banned player IDs that cannot connect to the server"},
+        {"at":"allowAdminCommands","type":"switch","label":"Allow Admin Commands","help":"If set, server admins will be able to use cheats and manage players","default":"true"},
+        {"at":"allowAdminCommandsFromAnyone","type":"switch","label":"Allow Admin Commands From Anyone","help":"If set, all players who join the server will be able to run any admin command","default":"false"},
+        {"at":"allowAnonymousConnections","type":"switch","label":"Allow Anonymous Connections","help":"If set, anonymous players (that is, players not listed in the serverUsers setting in 'starbound_server.config') can join the server, meaning they are not required to provide a username or password","default":"true"},
+        {"at":"anonymousConnectionsAreAdmin","type":"switch","label":"Anonymous Connections Are Admin","help":"If set, anonymous players who join the server will be able to run any admin command","default":"false"},
+        {"at":["discord","activityDetails"],"type":"text","label":"Discord Activity Details","help":"Customizes the details displayed in Discord rich presence","default":"<playerName> | <worldName>"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"maxTeamSize","type":"number","unit":"players","label":"Maximum Team Size","help":"Sets the maximum number of players allowed on a team","default":"4"},
+        {"at":"checkAssetsDigest","type":"switch","label":"Force Matching Assets","help":"If set, players will forced to have a matching assets pack","default":"false"},
+        {"at":"clearPlayerFiles","type":"switch","label":"Clear Player Files","help":"If set, players will be forced to use new characters or to have no gear or tech","default":"false"},
+        {"at":"clearUniverseFiles","type":"switch","label":"Clear Universe Files","help":"If set, player characters will be forced to use fresh universe data and navigation maps","default":"false"},
+        {"at":"serverFidelity","type":"select","options":[["automatic","Automatic (default)","Automatisch (Standard)"],["minimum","Minimum"],["low","Low","Niedrig"],["medium","Medium","Mittel"],["high","High","Hoch"]],"label":"Server Fidelity","help":"Sets the fidelity level of the server","default":"automatic"},
+        {"at":"tutorialMessages","type":"switch","label":"Display Tutorial Messages","help":"If set, tutorial messages will be displayed to all new players","default":"true"},
+        {"at":["crafting","filterHaveMaterials"],"type":"switch","label":"Filter Crafting By Available Materials","help":"If set, crafting menus will filter recipes by available materials","default":"false"},
+        {"at":["inventory","pickupToActionBar"],"type":"switch","label":"Add Picked Up Items To Action Bar","help":"If set, items picked up will go directly to the action bar if available","default":"true"},
+        {"at":"interactiveHighlight","type":"switch","label":"Enable Interactive Object Highlighting","help":"If set, interactive objects will be highlighted","default":"true"},
+        {"at":"monochromeLighting","type":"switch","label":"Enable Monochrome Lighting","help":"If set, the game will use monochrome lighting","default":"false"},
+        {"at":"playerBackupFileCount","type":"number","unit":"backups","label":"Player Backup File Count","help":"Sets the number of backups made of player save files","default":"3"},
+        {"at":"safeScripts","type":"switch","label":"Allow Only Safe Scripts","help":"If set, the server will only run safe scripts","default":"true"},
+        {"at":"scriptInstructionLimit","type":"number","unit":"instructions","label":"Script Instruction Limit","help":"Sets the maximum number of script instructions that can be executed","default":"10000000"},
+        {"at":"scriptInstructionMeasureInterval","type":"number","label":"Script Instruction Measure Interval","help":"Sets the interval at which the Script Instruction Limit is measured","default":"10000"},
+        {"at":"scriptRecursionLimit","type":"number","label":"Script Recursion Limit","help":"Sets the maximum recursion depth for scripts","default":"100"},
+        {"at":"scriptProfilingEnabled","type":"switch","label":"Enable Script Profiling","help":"If set, script profiling will be enabled, allowing debugging and performance analysis","default":"false"}
+      ]
+    }
+  ]
+}

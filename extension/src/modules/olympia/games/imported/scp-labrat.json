@@ -1,0 +1,32 @@
+{
+  "id": "scp-labrat",
+  "name": "SCP: Labrat",
+  "eggs": ["SCP: Labrat"],
+  "files": {
+    "config": {"format":"json","path":"config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server list"},
+        {"at":"Public","type":"switch","label":["Make Server Public","In der Serverliste zeigen"],"help":"If set, the server is shown in the public server list","default":"false"},
+        {"at":"ServerNumber","type":"number","min":-1,"max":32767,"label":"Server Number","help":"Sets the server number shown in the server list. Default is -1 (none)","default":"-1"},
+        {"at":"Region","type":"select","options":[["World","World"],["Africa","Africa","Afrika"],["Asia","Asia","Asien"],["Australia","Australia"],["Canada","Canada"],["China","China"],["Europe","Europe","Europa"],["Germany","Germany"],["Japan","Japan"],["Mexico","Mexico"],["Russia","Russia","Russland"],["UnitedKingdom","United Kingdom"],["UnitedStates","United States"]],"label":"Region","help":"Sets the region shown for the server in the server list","default":"World"},
+        {"at":"RegionDirection","type":"select","options":[["None","None","Keine"],["Central","Central"],["North","North"],["South","South"],["East","East"],["West","West"]],"label":"Region Direction","help":"Sets the part of the region shown for the server in the server list","default":"None"},
+        {"at":"OwnerSteamId","type":"text","label":"Owner Steam ID","help":"Sets the [Steam64 ID](https://steamid.io/) of the server owner"},
+        {"at":"PastebinId","type":"text","label":"Pastebin ID","help":"Sets the ID of a Pastebin paste shown as the server info in the server list, e.g. rxgSXFfs for pastebin.com/raw/rxgSXFfs"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"MaxPlayers","type":"number","min":1,"max":65535,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"5"},
+        {"at":"MinPlayers","type":"number","min":1,"max":65535,"unit":"players","label":"Minimum Players","help":"Sets the number of players needed before a round starts","default":"2"},
+        {"at":"GameMode","type":"select","options":[["Normal","Normal"],["Breach","Breach"]],"label":["Game Mode","Spielmodus"],"help":"Sets the game mode. Breach is the multiplayer mode tested on the Breach beta server branch","default":"Normal"},
+        {"at":"RespawnType","type":"select","options":[["0","Start Room (default)"],["1","Checkpoint"],["2","Random Player"],["3","Load Save"],["4","Spectate Until Checkpoint"],["5","Permanent Death"]],"label":"Respawn Type","help":"Sets where and whether players respawn after dying","default":"0"},
+        {"at":"FriendlyFire","type":"switch","label":["Friendly Fire","Eigenbeschuss"],"help":"If set, players can damage their teammates","default":"true"}
+      ]
+    }
+  ]
+}

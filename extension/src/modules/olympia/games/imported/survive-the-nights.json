@@ -1,0 +1,13 @@
+{
+  "id": "survive-the-nights",
+  "name": "Survive the Nights",
+  "eggs": ["Survive the Nights"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

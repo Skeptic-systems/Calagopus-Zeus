@@ -1,0 +1,37 @@
+{
+  "id": "wurm-unlimited",
+  "name": "Wurm Unlimited",
+  "eggs": ["Wurm Unlimited"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "launchconfig": {"format":"ini","path":"LaunchConfig.ini"},
+    "announcer": {"format":"key-value","path":"mods/announcer.config"}
+  },
+  "groups": [
+    {
+      "label": ["Server Updates","Updates"],
+      "fields": [
+        {"at":"Announcer","type":"switch","label":"Install Announcer Mod","default":"false","file":"announcer"}
+      ]
+    },
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"CustomGameMode","type":"text","label":"Custom Game Mode","help":"Sets a custom subdirectory to use for the Game Mode, if \"Custom\" is selected.","file":"announcer"},
+        {"at":["Memory","MaxHeapSize"],"type":"text","label":"Memory Limit","help":"Java's maximum heap size (Must include ####m at the end)","default":"2048m","file":"launchconfig"},
+        {"at":["VMParams","JvmParam0"],"type":"text","label":"Custom Java Arguments","help":"Settings that will be appended to the Java arguments for the server. Only change this if you know what you're doing!","default":"-XX:+AggressiveOpts","file":"launchconfig"},
+        {"at":["Runtime","OverrideDefaultJavaPath"],"type":"switch","label":"Override Java Location","help":"For \"Failed to load jvm.dll\", enables use of the Custom Java Location setting.","default":"false","file":"launchconfig"},
+        {"at":["Runtime","JavaPath"],"type":"text","label":"Custom Java Location","help":"For \"Failed to load jvm.dll\", specify a location where jvm.dll is located.","default":"C:\\Program Files\\Java\\jre1.8.0_321\\bin\\server","file":"launchconfig"}
+      ]
+    },
+    {
+      "label": "Announcer Mod",
+      "fields": [
+        {"at":"announcePlayers","type":"switch","label":"Announce Logins","default":"true","file":"announcer"},
+        {"at":"announcePlayerLogout","type":"switch","label":"Announce Logouts","default":"true","file":"announcer"},
+        {"at":"announceMaxPower","type":"number","min":0,"max":5,"label":"Announce Up To Power Level","default":"5","file":"announcer"}
+      ]
+    }
+  ]
+}

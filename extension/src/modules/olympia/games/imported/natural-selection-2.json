@@ -1,0 +1,27 @@
+{
+  "id": "natural-selection-2",
+  "name": "Natural Selection 2",
+  "eggs": ["Natural Selection 2"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "serverconfig": {"format":"json","path":"Natural Selection 2/ServerConfig.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"tags","type":"list","label":["Server Tags","Tags"],"help":"Sets server tags to help players find the server in the browser. The 'rookie' tag marks the server as rookie friendly"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["settings","rookie_only"],"type":"switch","label":"Rookie Only Server","help":"If set, enables Rookie Mode: only rookie players can join and bots fill the teams","default":"false"},
+        {"at":["settings","end_round_on_team_unbalance"],"type":"number","min":0,"max":1,"label":"End Round On Team Unbalance Threshold","help":"Sets the team unbalance threshold before the round is ended. 0.4 = round will end when teams are 40% unbalanced (example: 16 Marines vs 9 Aliens). 0 = disabled","default":"0.4"},
+        {"at":["settings","auto_team_balance","enabled_after_seconds"],"type":"number","min":0,"unit":"seconds","label":"Auto Team Balance Activation Delay","help":"Sets how long to wait after the unbalance condition is met before the auto team balance system is activated. This allows a buffer for players to join or switch teams naturally. 0 = no delay","default":"10"},
+        {"at":["settings","auto_team_balance","enabled_on_unbalance_amount"],"type":"number","min":1,"unit":"players","label":"Auto Team Balance Unbalance Amount","help":"Sets how many players over perfect team balance there needs to be on one team for the auto balance system to activate. For example, with 2, there would need to be 10 players on one team and 8 on the other","default":"2"}
+      ]
+    }
+  ]
+}

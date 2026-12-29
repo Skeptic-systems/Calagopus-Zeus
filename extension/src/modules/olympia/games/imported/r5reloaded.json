@@ -1,0 +1,12 @@
+{
+  "id": "r5reloaded",
+  "name": "R5Reloaded",
+  "eggs": ["R5Reloaded"],
+  "query": {"protocol":"source"},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

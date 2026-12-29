@@ -1,0 +1,66 @@
+{
+  "id": "ddnet",
+  "name": "DDNet",
+  "eggs": ["DDNet","DDRaceNetwork"],
+  "query": {"protocol":"teeworlds"},
+  "files": {
+    "autoexec-server": {"format":"cvar","path":["ddnet/data/autoexec_server.cfg","data/autoexec_server.cfg","user/autoexec_server.cfg"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ec_password","type":"password","label":"External Console Password"},
+        {"at":"ec_output_level","type":"number","label":"External Console Output Level","default":"-3"},
+        {"at":"logfile","type":"text","label":["Log File","Logdatei"],"default":"server.log"},
+        {"at":"sv_name","type":"text","label":["Server Name","Servername"],"help":"Name shown in the server browser"},
+        {"at":"sv_motd","type":"text","label":["Message Of The Day","Nachricht des Tages"],"help":"Shown to players when they join. Use \\n for a new line"},
+        {"at":"sv_welcome","type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Chat message shown to players who join"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Password required to join. Leave empty for no password"},
+        {"at":"sv_register","type":"switch","bools":["0","1"],"label":"Register Server Publicly","help":"Lists the server on the DDNet master servers","default":"1"},
+        {"at":"sv_max_clients","type":"number","min":1,"max":128,"unit":"clients","label":"Maximum Clients","help":"Maximum number of players and spectators"},
+        {"at":"sv_spectator_slots","type":"number","min":0,"max":128,"unit":"slots","label":"Spectator Slots","help":"Number of slots reserved for spectators","default":"0"},
+        {"at":"sv_reserved_slots","type":"number","min":0,"max":128,"unit":"slots","label":"Reserved Slots","help":"Number of slots reserved for players who know the reserved slots password","default":"0"},
+        {"at":"sv_reserved_slots_pass","type":"password","label":"Reserved Slots Password","help":"Password required to use a reserved slot"},
+        {"at":"sv_spamprotection","type":"switch","bools":["0","1"],"label":"Spam Protection","help":"Limits spamming of team changes, chat, skin changes, emotes and votes","default":"1"},
+        {"at":"sv_chat_delay","type":"number","min":0,"max":9999,"unit":"seconds","label":"Chat Delay","help":"Time between two chat messages from the same player","default":"1"},
+        {"at":"sv_auto_demo_record","type":"switch","bools":["0","1"],"label":"Auto Demo Recording","help":"Records demos automatically","default":"0"},
+        {"at":"sv_auto_demo_max","type":"number","min":0,"max":1000,"unit":"demos","label":"Maximum Auto Demos","help":"Maximum number of automatically recorded demos kept. 0 = no limit","default":"10"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"sv_map","type":"text","label":["Map","Karte"],"help":"Map to start the server with (name without .map). Bundled: Sunny Side Up, Tutorial, LearnToPlay, Gold Mine, Tsunami, coverage, ctf1-ctf7, dm1, dm2, dm6-dm9. Put custom maps in ddnet/user/maps","default":"Sunny Side Up"},
+        {"at":"sv_test_cmds","type":"switch","bools":["0","1"],"label":"Test Commands (Cheats)","help":"Allows testing commands such as teleporting and weapons. Shows the server as a test server. Needs a restart","default":"0"},
+        {"at":"sv_team","type":"select","options":[["0","Off","Aus"],["1","On, optional"],["2","Must play in a team"],["3","Forced random team for each player"]],"label":"Teams","help":"How DDRace teams work","default":"1"},
+        {"at":"sv_solo_server","type":"switch","bools":["0","1"],"label":"Solo Server","help":"No interaction between players. Applies on the next map load","default":"0"},
+        {"at":"sv_pauseable","type":"switch","bools":["0","1"],"label":"Allow Pausing","help":"Lets players pause their character with /spec","default":"0"},
+        {"at":"sv_rescue","type":"switch","bools":["0","1"],"label":"Allow Rescue","help":"Lets players teleport out of freeze with /rescue. Needs a restart","default":"0"},
+        {"at":"sv_rescue_delay","type":"number","min":0,"max":1000,"unit":"seconds","label":"Rescue Delay","help":"Time between two rescues","default":"1"},
+        {"at":"sv_endless_drag","type":"switch","bools":["0","1"],"label":"Endless Hook","help":"Hooks never run out","default":"0"},
+        {"at":"sv_hit","type":"switch","bools":["0","1"],"label":"Player Hits","help":"Players can hammer, grenade and laser each other","default":"1"},
+        {"at":"sv_tournament_mode","type":"switch","bools":["0","1"],"label":"Tournament Mode","help":"Players join as spectators","default":"0"},
+        {"at":"sv_ddrace_rules","type":"switch","bools":["0","1"],"label":"Show DDRace Rules","help":"Shows the default DDRace rules with /rules","default":"1"},
+        {"at":"sv_kill_protection","type":"number","min":0,"max":9999,"unit":"minutes","label":"Kill Protection","help":"Minutes of race time after which /kill needs confirming. 0 = off","default":"20"},
+        {"at":"sv_inactivekick","type":"select","options":[["0","Move to spectators"],["1","Move to a free spectator slot, otherwise kick"],["2","Kick","Kicken"]],"label":"Inactive Player Action","help":"What happens to inactive players","default":"0"},
+        {"at":"sv_inactivekick_time","type":"number","min":0,"max":1000,"unit":"minutes","label":"Inactive Time","help":"Minutes before inactive players are handled. 0 = never","default":"0"}
+      ]
+    },
+    {
+      "label": "Administration",
+      "fields": [
+        {"at":"sv_vote_kick","type":"switch","bools":["0","1"],"label":"Allow Kick Votes","help":"Players can vote to kick other players","default":"1"},
+        {"at":"sv_vote_kick_min","type":"number","min":0,"max":128,"unit":"players","label":"Kick Vote Minimum Players","help":"Players needed before a kick vote can start","default":"0"},
+        {"at":"sv_vote_kick_bantime","type":"number","min":0,"max":1440,"unit":"minutes","label":"Kick Vote Ban Time","help":"Ban time for a player kicked by vote. 0 = kick only","default":"5"},
+        {"at":"sv_vote_spectate","type":"switch","bools":["0","1"],"label":"Allow Spectate Votes","help":"Players can vote to move others to spectators","default":"1"},
+        {"at":"sv_vote_yes_percentage","type":"number","min":1,"max":99,"unit":"%","label":"Vote Pass Percentage","help":"Percentage of yes votes a vote needs to pass","default":"50"},
+        {"at":"sv_rcon_password","type":"password","label":"RCON Admin Password","help":"In-game remote console (F2) password with full access. Empty = a random one is printed to the console at each start"},
+        {"at":"sv_rcon_mod_password","type":"password","label":"RCON Moderator Password","help":"Remote console password for moderators. Empty = none"},
+        {"at":"sv_rcon_helper_password","type":"password","label":"RCON Helper Password","help":"Remote console password for helpers. Empty = none"},
+        {"at":"sv_rcon_max_tries","type":"number","min":0,"max":100,"unit":"tries","label":"RCON Maximum Tries","help":"Failed remote console logins before a ban","default":"30"},
+        {"at":"sv_rcon_bantime","type":"number","min":0,"max":1440,"unit":"minutes","label":"RCON Ban Time","help":"Ban time after too many failed remote console logins. 0 = kick only","default":"5"}
+      ]
+    }
+  ]
+}

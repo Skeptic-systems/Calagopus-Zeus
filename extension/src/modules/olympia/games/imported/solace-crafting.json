@@ -1,0 +1,33 @@
+{
+  "id": "solace-crafting",
+  "name": "Solace Crafting",
+  "eggs": ["Solace Crafting"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "servercfg": {"format":"json","path":"Solace Crafting_Data/servercfg.dat"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"maxPlayers","type":"number","label":["Max Players","Spielerplätze"],"help":"Maximum number of players that can be connected at once"},
+        {"at":"name","type":"text","label":["Server Name","Servername"],"help":"Name of the server shown in the server list"},
+        {"at":"description","type":"text","label":["Server Description","Beschreibung"],"help":"Description of the server shown in the server list","default":"No description"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Leave empty for no password"},
+        {"at":"isPrivate","type":"switch","label":"Private Server","help":"If set, the server is hidden from the public server list","default":"false"},
+        {"at":"requireSteamID","type":"switch","label":"Require Steam ID","help":"If set, players must connect with a Steam account","default":"true"},
+        {"at":"worldSaveToUse","type":"text","label":"World Save Name","help":"Name of the world folder to load from Solace Crafting_Data/Worlds. A new world is generated if it doesn't exist","default":"MultiplayerWorld"}
+      ]
+    },
+    {
+      "label": "Admin",
+      "fields": [
+        {"at":"allowAdmin","type":"switch","label":"Allow Admin","help":"If set, players can log in as admin with the admin password","default":"false"},
+        {"at":"adminPassword","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Password for admin login. Change it before enabling Allow Admin"},
+        {"at":"allowModerator","type":"switch","label":"Allow Moderator","help":"If set, players can log in as moderator with the moderator password","default":"false"},
+        {"at":"moderatorPassword","type":"password","label":"Moderator Password","help":"Password for moderator login. Change it before enabling Allow Moderator"}
+      ]
+    }
+  ]
+}

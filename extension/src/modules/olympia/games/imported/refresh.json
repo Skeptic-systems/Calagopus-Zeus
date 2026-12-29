@@ -1,0 +1,34 @@
+{
+  "id": "refresh",
+  "name": "Refresh - LittleBigPlanet Server",
+  "eggs": ["Refresh - LittleBigPlanet Server"],
+  "files": {
+    "bunkum": {"format":"json","path":"bunkum.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"InstanceName","type":"text","label":"Instance Name","help":"The name of this Refresh instance, shown in game and on the website","default":"Refresh","file":"bunkum"},
+        {"at":"InstanceDescription","type":"text","label":"Instance Description","help":"A short description of this Refresh instance","default":"A server running Refresh!","file":"bunkum"},
+        {"at":"LicenseText","type":"text","label":"Announcement Text","help":"The text shown to players when they connect in game","default":"Welcome to Refresh!","file":"bunkum"},
+        {"at":"WebExternalUrl","type":"text","label":"Website External URL","help":"The public URL of the Refresh website, used in links the server sends out","default":"https://refresh.example.com","file":"bunkum"},
+        {"at":"GameConfigStorageUrl","type":"text","label":"Game Config Storage URL","help":"The base URL LittleBigPlanet 3 uses to fetch config files such as network_settings.nws","default":"https://refresh.example.com/lbp","file":"bunkum"},
+        {"at":"MaintenanceMode","type":"switch","label":"Maintenance Mode","help":"If set, only administrators can use the server","default":"false","file":"bunkum"},
+        {"at":"ReadOnlyMode","type":"switch","label":"Read-Only Mode","help":"If set, players can browse but not upload or change content","default":"false","file":"bunkum"}
+      ]
+    },
+    {
+      "label": ["Access","Zugang"],
+      "fields": [
+        {"at":"RegistrationEnabled","type":"switch","label":"Registration Enabled","help":"If set, new players can register accounts","default":"true","file":"bunkum"},
+        {"at":"RequireGameLoginToRegister","type":"switch","label":"Require Game Login To Register","help":"If set, players must first connect from the game before they can register on the website","default":"false","file":"bunkum"},
+        {"at":"PermitPsnLogin","type":"switch","label":"Permit PSN Login","help":"If set, players can log in through PlayStation Network","default":"true","file":"bunkum"},
+        {"at":"PermitRpcnLogin","type":"switch","label":"Permit RPCN Login","help":"If set, players can log in through RPCN (the RPCS3 emulator network)","default":"true","file":"bunkum"},
+        {"at":"UseTicketVerification","type":"switch","label":"Use Ticket Verification","help":"If set, game login tickets are verified","default":"true","file":"bunkum"},
+        {"at":"AllowUsersToUseIpAuthentication","type":"switch","label":"Allow IP Authentication","help":"If set, players can choose to authenticate by IP address","default":"false","file":"bunkum"},
+        {"at":"EnforcePatchwork","type":"switch","label":"Enforce Patchwork","help":"If set, game logins must use the Patchwork client patch","default":"true","file":"bunkum"}
+      ]
+    }
+  ]
+}

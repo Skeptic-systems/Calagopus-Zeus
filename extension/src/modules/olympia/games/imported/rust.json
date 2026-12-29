@@ -1,0 +1,45 @@
+{
+  "id": "rust",
+  "name": "Rust",
+  "eggs": ["Rust","Rust - DepotDownloader","Rust Autowipe","Rust Staging"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick \"{player}\"","ban":"ban \"{player}\"","say":"say {text}","save":"server.save"},
+  "mods": [{"id":"plugins","source":"umod","folder":"oxide/plugins"}],
+  "resets": [{"id":"map","label":["Map wipe","Map-Wipe"],"text":["The map with all bases and what players carry is deleted. Learned blueprints, plugins and settings stay.","Die Karte mit allen Basen und was Spieler bei sich tragen wird gelöscht. Gelernte Blaupausen, Plugins und Einstellungen bleiben."],"folder":"server/rust","files":["*.map","*.sav","*.sav.*","player.states.*.db*","player.deaths.*.db*","sv.files.*.db*"],"seed":"WORLD_SEED"},{"id":"full","label":["Full wipe","Kompletter Wipe"],"text":["The map, everything players carry and all learned blueprints are deleted. Plugins and settings stay.","Die Karte, alles, was Spieler bei sich tragen, und alle gelernten Blaupausen werden gelöscht. Plugins und Einstellungen bleiben."],"folder":"server/rust","files":["*.map","*.sav","*.sav.*","player.states.*.db*","player.deaths.*.db*","sv.files.*.db*","player.blueprints.*.db*"],"seed":"WORLD_SEED"}],
+  "variables": {"HOSTNAME":{"label":["Name of the server","Name des Servers"]},"DESCRIPTION":{"label":["Description","Beschreibung"]},"MAX_PLAYERS":{"label":["Player slots","Spielerplätze"]},"LEVEL":{"label":["Kind of map","Art der Karte"],"free":true,"options":[["Procedural Map","Procedural","Zufällig erzeugt"],["Barren","Barren","Karg"],["HapisIsland","Hapis Island"],["SavasIsland","Savas Island"],["SavasIsland_koth","Savas Island (king of the hill)","Savas Island (König des Hügels)"]]},"WORLD_SIZE":{"label":["Size of the map","Größe der Karte"],"help":["1000 to 6000. Larger needs more memory. A change makes a new map.","1000 bis 6000. Größer braucht mehr Arbeitsspeicher. Eine Änderung erzeugt eine neue Karte."],"unit":["m","m"]},"WORLD_SEED":{"label":["Seed of the map","Seed der Karte"],"help":["The same number gives the same map. A change makes a new one.","Dieselbe Nummer ergibt dieselbe Karte. Eine Änderung erzeugt eine neue."]},"MAP_URL":{"label":["Address of an own map","Adresse einer eigenen Karte"],"help":["A file ending in .map. Wins over kind, size and seed.","Eine Datei mit der Endung .map. Gilt statt Art, Größe und Seed."]},"SERVER_IMG":{"label":["Picture in the server list","Bild in der Serverliste"],"help":["Address of a picture with 1024 × 512 pixels.","Adresse eines Bildes mit 1024 × 512 Pixeln."]},"SERVER_LOGO":{"label":["Logo","Logo"]},"SERVER_URL":{"label":["Website","Webseite"]},"SAVEINTERVAL":{"label":["Save every","Speichern alle"],"unit":["s","s"]},"FRAMEWORK":{"label":["Support for plugins","Unterstützung für Plugins"],"help":["Takes effect with the next start. Servers without plugins are found more often.","Gilt ab dem nächsten Start. Server ohne Plugins werden öfter gefunden."],"options":[["vanilla","None (vanilla)","Keine (Vanilla)"],["oxide","Oxide"],["carbon","Carbon"]]},"REGEN_SERVER":{"label":["Wipe at every start","Bei jedem Start wipen"],"help":["Deletes the progress whenever the server starts.","Löscht den Spielstand, sobald der Server startet."]}},
+  "files": {
+    "server": {"path":"server/rust/cfg/server.cfg","format":"cvar","create":true}
+  },
+  "groups": [
+    {
+      "label": ["Rules","Regeln"],
+      "fields": [
+        {"file":"server","at":"server.gamemode","type":"select","label":["Game mode","Spielmodus"],"options":[["vanilla","Vanilla"],["softcore","Softcore"],["hardcore","Hardcore"]],"default":"vanilla"},
+        {"file":"server","at":"server.pve","type":"switch","label":["Peaceful between players (PvE)","Friedlich unter Spielern (PvE)"],"help":["Whoever hurts another player takes the damage.","Wer andere Spieler verletzt, bekommt den Schaden selbst."],"default":"false"},
+        {"file":"server","at":"relationshipmanager.maxteamsize","type":"number","label":["Largest team","Größtes Team"],"help":["0 forbids teams.","0 verbietet Teams."],"min":0,"max":100,"default":"8"},
+        {"file":"server","at":"server.globalchat","type":"switch","label":["Chat for the whole map","Chat für die ganze Karte"],"default":"true"},
+        {"file":"server","at":"server.radiation","type":"switch","label":["Radiation","Strahlung"],"default":"true"},
+        {"file":"server","at":"server.stability","type":"switch","label":["Buildings can collapse","Gebäude können einstürzen"],"default":"true"},
+        {"file":"server","at":"server.events","type":"switch","label":["Airdrops, helicopter and cargo ship","Airdrops, Helikopter und Frachtschiff"],"default":"true"},
+        {"file":"server","at":"craft.instant","type":"switch","label":["Craft without waiting","Herstellen ohne Wartezeit"],"default":"false"},
+        {"file":"server","at":"server.itemdespawn","type":"number","label":["Dropped items vanish after","Fallengelassenes verschwindet nach"],"min":10,"max":86400,"unit":["s","s"],"default":"300"}
+      ]
+    },
+    {
+      "label": ["Decay","Verfall"],
+      "fields": [
+        {"file":"server","at":"decay.upkeep","type":"switch","label":["Bases need upkeep","Basen brauchen Unterhalt"],"default":"true"},
+        {"file":"server","at":"decay.scale","type":"number","label":["Speed of decay","Tempo des Verfalls"],"help":["0 stops decay, 1 is normal.","0 hält den Verfall an, 1 ist normal."],"min":0,"max":100,"unit":"×","default":"1"}
+      ]
+    },
+    {
+      "label": ["Server","Server"],
+      "fields": [
+        {"file":"server","at":"server.idlekick","type":"number","label":["Kick idle players after","Untätige Spieler kicken nach"],"min":0,"max":1440,"unit":["min","Min."],"default":"30"},
+        {"file":"server","at":"server.idlekickmode","type":"select","label":["Kick idle players","Untätige Spieler kicken"],"options":[["0","Never","Nie"],["1","When the server is full","Wenn der Server voll ist"],["2","Always","Immer"]],"default":"1"},
+        {"file":"server","at":"server.tags","type":"text","label":["Tags in the server list","Merkmale in der Serverliste"],"help":["Separated by commas, for example monthly,vanilla,EU.","Mit Kommas getrennt, zum Beispiel monthly,vanilla,EU."]}
+      ]
+    }
+  ]
+}

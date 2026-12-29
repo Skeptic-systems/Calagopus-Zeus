@@ -1,0 +1,29 @@
+{
+  "id": "killing-floor-2",
+  "name": "Killing Floor 2",
+  "eggs": ["Killing Floor 2"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "linuxserver-kfgame": {"format":"ini","path":["KFGame/Config/LinuxServer-KFGame.ini","KFGame/Config/WindowsServer-KFGame.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["IpDrv.WebServer","bEnabled"],"type":"switch","label":"Enable Web Admin","help":"Allows managing the server in a browser using the IP:RemoteAdminPort (from ADS Edit Ports menu).","default":"true","file":"linuxserver-kfgame"},
+        {"at":["Engine.AccessControl","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Password to become admin in-game. Username is \"admin\". Change this after install.","file":"linuxserver-kfgame"},
+        {"at":["Engine.AccessControl","GamePassword"],"type":"password","label":["Game Password","Passwort"],"help":"Password to join the game. Change this after install.","file":"linuxserver-kfgame"},
+        {"at":["Engine.GameReplicationInfo","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"The name to be displayed in the server browser.","file":"linuxserver-kfgame"},
+        {"at":["Engine.GameInfo","MaxSpectators"],"type":"number","label":"Max Spectators","default":"2","file":"linuxserver-kfgame"},
+        {"at":["Engine.GameInfo","GameDifficulty"],"type":"select","options":[["0","Normal"],["1","Hard","Schwer"],["2","Suicidal"],["3","Hell on Earth"]],"label":["Difficulty","Schwierigkeit"],"help":"Sets the difficulty level.","default":"0","file":"linuxserver-kfgame"},
+        {"at":["Engine.GameInfo","bAdminCanPause"],"type":"switch","label":"Admin Can Pause?","help":"Allows the admin to pause the game.","default":"false","file":"linuxserver-kfgame"},
+        {"at":["Engine.GameInfo","bChangeLevels"],"type":"switch","label":"Change Levels?","help":"Whether or not the game will change levels or loop the same.","default":"true","file":"linuxserver-kfgame"},
+        {"at":["KFGame.KFGameInfo","ClanMotto"],"type":"text","label":"Clan Motto","help":"Clan motto displayed when a user joins.","file":"linuxserver-kfgame"},
+        {"at":["KFGame.KFGameInfo","ServerMOTD"],"type":"text","label":["MOTD","Willkommensnachricht"],"help":"MOTD when a user joins.","default":"Welcome to our server. \\n \\n Have fun and good luck!","file":"linuxserver-kfgame"},
+        {"at":["KFGame.KFGameInfo","BannerLink"],"type":"text","label":"MOTD Banner Link","help":"Image location for MOTD banner.","default":"http://art.tripwirecdn.com/TestItemIcons/MOTDServer.png","file":"linuxserver-kfgame"},
+        {"at":["KFGame.KFGameInfo","WebsiteLink"],"type":"text","label":"MOTD Website Link","help":"Link displayed on MOTD.","file":"linuxserver-kfgame"}
+      ]
+    }
+  ]
+}

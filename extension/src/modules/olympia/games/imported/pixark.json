@@ -1,0 +1,13 @@
+{
+  "id": "pixark",
+  "name": "PixARK",
+  "eggs": ["PixARK"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

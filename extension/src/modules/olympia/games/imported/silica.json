@@ -1,0 +1,70 @@
+{
+  "id": "silica",
+  "name": "Silica",
+  "eggs": ["Silica"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "serversettings": {"format":"xml","path":"Silica_Data/ServerSettings.xml"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["NetworkServerSettings","@ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Name of the server as it appears in the server browser","file":"serversettings"},
+        {"at":["NetworkServerSettings","@PasswordProtected"],"type":"switch","label":"Password Protected","help":"If enabled, players need the Server Password to join","default":"false","file":"serversettings"},
+        {"at":["NetworkServerSettings","@ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Password players need to join when Password Protected is enabled","file":"serversettings"},
+        {"at":["GameSettings","VideoSettings","@MaxFPS"],"type":"number","min":10,"max":240,"unit":"FPS","label":"Server Max FPS","help":"How many times per second the server updates. Lower values use less CPU","default":"240","file":"serversettings"},
+        {"at":["NetworkServerSettings","@CurrentGameMode"],"type":"select","options":[["MP_Strategy","Strategy (default)"],["MP_StrategyCoop","Strategy Coop"],["MP_Sandbox","Sandbox"],["MP_Deathmatch","Arena"],["MP_TowerDefense","Siege"],["MP_Prospector","Scenarios"]],"label":["Game Mode","Spielmodus"],"help":"Game mode the server starts in. Each mode uses its own map, map rotation and player limit below","default":"MP_Strategy","file":"serversettings"}
+      ]
+    },
+    {
+      "label": "Strategy",
+      "fields": [
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Strategy]","@CurrentMap"],"type":"select","options":[["Badlands","Badlands"],["BlackIsle","Black Isle"],["Citadel","Citadel"],["CrimsonPeak","Crimson Peak"],["CrystalChasm","Crystal Chasm"],["GreatErg","Great Erg"],["IndustrialQuarter","Industrial Quarter (default)"],["MonumentValley","Monument Valley"],["NarakaCity","Naraka City"],["NorthPolarCap","North Polar Cap"],["RiftBasin","Rift Basin"],["TheMaw","The Maw"],["WhisperingPlains","Whispering Plains"]],"label":"Strategy Map","help":"Map the server starts on in Strategy mode","default":"IndustrialQuarter","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Strategy]","@MapList"],"type":"text","label":"Strategy Map Rotation","help":"Space-separated list of maps in the Strategy rotation. Available: Badlands BlackIsle Citadel CrimsonPeak CrystalChasm GreatErg IndustrialQuarter MonumentValley NarakaCity NorthPolarCap RiftBasin TheMaw WhisperingPlains","default":"Badlands BlackIsle Citadel CrimsonPeak CrystalChasm GreatErg IndustrialQuarter MonumentValley NarakaCity NorthPolarCap RiftBasin TheMaw WhisperingPlains","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Strategy]","@MaxPlayers"],"type":"number","min":1,"unit":"players","label":"Strategy Player Limit","help":"Maximum number of players in Strategy mode","default":"12","file":"serversettings"}
+      ]
+    },
+    {
+      "label": "Strategy Coop",
+      "fields": [
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_StrategyCoop]","@CurrentMap"],"type":"select","options":[["Badlands","Badlands"],["BlackIsle","Black Isle"],["Citadel","Citadel"],["CrimsonPeak","Crimson Peak"],["CrystalChasm","Crystal Chasm"],["GreatErg","Great Erg"],["IndustrialQuarter","Industrial Quarter (default)"],["MonumentValley","Monument Valley"],["NarakaCity","Naraka City"],["NorthPolarCap","North Polar Cap"],["RiftBasin","Rift Basin"],["TheMaw","The Maw"],["WhisperingPlains","Whispering Plains"]],"label":"Strategy Coop Map","help":"Map the server starts on in Strategy Coop mode","default":"IndustrialQuarter","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_StrategyCoop]","@MapList"],"type":"text","label":"Strategy Coop Map Rotation","help":"Space-separated list of maps in the Strategy Coop rotation. Available: Badlands BlackIsle Citadel CrimsonPeak CrystalChasm GreatErg IndustrialQuarter MonumentValley NarakaCity NorthPolarCap RiftBasin TheMaw WhisperingPlains","default":"Badlands BlackIsle Citadel CrimsonPeak CrystalChasm GreatErg IndustrialQuarter MonumentValley NarakaCity NorthPolarCap RiftBasin TheMaw WhisperingPlains","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_StrategyCoop]","@MaxPlayers"],"type":"number","min":1,"unit":"players","label":"Strategy Coop Player Limit","help":"Maximum number of players in Strategy Coop mode","default":"12","file":"serversettings"}
+      ]
+    },
+    {
+      "label": "Sandbox",
+      "fields": [
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Sandbox]","@CurrentMap"],"type":"select","options":[["Badlands","Badlands"],["BlackIsle","Black Isle"],["Citadel","Citadel"],["CombatDome","Combat Dome"],["CrimsonPeak","Crimson Peak"],["CrystalChasm","Crystal Chasm"],["GreatErg","Great Erg"],["IndustrialQuarter","Industrial Quarter (default)"],["MonumentValley","Monument Valley"],["NarakaCity","Naraka City"],["NorthPolarCap","North Polar Cap"],["PowerStation","Power Station"],["ProvingGrounds","Proving Grounds"],["RiftBasin","Rift Basin"],["TheMaw","The Maw"],["WhisperingPlains","Whispering Plains"]],"label":"Sandbox Map","help":"Map the server starts on in Sandbox mode","default":"IndustrialQuarter","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Sandbox]","@MapList"],"type":"text","label":"Sandbox Map Rotation","help":"Space-separated list of maps in the Sandbox rotation. Available: Badlands BlackIsle Citadel CombatDome CrimsonPeak CrystalChasm GreatErg IndustrialQuarter MonumentValley NarakaCity NorthPolarCap PowerStation ProvingGrounds RiftBasin TheMaw WhisperingPlains","default":"Badlands BlackIsle Citadel CombatDome CrimsonPeak CrystalChasm GreatErg IndustrialQuarter MonumentValley NarakaCity NorthPolarCap PowerStation ProvingGrounds RiftBasin TheMaw WhisperingPlains","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Sandbox]","@MaxPlayers"],"type":"number","min":1,"unit":"players","label":"Sandbox Player Limit","help":"Maximum number of players in Sandbox mode","default":"12","file":"serversettings"}
+      ]
+    },
+    {
+      "label": "Arena",
+      "fields": [
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Deathmatch]","@CurrentMap"],"type":"select","options":[["Badlands","Badlands"],["BlackIsle","Black Isle"],["CombatDome","Combat Dome"],["CrimsonPeak","Crimson Peak"],["CrystalChasm","Crystal Chasm"],["GreatErg","Great Erg"],["MonumentValley","Monument Valley"],["NarakaCity","Naraka City"],["NorthPolarCap","North Polar Cap"],["PowerStation","Power Station"],["ProvingGrounds","Proving Grounds"],["RiftBasin","Rift Basin"],["TheMaw","The Maw"],["WhisperingPlains","Whispering Plains (default)"]],"label":"Arena Map","help":"Map the server starts on in Arena mode","default":"WhisperingPlains","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Deathmatch]","@MapList"],"type":"text","label":"Arena Map Rotation","help":"Space-separated list of maps in the Arena rotation. Available: Badlands BlackIsle CombatDome CrimsonPeak CrystalChasm GreatErg MonumentValley NarakaCity NorthPolarCap PowerStation ProvingGrounds RiftBasin TheMaw WhisperingPlains","default":"Badlands BlackIsle CombatDome CrimsonPeak CrystalChasm GreatErg MonumentValley NarakaCity NorthPolarCap PowerStation ProvingGrounds RiftBasin TheMaw WhisperingPlains","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Deathmatch]","@MaxPlayers"],"type":"number","min":1,"unit":"players","label":"Arena Player Limit","help":"Maximum number of players in Arena mode","default":"36","file":"serversettings"}
+      ]
+    },
+    {
+      "label": "Siege",
+      "fields": [
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_TowerDefense]","@CurrentMap"],"type":"select","options":[["CrimsonPeak","Crimson Peak (default)"],["RiftBasin_TD","Rift Basin (Siege)"]],"label":"Siege Map","help":"Map the server starts on in Siege mode","default":"CrimsonPeak","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_TowerDefense]","@MapList"],"type":"text","label":"Siege Map Rotation","help":"Space-separated list of maps in the Siege rotation. Available: CrimsonPeak RiftBasin_TD","default":"CrimsonPeak RiftBasin_TD","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_TowerDefense]","@MaxPlayers"],"type":"number","min":1,"unit":"players","label":"Siege Player Limit","help":"Maximum number of players in Siege mode","default":"12","file":"serversettings"}
+      ]
+    },
+    {
+      "label": ["Scenarios","Szenarien"],
+      "fields": [
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Prospector]","@CurrentMap"],"type":"select","options":[["ProvingGrounds_Intro","Intro to Silica (default)"],["RiftBasin","Rift Basin"]],"label":"Scenarios Map","help":"Map the server starts on in Scenarios mode","default":"ProvingGrounds_Intro","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Prospector]","@MapList"],"type":"text","label":"Scenarios Map Rotation","help":"Space-separated list of maps in the Scenarios rotation. Available: ProvingGrounds_Intro RiftBasin","default":"ProvingGrounds_Intro RiftBasin","file":"serversettings"},
+        {"at":["NetworkServerSettings","GameModeSettings[GameMode=MP_Prospector]","@MaxPlayers"],"type":"number","min":1,"unit":"players","label":"Scenarios Player Limit","help":"Maximum number of players in Scenarios mode","default":"4","file":"serversettings"}
+      ]
+    }
+  ]
+}

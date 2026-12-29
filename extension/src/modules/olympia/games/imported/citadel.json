@@ -1,0 +1,12 @@
+{
+  "id": "citadel",
+  "name": "Citadel: Forged with Fire",
+  "eggs": ["Citadel: Forged with Fire"],
+  "query": {"protocol":"source"},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

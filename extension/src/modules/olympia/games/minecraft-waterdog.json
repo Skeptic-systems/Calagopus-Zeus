@@ -1,0 +1,18 @@
+{
+  "id": "minecraft-waterdog",
+  "name": "WaterdogPE",
+  "eggs": ["Waterdog PE", "WaterdogPE", "GoMint"],
+  "query": { "protocol": "bedrock" },
+  "files": { "config": { "path": "config.yml", "format": "yaml" } },
+  "groups": [
+    {
+      "label": ["Proxy", "Proxy"],
+      "fields": [
+        { "at": ["listener", "motd"], "type": "text", "label": ["Server name", "Servername"] },
+        { "at": ["listener", "name"], "type": "text", "label": ["Second line in the server list", "Zweite Zeile in der Serverliste"] },
+        { "at": ["listener", "max_players"], "type": "number", "min": 1, "label": ["Player slots", "Spielerplätze"] },
+        { "at": "online_mode", "type": "switch", "label": ["Check accounts with Xbox Live", "Konten bei Xbox Live prüfen"], "default": "true" }
+      ]
+    }
+  ]
+}

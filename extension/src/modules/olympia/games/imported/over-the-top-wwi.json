@@ -1,0 +1,33 @@
+{
+  "id": "over-the-top-wwi",
+  "name": "Over The Top: WWI",
+  "eggs": ["Over The Top: WWI"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "serverinfo": {"format":"key-value","path":"ServerInfo.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"PortID","type":"number","label":"Port","file":"serverinfo"},
+        {"at":"SteamQueryPortID","type":"number","label":"Query Port","file":"serverinfo"},
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Name of the server shown in the server browser. Maximum 40 characters","file":"serverinfo"},
+        {"at":"WelcomeMessage","type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Message shown to players when they join","default":"Welcome!","file":"serverinfo"},
+        {"at":"Region","type":"select","options":[["0","USA"],["1","Europe West"],["2","Australia"],["3","Europe East"],["4","China"],["5","South America","Südamerika"],["6","North Africa"],["7","South Africa"],["8","Japan"],["-1","Any"]],"label":"Region","help":"Region the server is listed under","default":"-1","file":"serverinfo"},
+        {"at":"MaxPlayerCount","type":"number","min":20,"max":200,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"130","file":"serverinfo"},
+        {"at":"ServerPassword","type":"password","label":["Server Password","Passwort"],"help":"Sets the password for players to join the server. Leave empty for no password. Maximum 20 characters","file":"serverinfo"}
+      ]
+    },
+    {
+      "label": "Admin",
+      "fields": [
+        {"at":"AdminPassword","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Password that grants admin when entered in the password field while joining from the server browser. Default is a secure random password. Maximum 20 characters","file":"serverinfo"},
+        {"at":"ProbyAdminPassword","type":"password","label":"Probationary Admin Password","help":"Password for probationary (level 1) admins. Only used when the whitelist is disabled. Default is a secure random password. Maximum 20 characters","file":"serverinfo"},
+        {"at":"SeniorAdminPassword","type":"password","label":"Senior Admin Password","help":"Password for senior (level 3) admins. Only used when the whitelist is disabled. Default is a secure random password. Maximum 20 characters","file":"serverinfo"},
+        {"at":"WhiteListIsEnabled","type":"switch","bools":["False","True"],"label":"Admin Whitelist","help":"Admins must also be listed in Whitelist.txt (Steam ID # level % name) on top of entering an admin password","default":"False","file":"serverinfo"}
+      ]
+    }
+  ]
+}

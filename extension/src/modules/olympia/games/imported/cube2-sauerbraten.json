@@ -1,0 +1,24 @@
+{
+  "id": "cube2-sauerbraten",
+  "name": "Cube 2: Sauerbraten",
+  "eggs": ["Cube 2: Sauerbraten"],
+  "files": {
+    "server-init": {"format":"cvar","path":"server-init.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"serverdesc","type":"text","label":["Server Description","Beschreibung"],"help":"Sets the server description shown in the server browser. Keep it short or it may be truncated"},
+        {"at":"servermotd","type":"text","label":"Server Message of the Day","help":"Sets an optional message of the day to send to players on connect","default":"Welcome to the server!"},
+        {"at":"publicserver","type":"select","options":[["0","Allow 'setmaster 1' and locked/private mastermodes (default)"],["1","Only gain master by 'auth' or admin, and disallow locked/private mastermodes"],["2","Allow 'setmaster 1' but disallow private mastermode"]],"label":"Public Server Status","help":"Sets whether or not the server is intended for 'public' use","default":"0"},
+        {"at":"updatemaster","type":"switch","bools":["0","1"],"label":"Update Master Server","help":"If set, the server will report to the master server","default":"1"},
+        {"at":"serverpass","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"adminpass","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password that allows a player to gain admin by using 'setmaster password_here' in-game. Local auth keys are more secure and preferred"},
+        {"at":"maxclients","type":"number","unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"8"},
+        {"at":"serverbotlimit","type":"number","unit":"bots","label":"Bot Limit","help":"Sets the maximum number of bots a master can add. Admins are unaffected by this limit. 0 = disallow bots","default":"8"},
+        {"at":"serverauth","type":"text","label":"Server Auth Domain","help":"Sets the domain to use for local authkeys to the server to allow authentication by 'auth domain_here'. Should be unique to the server to prevent clashes with other servers"}
+      ]
+    }
+  ]
+}

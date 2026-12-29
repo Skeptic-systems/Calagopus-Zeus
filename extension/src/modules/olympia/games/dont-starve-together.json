@@ -1,0 +1,51 @@
+{
+  "id": "dont-starve-together",
+  "name": "Don't Starve Together",
+  "eggs": ["Dont Starve Together", "DST"],
+  "query": { "protocol": "source" },
+  "actions": {
+    "say": "c_announce(\"{text}\")",
+    "save": "c_save()",
+    "rollback": { "command": "c_rollback(1)", "label": ["Go back to the last save", "Zum letzten Spielstand zurück"], "danger": true }
+  },
+  "lists": [
+    { "id": "admins", "path": "DoNotStarveTogether/config/server/adminlist.txt", "hint": ["One Klei ID per line", "Eine Klei-ID pro Zeile"] },
+    { "id": "whitelist", "path": "DoNotStarveTogether/config/server/whitelist.txt", "hint": ["One Klei ID per line", "Eine Klei-ID pro Zeile"] },
+    { "id": "bans", "path": "DoNotStarveTogether/config/server/blocklist.txt", "hint": ["One Klei ID per line", "Eine Klei-ID pro Zeile"] }
+  ],
+  "files": { "cluster": { "path": "DoNotStarveTogether/config/server/cluster.ini", "format": "ini" } },
+  "groups": [
+    {
+      "label": ["Server", "Server"],
+      "fields": [
+        { "at": ["NETWORK", "cluster_name"], "type": "text", "label": ["Server name", "Servername"] },
+        { "at": ["NETWORK", "cluster_description"], "type": "text", "label": ["Description", "Beschreibung"] },
+        { "at": ["NETWORK", "cluster_password"], "type": "password", "label": ["Password", "Passwort"] },
+        { "at": ["GAMEPLAY", "max_players"], "type": "number", "min": 1, "max": 64, "label": ["Player slots", "Spielerplätze"], "default": "16" },
+        { "at": ["NETWORK", "whitelist_slots"], "type": "number", "min": 0, "label": ["Slots reserved for the whitelist", "Plätze nur für die Whitelist"], "default": "0" },
+        { "at": ["NETWORK", "tick_rate"], "type": "select", "label": ["Updates per second", "Aktualisierungen pro Sekunde"], "options": [["15", "15"], ["20", "20"], ["30", "30"], ["60", "60"]], "default": "15" }
+      ]
+    },
+    {
+      "label": ["Game", "Spiel"],
+      "fields": [
+        { "at": ["GAMEPLAY", "game_mode"], "type": "select", "label": ["Game mode", "Spielmodus"], "options": [["survival", "Survival", "Überleben"], ["endless", "Endless", "Endlos"], ["wilderness", "Wilderness", "Wildnis"]], "default": "survival" },
+        { "at": ["NETWORK", "cluster_intention"], "type": "select", "label": ["Style of play", "Spielstil"], "options": [["cooperative", "Cooperative", "Gemeinsam"], ["competitive", "Competitive", "Gegeneinander"], ["social", "Social", "Gesellig"], ["madness", "Madness", "Wahnsinn"]], "default": "cooperative" },
+        { "at": ["GAMEPLAY", "pvp"], "type": "switch", "label": ["Players can hurt each other", "Spieler können sich verletzen"], "default": "false" },
+        { "at": ["GAMEPLAY", "pause_when_empty"], "type": "switch", "label": ["Pause without players", "Ohne Spieler pausieren"], "default": "false" },
+        { "at": ["GAMEPLAY", "vote_enabled"], "type": "switch", "label": ["Votes", "Abstimmungen"], "default": "true" },
+        { "at": ["GAMEPLAY", "vote_kick_enabled"], "type": "switch", "label": ["Votes to kick", "Abstimmungen über Kicks"], "default": "false" },
+        { "at": ["NETWORK", "autosaver_enabled"], "type": "switch", "label": ["Save automatically", "Automatisch speichern"], "default": "true" },
+        { "at": ["MISC", "max_snapshots"], "type": "number", "min": 1, "label": ["Kept saves", "Aufbewahrte Spielstände"], "default": "6" }
+      ]
+    },
+    {
+      "label": ["Steam group", "Steam-Gruppe"],
+      "fields": [
+        { "at": ["STEAM", "steam_group_id"], "type": "text", "label": ["Group ID", "Gruppen-ID"] },
+        { "at": ["STEAM", "steam_group_only"], "type": "switch", "label": ["Only members may join", "Nur Mitglieder dürfen beitreten"], "default": "false" },
+        { "at": ["STEAM", "steam_group_admins"], "type": "switch", "label": ["Officers are admins", "Offiziere sind Admins"], "default": "false" }
+      ]
+    }
+  ]
+}

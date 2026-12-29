@@ -1,0 +1,17 @@
+[
+  {
+    "label": ["Zombies", "Zombies"],
+    "fields": [
+      { "file": "sandbox", "at": ["SandboxVars", "Zombies"], "type": "select", "label": ["Population", "Anzahl"], "options": [["1", "Insane", "Wahnsinnig viele"], ["2", "Very high", "Sehr viele"], ["3", "High", "Viele"], ["4", "Normal", "Normal"], ["5", "Low", "Wenige"], ["6", "None", "Keine"]] },
+      { "file": "sandbox", "at": ["SandboxVars", "ZombieLore", "Speed"], "type": "select", "label": ["Speed", "Geschwindigkeit"], "options": [["1", "Sprinters", "Sprinter"], ["2", "Fast shamblers", "Schnelle Schlurfer"], ["3", "Shamblers", "Schlurfer"], ["4", "Random", "Zufällig"]] },
+      { "file": "sandbox", "at": ["SandboxVars", "ZombieLore", "Strength"], "type": "select", "label": ["Strength", "Stärke"], "options": [["1", "Superhuman", "Übermenschlich"], ["2", "Normal", "Normal"], ["3", "Weak", "Schwach"], ["4", "Random", "Zufällig"]] },
+      { "file": "sandbox", "at": ["SandboxVars", "ZombieLore", "Toughness"], "type": "select", "label": ["Toughness", "Zähigkeit"], "options": [["1", "Tough", "Zäh"], ["2", "Normal", "Normal"], ["3", "Fragile", "Zerbrechlich"], ["4", "Random", "Zufällig"]] },
+      { "file": "sandbox", "at": ["SandboxVars", "ZombieLore", "Transmission"], "type": "select", "label": ["Infection", "Ansteckung"], "options": [["1", "Blood and saliva", "Blut und Speichel"], ["2", "Saliva only", "Nur Speichel"], ["3", "Everybody is infected", "Alle sind infiziert"], ["4", "None", "Keine"]] },
+      { "file": "sandbox", "at": ["SandboxVars", "ZombieConfig", "PopulationMultiplier"], "type": "number", "min": 0, "max": 4, "unit": "×", "label": ["Population multiplier", "Multiplikator der Anzahl"] },
+      { "file": "sandbox", "at": ["SandboxVars", "ZombieConfig", "PopulationStartMultiplier"], "type": "number", "min": 0, "max": 4, "unit": "×", "label": ["Population on the first day", "Anzahl am ersten Tag"] },
+      { "file": "sandbox", "at": ["SandboxVars", "ZombieConfig", "PopulationPeakMultiplier"], "type": "number", "min": 0, "max": 4, "unit": "×", "label": ["Population on the peak day", "Anzahl am Höhepunkt"] },
+      { "file": "sandbox", "at": ["SandboxVars", "ZombieConfig", "PopulationPeakDay"], "type": "number", "min": 1, "max": 365, "label": ["Peak day", "Tag des Höhepunkts"] },
+      { "file": "sandbox", "at": ["SandboxVars", "ZombieConfig", "RespawnHours"], "type": "number", "min": 0, "max": 8760, "unit": ["hours", "Stunden"], "label": ["Zombies come back after", "Zombies kommen zurück nach"], "help": ["0 never.", "0 nie."] }
+    ]
+  }
+]

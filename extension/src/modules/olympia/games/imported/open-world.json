@@ -1,0 +1,87 @@
+{
+  "id": "open-world",
+  "name": "RimWorld: Open World",
+  "eggs": ["RimWorld: Open World","Rimworld: Open World"],
+  "files": {
+    "config": {"format":"json","path":"Data/Config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerPassword","type":"password","label":["Server Password","Passwort"],"help":"Sets the password for players to join the server. Default is no password","file":"config"},
+        {"at":"PlayerVersion","type":"number","label":"Player Version","help":"Sets the mod version players will use. Find this in the Open World [discord channel](https://discord.com/channels/992806266109964319/992881103071354890)","default":"1.3","file":"config"},
+        {"at":"MaxPlayers","type":"number","unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"10","file":"config"},
+        {"at":"UseWhitelist","type":"switch","label":["Enable Whitelist","Whitelist"],"help":"If enabled, allows only the usernames listed in Data/Whitelist.json to join the server","default":"false","file":"config"},
+        {"at":"EnforceMods","type":"switch","label":"Enforce Mods","help":"If enabled, players will be forced to use the mods that have their DLLs in the \"Mods enforced\" directory. Otherwise, players can join with any mods they like","default":"false","file":"config"},
+        {"at":"UseModBlacklist","type":"switch","label":"Use Mod Blacklist","help":"If enabled, mods that have their DLLs in the \"Mods blacklisted\" directory cannot be used. This setting is usually used when Enforce Mods is disabled","default":"false","file":"config"},
+        {"at":"AllowCustomScenarios","type":"switch","label":"Allow Custom Scenarios","help":"If enabled, players will be allowed to create custom scenarios when creating their save on the server","default":"false","file":"config"},
+        {"at":"BackUpIntervalInHours","type":"number","unit":"hours","label":"Backup Interval","help":"Sets the time period between automatic backups","default":"6.0","file":"config"},
+        {"at":"DevConsole","type":"switch","label":"Enable Extra Console Logging","help":"If enabled, the server console will include additional logging output for developer or debugging purposes. Not recommended for normal use","default":"false","file":"config"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"BankCashPerTick","type":"number","label":"Bank Cash Per Tick","help":"Sets how much banks make every tick (banks tick every 10 minutes)","default":"50","file":"config"},
+        {"at":"MaximumCashInBankForTick","type":"number","label":"Maximum Cash In Bank For Tick","help":"Sets the maximum amount of money that can be in the bank","default":"10000","file":"config"},
+        {"at":"RaidCost","type":"number","min":0,"unit":"silver","label":"Raid Cost","help":"Sets the cost of initiating a raid event","default":"0","file":"config"},
+        {"at":"InfestationCost","type":"number","min":0,"unit":"silver","label":"Infestation Cost","help":"Sets the cost of triggering an infestation event","default":"0","file":"config"},
+        {"at":"MechClusterCost","type":"number","min":0,"unit":"silver","label":"Mech Cluster Cost","help":"Sets the cost of spawning a mech cluster","default":"0","file":"config"},
+        {"at":"ToxicFalloutCost","type":"number","min":0,"unit":"silver","label":"Toxic Fallout Cost","help":"Sets the cost of initiating a toxic fallout event","default":"0","file":"config"},
+        {"at":"ManhunterCost","type":"number","min":0,"unit":"silver","label":"Manhunter Cost","help":"Sets the cost of triggering a manhunter pack event","default":"0","file":"config"},
+        {"at":"WandererCost","type":"number","min":0,"unit":"silver","label":"Wanderer Cost","help":"Sets the cost of welcoming a wanderer","default":"0","file":"config"},
+        {"at":"FarmAnimalsCost","type":"number","min":0,"unit":"silver","label":"Farm Animals Cost","help":"Sets the cost of receiving farm animals","default":"0","file":"config"},
+        {"at":"ShipChunkCost","type":"number","min":0,"unit":"silver","label":"Ship Chunk Cost","help":"Sets the cost of sending a ship chunk","default":"0","file":"config"},
+        {"at":"GiveQuestCost","type":"number","min":0,"unit":"silver","label":"Give Quest Cost","help":"Sets the cost of giving a quest","default":"0","file":"config"},
+        {"at":"TraderCaravanCost","type":"number","min":0,"unit":"silver","label":"Trader Caravan Cost","help":"Sets the cost of sending a trader caravan","default":"0","file":"config"},
+        {"at":"SiloCost","type":"number","min":0,"unit":"silver","label":"Silo Cost","help":"Sets the cost of building a silo","default":"0","file":"config"},
+        {"at":"MarketplaceCost","type":"number","min":0,"unit":"silver","label":"Marketplace Cost","help":"Sets the cost of establishing a marketplace","default":"0","file":"config"},
+        {"at":"ProductionSiteCost","type":"number","min":0,"unit":"silver","label":"Production Site Cost","help":"Sets the cost of setting up a production site","default":"0","file":"config"},
+        {"at":"WonderCost","type":"number","min":0,"unit":"silver","label":"Wonder Structure Cost","help":"Sets the cost of constructing a wonder","default":"0","file":"config"},
+        {"at":"BankCost","type":"number","min":0,"unit":"silver","label":"Bank Cost","help":"Sets the cost of building a bank","default":"0","file":"config"},
+        {"at":"AeroportCost","type":"number","min":0,"unit":"silver","label":"Airport Cost","help":"Sets the cost of constructing an airport","default":"0","file":"config"},
+        {"at":"AeroportUsageCost","type":"number","unit":"silver","label":"Airport Usage Cost","help":"Sets the cost of using an airport","default":"0","file":"config"},
+        {"at":"CourierCost","type":"number","min":0,"unit":"silver","label":"Courier Cost","help":"Sets the cost of establishing a courier station","default":"0","file":"config"},
+        {"at":"CourierUsageCost","type":"number","min":0,"unit":"silver","label":"Courier Usage Cost","help":"Sets the cost of using a courier service","default":"0","file":"config"},
+        {"at":"AidUsageCost","type":"number","min":0,"unit":"silver","label":"Aid Usage Cost","help":"Sets the cost of using aid","default":"0","file":"config"}
+      ]
+    },
+    {
+      "label": ["Difficulty","Schwierigkeit"],
+      "fields": [
+        {"at":"UseCustomDifficulty","type":"switch","label":"Use Custom Difficulty","help":"If enabled, all players will be forced to use the following difficulty settings. Make sure you give a value to every setting, or it will be at 0%","default":"false","file":"config"},
+        {"at":"ThreatScale","type":"number","min":0,"max":5,"label":"Threat Scale","help":"Adjusts the size of threats like raids and infestations, and the difficulty of quests","default":"0.0","file":"config"},
+        {"at":"AllowBigThreats","type":"switch","label":"Allow Major Threats","help":"If set, allows major threats such as raids, infestations, manhunter packs, crashed mechanoid ships and more","default":"false","file":"config"},
+        {"at":"AllowViolentQuests","type":"switch","label":"Allow Quest Threats","help":"If set, allows quests to present with violent threats and challenges. Otherwise quests will be non-violent","default":"false","file":"config"},
+        {"at":"AllowIntroThreats","type":"switch","label":"Enable Intro Threats","help":"If set, enables the fixed intro threats that appear near game start","default":"false","file":"config"},
+        {"at":"PredatorsHuntHumanlikes","type":"switch","label":"Allow Predators To Hunt Humans","help":"If set, allows wild predators to hunt humans","default":"false","file":"config"},
+        {"at":"AllowExtremeWeatherIncidents","type":"switch","label":"Allow Extreme Weather Incidents","help":"If set, allows extreme weather incidents, such as toxic fallout, volcanic winters and flashstorms","default":"false","file":"config"},
+        {"at":"CropYieldFactor","type":"number","min":0,"max":5,"label":"Harvest Yield Factor","help":"Adjusts the amount of materials produced when harvesting plants and crops, including cutting trees","default":"0.0","file":"config"},
+        {"at":"MineYieldFactor","type":"number","min":0,"max":5,"label":"Mining Yield Factor","help":"Adjusts the amount of materials produced when mining","default":"0.0","file":"config"},
+        {"at":"ButcherYieldFactor","type":"number","min":0,"max":5,"label":"Butchering Yield Factor","help":"Adjusts the amount of materials produced when butchering, including meat, leather, and yield from shredding mechanoids","default":"0.0","file":"config"},
+        {"at":"ResearchSpeedFactor","type":"number","min":0,"max":5,"label":"Research Speed Factor","help":"Adjusts the speed of research","default":"0.0","file":"config"},
+        {"at":"QuestRewardValueFactor","type":"number","min":0,"max":5,"label":"Quest Reward Factor","help":"Adjusts the value of rewards given for quests. Note that the quest reward value is also automatically scaled to compensate for the threat scale, and so this setting adds an additional multiplier","default":"0.0","file":"config"},
+        {"at":"RaidLootPointsFactor","type":"number","min":0,"max":5,"label":"Raid Loot Points Factor","help":"Adjusts the value of loot carried by raiders. Note that the raid loot value is also automatically scaled to compensate for the threat scale, and so this setting adds an additional multiplier","default":"0.0","file":"config"},
+        {"at":"TradePriceFactorLoss","type":"number","min":0,"max":1,"label":"Trade Price Factor Loss","help":"When trading, buy prices are increased by this amount while sell prices are reduced by this amount. Maximum 0.5","default":"0.0","file":"config"},
+        {"at":"MaintenanceCostFactor","type":"number","min":0,"max":1,"label":"Maintenance Cost Factor","help":"Adjusts the cost of rearming turrets. Minimum 0.01","default":"1.0","file":"config"},
+        {"at":"ScariaRotChance","type":"number","min":0,"max":1,"label":"Scaria Rot Chance","help":"Sets the probability that a corpse will rot upon death, if the creature has the scaria disease","default":"0.6","file":"config"},
+        {"at":"EnemyDeathOnDownedChanceFactor","type":"number","min":0,"max":1,"label":"Enemy Death On Downed Chance","help":"Adjusts the extra chance that an enemy will immediately die when downed. This affects the chances to take prisoners, and thus colony population growth rates","default":"1.0","file":"config"},
+        {"at":"ColonistMoodOffset","type":"number","min":-20,"max":20,"label":"Colonist Mood Offset","help":"Sets a permanent mood offset applied to every colonist and prisoner. Colonists have a base mood of 50%","default":"0.0","file":"config"},
+        {"at":"FoodPoisonChanceFactor","type":"number","min":0,"max":5,"label":"Food Poison Chance Factor","help":"Adjusts the chance that a person will get food poisoning from eating a potentially-poisoned meal","default":"0.0","file":"config"},
+        {"at":"ManhunterChanceOnDamageFactor","type":"number","min":0,"max":5,"label":"Manhunter Chance On Damage Factor","help":"Adjusts the chance that injuring a wild animal will cause it to attack","default":"0.0","file":"config"},
+        {"at":"PlayerPawnInfectionChanceFactor","type":"number","min":0,"max":5,"label":"Player Pawn Infection Chance Factor","help":"Adjusts the chance that a wound will become infected","default":"0.0","file":"config"},
+        {"at":"DiseaseIntervalFactor","type":"number","min":0,"max":5,"label":"Disease Interval Factor","help":"Adjust the frequency of random disease events","default":"0.0","file":"config"},
+        {"at":"DeepDrillInfestationChanceFactor","type":"number","min":0,"max":5,"label":"Deep Drill Infestation Chance Factor","help":"Adjust the chance of triggering an infestation when deep drilling","default":"0.0","file":"config"},
+        {"at":"FriendlyFireChanceFactor","type":"number","min":0,"max":1,"label":"Friendly Fire Chance Factor","help":"Adjusts the chance of friendly fire. Only affects direct shots that were going to hit their target","default":"0.0","file":"config"},
+        {"at":"AllowInstantKillChance","type":"number","min":0,"max":1,"label":"Allow Instant Kill Chance","help":"Adjusts the chance that a colonist can die instantly due to an attack, with the colonist being downed instead. Only prevents some kinds of instant kills","default":"0.0","file":"config"},
+        {"at":"AllowTraps","type":"switch","label":"Allow Traps","help":"If set, players can build traps like spike traps and IED traps","default":"false","file":"config"},
+        {"at":"AllowTurrets","type":"switch","label":"Allow Turrets","help":"If set, players can build static turrets like mini-turrets, autocannon turrets, and uranium slug turrets","default":"false","file":"config"},
+        {"at":"AllowMortars","type":"switch","label":"Allow Mortars","help":"If set, players can build mortars","default":"false","file":"config"},
+        {"at":"AdaptationEffectFactor","type":"number","min":0,"max":1,"label":"Adaptation Effect Factor","help":"Adjusts how much the adaptation score affects difficulty","default":"0.0","file":"config"},
+        {"at":"AdaptationGrowthRateFactorOverZero","type":"number","min":0,"max":1,"label":"Adaptation Growth Rate Over Zero","help":"Adjusts how fast the adaptation score grows over time","default":"0.0","file":"config"},
+        {"at":"FixedWealthMode","type":"switch","label":"Fixed Wealth Mode","help":"If set, the server will operate in a wealth-independent progress mode, replacing the wealth factor with a fixed progress curve based on time","default":"false","file":"config"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "nightingale",
+  "name": "Nightingale",
+  "eggs": ["Nightingale"],
+  "files": {
+    "serversettings": {"format":"ini","path":"NWX/Config/ServerSettings.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/NWX.NWXServerSettings","StartingDifficulty"],"type":"select","options":[["easy","Easy (default)","Leicht (Standard)"],["medium","Medium","Mittel"],["hard","Hard","Schwer"],["extreme","Extreme","Extrem"]],"label":"Starting Map Difficulty","help":"Sets the starting map difficulty for the very first map, if one is not supplied from an imported character","default":"easy"},
+        {"at":["/Script/NWX.NWXServerSettings","Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Default is no password"},
+        {"at":["/Script/NWX.NWXServerSettings","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password that allows players to authenticate in-game to kick and ban other players. Default is no password, which disables the functionality"}
+      ]
+    }
+  ]
+}

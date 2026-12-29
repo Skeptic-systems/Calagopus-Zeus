@@ -1,0 +1,13 @@
+{
+  "id": "wreckfest2",
+  "name": "Wreckfest 2",
+  "eggs": ["Wreckfest 2"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "id": "risk-of-rain-2",
+  "name": "Risk of Rain 2",
+  "eggs": ["Risk of Rain 2"],
+  "query": {"protocol":"source"},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "cs2d",
+  "name": "CS2D",
+  "eggs": ["CS2D"],
+  "files": {
+    "server": {"format":"cvar","quote":false,"path":"sys/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"sv_name","type":"text","label":["Server Name","Servername"],"help":"Name of the server shown in the server list","default":"CS2D Server"},
+        {"at":"maxplayers","type":"number","min":1,"max":32,"label":["Max Players","Spielerplätze"],"help":"Maximum number of players. Passed on the command line, so it cannot be changed in-game","default":"12"},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Password players must enter to join. Leave blank for a public server"},
+        {"at":"sv_rcon","type":"password","label":"RCon Password","help":"Password for in-game remote administration (rcon). Leave blank to disable"},
+        {"at":"sv_lan","type":"switch","bools":["0","1"],"label":"LAN Only","help":"Only allow players from the local network and hide the server from the internet server list","default":"0"},
+        {"at":"sv_usgnonly","type":"switch","bools":["0","1"],"label":"U.S.G.N. Accounts Only","help":"Only allow players who are logged in with a U.S.G.N. account","default":"0"},
+        {"at":"sv_maptransfer","type":"switch","bools":["0","1"],"label":"Map Transfer","help":"Let players download maps and their resources from the server","default":"1"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"sv_map","type":"text","label":"Start Map","help":"Map loaded when the server starts. Add the maps for the rotation to sys/mapcycle.cfg","default":"de_dust2"},
+        {"at":"sv_gamemode","type":"select","options":[["0","Standard"],["1","Deathmatch"],["2","Team Deathmatch"],["3","Construction"],["4","Zombies!"]],"label":["Game Mode","Spielmodus"],"help":"Game mode played on the server","default":"0"},
+        {"at":"sv_friendlyfire","type":"switch","bools":["0","1"],"label":["Friendly Fire","Eigenbeschuss"],"help":"Allow players to damage their own team","default":"0"},
+        {"at":"sv_fow","type":"switch","bools":["0","1"],"label":"Fog of War","help":"Hide players that are out of sight","default":"0"},
+        {"at":"mp_roundtime","type":"number","min":1,"max":30,"unit":"minutes","label":"Round Time","help":"Length of a round","default":"5"},
+        {"at":"mp_freezetime","type":"number","min":0,"max":60,"unit":"seconds","label":["Freeze Time","Zeit anhalten"],"help":"Time players are frozen at the start of a round","default":"0"},
+        {"at":"mp_buytime","type":"number","min":0,"max":30,"unit":"minutes","label":"Buy Time","help":"Time players can buy equipment after a round starts","default":"0.5"},
+        {"at":"mp_startmoney","type":"number","min":0,"max":16000,"label":"Start Money","help":"Money each player starts with","default":"16000"},
+        {"at":"mp_timelimit","type":"number","min":0,"max":999,"unit":"minutes","label":["Time Limit","Zeitlimit"],"help":"Time before the map changes. 0 disables the limit","default":"0"},
+        {"at":"mp_winlimit","type":"number","min":0,"max":999,"label":"Win Limit","help":"Rounds a team must win before the map changes. 0 disables the limit","default":"0"},
+        {"at":"mp_autoteambalance","type":"switch","bools":["0","1"],"label":"Auto Team Balance","default":"1"}
+      ]
+    },
+    {
+      "label": "Bots",
+      "fields": [
+        {"at":"bot_count","type":"number","min":0,"max":31,"label":"Bot Count","help":"Number of bots added when the map loads","default":"0"},
+        {"at":"bot_skill","type":"select","options":[["0","Very Easy"],["1","Easy","Leicht"],["2","Normal"],["3","Hard","Schwer"],["4","Very Hard"]],"label":"Bot Skill","help":"Skill level of the bots","default":"2"}
+      ]
+    }
+  ]
+}

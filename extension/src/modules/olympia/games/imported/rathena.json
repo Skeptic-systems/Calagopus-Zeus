@@ -1,0 +1,22 @@
+{
+  "id": "rathena",
+  "name": "Ragnarok Online (rAthena)",
+  "eggs": ["Ragnarok Online (rAthena)"],
+  "files": {
+    "login-conf": {"format":"key-value","path":"server/conf/import/login_conf.txt"},
+    "char-conf": {"format":"key-value","path":"server/conf/import/char_conf.txt"},
+    "inter-conf": {"format":"key-value","path":"server/conf/import/inter_conf.txt"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"server_name","type":"text","label":["Server Name","Servername"],"help":"Name of the server shown in the client's server list. Maximum 20 characters","default":"rAthena","file":"char-conf"},
+        {"at":"new_account","type":"switch","bools":["no","yes"],"label":"Allow _M/_F Registration","help":"Allows players to create an account at the login screen by adding _M or _F to a new username (for example 'name_M')","default":"no","file":"login-conf"},
+        {"at":"userid","type":"text","label":"Inter-Server Username","default":"s1","file":"char-conf"},
+        {"at":"passwd","type":"password","label":"Inter-Server Password","file":"char-conf"},
+        {"at":"login_server_pw","type":"password","label":"Database Password","file":"inter-conf"}
+      ]
+    }
+  ]
+}

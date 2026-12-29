@@ -1,0 +1,46 @@
+{
+  "id": "terratech-worlds",
+  "name": "TerraTech Worlds",
+  "eggs": ["TerraTech Worlds"],
+  "files": {
+    "dedicated-server-config": {"format":"json","path":"dedicated_server_config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ReplacePlanetSettings","type":"text","label":"Replace Planet Settings","default":"true"},
+        {"at":["PlanetSettings","IsCustomised"],"type":"text","label":"Is Customised","default":"true"},
+        {"at":"SlotCount","type":"number","min":1,"max":8,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"8"},
+        {"at":"Password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Default is no password"},
+        {"at":"MaxBackupCount","type":"number","min":0,"label":["Backup Count","Aufbewahrte Backups"],"help":"Sets the maximum number of backups","default":"25"},
+        {"at":"BackupInterval","type":"number","min":0,"unit":"seconds","label":"Backup Interval","help":"Sets how frequently backups are made","default":"3600"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["PlanetSettings","Details","DayLength"],"type":"select","options":[["1200","20 minutes (default)"],["1800","30 minutes"],["2700","45 minutes"],["3600","1 hour"],["7200","2 hours"],["14400","4 hours"]],"label":["Day Length","Länge eines Tages"],"help":"Sets how long the day cycle is","default":"1200"},
+        {"at":["PlanetSettings","Details","WeatherEvents"],"type":"select","options":[["1","Normal"],["2","High","Hoch"],["0.5","Low","Niedrig"]],"label":"Weather Event Frequency","help":"Sets the frequency of inhospitable weather","default":"1"},
+        {"at":["PlanetSettings","Details","HazardTargetingMode"],"type":"select","options":[["0","No techs"],["1","Player techs (default)"],["3","Player and enemy techs"]],"label":"Natural Hazards Targeting","help":"Sets the hazard targeting mode","default":"1"},
+        {"at":["PlanetSettings","Details","ResourceToughness"],"type":"select","options":[["1","Normal"],["0.7","Low","Niedrig"],["1.5","High","Hoch"]],"label":"Resource Toughness","help":"Sets the amount of health flora and mineral deposits have","default":"1"},
+        {"at":["PlanetSettings","Details","ResourceYield"],"type":"select","options":[["1","Normal"],["2","More"],["3","Lots"],["0.5","Less"]],"label":"Resource Yield","help":"Sets the amount of resources that can be obtained from flora and mineral deposits","default":"1"},
+        {"at":["PlanetSettings","Details","EnemyDangerLevel"],"type":"select","options":[["0","Tame"],["1","Normal"],["2","Dangerous"],["3","Savage"]],"label":"Enemy Danger Level","help":"Sets how difficult enemy techs are. Affects toughness, damage, and accuracy","default":"1"},
+        {"at":["PlanetSettings","Details","EnemyRespawnRate"],"type":"select","options":[["0","Never"],["1","Normal"],["2","Fast"],["3","Extreme","Extrem"],["0.5","Slow"]],"label":"Enemy Respawn Rate","help":"Sets how quickly enemies will respawn after being destroyed","default":"1"},
+        {"at":["PlanetSettings","Details","EnemyBlockDropRate"],"type":"select","options":[["0","None","Keine"],["1","Normal"],["2","Most"],["0.5","Less"],["1.5","More"]],"label":"Enemy Block Drop Rate","help":"Sets the likelihood of blocks falling from enemies rather then being destroyed","default":"1"},
+        {"at":["PlanetSettings","Details","StructuresRequirePower"],"type":"switch","label":"Enable Structure Power Requirement","help":"If set, structures that requires power will need generators to operate","default":"true"},
+        {"at":["PlanetSettings","Details","StructurePowerGeneration"],"type":"select","options":[["1","Normal"],["2","+100%"],["1.5","+50%"]],"label":"Structure Power Generation Level","help":"Sets how much power generators, solar panels, and other power producing structures generate","default":"1"},
+        {"at":["PlanetSettings","Details","BlockLicensingEnabled"],"type":"switch","label":"Require Block Licensing","help":"If set, blocks/parts for techs will require licensing before they can be stored in the tech yard","default":"true"},
+        {"at":["PlanetSettings","Details","BlocksGloballyAccessible"],"type":"switch","label":"Allow Blocks Globally Accessible Without Tech Yard","help":"If set, players can access blocks/parts when tech is away from the tech yard","default":"false"},
+        {"at":["PlanetSettings","Details","PlayerTechPowerRegen"],"type":"select","options":[["1","Normal"],["2","Fast"]],"label":"Tech Power Regeneration Rate","help":"Sets the rate at which players tech regenerates power","default":"1"},
+        {"at":["PlanetSettings","Details","PlayerTechAutoRepair"],"type":"select","options":[["0","Off","Aus"],["1","Normal"],["0.75","Slow"],["1.5","Fast"]],"label":"Tech Auto Repair Rate","help":"Sets the rate at which players tech repairs minor damage","default":"1"},
+        {"at":["PlanetSettings","Details","PlayerTechRepairCharges"],"type":"number","min":0,"max":6,"label":"Cab Repair Charges","help":"Sets the base number of cab repairs","default":"3"},
+        {"at":["PlanetSettings","Details","PlayerTechLimit"],"type":"select","options":[["1","Normal"],["2","+100%"],["500002","Infinite"],["1.10","+10%"],["1.25","+25%"],["1.5","+50%"]],"label":"Tech Reactor Capacity","help":"Modifies the reactor capacity of cabs","default":"1"},
+        {"at":["PlanetSettings","Details","PlayerTechUsesPower"],"type":"switch","label":"Enable Tech Energy Weapon Power Requirement","help":"If set, energy weapons on techs will require battery power and have recharge cooldown","default":"true"},
+        {"at":["PlanetSettings","Details","PlayerUnlimitedAmmo"],"type":"switch","label":"Allow Unlimited Ammo","default":"false"},
+        {"at":["PlanetSettings","Details","PlayerUnlimitedBoosterFuel"],"type":"switch","label":"Allow Unlimited Booster Fuel","default":"false"},
+        {"at":["PlanetSettings","Details","PlayerUnlimitedOtherConsumables"],"type":"switch","label":"Allow Unlimited Other Consumables","default":"false"}
+      ]
+    }
+  ]
+}

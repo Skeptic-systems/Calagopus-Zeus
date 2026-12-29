@@ -1,0 +1,30 @@
+{
+  "id": "redm",
+  "name": "RedM",
+  "eggs": ["RedM"],
+  "query": {"protocol":"fivem"},
+  "connect": "redm://connect/{address}",
+  "actions": {"kick":"clientkick {id} Kicked"},
+  "files": {
+    "server": {"format":"cvar","path":["server.cfg","server-data/server.cfg"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"sv_licenseKey","type":"password","label":"Cfx.re Server Registration Key","help":"Sets the [Cfx.re server registration key](https://portal.cfx.re/servers/registration-keys) required to run the server"},
+        {"at":"steam_webApiKey","type":"password","label":"Steam Web API Key","help":"Sets the [Steam Web API key](https://steamcommunity.com/login/home/?goto=%2Fdev%2Fapikey) required to allow for Steam identifiers to be returned by the server"},
+        {"at":"sv_endpointPrivacy","type":"switch","label":"Enable Endpoint Privacy","help":"If set, player IP addresses will be hidden from public reports that the server outputs","default":"true"},
+        {"at":"sv_enforceGameBuild","type":"select","options":[["1311","1311 (Mid 2020 update)"],["1355","1355 (December 2020 update)"],["1436","1436 (July 2021 update)"],["1491","1491 (September 2022 update)"]],"label":"Enforce Game Build","help":"Sets the game build for clients to use. This can only be specified at startup, and cannot be changed at runtime","default":"1491"},
+        {"at":"sv_maxClients","type":"number","min":1,"max":2048,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time. Values starting at 32 require OneSync to be \"On\" or \"Legacy\", and values above 64 require OneSync to be \"On\"","default":"32"},
+        {"at":"onesync","type":"select","options":[["off","Off","Aus"],["on","On (default)"],["legacy","Legacy compatibility mode"]],"label":"OneSync Mode","help":"Sets whether to use the [OneSync](https://docs.fivem.net/docs/scripting-reference/onesync/) state awareness system. OneSync is free up to 48 players. \"Legacy\" mode is not recommended","default":"on"},
+        {"at":"onesync_population","type":"switch","label":"Enable OneSync Population","help":"If enabled, NPCs and vehicles will be spawned on the server. Requires OneSync to be \"On\"","default":"true"},
+        {"at":"onesync_distanceCullVehicles","type":"switch","label":"Enable OneSync Vehicle Distance Culling","help":"If enabled, player-occupied vehicles will be subject to distance culling. Requires OneSync to be \"On\"","default":"false"},
+        {"at":"onesync_forceMigration","type":"switch","label":"Enable OneSync Forced Migration","help":"If set, any entity that has not received any clone sync updates for over a certain period will be migrated to any other nearby player. Requires OneSync to be \"On\"","default":"true"},
+        {"at":"onesync_workaround763185","type":"switch","label":"Enable OneSync Workaround","help":"If set, most cars will be stopped from duplicating and cars will be prevented from having a ram war. Requires OneSync to be \"On\"","default":"false"},
+        {"at":"sv_scriptHookAllowed","type":"switch","label":"Allow Scripthook Plugins","help":"If set, players can use scripthook-based plugins such as the legacy Lambda Menu. This does not guarantee players won't be able to use external plugins","default":"false"},
+        {"at":"sv_requestParanoia","type":"select","options":[["0","Off (default)","Aus (Standard)"],["1","Level 1: Blocks IPs with 'Via' header requests"],["2","Level 2: Previous + blocks IPs with 'Upgrade-Insecure-Requests' header requests"],["3","Level 3: Previous + closes socket on which requests submitted"]],"label":"Enable HTTP Flood Protection","help":"Sets whether to implement measures to counter proxy-based HTTP floods. If set to Level 2 or 3, all requests made to info.json, dynamic.json and players.json related endpoints will return \"Nope\"","default":"0"}
+      ]
+    }
+  ]
+}

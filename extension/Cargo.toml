@@ -1,0 +1,31 @@
+[package]
+name = "dev_skeptic_zeus"
+description = "Themes, egg scenes and more for Calagopus."
+authors = ["Skeptic-systems"]
+version = "0.1.0"
+edition = { workspace = true }
+
+[dependencies]
+shared = { workspace = true }
+anyhow = { workspace = true }
+async-trait = { workspace = true }
+axum = { workspace = true }
+chrono = { workspace = true }
+compact_str = { workspace = true }
+futures-util = { workspace = true }
+garde = { workspace = true }
+include_dir = { workspace = true }
+indexmap = { workspace = true }
+regex = { workspace = true }
+reqwest = { workspace = true }
+semver = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+utoipa = { workspace = true }
+utoipa-axum = { workspace = true }
+uuid = { workspace = true }
+wings-api = { workspace = true }

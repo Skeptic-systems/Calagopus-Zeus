@@ -1,0 +1,18 @@
+{
+  "id": "scum",
+  "name": "SCUM",
+  "eggs": ["SCUM"],
+  "query": {"protocol":"source"},
+  "lists": [{"id":"admins","path":"SCUM/Saved/Config/WindowsServer/AdminUsers.ini","hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]},{"id":"whitelist","path":"SCUM/Saved/Config/WindowsServer/WhitelistedUsers.ini","hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]},{"id":"bans","path":"SCUM/Saved/Config/WindowsServer/BannedUsers.ini","hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]}],
+  "files": {
+    "serversettings": {"format":"ini","path":["SCUM/Saved/Config/LinuxServer/ServerSettings.ini","SCUM/Saved/Config/WindowsServer/ServerSettings.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["General.scum","MaxPlayers"],"type":"number","min":1,"max":128,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"64"}
+      ]
+    }
+  ]
+}

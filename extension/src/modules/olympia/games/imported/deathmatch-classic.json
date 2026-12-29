@@ -1,0 +1,45 @@
+{
+  "id": "deathmatch-classic",
+  "name": "Deathmatch Classic",
+  "eggs": ["Deathmatch Classic"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"cvar","path":"dmc/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"sv_lan","type":"switch","bools":["0","1"],"label":["LAN Server","Nur im lokalen Netz"],"help":"If enabled, the server will operate as a LAN server: no heartbeat, no authentication, no non-class C addresses, 9999.0 rate, etc","default":"0"},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"mp_timelimit","type":"number","min":0,"unit":"minutes","label":["Map Rotation Time Limit","Karte wechseln nach"],"help":"Sets the time period between map rotations. 0 = disabled","default":"0"},
+        {"at":"mp_fraglimit","type":"number","min":0,"unit":"frags","label":"Frag Limit","help":"Sets the number of frags that ends the map. 0 = no limit","default":"0"},
+        {"at":"sv_region","type":"select","options":[["0","East Coast US"],["1","West Coast US"],["2","South America","Südamerika"],["3","Europe","Europa"],["4","Asia","Asien"],["5","Australia"],["6","Middle East","Naher Osten"],["7","Africa","Afrika"],["255","World"],["-1","No region"]],"label":["Server Region","Region"],"help":"Sets the server region shown in the server browser","default":"-1"},
+        {"at":"allow_spectators","type":"switch","bools":["0","1"],"label":["Allow Spectators","Zuschauer erlauben"],"help":"If set, players will be allowed to join the server as spectators","default":"1"},
+        {"at":"sv_cheats","type":"switch","bools":["0","1"],"label":["Enable Cheats","Cheats"],"help":"If set, cheat convars will be allowed to be used on the server","default":"0"},
+        {"at":"sv_filterban","type":"switch","bools":["0","1"],"label":["Enable IP Packet Filter","Paketfilter"],"help":"If set, enables packet filtering by IP mode. If disabled, everyone will treated as IP-banned, but their IP won't be added to the banlist","default":"1"},
+        {"at":"sv_allowdownload","type":"switch","bools":["0","1"],"label":["Allow Download From Server","Downloads vom Server erlauben"],"help":"If set, clients will be allowed to download content from the server (maps, sprays and related)","default":"1"},
+        {"at":"sv_downloadurl","type":"text","label":["Fast Download URLs","Adressen für schnelle Downloads"],"help":"Sets the URL(s) for clients to download custom content from, instead of sourcing the content from the server. This allows for faster downloads"},
+        {"at":"sv_allowupload","type":"switch","bools":["0","1"],"label":["Allow Upload To Server","Uploads zum Server erlauben"],"help":"If set, clients will be allowed to upload customisation files to the server","default":"1"},
+        {"at":"sv_minrate","type":"number","min":0,"unit":"bytes/second","label":["Minimum Client Rate","Kleinste Datenrate pro Spieler"],"help":"Sets the minimum allowable bandwidth rate a client may have set when connected to the server. 0 = no minimum","default":"0"},
+        {"at":"sv_maxrate","type":"number","min":0,"unit":"bytes/second","label":["Maximum Client Rate","Höchste Datenrate pro Spieler"],"help":"Sets the maximum allowable bandwidth rate a client may have set when connected to the server. 0 = no limit","default":"0"},
+        {"at":"sv_minupdaterate","type":"number","min":10,"label":["Minimum Server Update Rate","Kleinste Updaterate"],"help":"Sets the minimum number of updates per second of the positions of the server's models (players, guns, etc) that server sends to clients","default":"50"},
+        {"at":"sv_maxupdaterate","type":"number","min":10,"label":["Maximum Server Update Rate","Höchste Updaterate"],"help":"Sets the maximum number of updates per second of the positions of the server's models (players, guns, etc) that server sends to clients","default":"101"},
+        {"at":"mp_logmessages","type":"switch","bools":["0","1"],"label":["Log Chat Messages","Chat ins Log schreiben"],"default":"1"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"mp_teamplay","type":"switch","bools":["0","1"],"label":"Teamplay","help":"If enabled, players are split into teams based on their player model","default":"0"},
+        {"at":"mp_friendlyfire","type":"switch","bools":["0","1"],"label":["Friendly Fire","Eigenbeschuss"],"help":"If enabled, teammates can damage each other when Teamplay is on","default":"0"},
+        {"at":"mp_weaponstay","type":"switch","bools":["0","1"],"label":"Weapon Stay","help":"If enabled, weapon pickups stay on the map after being collected, as in classic deathmatch","default":"1"},
+        {"at":"sv_maxspeed","type":"number","min":10,"label":["Maximum Player Movement Speed","Höchstes Tempo der Spieler"],"help":"Sets the maximum speed that a player can move at when on the ground","default":"320"},
+        {"at":"pausable","type":"switch","bools":["0","1"],"label":["Allow Players To Pause Server","Spieler dürfen pausieren"],"help":"If set, players will be able to pause the server. Not recommended","default":"0"},
+        {"at":"sv_alltalk","type":"switch","bools":["0","1"],"label":["Allow All Talk","Beide Teams hören sich"],"help":"If enabled, players can communicate with all other players, with no team restrictions","default":"0"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "voyagers-of-nera",
+  "name": "Voyagers of Nera",
+  "eggs": ["Voyagers of Nera"],
+  "files": {
+    "customhostserverusersettings": {"format":"ini","path":"BoatGame/Saved/PersistedData/CustomConfig/CustomHostServerUserSettings.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/BoatGame.BGCustomHostServerSettings","HostServerDisplayName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server browser. Maximum 30 characters","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomHostServerSettings","HostServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password for players to join the server. Default is no password","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomHostServerSettings","MaxPlayers"],"type":"number","min":1,"max":10,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"10","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomHostServerSettings","AutosaveTimerSeconds"],"type":"number","min":10,"max":900,"unit":"seconds","label":["Autosave Interval","Automatisch speichern alle"],"help":"Sets often the server will automatically save","default":"300","file":"customhostserverusersettings"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["/Script/BoatGame.BGCustomGameSettings","GatheringRateMultiplier"],"type":"number","min":0.01,"max":10,"label":"Gathering Rate Multiplier","help":"Sets the resource yield multiplier, which determines the quantity gathered per gathering interaction","default":"1.0","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomGameSettings","EnemyDamageMultiplier"],"type":"number","min":0.01,"max":10,"label":"Enemy Damage Multiplier","help":"Sets the enemy attack damage multiplier","default":"1.0","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomGameSettings","PlayerDamageMultiplier"],"type":"number","min":0.01,"max":10,"label":["Player Damage Multiplier","Schaden der Spieler"],"help":"Sets the player attack damage multiplier","default":"1.0","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomGameSettings","DisableEquipmentDurability"],"type":"switch","bools":["False","True"],"label":"Disable Equipment Durability","help":"If set, equipment will never break or lose durability","default":"False","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomGameSettings","DisableDropItemsOnDeath"],"type":"switch","bools":["False","True"],"label":"Disable Items Dropping On Death","help":"If set, players will keep inventory items after death","default":"False","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomGameSettings","DisableEncumbrance"],"type":"switch","bools":["False","True"],"label":"Disable Encumbrance","help":"If set, players will not become encumbered","default":"False","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomGameSettings","DisableFogOfWar"],"type":"switch","bools":["False","True"],"label":"Disable Fog Of War","default":"False","file":"customhostserverusersettings"},
+        {"at":["/Script/BoatGame.BGCustomGameSettings","DisableWeather"],"type":"switch","bools":["False","True"],"label":"Disable Weather","default":"False","file":"customhostserverusersettings"}
+      ]
+    }
+  ]
+}

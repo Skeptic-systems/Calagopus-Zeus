@@ -1,0 +1,45 @@
+{
+  "id": "vintage-story-new",
+  "name": "Vintage Story",
+  "eggs": ["Vintage Story"],
+  "actions": {"kick":"/kick {player} -","ban":"/ban {player} 1 year -","op":"/op {player}","say":"/announce {text}","save":"/autosavenow"},
+  "files": {
+    "serverconfig": {"format":"json","exclusive":true,"path":"data/serverconfig.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"AdvertiseServer","type":"switch","label":["Make Server Public","In der Serverliste zeigen"],"help":"If enabled, the server will be added to the public server listing","default":"true"},
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Server name visible in the server list"},
+        {"at":"WelcomeMessage","type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Welcome message when players join the server. Placeholder {0} will be replaced with the player's nickname","default":"Welcome, {0}, may you survive well and prosper"},
+        {"at":"MaxClients","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server","default":"16"},
+        {"at":"WhitelistMode","type":"select","options":[["0","Default","Standard"],["1","Off","Aus"],["2","On"]],"label":"Whitelist Mode","help":"Sets whether the whitelist is enabled, meaning only whitelisted players can join the server. Default = enabled. Only for versions 1.20 and above","default":"0"},
+        {"at":"OnlyWhitelisted","type":"switch","label":"Enable Whitelist (Legacy)","help":"If enabled, only whitelisted players can join the server. Only for versions 1.19 and below","default":"false"},
+        {"at":"AllowPvP","type":"switch","label":["Allow PvP","PvP erlauben"],"help":"If enabled, players can hit other players","default":"true"},
+        {"at":"Upnp","type":"switch","label":["Enable UPnP","UPnP"],"help":"If enabled, the server will attempt to configure automatic port forwarding on a compatible router","default":"false"}
+      ]
+    },
+    {
+      "label": "Nimbus",
+      "fields": [
+        {"at":"Enabled","type":"switch","label":"Nimbus Backend","help":"Registers this server with a Nimbus Proxy. Enabling this and updating the server installs the Nimbus ServerMod and the Nimbus Redirect Fix client mod. Update the server after changing this setting.","default":"false"},
+        {"at":"ServerId","type":"text","label":"Server ID","help":"Sets this backend's identifier. Must match one of the keys in the proxy's Backend Servers setting, for example hub or survival."},
+        {"at":"DisplayName","type":"text","label":"Display Name","help":"Sets the name shown for this backend in proxy and registry listings."},
+        {"at":"PublicHost","type":"text","label":"Public Host","help":"Sets the address the proxy uses to reach this backend. Use 127.0.0.1 when the proxy runs on this host.","default":"127.0.0.1"},
+        {"at":"RegistryUrl","type":"text","label":"Registry URL","help":"Sets the Nimbus registry this backend reports to. Point it at the proxy's embedded registry or at a standalone Nimbus Registry instance.","default":"http://127.0.0.1:8765"},
+        {"at":"SharedSecret","type":"password","label":"Shared Secret","help":"Sets the HMAC secret used to authenticate with the registry. Must match the registry secret configured on the Nimbus Proxy or standalone Registry."},
+        {"at":"Maintenance","type":"switch","label":"Maintenance Mode","help":"Stops the proxy routing new players to this backend while leaving it running. Players already connected are unaffected.","default":"false"},
+        {"at":"AllowPlayerServerCommand","type":"switch","label":"Allow Player Server Command","help":"Allows players to move themselves between backends with the in-game /server command.","default":"true"},
+        {"at":"HeartbeatIntervalSeconds","type":"number","min":1,"unit":"seconds","label":"Heartbeat Interval","help":"How often this backend reports its status to the registry.","default":"5"},
+        {"at":"FailClosedWhenRegistryUnreachable","type":"switch","label":"Fail Closed When Registry Unreachable","help":"Refuses new players when the registry cannot be reached, instead of letting them in unchecked.","default":"false"}
+      ]
+    },
+    {
+      "label": "Stratum",
+      "fields": [
+        {"at":["ServerStats","Enabled"],"type":"switch","label":"Server Stats","help":"Enables Stratum's server statistics collection. Only applies when Server Build is set to Stratum.","default":"true"}
+      ]
+    }
+  ]
+}

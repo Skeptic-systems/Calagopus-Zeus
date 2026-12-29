@@ -1,0 +1,31 @@
+{
+  "id": "alchemy-factory",
+  "name": "Alchemy Factory",
+  "eggs": ["Alchemy Factory"],
+  "files": {
+    "serverconfig": {"format":"ini","path":"ServerConfig.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["ServerSettings","server_name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server browser. Maximum 31 characters, longer names are cut off by the server"},
+        {"at":["ServerSettings","server_password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server, alongside the join code. Default is no password"},
+        {"at":["ServerSettings","admin_password"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password used to become admin in-game with the chat command /admin <password>. The server has no RCON or console, so admin actions are only available in-game. Default is no admin access"},
+        {"at":["ServerSettings","server_public"],"type":"switch","bools":["0","1"],"label":"Public Server","help":"If enabled, lists the server in the public server browser","default":"1"},
+        {"at":["ServerSettings","server_relay"],"type":"switch","bools":["0","1"],"label":"Steam Relay","help":"If enabled, routes traffic via the Steam Datagram Relay so the server can be hosted without a public IP address or inbound ports. If disabled, the Game Port and Query Port must be forwarded and players can also connect by IP:port. The join code and public server list work in both modes","default":"1"},
+        {"at":["ServerSettings","server_lan"],"type":"switch","bools":["0","1"],"label":"LAN Only","help":"If enabled, the server is only reachable on the local network","default":"0"},
+        {"at":["ServerSettings","max_clients"],"type":"number","min":1,"max":64,"label":["Max Players","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"8"},
+        {"at":["ServerSettings","max_admins"],"type":"number","min":1,"label":"Max Admins","help":"Sets the maximum number of players that may be logged in as admin at one time","default":"1"}
+      ]
+    },
+    {
+      "label": ["Server Settings","Server"],
+      "fields": [
+        {"at":["ServerSettings","autosave_mode"],"type":"select","options":[["0","Save When Sleeping"],["1","Every 5 Minutes"],["2","Every 10 Minutes"],["3","Never"]],"label":"Autosave Mode","help":"Sets how often the world is saved. Progress since the last autosave may be lost when the server is stopped or restarted","default":"1"},
+        {"at":["ServerSettings","pause_when_empty"],"type":"switch","bools":["0","1"],"label":["Pause When Empty","Ohne Spieler pausieren"],"help":"If enabled, pauses the game while no players are connected. The world is autosaved when the last player leaves","default":"1"},
+        {"at":["ServerSettings","session_retry_seconds"],"type":"number","min":1,"max":300,"unit":"seconds","label":"Session Retry Delay","help":"Sets how long to wait after a failed Steam session creation before retrying. Retries never stop","default":"10"}
+      ]
+    }
+  ]
+}

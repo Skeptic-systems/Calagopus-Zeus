@@ -1,0 +1,13 @@
+{
+  "id": "monday-night-combat",
+  "name": "Monday Night Combat",
+  "eggs": ["Monday Night Combat"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

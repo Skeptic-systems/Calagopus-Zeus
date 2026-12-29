@@ -1,0 +1,13 @@
+{
+  "id": "kaboom",
+  "name": "Kaboom!",
+  "eggs": ["Kaboom!"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "los-angeles-crimes",
+  "name": "Los Angeles Crimes",
+  "eggs": ["Los Angeles Crimes"],
+  "files": {
+    "serverconfig": {"format":"key-value","path":"unity3d/MA/LAC/ServerConfig.txt"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"max players","type":"number","label":["Max Players","Spielerplätze"],"default":"16"},
+        {"at":"map name","type":"text","label":["Map","Karte"],"help":"Map or map rotation. Built-in maps: City, Garage, RagdollParty, TrainFacility, ZombieSurvival, NewTerrainRamps, Island, CarSoccer. For a map made in the editor, put myMap.txt in unity3d/MA/LAC/editor and use editor:myMap. Separate several maps with commas for a rotation","default":"TrainFacility"},
+        {"at":"restart timer","type":"text","label":"Restart Timer","help":"How often the server restarts itself, or never","default":"never"},
+        {"at":"real world time","type":"switch","label":"Real World Time","help":"If enabled, the in-game day follows the server's clock (sunrise at 6:00, sunset at 18:00)","default":"false"},
+        {"at":"share to community","type":"switch","label":"Share To Community","help":"If enabled, the server is listed in the in-game community server list","default":"true"},
+        {"at":"server language","type":"text","label":"Server Language","help":"Language shown for the server in the server list","default":"English"},
+        {"at":"server password","type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Use none for no password"}
+      ]
+    },
+    {
+      "label": "Moderation",
+      "fields": [
+        {"at":"admin code","type":"text","label":"Admin Code","help":"Numeric code players type in chat as /<code> to become admin. Change this to a code of your own"},
+        {"at":"lock down","type":"switch","label":"Lock Down","help":"If enabled, players can't change the server options or sync editor objects","default":"true"},
+        {"at":"anti-cheat","type":"select","options":[["enabled","Enabled"],["disabled","Disabled","Aus"]],"label":"Anti-Cheat","help":"Enables the built-in anti-cheat","default":"enabled"},
+        {"at":"ban days","type":"number","min":1,"unit":"days","label":"Ban Days","help":"Banned players are removed from the ban list after this many days","default":"90"}
+      ]
+    },
+    {
+      "label": ["Roleplay","Rollenspiel"],
+      "fields": [
+        {"at":"username","type":"text","label":"Roleplay Host Username","help":"Username of the host roleplay account","default":"HOST"},
+        {"at":"password","type":"password","label":"Roleplay Host Password","help":"Password of the host roleplay account. Set to 0 to generate a new one on each start"},
+        {"at":"delete inactive days","type":"number","min":1,"unit":"days","label":"Delete Inactive Days","help":"Roleplay accounts are deleted after this many days without activity","default":"90"}
+      ]
+    }
+  ]
+}

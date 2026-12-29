@@ -1,0 +1,176 @@
+{
+  "id": "rising-world",
+  "name": "Rising World (Unity Version)",
+  "eggs": ["Rising World (Unity Version)","Rising World Java Legacy","Rising World Unity"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"key-value","path":"server.properties"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"Server_RestartEnabled","type":"text","label":"Disable Restart","default":"False"},
+        {"at":"Server_Input","type":"text","label":"Enable Console Input","default":"True"},
+        {"at":"Server_ClearConsole","type":"text","label":"Don't Clear Console On Startup","default":"False"},
+        {"at":"Server_ConfigNoComments","type":"text","label":"Include Comments In Config","default":"False"},
+        {"at":"Server_Logs","type":"text","label":"Enable Logs","default":"True"},
+        {"at":"Server_Name","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that is shown in the server list"},
+        {"at":"Server_ShortName","type":"text","label":"Server Short Name","help":"Sets an optional short name for the server. Maximum 32 characters"},
+        {"at":"Server_Description","type":"text","label":["Server Description","Beschreibung"],"help":"Sets an optional description for the server that is visible in the server browser when the server is selected. Maximum 4096 characters"},
+        {"at":"Server_Contact","type":"text","label":"Server Contact","help":"Sets an optional contact email address or website (where players may contact the server owner)"},
+        {"at":"Server_Visible","type":"switch","bools":["False","True"],"label":"Show In Server List","help":"If set, the server will be visible in the server list","default":"True"},
+        {"at":"Server_Password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server. Default is no password"},
+        {"at":"Server_Admins","type":"text","label":"Server Admins","help":"Sets a semicolon-separated list of UIDs of server admins"},
+        {"at":"Server_CustomHeaderImage","type":"text","label":"Custom Server Header Image","help":"Sets a relative path to an optional server header image (shown in the server browser if a user selects the server). Recommended size: 1024x512 px"},
+        {"at":"Server_UseWhitelist","type":"switch","bools":["False","True"],"label":["Enable Whitelist","Whitelist"],"help":"If set, the server will only accept players whose UIDs are in the 'whitelist' file","default":"False"},
+        {"at":"Server_UseBlacklist","type":"switch","bools":["False","True"],"label":"Enable Blacklist","help":"If set, the server will block all players whose UIDs are in the 'blacklist' file","default":"False"},
+        {"at":"Server_UseReservedNames","type":"switch","bools":["False","True"],"label":"Use Reserved Names","help":"If set, the server ensures that no player uses a reserved name (unless their UID matches)","default":"False"},
+        {"at":"Server_DisableConversionSavepoints","type":"switch","bools":["False","True"],"label":"Disable Conversion Savepoints","help":"If set, SQLite won't set up a savepoint or use a transaction when performing a world conversion","default":"False"},
+        {"at":"Server_EnablePortCheck","type":"switch","bools":["False","True"],"label":"Enable Port Check","help":"If set, the server will check if any of the server ports (UDP and TCP) are already in use","default":"True"},
+        {"at":"Server_Framerate","type":"number","label":"Server Target Framerate","help":"Sets the server target framerate (only affects the main thread)","default":"60"},
+        {"at":"Server_SteamReconnectAttempts","type":"number","label":"Steam Reconnect Attempts","help":"Sets how often Steam tries to reconnect after losing connection. -1 = unlimited retries","default":"-1"},
+        {"at":"Server_DeleteOldLogsDays","type":"number","min":-1,"max":365,"unit":"days","label":"Log Retention Period","help":"Sets the period after which old server logs should be deleted. -1 = keep all","default":"7"}
+      ]
+    },
+    {
+      "label": ["World","Welt"],
+      "fields": [
+        {"at":"World_Name","type":"text","label":["World Name","Name der Welt"],"help":"Sets the name of the world to load, or to create if it does not exist","default":"New World"},
+        {"at":"World_Seed","type":"text","label":["World Seed","Seed der Welt"],"help":"Sets the seed used to create a new world. Empty = random seed"},
+        {"at":"World_GameMode","type":"select","options":[["Survival","Survival (default)"],["Creative","Creative","Kreativ"]],"label":"World Creation Game Mode","help":"Sets the default world game mode when creating a new world","default":"Survival"},
+        {"at":"World_FlatWorldTerrainElevation","type":"number","min":1,"max":256,"label":"Flat World Terrain Elevation","help":"Sets the default elevation of terrain in newly created superflat worlds","default":"100"},
+        {"at":"World_FlatWorldTerrainID","type":"text","label":"Flat World Terrain ID","help":"Sets the default terrain ID for newly created superflat worlds","default":"GrassDefault"},
+        {"at":"World_Flatness","type":"select","options":[["VeryFlat","Very flat"],["Flat","Flat"],["Default","Default","Standard"],["Steep","Steep"],["VerySteep","Very steep"]],"label":"World Flatness Factor","help":"Sets the world flatness factor when creating a new world","default":"Default"},
+        {"at":"World_OreAmount","type":"select","options":[["Off","Off","Aus"],["Low","Low","Niedrig"],["Default","Default","Standard"],["High","High","Hoch"],["VeryHigh","Very high"]],"label":"World Ore Amount","help":"Sets the world ore amount when creating a new world","default":"Default"},
+        {"at":"World_CreateBackupBeforeConversion","type":"switch","bools":["False","True"],"label":"Create Backup Before Conversion","help":"If set, the game will automatically create a backup of the world when performing a conversion (after an update)","default":"True"},
+        {"at":"World_DisabledNpcs","type":"text","label":"Disabled NPCs","help":"Sets an optional comma-separated list of disabled NPCs"},
+        {"at":"World_CavesDisabled","type":"switch","bools":["False","True"],"label":"Disable Caves","default":"False"},
+        {"at":"World_OceanDisabled","type":"switch","bools":["False","True"],"label":"Disable Ocean (Water)","default":"False"},
+        {"at":"World_VegetationDisabled","type":"switch","bools":["False","True"],"label":"Disable Vegetation","default":"False"},
+        {"at":"World_WorldType","type":"text","label":"World Terrain Type","help":"Sets the world terrain type. Example: 'Default', 'Superflat' or 'FlatIslands'","default":"Default"},
+        {"at":"World_SaveWorld","type":"switch","bools":["False","True"],"label":"Save World","help":"If disabled, the game will no longer save world changes","default":"True"}
+      ]
+    },
+    {
+      "label": ["General","Allgemein"],
+      "fields": [
+        {"at":"Settings_GameMode","type":"select","options":[["0","Survival (default)"],["1","Creative","Kreativ"]],"label":["Game Mode","Spielmodus"],"help":"Sets the game mode to run the server with","default":"0"},
+        {"at":"Settings_ChatEnabled","type":"switch","bools":["False","True"],"label":"Enable Chat","help":"If set, the global chat will be active","default":"True"},
+        {"at":"Settings_ChatShowEmojis","type":"switch","bools":["False","True"],"label":"Show Emojis In Chat","help":"If set, emojis will be shown in chat (depending on player permissions)","default":"True"},
+        {"at":"Settings_ChunkLifeSpan","type":"number","min":1,"max":3600,"unit":"seconds","label":"Chunk Life Span","help":"Sets the time period until an unused chunk gets disposed. Low values reduce memory consumption, high values improve performance","default":"60"},
+        {"at":"Settings_ChunkWorkerThreads","type":"number","min":0,"max":64,"label":"Chunk Worker Threads","help":"Sets the number of chunk worker threads. 0 = automatic assignment","default":"0"},
+        {"at":"Settings_CookingDurationFactor","type":"number","min":0.1,"max":10,"label":"Cooking Duration Factor","help":"Sets the factor to modify the duration it takes to cook or process food. Example: 0.5 = cooking takes half the time","default":"1"},
+        {"at":"Settings_CraftingProgression","type":"switch","bools":["False","True"],"label":"Enable Crafting Progression","help":"If set, crafting progression is enabled, meaning recipes need to be unlocked first before they're available","default":"True"},
+        {"at":"Settings_DeadBodyDespawnTime","type":"number","min":60,"max":86400,"unit":"seconds","label":"Dead Body Despawn Time","help":"Sets the time until dead bodies despawn","default":"1800"},
+        {"at":"Settings_DeleteWorldEventLogsDays","type":"number","min":-1,"max":365,"unit":"days","label":"Delete World Event Logs Period","help":"Sets the period after which old world event entries will be deleted. -1 = keep all entries","default":"7"},
+        {"at":"Settings_GravityAffectsObjects","type":"switch","bools":["False","True"],"label":"Gravity Affects Objects","help":"If set, floating objects (like furniture) break under certain circumstances","default":"True"},
+        {"at":"Settings_GravityAffectsPlants","type":"switch","bools":["False","True"],"label":"Gravity Affects Plants","help":"If set, floating plants break under certain circumstances","default":"True"},
+        {"at":"Settings_HungerThirstDurationFactor","type":"number","min":0.1,"max":10,"label":"Hunger Thirst Duration Factor","help":"Sets the factor to modify the duration until a player gets hungry/thirsty. Smaller values make the player more hungry/thirsty","default":"1"},
+        {"at":"Settings_IllegalStateLimit","type":"number","min":1,"max":1000,"label":"Illegal State Limit","help":"If too many illegal states are detected for a player, they will be kicked from the server","default":"100"},
+        {"at":"Settings_ItemDespawnTime","type":"number","min":60,"max":86400,"unit":"seconds","label":"Item Despawn Time","help":"Sets the time until a dropped item despawns","default":"600"},
+        {"at":"Settings_ItemDurabilityFactor","type":"number","min":-1,"max":10,"label":"Item Durability Factor","help":"Sets the factor for how durable items are. Examples: 2 = items are twice as durable, 0.5 = half durability. -1 = infinite durability","default":"1"},
+        {"at":"Settings_LogWorldEvents","type":"switch","bools":["False","True"],"label":"Log World Events","help":"If set, player world events (such as placing or removing elements or terrain) will be tracked and logged","default":"True"},
+        {"at":"Settings_MapTileResolution","type":"number","min":256,"max":4096,"label":"Map Tile Resolution","help":"Sets the resolution of a map tile (per sector). High values consume more memory (and more VRAM on clientside)","default":"1024"},
+        {"at":"Settings_MaxNpcs","type":"number","min":-1,"max":1000,"unit":"NPCs","label":"Maximum NPCs","help":"Sets how many NPCs are allowed on the server. -1 = no limit","default":"-1"},
+        {"at":"Settings_MoonPhase","type":"text","label":"Moon Phase","help":"Sets an optional pre-defined moon phase. If set, this moon phase will always be active. Empty = varying moon phases"},
+        {"at":"Settings_MoonSize","type":"number","min":0.1,"max":10,"label":"Moon Size","help":"Sets the scale factor for the moon","default":"1"},
+        {"at":"Settings_NpcDropEquippedItem","type":"switch","bools":["False","True"],"label":"NPCs Drop Equipped Items","help":"If set, killed NPCs will drop their equipped items","default":"True"},
+        {"at":"Settings_NpcEnemyRespawnCooldown","type":"number","min":1,"max":3600,"unit":"seconds","label":"NPC Enemy Respawn Cooldown","help":"Sets the cooldown until the game tries to respawn enemy npcs (monsters, bandits) in a chunk","default":"30"},
+        {"at":"Settings_NpcHitDamageFactor","type":"number","min":0.1,"max":10,"label":"NPC Hit Damage Factor","help":"Sets the factor for the damage dealt by NPCs","default":"1"},
+        {"at":"Settings_NpcRespawnCooldown","type":"number","min":60,"max":86400,"unit":"seconds","label":"NPC Respawn Cooldown","help":"Sets the cooldown until the game tries to respawn NPCs in a chunk","default":"1800"},
+        {"at":"Settings_NpcSpawnMonstersAtSurface","type":"switch","bools":["False","True"],"label":"NPC Spawn Monsters At Surface","help":"If set, monsters will spawn at the surface at night. They will disappear at dawn","default":"False"},
+        {"at":"Settings_NpcSpawnrateAnimals","type":"number","min":0.1,"max":10,"label":"NPC Spawnrate For Animals","help":"Sets the spawn rate for animals. Lower values for less animals, higher values for more","default":"1"},
+        {"at":"Settings_NpcSpawnrateBandits","type":"number","min":0.1,"max":10,"label":"NPC Spawnrate For Bandits","help":"Sets the spawn rate for bandits and similar enemies. Lower values for less enemies, higher values for more","default":"1"},
+        {"at":"Settings_NpcSpawnrateSurfaceMonsters","type":"number","min":0.1,"max":10,"label":"NPC Spawnrate For Surface Monsters","help":"Sets the spawn rate for surface monsters during night. Lower values for less enemies, higher values for more","default":"1"},
+        {"at":"Settings_NpcSpawnrateUndergroundMonsters","type":"number","min":0.1,"max":10,"label":"NPC Spawnrate For Underground Monsters","help":"Sets the spawn rate for monsters which spawn underground (dungeons, hell etc). Lower values for less enemies, higher values for more","default":"1"},
+        {"at":"Settings_NpcSurfaceSkeletonsHaveTorch","type":"switch","bools":["False","True"],"label":"Surface Skeletons Have Torch","help":"If set, surface skeletons will spawn with a torch at night (making them more visible)","default":"True"},
+        {"at":"Settings_ObjectRecoverTime","type":"number","min":1,"max":3600,"unit":"seconds","label":"Object Recover Time","help":"If a floating object breaks, it will spawn as an item if its place time is less than this value","default":"60"},
+        {"at":"Settings_OreSmeltingDurationFactor","type":"number","min":0.1,"max":10,"label":"Ore Smelting Duration Factor","help":"Sets the factor to modify the duration it takes to smelt ores. Example: 0.5 = smelting takes half the time","default":"1"},
+        {"at":"Settings_OverrideDeepUndergroundLocationName","type":"text","label":"Override Deep Underground Location Name"},
+        {"at":"Settings_OverrideDefaultLocationName","type":"text","label":"Override Default Location Name","help":"Sets an override for the default location name ('Wilderness')"},
+        {"at":"Settings_OverrideHellLocationName","type":"text","label":"Override Hell Location Name"},
+        {"at":"Settings_OverrideOrbitLocationName","type":"text","label":"Override Orbit Location Name"},
+        {"at":"Settings_OverrideUndergroundLocationName","type":"text","label":"Override Underground Location Name"},
+        {"at":"Settings_PackWorldItemStacks","type":"switch","bools":["False","True"],"label":"Pack World Item Stacks","help":"If set, the server will try to merge world items when spawning several at once (performance reasons)","default":"False"},
+        {"at":"Settings_PeacefulMode","type":"switch","bools":["False","True"],"label":"Enable Peaceful Mode","help":"If set, peaceful mode will be active, meaning enemies do not attack (unless provoked)","default":"False"},
+        {"at":"Settings_PickupOnDeconstruct","type":"switch","bools":["False","True"],"label":"Pickup On Deconstruct","help":"If set, blocks will be picked up automatically when deconstructing them with a sledgehammer","default":"True"},
+        {"at":"Settings_PlantGrowthDurationFactor","type":"number","min":0.1,"max":10,"label":"Plant Growth Duration Factor","help":"Sets the factor to modify the duration it takes for plants to grow. Example: 0.5 = growth is twice as fast","default":"1"},
+        {"at":"Settings_PlayerListShowDistance","type":"switch","bools":["False","True"],"label":"Player List Shows Distance","help":"If set, the player list (i) will show the distance to other players","default":"True"},
+        {"at":"Settings_PlayerListShowPermissionGroup","type":"switch","bools":["False","True"],"label":"Player List Shows Permission Group","help":"If set, the player list (i) will show the permission group of other players","default":"True"},
+        {"at":"Settings_PlayerListShowPlayTime","type":"switch","bools":["False","True"],"label":"Player List Shows Play Time","help":"If set, the player list (i) will show the total playtime of other players","default":"True"},
+        {"at":"Settings_PlayerUndoSteps","type":"number","min":1,"max":100,"label":"Player Undo Steps","help":"Sets how many 'undo' steps are tracked per player","default":"10"},
+        {"at":"Settings_PlayerUndoTime","type":"number","min":1,"max":3600,"unit":"seconds","label":"Player Undo Time","help":"Sets how long an undo step is valid","default":"300"},
+        {"at":"Settings_PlayHeartbeatSoundOnAttack","type":"switch","bools":["False","True"],"label":"Play Heartbeat Sound On Attack","help":"If set, players will hear a heartbeat sound when being detected by a hostile NPC","default":"True"},
+        {"at":"Settings_PvE","type":"switch","bools":["False","True"],"label":"Advertise PvE","help":"If set, the server will be advertised as a PvE server (this alone does not affect the gameplay)","default":"True"},
+        {"at":"Settings_PvP","type":"switch","bools":["False","True"],"label":"Advertise PvP","help":"If set, the server will be advertised as a PvP server (this alone does not affect the gameplay)","default":"True"},
+        {"at":"Settings_RegionalWeather","type":"switch","bools":["False","True"],"label":"Enable Regional Weather","help":"If set, there will be different weather per region (each region overrides the global weather)","default":"True"},
+        {"at":"Settings_SeasonsEnabled","type":"switch","bools":["False","True"],"label":"Enable Seasons","default":"True"},
+        {"at":"Settings_ShowGeneralMessages","type":"switch","bools":["False","True"],"label":"Show General Messages","help":"If set, general messages (time of day or weather changed) will show up in the chat","default":"True"},
+        {"at":"Settings_ShowLocationDuration","type":"number","min":-1,"max":3600,"unit":"seconds","label":"Show Location Duration","help":"Sets how long the current location should be shown to the player. -1 = always show the location","default":"5"},
+        {"at":"Settings_ShowPlayerConnectMessage","type":"switch","bools":["False","True"],"label":"Show Player Connect Message","help":"If set, all players will be notified when a player connects to the server","default":"True"},
+        {"at":"Settings_ShowPlayerDeathMessage","type":"switch","bools":["False","True"],"label":"Show Player Death Message","help":"If set, all players will be notified when a player dies","default":"True"},
+        {"at":"Settings_ShowPlayerDeathMessageReason","type":"switch","bools":["False","True"],"label":"Show Player Death Message Reason","help":"If set, all players will see why a player died (only if Show Player Death Message is enabled)","default":"True"},
+        {"at":"Settings_ShowPlayerDisconnectMessage","type":"switch","bools":["False","True"],"label":"Show Player Disconnect Message","help":"If set, all players will be notified when a player leaves the server","default":"True"},
+        {"at":"Settings_ShowPlayersOnMap","type":"switch","bools":["False","True"],"label":"Show Players On Map","help":"If set, all players will be visible on the in-game map","default":"False"},
+        {"at":"Settings_ShowRestartReminder","type":"switch","bools":["False","True"],"label":"Show Restart Reminder","help":"If set, a restart reminder will be sent to all admins if the server is running for more than 24 hours","default":"True"},
+        {"at":"Settings_SkipLoadingAllowed","type":"switch","bools":["False","True"],"label":"Skip Loading Allowed","help":"If set, clients will be allowed to skip the loading screen when connecting to the server","default":"True"},
+        {"at":"Settings_SkyRotation","type":"number","min":0,"max":360,"unit":"degrees","label":"Sky Rotation","help":"Sets the optional rotation (in degrees) of the sky (determines where the sun rises and sets)","default":"0"},
+        {"at":"Settings_SpawnChestItemsOnDestroy","type":"switch","bools":["False","True"],"label":"Spawn Chest Items On Destroy","help":"If set, chests will spawn all their content as world items if a player breaks them. May have performance implications","default":"True"},
+        {"at":"Settings_SpawnProtection","type":"number","min":0,"max":3600,"unit":"seconds","label":"Spawn Protection Period","help":"Sets the player spawn protection period. Newly spawned players won't get attacked by NPCs during the spawn protection period","default":"10"},
+        {"at":"Settings_StartWeather","type":"text","label":"Starting Weather","help":"Sets the initial weather effect (such as 'fog', 'rain' etc). Empty = default weather"},
+        {"at":"Settings_TimeDuration","type":"number","min":1,"max":1440,"unit":"minutes","label":"Day Duration","help":"Sets the duration (in real time) of one in-game day","default":"60"},
+        {"at":"Settings_WaterUpdateInterval","type":"number","min":0,"max":10,"unit":"seconds","label":"Water Update Interval","help":"Sets how often flowing water should be updated. 0 = disable flowing water","default":"0.1"},
+        {"at":"Settings_WaterUpdateSyncInterval","type":"number","min":0,"max":10,"unit":"seconds","label":"Water Update Sync Interval","help":"Sets how often flowing water updates should be synced with clients","default":"0.5"},
+        {"at":"Settings_WaterWorkerThreads","type":"number","min":0,"max":64,"label":"Water Worker Threads","help":"Sets the number of water worker threads (responsible for handling water updates). 0 = automatic assignment","default":"0"},
+        {"at":"Settings_WeatherDurationFactor","type":"number","min":0.1,"max":10,"label":"Weather Duration Factor","help":"Sets the factor to modify the time until the weather changes. Example: 0.5 = weather changes twice as frequently","default":"1"},
+        {"at":"Settings_WeatherPreset","type":"select","options":[["0","Off (no weather changes)"],["1","Default","Standard"],["2","Sunny"],["3","Unsettled"]],"label":"Weather Preset","default":"1"}
+      ]
+    },
+    {
+      "label": ["Database","Datenbank"],
+      "fields": [
+        {"at":"Database_InMemory","type":"switch","bools":["False","True"],"label":"Enable In-Memory Database","help":"If set, the database runs in RAM (faster) and is only stored periodically on disk. Increases memory usage","default":"False"},
+        {"at":"Database_InMemoryBackupInterval","type":"number","min":1,"max":3600,"unit":"seconds","label":"In-Memory Database Save Interval","help":"Sets the save interval for the database being saved to disk when using the in-memory database","default":"60"},
+        {"at":"Database_JournalMode","type":"select","options":[["0","Off","Aus"],["1","Memory"],["2","Delete"],["3","Truncate"],["4","Persist"],["5","WAL (default)"]],"label":"Journal Mode","help":"Sets the journal mode. It's recommended to use WAL (Write-Ahead Logging)","default":"5"},
+        {"at":"Database_SynchronousMode","type":"select","options":[["0","Off","Aus"],["1","Normal"],["2","Full"]],"label":"Synchronous Mode","default":"1"}
+      ]
+    },
+    {
+      "label": "RCON",
+      "fields": [
+        {"at":"RCON_Enabled","type":"switch","bools":["False","True"],"label":["Enable RCON","RCON"],"help":"If set, the RCON tool will be enabled","default":"False"},
+        {"at":"RCON_APIOnly","type":"switch","bools":["False","True"],"label":"Enable RCON API Only","help":"If set, allows the use of a custom RCON tool (disables the built-in RCON tool)","default":"False"},
+        {"at":"RCON_Certificate","type":"text","label":"RCON Certificate","help":"Sets the RCON certificate path (relative to the server directory)"},
+        {"at":"RCON_CertificatePassword","type":"password","label":"RCON Certificate Password"},
+        {"at":"RCON_Password","type":"password","label":["RCON Password","RCON-Passwort"],"help":"Sets the password required for RCON login. Minimum 6 characters"}
+      ]
+    },
+    {
+      "label": "Plugins",
+      "fields": [
+        {"at":"Plugins_Enabled","type":"switch","bools":["False","True"],"label":"Enable Plugins","help":"If true, plugins will be loaded. If disabled, no Java VM will be created","default":"True"},
+        {"at":"Plugins_Memory","type":"number","min":128,"max":16384,"unit":"MB","label":"Plugin Memory","help":"Sets the amount of heap memory for the Java VM","default":"1024"},
+        {"at":"Plugins_VMOptions","type":"text","label":"Java VM Options","help":"Sets a semicolon-separated list of Java VM options"},
+        {"at":"Plugins_DebugEvents","type":"switch","bools":["False","True"],"label":"Debug Plugin Events","help":"If true, the game will track event call durations and also detects infinite loops in plugin event methods","default":"False"},
+        {"at":"Plugins_DebugEventsDurationThreshold","type":"number","min":1,"max":1000,"unit":"milliseconds","label":"Debug Events Duration Threshold","help":"Sets the maximum allowed duration of event calls until a log message is printed. Debug Plugin Events must be enabled","default":"10"},
+        {"at":"Plugins_ErrorThreshold","type":"number","min":1,"max":1000,"label":"Plugin Error Threshold","help":"Sets the maximum number of plugin errors until the server throws an exception","default":"10"},
+        {"at":"Plugins_SuppressFatalErrorLogs","type":"switch","bools":["False","True"],"label":"Suppress Fatal Error Logs","help":"If set, the Java VM will not generate hs_err_pid files in case of a native crash","default":"True"}
+      ]
+    },
+    {
+      "label": ["Permissions","Rechte"],
+      "fields": [
+        {"at":"Permissions_DefaultNewPlayerPermissionGroup","type":"text","label":"Default New Player Permission Group","help":"Sets the default permission group for new players. Empty = default permissions"},
+        {"at":"Permissions_AdminsFullPermissions","type":"switch","bools":["False","True"],"label":"Give Admins Full Permissions","help":"If set, server admins get full permissions, irrespective of their actual permission group","default":"True"}
+      ]
+    },
+    {
+      "label": ["Steam Downloads","Steam-Downloads"],
+      "fields": [
+        {"at":"ServerBranch","type":"select","options":[["public","Public (default)","Öffentlich (Standard)"],["unity_previous2","Old 0.9"],["unity_previous","Old 0.8.5.2"],["unity_old","Old 0.7.5.2"]],"label":"Server Branch","help":"Sets the server branch to install. Update the server after switching branches","default":"public"}
+      ]
+    }
+  ]
+}

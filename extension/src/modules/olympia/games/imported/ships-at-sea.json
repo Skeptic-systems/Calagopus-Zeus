@@ -1,0 +1,23 @@
+{
+  "id": "ships-at-sea",
+  "name": "Ships At Sea",
+  "eggs": ["Ships At Sea"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "dedicatedserversettings": {"format":"ini","path":["SAS/Saved/Config/LinuxServer/DedicatedServerSettings.ini","SAS/Saved/Config/WindowsServer/DedicatedServerSettings.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/Sas.DedicatedServerSettings","DedicatedServerName"],"type":"text","label":["Server Name","Servername"],"help":"Name shown in the server list"},
+        {"at":["/Script/Sas.DedicatedServerSettings","DedicatedServerDescription"],"type":"text","label":["Server Description","Beschreibung"],"help":"Description shown in the server list"},
+        {"at":["/Script/Sas.DedicatedServerSettings","DedicatedServerWelcome"],"type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Message shown to players when they join"},
+        {"at":["/Script/Sas.DedicatedServerSettings","DedicatedServerRegion"],"type":"text","label":["Server Region","Region"],"help":"Region code shown in the server list, e.g. de"},
+        {"at":["/Script/Sas.DedicatedServerSettings","DedicatedServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Leave empty for a public server"},
+        {"at":["/Script/Sas.DedicatedServerSettings","ServerAdminSlots"],"type":"text","label":"Admin Slots","help":"Player slot index(es) with super admin rights, as shown in the lobby menu. Super admins can give and take admin rights and cannot be kicked, banned or stripped of their rights. If empty, nobody can grant admin rights in game.","default":"1"}
+      ]
+    }
+  ]
+}

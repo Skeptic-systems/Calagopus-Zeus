@@ -1,0 +1,43 @@
+{
+  "id": "the-forest",
+  "name": "The Forest",
+  "eggs": ["The Forest"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "config": {"format":"cvar","path":"TheForestDedicatedServer_Data/forest/config/config.cfg","quote":false}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"serverName","type":"text","label":["Server Name","Servername"],"help":"Server display name."},
+        {"at":"serverPlayers","type":"number","min":1,"unit":"Players","label":["Max Players","Spielerplätze"],"default":"4"},
+        {"at":"serverPassword","type":"password","label":["Server Password","Passwort"],"help":"Server password. Empty = no password."},
+        {"at":"serverPasswordAdmin","type":"password","label":"Server Admin Password","help":"Server administration password. Empty = no password."},
+        {"at":"serverSteamAccount","type":"text","label":"Server Steam Account","help":"Use appid 242760 to create a [Steam Server Login Token](https://steamcommunity.com/dev/managegameservers)"},
+        {"at":"slot","type":"select","options":[["1","1"],["2","2"],["3","3"],["4","4"],["5","5"]],"label":"Save Slot","help":"Slot to save the game.","default":"1"},
+        {"at":"enableVAC","type":"switch","bools":["off","on"],"label":"Enable VAC","help":"Enable VAC (Valve Anti-cheat System) on the server.","default":"off"},
+        {"at":"serverAutoSaveInterval","type":"number","unit":"Minutes","label":"Server Save Interval","help":"Time between server auto saves in minutes - The minumum time is 15 minutes, the default time is 30.","default":"30"},
+        {"at":"difficulty","type":"select","options":[["Peaceful","Peaceful"],["Normal","Normal"],["Hard","Hard","Schwer"]],"label":["Game Difficulty","Schwierigkeit"],"help":"Game difficulty mode.","default":"Normal"},
+        {"at":"showLogs","type":"switch","bools":["off","on"],"label":"Show Logs","help":"Show event log.","default":"off"},
+        {"at":"serverContact","type":"text","label":"Server Contact","help":"Contact email for server admin."},
+        {"at":"targetFpsIdle","type":"number","unit":"FPS","label":"Target Idle FPS","help":"Target FPS when no client is connected.","default":"5"},
+        {"at":"targetFpsActive","type":"number","unit":"FPS","label":"Target Active FPS","help":"Target FPS when there is at least one client connected.","default":"60"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"veganMode","type":"switch","bools":["off","on"],"label":"Vegan Mode","help":"No enemies.","default":"off"},
+        {"at":"vegetarianMode","type":"switch","bools":["off","on"],"label":"Vegetarian Mode","help":"No enemies during day time.","default":"off"},
+        {"at":"allowBuildingDestruction","type":"switch","bools":["off","on"],"label":"Allow Building Destruction","default":"on"},
+        {"at":"treeRegrowMode","type":"switch","bools":["off","on"],"label":"Tree Regrow Mode","help":"Regrow 10% of cut down trees when sleeping.","default":"off"},
+        {"at":"allowCheats","type":"switch","bools":["off","on"],"label":"Allow Cheats","help":"Allow clients to use the built in debug console.","default":"off"},
+        {"at":"resetHolesMode","type":"switch","bools":["off","on"],"label":"Reset Holes Mode","help":"Reset all structure holes when loading a save.","default":"off"},
+        {"at":"allowEnemiesCreativeMode","type":"switch","bools":["off","on"],"label":"Allow Enemies in Creative Mode","help":"Allow enemies in creative games.","default":"off"},
+        {"at":"realisticPlayerDamage","type":"switch","bools":["off","on"],"label":"Realistic Player Damage","help":"Players take more damage.","default":"off"}
+      ]
+    }
+  ]
+}

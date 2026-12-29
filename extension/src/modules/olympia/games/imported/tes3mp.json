@@ -1,0 +1,26 @@
+{
+  "id": "tes3mp",
+  "name": "TES3MP - The Elder Scrolls III: Morrowind Server",
+  "eggs": ["TES3MP - The Elder Scrolls III: Morrowind Server"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "tes3mp-server-default": {"format":"ini","path":"tes3mp-server-default.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Plugins","home"],"type":"text","label":"Server Data Folder","default":"./server"},
+        {"at":["General","hostname"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server browser"},
+        {"at":["General","password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to connect to the server. Blank = no password"},
+        {"at":["MasterServer","enabled"],"type":"switch","label":["Make Server Public","In der Serverliste zeigen"],"help":"If set, enables communication with the TES3MP master server set under Master Server Address, so that the server is shown in the server browser. Note that connection via the server browser can be unreliable","default":"true"},
+        {"at":["General","maximumPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"64"},
+        {"at":["Plugins","plugins"],"type":"text","label":"Lua Plugins","help":"Comma-separated list of Lua scripts to load as plugins","default":"serverCore.lua"},
+        {"at":["General","logLevel"],"type":"select","options":[["0","Verbose"],["1","Info (default)"]],"label":["Log Level","Ausführlichkeit des Logs"],"default":"1"},
+        {"at":["MasterServer","address"],"type":"text","label":"Master Server Address","default":"master.tes3mp.com"},
+        {"at":["MasterServer","rate"],"type":"number","label":"Master Server Update Rate","help":"Sets the rate at which updated information about the server is sent to the master server","default":"10000"}
+      ]
+    }
+  ]
+}

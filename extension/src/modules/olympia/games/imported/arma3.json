@@ -1,0 +1,80 @@
+{
+  "id": "arma3",
+  "name": "Arma 3",
+  "eggs": ["Arma 3"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"code","path":"server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the server name visible in the game browser"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"passwordAdmin","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password required for admin access to the server. Default is no password"},
+        {"at":"serverCommandPassword","type":"password","label":"Command Password","help":"Sets the password required by alternate syntax of \"serverCommand\" server-side scripting. Default is no password"},
+        {"at":"motdInterval","type":"number","unit":"seconds","label":"MOTD Interval","help":"Sets the time interval between display of each line of the MOTD","default":"5"},
+        {"at":"maxPlayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of clients (including headless clients) that may connect to the server at one time","default":"64"},
+        {"at":"kickDuplicate","type":"switch","bools":["0","1"],"label":"Disallow Duplicate Game IDs","help":"If enabled, players with an ID that is identical to another player will be kicked","default":"1"},
+        {"at":"verifySignatures","type":"switch","bools":["0","2"],"label":"Addon Signature Verification","help":"If enabled, players with unknown or unsigned mods will not be allowed to join","default":"2"},
+        {"at":"allowedFilePatching","type":"select","options":[["0","Do not allow (default)"],["1","Allow headless clients only"],["2","Allow all clients"]],"label":"Allow Client File Patching","help":"Specifies whether to prevent or allow file patching for clients","default":"0"},
+        {"at":"requiredBuild","type":"number","label":"Minimum Client Version","help":"Sets the minimum client version, below which clients won't be allowed to join. Default of 99999999 equates to the server version. NOTE: If the server uses the Performance Profiling Build in any way, set this to 0, otherwise no client can connect","default":"99999999"},
+        {"at":"loopback","type":"switch","label":"Force LAN Mode","help":"If enabled, the server will be forced into LAN mode - only local clients can connect","default":"false"},
+        {"at":"upnp","type":"switch","label":["Enable UPnP","UPnP"],"help":"If enabled, the server will automatically create port mappings on UPnP/IGD enabled routers","default":"false"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"skipLobby","type":"switch","label":"Skip Lobby","help":"If enabled, joining players will skip role selection","default":"false"},
+        {"at":"voteMissionPlayers","type":"number","min":1,"label":"Minimum Players For Mission Selection","help":"Sets the minimum number of players required before displaying the mission selection screen","default":"1"},
+        {"at":"voteThreshold","type":"number","min":0,"label":"Minimum Voting Threshold","help":"Sets the fraction (0.00 to 1.00) of players needed to vote something into effect","default":"0.33"},
+        {"at":"forceRotorLibSimulation","type":"select","options":[["0","Player decides (default)"],["1","Force Advanced Flight Model"],["2","Force Simple Flight Model"]],"label":"Advanced Flight Model","default":"0"},
+        {"at":"disableVoN","type":"switch","bools":["0","1"],"label":"Disable Voice Chat","help":"If set, players will not be able to use in-game voice chat","default":"0"},
+        {"at":"vonCodec","type":"select","options":[["0","Old SPEEX codec"],["1","New OPUS codec (default)"]],"label":"Voice Chat Codec","help":"Sets the voice chat codec type","default":"1"},
+        {"at":"vonCodecQuality","type":"number","min":1,"max":30,"label":"Voice Chat Quality","help":"Sets the voice sound range: 1-10 is 8kHz (narrowband), 11-20 is 16kHz (wideband), 21-30 is 32kHz (SPEEX) or 48kHz (OPUS) (ultrawideband)","default":"3"},
+        {"at":"persistent","type":"switch","bools":["0","1"],"label":"Persistent Mission","help":"If enabled, the mission keeps running when all players disconnect. Required for \"autoInit\" (Start Mission Immediately option)","default":"0"},
+        {"at":"autoSelectMission","type":"switch","label":"Enable Automatic Mission Selection","help":"If enabled, the server auto-starts the next mission in the mission cycle and waits for players in the role selection. Requires a [mission cycle](https://community.bistudio.com/wiki/Arma_3:_Server_Config_File#Mission_rotation) to be specified in AMP_server.cfg","default":"false"},
+        {"at":"randomMissionOrder","type":"switch","label":"Enable Random Mission Order","help":"If enabled, the server randomly chooses a mission from the mission cycle for starting or auto-starting. Requires a [mission cycle](https://community.bistudio.com/wiki/Arma_3:_Server_Config_File#Mission_rotation) to be specified in AMP_server.cfg","default":"false"},
+        {"at":"drawingInMap","type":"switch","label":"Enable Map Lines/Markers","help":"If enabled, gives the ability to place markers and draw lines in map","default":"false"},
+        {"at":"allowProfileGlasses","type":"switch","label":"Allow Profile Glasses","help":"If disabled, glasses set in a player's profile will be ignored","default":"true"},
+        {"at":"forcedDifficulty","type":"select","options":[["","None (default)","Keiner (Standard)"],["Recruit","Recruit"],["Regular","Regular"],["Veteran","Veteran"],["Custom","Custom","Eigene Einstellungen"]],"label":"Enforce Difficulty","help":"Forces the selected difficulty on the server. To use custom difficulty settings, you must configure them in the profile within the A3Master directory"}
+      ]
+    },
+    {
+      "label": ["Miscellaneous","Sonstiges"],
+      "fields": [
+        {"at":"statisticsEnabled","type":"switch","label":"Enable Statistics","help":"If enabled, the server will opt into [Arma 3 game analytics](https://community.bistudio.com/wiki/Arma_3:_Analytics)","default":"false"},
+        {"at":"timeStampFormat","type":"select","options":[["none","None (default)","Keiner (Standard)"],["short","Short","Kurz"],["full","Full"]],"label":"Log Time Stamp Format","help":"Sets the format of the time stamps used in the log file","default":"none"},
+        {"at":"enablePlayerDiag","type":"switch","bools":["0","1"],"label":"Log Player Info","help":"If enabled, the server logs players' bandwidth and desync info every 60 seconds, as well as \"network message is pending\" owner identity","default":"0"},
+        {"at":"onUserConnected","type":"text","label":"Run Script On User Connected","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a user has connected"},
+        {"at":"onUserDisconnected","type":"text","label":"Run Script On User Disconnected","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a user has disconnected"},
+        {"at":"doubleIdDetected","type":"text","label":"Run Script On Double ID Detected","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a second user with the same ID is detected"},
+        {"at":"onUserKicked","type":"text","label":"Run Script On User Kicked","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a user is kicked"},
+        {"at":"onUnsignedData","type":"text","label":"Run Script On Unsigned Data","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when unsigned data is detected","default":"kick (_this select 0)"},
+        {"at":"onHackedData","type":"text","label":"Run Script On Hacked Data","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a modification of a signed pbo is detected","default":"ban (_this select 0)"},
+        {"at":"onDifferentData","type":"text","label":"Run Script On Different Data","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a signed pbo is detected with a valid signature, but is a different version than a server has. Use with caution"},
+        {"at":"zeusCompositionScriptLevel","type":"select","options":[["0","All scripts forbidden"],["1","Only attributes allowed (default)"],["2","All scripts allowed"]],"label":"Composition Script Level","help":"Sets the composition script permission level","default":"1"},
+        {"at":"steamProtocolMaxDataSize","type":"number","label":"Steam Query Packet Size","help":"Sets the maximum Steam query packet size. Increasing this value can be dangerous","default":"1024"},
+        {"at":"callExtReportLimit","type":"number","unit":"milliseconds","label":"Call Extension Report Limit","help":"If a server-initiated callExtension takes longer than the specified limit, a warning will be logged as well as reflected in the extension return result","default":"1000"},
+        {"at":["AdvancedOptions","LogObjectNotFound"],"type":"switch","label":"Log Object Not Found","help":"If enabled, \"object not found\" messages will be logged","default":"true"},
+        {"at":["AdvancedOptions","SkipDescriptionParsing"],"type":"switch","label":"Skip Description Parsing","help":"If enabled, parsing of description.ext/mission.sqm will be skipped. Will show pbo filename instead of configured missionName","default":"false"},
+        {"at":["AdvancedOptions","ignoreMissionLoadErrors"],"type":"switch","label":"Ignore Mission Load Errors","help":"If enabled, a mission will load regardless of the number of loading errors","default":"false"},
+        {"at":["AdvancedOptions","queueSizeLogG"],"type":"number","label":"Message Queue Size Threshold","help":"If enabled, all of a player's message types and sizes are dumped to a logfile if #monitor is running and the player's Guaranteed Message Queue size goes above the set threshold","default":"1000000"}
+      ]
+    },
+    {
+      "label": ["Limits","Grenzen"],
+      "fields": [
+        {"at":"disconnectTimeout","type":"number","min":5,"max":90,"unit":"seconds","label":"Disconnect Timeout","help":"Sets the server wait time before disconnecting a player after loss of an active traffic connection (if Kick On Disconnect Timeout is enabled)","default":"90"},
+        {"at":"maxDesync","type":"number","label":"Maximum Desync","help":"Sets the maximum desync value before the server kicks a player (if Kick On Maximum Desync is enabled)","default":"150"},
+        {"at":"maxPing","type":"number","unit":"milliseconds","label":["Maximum Ping","Höchster Ping"],"help":"Sets the maximum latency (ping) before the server kicks a player (if Kick On Maximum Ping is enabled)","default":"200"},
+        {"at":"maxPacketLoss","type":"number","label":"Maximum Packet Loss","help":"Sets the maximum packet loss before the server kicks a player (if Kick On Maximum Packet Loss is enabled)","default":"50"},
+        {"at":"lobbyIdleTimeout","type":"number","unit":"seconds","label":"Lobby Idle Timeout","help":"Sets the time limit for lobby idle","default":"300"},
+        {"at":"armaUnitsTimeout","type":"number","unit":"seconds","label":"ArmaUnits Data Timeout","help":"Sets how long a player will wait for armaUnits data when connecting","default":"30"}
+      ]
+    }
+  ]
+}

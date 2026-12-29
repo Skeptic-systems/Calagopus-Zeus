@@ -1,0 +1,60 @@
+{
+  "id": "call-of-dutybo2",
+  "name": "Call of Duty: Black Ops II",
+  "eggs": ["Call of Duty: Black Ops II","Plutonium T6"],
+  "query": {"protocol":"quake3"},
+  "files": {
+    "dedicated": {"format":"cvar","path":["plutonium/storage/t6/dedicated.cfg","game/main/dedicated.cfg","Plutonium/storage/t6/dedicated.cfg"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"rcon_password","type":"text","label":["RCON Password","RCON-Passwort"],"file":"dedicated"},
+        {"at":"rcon_localhost_bypass","type":"number","label":"Localhost RCON Rate Limit Bypass","default":"1","file":"dedicated"},
+        {"at":"rcon_prints","type":"number","label":"RCON Console Activity","default":"1","file":"dedicated"},
+        {"at":"g_logSync","type":"number","label":"Continuous Log","default":"2","file":"dedicated"},
+        {"at":"g_log","type":"text","label":["Log File Name","Name der Logdatei"],"default":"logs\\games.log","file":"dedicated"},
+        {"at":"ServerKey","type":"password","label":"Server Key","help":"Sets the [server key](https://platform.plutonium.pw/serverkeys) required to run the server. This also sets the server name. A Plutonium account must be at least one week old to create a key, and game ownership must be [verified](https://forum.plutonium.pw/topic/32250/an-update-on-game-ownership-verification)","file":"dedicated"},
+        {"at":"g_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server. Default is no password","file":"dedicated"},
+        {"at":"gametype","type":"select","options":[["ctf","Capture the Flag (Multiplayer)"],["dm","Deathmatch / Free-for-all (Multiplayer) (default)"],["dem","Demolition (Multiplayer)"],["dom","Domination (Multiplayer)"],["koth","Hardpoint (Multiplayer)"],["hq","Headquarters (Multiplayer)"],["conf","Kill Confirmed (Multiplayer)"],["onflag","One-flag CTF (Multiplayer)"],["sd","Search & Destroy (Multiplayer)"],["war","Team Deathmatch (Multiplayer)"],["classic","Classic (Zombies)"],["standard","Survival (Zombies)"],["grief","Grief (Zombies)"],["cleansed","Turned (Zombies)"]],"label":"Initial Game Type","help":"Sets the game type to start the server with. This setting will be overridden if map rotation is configured. Settings for each game type can be set in 'dedicated.cfg' or 'dedicated_zm.cfg' (as applicable)","default":"dm","file":"dedicated"},
+        {"at":"map_name","type":"text","label":"Initial Map","help":"Sets the map to start the server with. See 'dedicated.cfg' or 'dedicated_zm.cfg' (as applicable) for map names. This setting will be overridden if map rotation is configured","default":"mp_dockside","file":"dedicated"},
+        {"at":"sv_maxclients","type":"number","min":1,"max":18,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time. Maximum 18 for Multiplayer, 8 for Zombies (4 recommended)","default":"8","file":"dedicated"},
+        {"at":"rcon_rate_limit","type":"number","min":0,"max":10000,"unit":"milliseconds","label":"RCON Rate Limit","help":"Sets the RCON rate limit (per IP). Localhost RCON commands are not rate limited","default":"500","file":"dedicated"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"sv_voice","type":"switch","bools":["0","1"],"label":["Enable Voice Chat","Sprachchat"],"default":"1","file":"dedicated"},
+        {"at":"sv_voicequality","type":"number","min":0,"max":9,"label":"Server Voice Chat Quality","help":"Sets the server voice quality level","default":"3","file":"dedicated"},
+        {"at":"sv_allowAimAssist","type":"switch","bools":["0","1"],"label":"Allow Aim Assist","help":"If set, Aim Assist will be allowed on gamepads","default":"1","file":"dedicated"},
+        {"at":"demo_enabled","type":"switch","bools":["0","1"],"label":"Enable Demo Recording","help":"If set, matches will be recorded as demo files","default":"1","file":"dedicated"},
+        {"at":"sv_sayname","type":"text","label":"Server Say Name","help":"Sets the name that server-side 'say' commands show up as","default":"Console","file":"dedicated"},
+        {"at":"sv_replaceBots","type":"switch","bools":["0","1"],"label":"Replace Bots","help":"If enabled, the server will try to kick a bot when a player joins a full game","default":"1","file":"dedicated"},
+        {"at":"g_playerCollision","type":"select","options":[["0","Everybody (default)"],["1","Enemies"],["2","Nobody"]],"label":"Player Collision Mode","help":"Sets who players collide with","default":"0","file":"dedicated"},
+        {"at":"g_playerEjection","type":"select","options":[["0","Everybody (default)"],["1","Enemies"],["2","Nobody"]],"label":"Player Ejection Mode","help":"Sets from whom players are ejected","default":"0","file":"dedicated"},
+        {"at":"bullet_penetration_affected_by_team","type":"switch","bools":["0","1"],"label":"Enable Team To Affect Bullet Penetration","help":"If enabled, team members will affect bullet penetration","default":"1","file":"dedicated"},
+        {"at":"g_fixBulletDamageDupe","type":"switch","bools":["0","1"],"label":"Fix Bullet Damage Duplication","help":"If enabled, the issue where players that are clipped inside each other receive duplicate bullet damage will be fixed","default":"0","file":"dedicated"},
+        {"at":"g_patchRocketJumps","type":"switch","bools":["0","1"],"label":"Allow Rocket Jumps","default":"1","file":"dedicated"},
+        {"at":"scr_showperksonspawn","type":"switch","bools":["0","1"],"label":"Show Perks on Spawn (Multiplayer)","help":"If set, currently equipped perks will be displayed on the HUD when spawning","default":"1","file":"dedicated"},
+        {"at":"scr_deleteexplosivesonspawn","type":"switch","bools":["0","1"],"label":"Delete Explosives On Spawn (Multiplayer)","help":"If set, thrown lethal explosives will be removed when killed","default":"1","file":"dedicated"},
+        {"at":"scr_disable_cac","type":"switch","bools":["0","1"],"label":"Disable Custom Classes (Multiplayer)","default":"1","file":"dedicated"},
+        {"at":"scr_max_rank","type":"number","min":0,"max":1000,"label":"Maximum Rank (Multiplayer)","help":"Every player with a level above the set value will be blocked","default":"0","file":"dedicated"},
+        {"at":"scr_min_prestige","type":"number","min":0,"max":15,"label":"Minimum Prestige (Multiplayer)","help":"Every player with a prestige below the set value will be blocked","default":"0","file":"dedicated"},
+        {"at":"g_customteamnames","type":"text","label":"Custom Team Names (Multiplayer)","help":"Sets custom team names on the scoreboard","default":"allies,Team 1|axis,Team 2","file":"dedicated"},
+        {"at":"sv_allowDof","type":"switch","bools":["0","1"],"label":"Allow Depth Of Field (Multiplayer)","help":"If disabled, clients will not be allowed to have Depth of Field, in order to prevent glitches and gain performance","default":"0","file":"dedicated"},
+        {"at":"sv_patch_dsr50","type":"switch","bools":["0","1"],"label":"DSR-50 Patches (Multiplayer)","help":"If set, DSR-50 patches will be applied on the server","default":"1","file":"dedicated"},
+        {"at":"zombies_minplayers","type":"number","min":1,"max":8,"unit":"players","label":"Minimum Starting Players (Zombies)","help":"Sets the minimum players needed to start the game. Do NOT set this higher than the Player Limit!","default":"1","file":"dedicated"},
+        {"at":"gts zmDifficulty","type":"select","options":[["0","Easy","Leicht"],["1","Normal"]],"label":"Difficulty Level (Zombies)","help":"Sets the difficulty level for Zombies mode. If set to Easy, it must be manually set on the client as well","default":"1","file":"dedicated"},
+        {"at":"g_zm_fix_damage_overflow","type":"switch","bools":["0","1"],"label":"Fix Unkillable Zombies Bug (Zombies)","help":"If set, fixes the unkillable zombies in traps bug","default":"1","file":"dedicated"},
+        {"at":"gts startRound","type":"number","min":1,"label":"Enable Starting Round (Zombies)","help":"If set, enables the starting round. Works on all maps","default":"1","file":"dedicated"},
+        {"at":"gts magic","type":"switch","bools":["0","1"],"label":"Remove Magic (Zombies)","help":"If enabled, all supernatural assistance will be removed. Only Survival and Grief gametypes have this option!","default":"1","file":"dedicated"},
+        {"at":"gts headshotsonly","type":"switch","bools":["0","1"],"label":"Headshots Only (Zombies)","help":"If enabled, only headshots will be allowed. Only Survival and Grief have this option!","default":"0","file":"dedicated"},
+        {"at":"gts allowdogs","type":"switch","bools":["0","1"],"label":"Allow Hellhounds (Zombies)","help":"If enabled, Hellhounds will be allowed. Only Survival has this option!","default":"1","file":"dedicated"},
+        {"at":"gts cleansedLoadout","type":"switch","bools":["0","1"],"label":"Allow Cleansed Loadout (Zombies)","help":"If enabled, players will be allowed to choose their Loadout. Only Turned has this option!","default":"1","file":"dedicated"},
+        {"at":"gts teamCount","type":"number","min":1,"label":"Team Count (Zombies)","help":"Sets the number of teams. Set to 2 by default when loading Grief","default":"2","file":"dedicated"}
+      ]
+    }
+  ]
+}

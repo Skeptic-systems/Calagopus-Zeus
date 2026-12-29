@@ -1,0 +1,24 @@
+{
+  "id": "kissmp",
+  "name": "KissMP (BeamNG.drive)",
+  "eggs": ["KissMP (BeamNG.drive)","KissMP Server"],
+  "files": {
+    "config": {"format":"json","path":"config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"server_name","type":"text","label":["Server Name","Servername"],"help":"The name of the server as shown in the server list (if the server is public)."},
+        {"at":"description","type":"text","label":["Server Description","Beschreibung"],"help":"The description of the server as shown in the server list (if the server is public).","default":"A KissMP server"},
+        {"at":"map","type":"select","options":[["/levels/automation_test_track/info.json","Automation Test Track"],["/levels/derby/info.json","Derby"],["/levels/driver_training/info.json","Driver Training"],["/levels/east_coast_usa/info.json","East Coast USA"],["/levels/gridmap_v2/info.json","Gridmap V2"],["/levels/hirochi_raceway/info.json","Hirochi Raceway"],["/levels/industrial/info.json","Industrial"],["/levels/italy/info.json","Italy"],["/levels/johnson_valley/info.json","Johnson Valley"],["/levels/jungle_rock_island/info.json","Jungle Rock Island"],["/levels/small_island/info.json","Small Island"],["/levels/smallgrid/info.json","Smallgrid (default)"],["/levels/utah/info.json","Utah"],["/levels/west_coast_usa/info.json","West Coast USA"]],"label":["Map","Karte"],"help":"The map to load. If Custom is selected, Custom Map Name must also be set.","default":"/levels/smallgrid/info.json"},
+        {"at":"max_players","type":"number","min":1,"max":255,"unit":"players","label":["Max Players","Spielerplätze"],"help":"The maximum number of players on the server at one time.","default":"8"},
+        {"at":"max_vehicles_per_client","type":"number","min":1,"max":255,"unit":"vehicles","label":"Max Vehicles Per Player","help":"The maximum number of vehicles each player can spawn.","default":"3"},
+        {"at":"tickrate","type":"number","min":1,"max":255,"unit":"ticks/s","label":"Tick Rate","help":"How many times per second the server sends updates to players. Higher values are smoother but use more bandwidth and CPU.","default":"60"},
+        {"at":"show_in_server_list","type":"switch","label":"Show In Server List","help":"When enabled, the server is listed in the in-game KissMP server list. Players can always connect directly with the IP address and port.","default":"false"},
+        {"at":"require_scripts","type":"switch","label":"Require Scripts","help":"When enabled, players must allow server scripts in their KissMP settings to join. Enable this if your mods need to run Lua scripts on the players' games.","default":"false"},
+        {"at":"upnp_enabled","type":"switch","label":"uPnP","default":"false"}
+      ]
+    }
+  ]
+}

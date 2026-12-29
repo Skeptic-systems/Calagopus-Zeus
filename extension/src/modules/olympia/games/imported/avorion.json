@@ -1,0 +1,20 @@
+{
+  "id": "avorion",
+  "name": "Avorion",
+  "eggs": ["Avorion"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"/kick {player}","ban":"/ban {player}","say":"/say {text}","save":"/save"},
+  "files": {
+    "server": {"format":"ini","path":"galaxy/{GALAXY_NAME}/server.ini","exclusive":true}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Administration","description"],"type":"text","label":["Server Description","Beschreibung"],"help":"Server description shown in the server list. Requires the galaxy to be generated first"},
+        {"at":["Administration","password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password to connect to the server. Default is no password. Requires the galaxy to be generated first"}
+      ]
+    }
+  ]
+}

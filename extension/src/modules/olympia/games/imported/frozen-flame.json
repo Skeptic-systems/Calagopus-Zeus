@@ -1,0 +1,50 @@
+{
+  "id": "frozen-flame",
+  "name": "Frozen Flame",
+  "eggs": ["Frozen Flame"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["FrozenFlame/Saved/Config/LinuxServer/Game.ini","FrozenFlame/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/FrozenFlame.FGameSession","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Password to connect to the server","file":"game"},
+        {"at":["/Script/Engine.GameSession","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server","default":"10","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bSkipTutorial"],"type":"switch","bools":["False","True"],"label":"Skip Tutorial","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bFreePVP"],"type":"switch","bools":["False","True"],"label":["Enable PvP","PvP"],"help":"If set, PvP for non-friends will be enabled","default":"True","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","DurationOfDay"],"type":"number","unit":"seconds","label":["Day Length","Länge eines Tages"],"help":"Sets how long a day lasts on the server","default":"3600","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","HealthRateAfterRespawn"],"type":"number","label":"Health Rate After Respawn","help":"Sets the health rate after death/upon respawn","default":"0.5","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bRestoreHealthOnLevelUp"],"type":"switch","bools":["False","True"],"label":"Restore Health On Level Up","default":"True","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","JumpStaminaCost"],"type":"number","label":"Jump Stamina Cost","default":"6","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","SprintStaminaCost"],"type":"number","label":"Sprint Stamina Cost","default":"1","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","ArmorDurabilityReducementAfterDeath"],"type":"number","label":"Armour Durability Reduction On Death","help":"Sets the amount of armour durability lost after death. Defaults: 5 (Campaign), 25 (Survival)","default":"5","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","DefaultWeaponDurabilityCost"],"type":"number","label":"Default Weapon Durability Cost","help":"Sets the default weapon durability loss speed. Defaults: 0.3 (Campaign), 0.5 (Survival)","default":"0.3","file":"game"},
+        {"at":["/Script/FrozenFlame.DefaultsOverTimeEffect","bDisableOverweight"],"type":"switch","bools":["False","True"],"label":"Disable Overweight System","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","HalfSlowdownOverweightRatio"],"type":"number","label":"Half Slowdown Overweight Ratio","help":"If the overweight system is enabled, disables sprint for a player after the relevant ratio is reached. 1 = 100% (default)","default":"1","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","FullSlowdownOverweightRatio"],"type":"number","label":"Full Slowdown Overweight Ratio","help":"If the overweight system is enabled, disables run and getting new items after the relevant ratio is reached. 1.5 = 150% (default)","default":"1.5","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bIsAllowedToTeleportWithOverweight"],"type":"switch","bools":["False","True"],"label":"Allow Teleport With Overweight","help":"If set, teleport is allowed when the overweight system is enabled","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bIsAllowedToGlideWithOverweight"],"type":"switch","bools":["False","True"],"label":"Allow Flying With Overweight","help":"If set, flying is allowed when the overweight system is enabled","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","MinimalLevelToDropItemAfterDeath"],"type":"number","label":"Minimal Level To Drop Item After Death","help":"Sets the minimum player level for dropping items after death (assuming the relevant drop settings are enabled)","default":"0","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bDropEquippedItems"],"type":"switch","bools":["False","True"],"label":"Drop Equipped Items","help":"If enabled, equipped items will be dropped after death (assuming the minimum player level is reached)","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bDropEquipableItems"],"type":"switch","bools":["False","True"],"label":"Drop Equipable Items","help":"If enabled, equipable items will be dropped after death (assuming the minimum player level is reached)","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bDropFoodItems"],"type":"switch","bools":["False","True"],"label":"Drop Food Items","help":"If enabled, food items will be dropped after death (assuming the minimum player level is reached)","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","LevelUpFlameRate"],"type":"number","label":"Level Up Flame Rate","help":"Sets the flame rate required for the level up multiplier","default":"1","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","MonstersHealthMultiplier"],"type":"number","label":"Monsters Health Multiplier","default":"1","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","MonstersDamageMultiplier"],"type":"number","label":"Monsters Damage Multiplier","default":"1","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bNoModuleCost"],"type":"switch","bools":["False","True"],"label":"Disable Module Cost","help":"If enabled, building will be allowed without material costs","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bInvulnerableModules"],"type":"switch","bools":["False","True"],"label":"Enable Invulnerable Modules","help":"If enabled, buildings will not decay","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bDemolishResourceDropMultiplier"],"type":"number","label":"Demolish Resource Drop Multiplier","help":"Sets how many resources to return after modules/buildings are destroyed","default":"0.5","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bIgnoreDifficulty"],"type":"switch","bools":["False","True"],"label":"Ignore Difficulty","help":"If enabled, difficulty settings will be ignored (for local coop only)","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","DecayThreshold"],"type":"number","label":"Decay Threshold","help":"Sets a minimum durability that keeps after weather decay system damage. Defaults: 0.5 (Campaign), 0 (Survival)","default":"0.5","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bOnlyOneSentinelAllowed"],"type":"switch","bools":["False","True"],"label":"Allow Only One Sentinel","help":"If enabled, only a single sentinel can be built","default":"True","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bRequireActiveSentinelForBuildingMode"],"type":"switch","bools":["False","True"],"label":"Allow Building Only In Active Sentinel Radius","help":"If enabled, only building inside an active sentinel radius will be allowed","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bAllowCreaturesToDamageBuildings"],"type":"switch","bools":["False","True"],"label":"Allow Creatures To Damage Buildings","help":"If enabled, creatures will be able to damage buildings","default":"False","file":"game"},
+        {"at":["/Script/FrozenFlame.GameBalance","bAllowPlayersToDamageBuildings"],"type":"switch","bools":["False","True"],"label":"Allow Players To Damage Buildings","help":"If enabled, players will be able to damage buildings","default":"True","file":"game"},
+        {"at":["/Game/FrozenFlame/DataTables/Variables/BP_GameBalance_Base.BP_GameBalance_Base_C","bApplyRestrictionsInsideEnergyBarriers"],"type":"switch","bools":["False","True"],"label":"Apply Restrictions Inside Energy Barriers","help":"If enabled, sets flying and some buildings restrictions inside energy barriers","default":"True","file":"game"}
+      ]
+    }
+  ]
+}

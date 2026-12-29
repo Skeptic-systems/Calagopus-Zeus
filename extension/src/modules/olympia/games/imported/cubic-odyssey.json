@@ -1,0 +1,24 @@
+{
+  "id": "cubic-odyssey",
+  "name": "Cubic Odyssey",
+  "eggs": ["Cubic Odyssey"],
+  "files": {
+    "server-config": {"format":"cvar","path":"config/server_config.txt"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"serverName","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as it appears on the server list"},
+        {"at":"galaxySeed","type":"number","label":"Galaxy Seed","help":"Sets the seed for galaxy generation. 0 = random seed","default":"0"},
+        {"at":"Gamemode","type":"select","options":[["adventure","Adventure (default)","Abenteuer (Standard)"],["creative","Creative","Kreativ"]],"label":["Game Mode","Spielmodus"],"default":"adventure"},
+        {"at":"privateServer","type":"switch","bools":["FALSE","TRUE"],"label":"Make Server Private","help":"If set, the server will not appear in public server lists","default":"FALSE"},
+        {"at":"maxPlayers","type":"number","unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players able to join the server at one time","default":"48"},
+        {"at":"serverPassword","type":"password","label":["Server Password","Passwort"],"help":"Sets the password needed to join the server. Maximum 32 characters. Default is no password"},
+        {"at":"enableCrashDumps","type":"switch","bools":["FALSE","TRUE"],"label":"Enable Crash Dumps","help":"If set, crash dumps will be enabled for debugging","default":"TRUE"},
+        {"at":"allowRelaying","type":"switch","bools":["FALSE","TRUE"],"label":"Allow Relaying","help":"If set, EOS relay of connections will be allowed","default":"TRUE"},
+        {"at":"enableLogging","type":"switch","bools":["FALSE","TRUE"],"label":"Enable Logging","default":"TRUE"}
+      ]
+    }
+  ]
+}

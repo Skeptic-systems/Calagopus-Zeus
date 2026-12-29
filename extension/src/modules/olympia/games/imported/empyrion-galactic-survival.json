@@ -1,0 +1,46 @@
+{
+  "id": "empyrion-galactic-survival",
+  "name": "Empyrion Galactic Survival",
+  "eggs": ["Empyrion Galactic Survival","Empyrion: Galactic Survival"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "dedicated": {"format":"yaml","path":"dedicated.yaml"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerConfig.Srv_Name","type":"text","label":["Server Name","Servername"],"help":"Name that will be shown in the Server Browser."},
+        {"at":"ServerConfig.Srv_Password","type":"password","label":["Server Password","Passwort"],"help":"Password players will use to join the server."},
+        {"at":"ServerConfig.Srv_MaxPlayers","type":"number","min":1,"label":["Max Players","Spielerplätze"],"help":"Maximum number of player allowed to join simultaneously in the server.","default":"8"},
+        {"at":"ServerConfig.Srv_Description","type":"text","label":["Server Description","Beschreibung"],"help":"Server description shown in Server Browser, can contain [b]bold[/b] text or a [u][url=empyriongame.com]link[/url][/u]."},
+        {"at":"ServerConfig.Srv_ReservePlayfields","type":"number","label":"Reserve Playfields","help":"Determines the number of playfield servers that are held in reserve. For busy public servers.","default":"1"},
+        {"at":"ServerConfig.Srv_Public","type":"switch","label":"Public Server","help":"Set the following parameter to false if you want to hide your server in the Server Browser. If server is not visible you can connect via IP or via joining a friend's game.","default":"true"},
+        {"at":"ServerConfig.Srv_StopPeriod","type":"number","label":"Stop Period","help":"All playfield servers will be automatically stopped every <n> real time hours. Players will get some warning messages before.","default":"48"},
+        {"at":"ServerConfig.EACActive","type":"switch","label":"Enable EAC","help":"Activate Easy Anti Cheat (clients have to enable EAC via Options -> Misc to connect to a EAC protected server).","default":"true"},
+        {"at":"ServerConfig.SaveDirectory","type":"text","label":["Save Directory","Ordner der Spielstände"],"help":"Location of save game folder.","default":"Saves"},
+        {"at":"ServerConfig.MaxAllowedSizeClass","type":"number","label":"Max Allowed Size Class","help":"Restrict allowed Blueprint size class: restricted types are not allowed to be produced or spawned. 1 = allow only small blueprints, 10 = allow very large blueprints, 50 = allow gigantic blueprints, 0 = no limits. Warning: large blueprints can have very strong performance impact!","default":"10"},
+        {"at":"ServerConfig.AllowedBlueprints","type":"select","options":[["All","All","Alle"],["StockOnly","Stock Only"],["None","None","Keine"]],"label":"Allowed Blueprints","help":"Restrict Blueprint types allowed for production in factory: None = Blueprint system completely disabled; StockOnly = only stock blueprints can be produced; All = all types allowed (default).","default":"All"},
+        {"at":"ServerConfig.HeartbeatServer","type":"number","unit":"sec","label":"Heartbeat Server","help":"Timeout in seconds after which a playfield server process will be killed (and all players on it disconnected) if it no longer sends heartbeat messages to the dedicated server. (0 to disable)","default":"15"},
+        {"at":"ServerConfig.HeartbeatClient","type":"number","unit":"sec","label":"Heartbeat Client","help":"Timeout in seconds after which a client will be disconnected if it no longer sends heartbeat messages to the dedicated server. (0 to disable)","default":"30"},
+        {"at":"ServerConfig.LogFlags","type":"select","options":[["0","No Extra"],["1","EAC"],["2","EAC + All Details"]],"label":"Log Flags","help":"Determines the logging level.","default":"0"},
+        {"at":"ServerConfig.DisableSteamFamilySharing","type":"switch","label":"Disable Family Sharing","help":"Activate if you want to prohibit Steam Family Sharers from playing (only the game owner can then play).","default":"false"},
+        {"at":"ServerConfig.KickPlayerWithPing","type":"number","unit":"ms","label":"Kick Players With High Ping","help":"Players with a ping higher than the value specified below will be locked out of the game. High ping can result in cheating.","default":"300"},
+        {"at":"ServerConfig.TimeoutBootingPfServer","type":"number","unit":"sec","label":"Timeout to Boot Playfield Server","help":"Monitors booting playfield server processes, kills them if they time out ( 0 to disabled). Note: This is a conservative default, for faster servers 60 seconds should be ok.","default":"90"},
+        {"at":"ServerConfig.PlayerLoginParallelCount","type":"number","label":"Player Login Parallel Count","help":"If specified, the number of parallel logins to a server are restricted to this number. This is important when you expect a big number of people to login at the same time.","default":"5"},
+        {"at":"ServerConfig.PlayerLoginVipNames","type":"text","label":"Player Login VIP Names","help":"Add steam ids for preferred players that will get a better position in the login queue. [Find your Steam64 ID](https://steamid.io/)"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"GameConfig.GameName","type":"text","label":["Game Name","Name des Spielstands"],"help":"Determines name of the save game.","default":"DediGame"},
+        {"at":"GameConfig.Mode","type":"select","options":[["Survival","Survival"],["Creative","Creative","Kreativ"]],"label":["Game Mode","Spielmodus"],"default":"Survival"},
+        {"at":"GameConfig.Seed","type":"number","label":["World Seed","Seed der Welt"],"help":"Any number up to 7 digits (Cannot be 0). The seed determines how the world is procedurally generated - the same seed means the same world.","default":"1011345"},
+        {"at":"GameConfig.CustomScenario","type":"select","options":[["_TestBaseAttackCS","Test Base Attack CS"],["_TestEmpyrion-SE","Test Empyrion SE"],["_TestScenario","Test Scenario"],["_TestScenario2","Test Scenario 2"],["Default Akua-Omicron","Default Akua-Omicron"],["Default Base Attack","Default Base Attack"],["Default Creative","Default Creative"],["Default Multiplayer","Default Multiplayer"],["Default Random","Default Random"],["Invader vs Defender - Conflict of Cygnus","Invader vs Defender - Conflict of Cygnus"],["Shadows of Starlight","Shadows of Starlight"],["Stranded at Nemesis (Survival Challenge)","Stranded at Nemesis (Survival Challenge)"],["Tutorial","Tutorial"]],"label":"Scenario","help":"Choose from premade scenarios. If \"Custom Scenario\" is chosen, you must enter the name of the scenario in the Custom Scenario setting.","default":"Default Multiplayer"},
+        {"at":"CustomScenarioText","type":"text","label":"Custom Scenario","help":"Enter a custom scenario. Must select \"Custom Scenario\" in the Scenario drop-down. This is the same as the folder name the scenario is stored under."}
+      ]
+    }
+  ]
+}

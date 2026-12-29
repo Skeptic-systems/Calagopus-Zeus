@@ -1,0 +1,55 @@
+{
+  "id": "nanolimbo",
+  "name": "NanoLimbo",
+  "eggs": ["NanoLimbo"],
+  "query": {"protocol":"minecraft"},
+  "files": {
+    "settings": {"format":"yaml","path":"settings.yml"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"maxPlayers","type":"number","min":-1,"unit":"players","label":["Max Players","Spielerplätze"],"help":"Maximum number of players that can be connected at once. Set -1 for no limit","default":"100"},
+        {"at":["ping","description"],"type":"text","label":"Server List Description","help":"Description (MOTD) shown in the server list. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<gradient:blue:white>NanoLimbo"},
+        {"at":["ping","version"],"type":"text","label":"Server List Version","help":"Version text shown in the server list. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<gradient:blue:white>NanoLimbo"},
+        {"at":["ping","protocol"],"type":"number","min":-1,"label":"Ping Protocol Version","help":"Protocol version number returned in the server list ping. -1 returns the client's own version when it's supported","default":"-1"},
+        {"at":"dimension","type":"select","options":[["OVERWORLD","Overworld"],["THE_NETHER","The Nether"],["THE_END","The End"]],"label":"Dimension","help":"Dimension players spawn in","default":"THE_END"},
+        {"at":"gameMode","type":"select","options":[["0","Survival"],["1","Creative","Kreativ"],["2","Adventure"],["3","Spectator"]],"label":["Game Mode","Spielmodus"],"help":"Game mode players are put in. Creative hides health and food bars; Spectator (1.8+ clients) hides all UI bars","default":"3"},
+        {"at":"secureProfile","type":"switch","label":"Remove Secure Chat Toast","help":"Removes the secure chat warning toast on 1.20.5+ clients","default":"false"},
+        {"at":"readTimeout","type":"number","min":1000,"unit":"ms","label":"Read Timeout","help":"Read timeout for player connections","default":"30000"},
+        {"at":"debugLevel","type":"select","options":[["0","Errors"],["1","Errors and warnings"],["2","Errors, warnings and info (recommended)"],["3","Debug"]],"label":["Log Level","Ausführlichkeit des Logs"],"help":"Console log detail","default":"2"},
+        {"at":["traffic","enable"],"type":"switch","label":"Traffic Limits","help":"Kicks connections that send oversized packets or too many packets per second","default":"true"}
+      ]
+    },
+    {
+      "label": ["Messages","Nachrichten"],
+      "fields": [
+        {"at":["playerList","enable"],"type":"switch","label":"Show In Player List","default":"true"},
+        {"at":["playerList","username"],"type":"text","label":"Player List Username","help":"Username shown for the player in the player list","default":"NanoLimbo"},
+        {"at":["headerAndFooter","enable"],"type":"switch","label":"Show Player List Header And Footer","help":"Shows a header and footer in the player list (1.8+ clients)","default":"true"},
+        {"at":["headerAndFooter","header"],"type":"text","label":"Player List Header","help":"Player list header. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<white>Welcome!"},
+        {"at":["headerAndFooter","footer"],"type":"text","label":"Player List Footer","help":"Player list footer. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<gradient:blue:white>NanoLimbo"},
+        {"at":["brandName","enable"],"type":"switch","label":"Show Brand Name","help":"Shows a server brand name in the F3 screen (1.13+ clients)","default":"true"},
+        {"at":["brandName","content"],"type":"text","label":"Brand Name","help":"Server brand name shown in the F3 screen. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<gradient:blue:white>NanoLimbo"},
+        {"at":["joinMessage","enable"],"type":"switch","label":"Send Join Message","help":"Sends a chat message when a player joins","default":"true"},
+        {"at":["joinMessage","text"],"type":"text","label":"Join Message","help":"Chat message sent when a player joins. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<white>Welcome to the <gradient:blue:white>NanoLimbo<white>!"},
+        {"at":["bossBar","enable"],"type":"switch","label":"Show Boss Bar","help":"Shows a boss bar when a player joins (1.9+ clients)","default":"true"},
+        {"at":["bossBar","text"],"type":"text","label":"Boss Bar Text","help":"Boss bar text. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<white>Welcome to the <gradient:blue:white>NanoLimbo<white>!"},
+        {"at":["bossBar","color"],"type":"select","options":[["PINK","Pink"],["BLUE","Blue"],["RED","Red"],["GREEN","Green"],["YELLOW","Yellow"],["PURPLE","Purple"],["WHITE","White"]],"label":"Boss Bar Color","default":"BLUE"},
+        {"at":["actionBar","enable"],"type":"switch","label":"Show Action Bar","help":"Shows action bar text for about 3 seconds after join (1.8+ clients)","default":"false"},
+        {"at":["actionBar","text"],"type":"text","label":"Action Bar Text","help":"Action bar text. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<white>Welcome to the <gradient:blue:white>NanoLimbo<white>!"},
+        {"at":["title","enable"],"type":"switch","label":"Show Title","help":"Shows a title and subtitle when a player joins (1.8+ clients)","default":"true"},
+        {"at":["title","title"],"type":"text","label":"Title","help":"Title text. Leave empty to show only the subtitle. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<white><b>Welcome!"},
+        {"at":["title","subtitle"],"type":"text","label":"Subtitle","help":"Subtitle text. Leave empty to show only the title. Supports [MiniMessage](https://docs.papermc.io/adventure/minimessage/format/) formatting. Do not use double quotes","default":"<gradient:blue:white>NanoLimbo"}
+      ]
+    },
+    {
+      "label": "Forwarding",
+      "fields": [
+        {"at":["infoForwarding","type"],"type":"select","options":[["NONE","None","Keine"],["LEGACY","Legacy (BungeeCord)"],["MODERN","Modern (Velocity)"],["BUNGEE_GUARD","BungeeGuard"]],"label":"Info Forwarding Type","help":"Player info forwarding from the proxy. Use Legacy for BungeeCord, Modern for Velocity, or BungeeGuard","default":"NONE"},
+        {"at":["infoForwarding","secret"],"type":"password","label":"Velocity Forwarding Secret","help":"Velocity forwarding secret, used with Modern forwarding. Start the value with @ to read it from a file in the server folder, e.g. @secret.txt"}
+      ]
+    }
+  ]
+}

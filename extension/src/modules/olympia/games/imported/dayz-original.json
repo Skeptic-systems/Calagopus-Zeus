@@ -1,0 +1,78 @@
+{
+  "id": "dayz-original",
+  "name": "DayZ",
+  "eggs": ["DayZ","DayZ (Experimental)"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "lists": [{"id":"bans","path":"ban.txt","hint":["One player ID per line","Eine Spieler-ID pro Zeile"]},{"id":"whitelist","path":"whitelist.txt","hint":["One player ID per line","Eine Spieler-ID pro Zeile"]}],
+  "files": {
+    "serverdz": {"format":"code","path":"serverDZ.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the server name visible in the game browser","file":"serverdz"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password","file":"serverdz"},
+        {"at":"passwordAdmin","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password required for admin access to the server. Default is no password","file":"serverdz"},
+        {"at":"motdInterval","type":"number","unit":"seconds","label":"MOTD Interval","help":"Sets the time interval between between display of each line of the MOTD","default":"5","file":"serverdz"},
+        {"at":"enableWhitelist","type":"switch","bools":["0","1"],"label":["Enable Whitelist","Whitelist"],"help":"If set, enables the server whitelist. Enter Player IDs under \"Whitelisted Players\"","default":"0","file":"serverdz"},
+        {"at":"instanceId","type":"number","label":"Instance ID","help":"Sets the DayZ server instance ID, to identify the number of instances per box and their storage folders with persistence files","default":"1","file":"serverdz"},
+        {"at":["Missions","DayZ","template"],"type":"select","options":[["dayzOffline.chernarusplus","Vanilla - Chernarus Plus (default)"],["dayzOffline.enoch","Livonia DLC - Enoch"],["dayzOffline.sakhal","Frostline DLC - Sakhal"],["dayzOffline.nasdara","Badlands DLC - Nasdara"]],"label":"Server Mission","help":"Sets the mission to load on server startup. If Custom is selected, the \"Custom Mission Name\" must also be specified","default":"dayzOffline.chernarusplus","file":"serverdz"},
+        {"at":"maxPlayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"60","file":"serverdz"},
+        {"at":"loginQueueMaxPlayers","type":"number","min":1,"unit":"players","label":"Login Queue Limit","help":"Sets the maximum number of players that can wait in the server login queue","default":"500","file":"serverdz"},
+        {"at":"loginQueueConcurrentPlayers","type":"number","min":1,"unit":"players","label":"Login Queue Concurrent Players","help":"Sets the number of players concurrently processed during the login process, to prevent a performance drop when many people are connecting at the same time","default":"5","file":"serverdz"},
+        {"at":"allowFilePatching","type":"switch","bools":["0","1"],"label":"Allow Client File Patching","help":"If enabled, clients with the \"-filePatching\" launch parameter enabled will be able to connect","default":"0","file":"serverdz"},
+        {"at":"forceSameBuild","type":"switch","bools":["0","1"],"label":"Force Same Build","help":"If enabled, the server will allow connections only by clients with same the build version as the server","default":"1","file":"serverdz"},
+        {"at":"serverFpsWarning","type":"number","min":11,"max":200,"unit":"fps","label":"FPS Warning Trigger Value","help":"Sets the server FPS value under which the initial server FPS warning will be triggered","default":"15","file":"serverdz"},
+        {"at":"maxPing","type":"number","unit":"milliseconds","label":["Maximum Ping","Höchster Ping"],"help":"Sets the maximum ping value for clients, above which the clients will be kicked","default":"500","file":"serverdz"},
+        {"at":"pingWarning","type":"number","unit":"milliseconds","label":"Ping Initial Warning Trigger Value","help":"Sets the ping value that will trigger the initial yellow ping warning for clients","default":"200","file":"serverdz"},
+        {"at":"pingCritical","type":"number","unit":"milliseconds","label":"Ping Critical Warning Trigger Value","help":"Sets the ping value that will trigger the critical red ping warning for clients","default":"250","file":"serverdz"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"disableVoN","type":"switch","bools":["0","1"],"label":"Disable Voice Chat","help":"If set, players will not be able to use in-game voice chat","default":"0","file":"serverdz"},
+        {"at":"vonCodecQuality","type":"number","min":0,"max":30,"label":"Voice Chat Quality","help":"Sets the voice chat codec quality, the higher the better","default":"20","file":"serverdz"},
+        {"at":"disable3rdPerson","type":"switch","bools":["0","1"],"label":"Disable Third Person View","help":"If set, disables the third person view for players","default":"0","file":"serverdz"},
+        {"at":"disableCrosshair","type":"switch","bools":["0","1"],"label":"Disable Crosshair","help":"If set, disables the crosshair for players","default":"0","file":"serverdz"},
+        {"at":"disablePersonalLight","type":"switch","bools":["0","1"],"label":"Disable Personal Light","help":"If set, disables personal light for all clients connected to the server","default":"0","file":"serverdz"},
+        {"at":"lightingConfig","type":"number","label":"Enable Darker Nights","help":"Use 1 for darker nights on vanilla maps. Modded maps maybe use different values","default":"0","file":"serverdz"},
+        {"at":"disableBaseDamage","type":"switch","bools":["0","1"],"label":"Disable Base Damage","help":"If set, disables the damage or destruction of fences and watchtowers","default":"0","file":"serverdz"},
+        {"at":"disableContainerDamage","type":"switch","bools":["0","1"],"label":"Disable Container Damage","help":"If set, disables the damage or destruction of tents, barrels, wooden crates and seachests","default":"0","file":"serverdz"},
+        {"at":"enableDebugMonitor","type":"switch","bools":["0","1"],"label":"Enable Debug Monitor","help":"If enabled, the server shows information about the character using a debug window in the corner of the screen","default":"0","file":"serverdz"},
+        {"at":"disableRespawnDialog","type":"switch","bools":["0","1"],"label":"Disable Respawn Dialog","help":"If set, disables the respawn dialog (new characters will randomly spawn)","default":"0","file":"serverdz"},
+        {"at":"respawnTime","type":"number","unit":"seconds","label":"Respawn Time","help":"Sets the respawn delay before a player is able to get a new character on the server, when the previous one is dead","default":"5","file":"serverdz"},
+        {"at":"serverTime","type":"text","label":"Server Time","help":"Sets the initial in-game time of the server. \"SystemTime\" means the local time of the machine. Or set the time to some value in \"YYYY/MM/DD/HH/MM\" format, e.g \"2015/4/8/17/23\"","default":"SystemTime","file":"serverdz"},
+        {"at":"serverTimeAcceleration","type":"number","min":0,"max":64,"label":"Server Time Acceleration","help":"Sets a multiplier (0.1-64) for server time acceleration or deceleration. For example, if set to 24, time would move 24 times faster than normal, and an entire day would pass in one hour","default":"1","file":"serverdz"},
+        {"at":"serverNightTimeAcceleration","type":"number","min":0,"max":64,"label":"Server Night Time Acceleration","help":"Sets a multiplier (0.1-64) for server night time acceleration or deceleration, which is combined with the \"Server Time Acceleration\" multiplier. For example, if set to 4 and Server Time Acceleration is set to 2, night time would move 8 times faster than normal","default":"1","file":"serverdz"},
+        {"at":"serverTimePersistent","type":"switch","bools":["0","1"],"label":"Persistent Server Time","help":"If enabled, the actual server time is saved to storage, so the next server start will use the saved time value","default":"0","file":"serverdz"},
+        {"at":"defaultVisibility","type":"number","min":0,"label":"Maximum Terrain Render Distance","help":"Sets the maximum terrain render distance on the server (if higher than \"viewDistance=\" in a client profile, the client side parameter applies)","default":"1375","file":"serverdz"},
+        {"at":"defaultObjectViewDistance","type":"number","min":0,"label":"Maximum Object Render Distance","help":"Sets the maximum object render distance on the server (if higher than \"preferredObjectViewDistance=\" in a client profile, the client side parameter applies)","default":"1375","file":"serverdz"},
+        {"at":"enableCfgGameplayFile","type":"switch","bools":["0","1"],"label":"Enable Gameplay Settings File","help":"If enabled, allows the use of cfggameplay.json to modify [gameplay settings](https://community.bistudio.com/wiki/DayZ:Gameplay_Settings)","default":"0","file":"serverdz"}
+      ]
+    },
+    {
+      "label": ["Miscellaneous","Sonstiges"],
+      "fields": [
+        {"at":"storageAutoFix","type":"switch","bools":["0","1"],"label":"Storage Auto Fix","help":"If enabled, checks if the persistence files are corrupted and replaces corrupted ones with empty ones","default":"1","file":"serverdz"},
+        {"at":"simulatedPlayersBatch","type":"number","min":0,"label":"Player Simulation Limit","help":"Sets the limit on how much players can be simulated per frame (for server performance gains)","default":"20","file":"serverdz"},
+        {"at":"multithreadedReplication","type":"switch","bools":["0","1"],"label":"Enable Multi-Threaded Replication","help":"If set, enables multi-threaded processing of the server's replication system. The number of worker threads is derived by the \"maxcores\" and \"reservedcores\" parameters for jobsystem in dayzsettings.xml","default":"1","file":"serverdz"},
+        {"at":"speedhackDetection","type":"number","min":1,"max":10,"label":"Speed Hack Detection Level","help":"Sets the speed back detection level. 1 = strict, 10 = benevolent. \"Speed Hack Detection\" must be enabled for this to take effect","default":"1","file":"serverdz"},
+        {"at":"networkRangeClose","type":"number","min":0,"unit":"metres","label":"Close Object Spawn Distance","help":"Sets the network bubble distance for spawn of close objects with items in them (such as backpacks)","default":"20","file":"serverdz"},
+        {"at":"networkRangeNear","type":"number","min":0,"unit":"metres","label":"Near Object Spawn Distance","help":"Sets the network bubble distance for spawn (despawn +10%) of near inventory item objects","default":"150","file":"serverdz"},
+        {"at":"networkRangeFar","type":"number","min":0,"unit":"metres","label":"Far Object Spawn Distance","help":"Sets the network bubble distance for spawn (despawn +10%) of far objects (other than inventory items)","default":"1000","file":"serverdz"},
+        {"at":"networkRangeDistantEffect","type":"number","min":0,"unit":"metres","label":"Effects Spawn Distance","help":"Sets the network bubble distance for spawn of effects (curently only sound effects)","default":"4000","file":"serverdz"},
+        {"at":"timeStampFormat","type":"select","options":[["Short","Short (default)","Kurz (Standard)"],["Full","Full"]],"label":"Log Time Stamp Format","help":"Sets the format of the time stamps used in the .RPT log file","default":"Short","file":"serverdz"},
+        {"at":"logAverageFps","type":"number","min":0,"unit":"seconds","label":"Log Server FPS","help":"Sets the interval at which the server logs the average server FPS. 0 = disabled","default":"0","file":"serverdz"},
+        {"at":"logMemory","type":"number","min":0,"unit":"seconds","label":"Log Server Memory","help":"Sets the interval at which the server logs the server memory usage. 0 = disabled","default":"0","file":"serverdz"},
+        {"at":"logPlayers","type":"number","min":0,"unit":"seconds","label":"Log Player Count","help":"Sets the interval at which the server logs the count of currently connected players. 0 = disabled","default":"0","file":"serverdz"},
+        {"at":"adminLogPlayerHitsOnly","type":"switch","bools":["0","1"],"label":"Log Player Hits Only","help":"If enabled, the server logs player hits only, instead of all hits, in the admin log","default":"0","file":"serverdz"},
+        {"at":"adminLogPlacement","type":"switch","bools":["0","1"],"label":"Log Placement Actions","help":"If enabled, the server logs placement actions such as traps and tents, in the admin log","default":"0","file":"serverdz"},
+        {"at":"adminLogBuildActions","type":"switch","bools":["0","1"],"label":"Log Basebuilding Actions","help":"If enabled, the server logs basebuilding actions (build, dismantle, destroy), in the admin log","default":"0","file":"serverdz"},
+        {"at":"adminLogPlayerList","type":"switch","bools":["0","1"],"label":"Log Player Position List","help":"If enabled, the server logs the position of players every 5 minutes, in the admin log","default":"0","file":"serverdz"}
+      ]
+    }
+  ]
+}

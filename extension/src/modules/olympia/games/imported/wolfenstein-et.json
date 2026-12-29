@@ -1,0 +1,102 @@
+{
+  "id": "wolfenstein-et",
+  "name": "Wolfenstein: Enemy Territory",
+  "eggs": ["Wolfenstein: Enemy Territory","Wolfenstein Enemy Territory"],
+  "query": {"protocol":"quake3"},
+  "actions": {"say":"say {text}","kick":"kick \"{player}\"","map":{"command":"map {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "server": {"format":"cvar","path":"etmain/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"g_log","type":"text","label":["Log File Name","Name der Logdatei"],"default":"etserver.log"},
+        {"at":"sv_hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"server_motd0","type":"text","label":"Message Of The Day (First Line)","help":"Sets the first line of the message of the day (MOTD) displayed when players join. [Colour codes](https://etconfig.net/et-color-codes/et-color-codes/) can be used","default":"^1Welcome to Wolfenstein: Enemy Territory!"},
+        {"at":"server_motd1","type":"text","label":"Message Of The Day (Second Line)","help":"Sets the second line of the MOTD. [Colour codes](https://etconfig.net/et-color-codes/et-color-codes/) can be used. Up to four additional lines can be specified under Additional Server Settings, for example: set server_motd2 \"third line\""},
+        {"at":"dedicated","type":"switch","bools":["1","2"],"label":"Enable Internet Server","help":"If enabled, the server will start as an internet server. Otherwise it will start as a LAN server","default":"2"},
+        {"at":"g_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"sv_privatepassword","type":"password","label":"Private Client Password","help":"Sets the password for private clients, if any, to connect to the server. Specify the required number of private clients under Private Client Number"},
+        {"at":"refereePassword","type":"password","label":"Referee Status Password","help":"Sets the referee status password. Default is no password"},
+        {"at":"sv_pure","type":"switch","bools":["0","1"],"label":["Enable Pure Server","Nur unveränderte Spieldateien"],"help":"If set, only unmodified pak files that are also installed on the server can be used by clients, as a hacking and cheat protection","default":"1"},
+        {"at":"exec","type":"select","options":[["AMP_campaigncycle.cfg","Campaign (default)"],["AMP_objectivecycle.cfg","Objective"],["AMP_lmscycle.cfg","Last Man Standing"],["AMP_stopwatchcycle.cfg","Stopwatch"]],"label":"Map Rotation Mode","help":"Sets the map rotation mode. Configure the relevant script for that rotation mode accordingly in the relevant \"AMP_\" cycle.cfg file in etmain"},
+        {"at":"sv_maxclients","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time, including private clients","default":"20"},
+        {"at":"g_minGameClients","type":"number","min":0,"unit":"players","label":"Minimum Players","help":"Sets the minimum number of players that must join the server before a round can start","default":"4"},
+        {"at":"sv_privateclients","type":"number","min":0,"unit":"private players","label":"Private Client Number","help":"Sets the number of slots (out of the Player Limit) reserved for private players on a public server. 0 = disabled. Private Client Password must also be set","default":"4"},
+        {"at":"sv_allowDownload","type":"switch","bools":["0","1"],"label":"Allow Download From Server And Web","help":"If set, clients will be allowed to download content (maps, models, etc) from either the server or the web","default":"1"},
+        {"at":"sv_wwwDownload","type":"switch","bools":["0","1"],"label":"Allow Download From Web","help":"If set, clients will be allowed to download content (maps, models, etc) from the web","default":"0"},
+        {"at":"sv_wwwDlDisconnected","type":"switch","bools":["0","1"],"label":"Download While Disconnected","help":"If set, clients will be told to perform their downloads while disconnected from the server","default":"0"},
+        {"at":"sv_dl_maxRate","type":"number","min":0,"label":"Maximum Server Download Rate","help":"Sets the maximum number of updates per second of the positions of the server's models (players, guns, etc) that the server sends to clients","default":"66"},
+        {"at":"sv_maxRate","type":"number","min":0,"max":25000,"unit":"bytes/second","label":["Maximum Client Rate","Höchste Datenrate pro Spieler"],"help":"Sets the maximum allowable bandwidth a client may have set when connected to the server. 0 = no limit","default":"13000"},
+        {"at":"sv_minping","type":"number","min":0,"unit":"milliseconds","label":"Minimum Client Ping","help":"Sets the minimum ping clients can have on the server. 0 = disabled","default":"0"},
+        {"at":"sv_maxping","type":"number","min":0,"unit":"milliseconds","label":"Maximum Client Ping","help":"Sets the maximum ping clients can have on the server. 0 = disabled","default":"0"},
+        {"at":"g_antilag","type":"switch","bools":["0","1"],"label":"Enable Antilag","help":"If set, antilag will be enabled, which is better for high ping players","default":"1"},
+        {"at":"com_watchdog","type":"number","min":1,"unit":"seconds","label":"Watchdog Interval","help":"Sets the time interval for the Watchdog to check whether for the game dying with an ERR_DROP or any situation leading to the server running with no map","default":"60"},
+        {"at":"com_watchdog_cmd","type":"text","label":"Watchdog Command","help":"Sets the console variable to action in the event of a Watchdog trigger. Empty = quit (default)"},
+        {"at":"logfile","type":"select","options":[["0","Disable logging"],["1","Enable buffered logging (default)"],["2","Enable logging that is flushed after each print"]],"label":"Logging Mode","help":"Sets the mode for logging to etmain/etserver.log","default":"1"},
+        {"at":"g_logsync","type":"switch","bools":["0","1"],"label":"Enable Synced Console Logging","help":"If set, the writing of server logs will be synchronised rather than buffered","default":"0"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"g_friendlyFire","type":"switch","bools":["0","1"],"label":["Enable Friendly Fire","Eigenbeschuss"],"help":"If enabled, friendly fire will be allowed, so players can damage their own teammates","default":"1"},
+        {"at":"g_heavyWeaponRestriction","type":"number","min":0,"max":100,"unit":"%","label":"Heavy Weapons Restriction","help":"Restricts heavy weapons to the set percentage of the team","default":"100"},
+        {"at":"g_teamforcebalance","type":"switch","bools":["0","1"],"label":"Enable Forced Team Balancing","help":"If set, a new player will be forced onto the smallest or losing team. Otherwise, the player can select freely which team to join","default":"1"},
+        {"at":"g_noTeamSwitching","type":"switch","bools":["0","1"],"label":"Disable Team Switching","help":"If set, players will be prevented from switching teams","default":"0"},
+        {"at":"g_altStopwatchMode","type":"switch","bools":["0","1"],"label":"Enable Alternate Stopwatch Mode","help":"If enabled, the stopwatch mode format will be A-B-A-B instead of A-B-B-A","default":"0"},
+        {"at":"g_autofireteams","type":"switch","bools":["0","1"],"label":"Enable Automatic Fireteams","help":"If enabled, players will be automatically put into fireteams","default":"1"},
+        {"at":"g_complaintlimit","type":"number","min":0,"label":"Complaint Limit","help":"Sets the number of complaints after which a player will be kicked","default":"6"},
+        {"at":"g_ipcomplaintlimit","type":"number","min":0,"label":"IP Complaint Limit","help":"Sets the number of IPs (different players) from which complaints are filed, after which a player will be kicked","default":"3"},
+        {"at":"g_fastres","type":"switch","bools":["0","1"],"label":"Enable Fast Respawn","help":"If enabled, player will be instantly active after being revived","default":"0"},
+        {"at":"g_alliedmaxlives","type":"number","min":0,"label":"Maximum Lives For Allied Players","help":"Sets the number of lives each Allied player has individually. 0 = unlimited","default":"0"},
+        {"at":"g_axismaxlives","type":"number","min":0,"label":"Maximum Lives For Axis Players","help":"Sets the number of lives each Axis player has individually. 0 = unlimited","default":"0"},
+        {"at":"g_voiceChatsAllowed","type":"number","min":0,"label":"Allowed Voice Chats","help":"Sets the number of voice chats allowed within 30 seconds per player","default":"4"},
+        {"at":"sv_floodProtect","type":"switch","bools":["0","1"],"label":"Enable Flood Protection","help":"If set, the server will be protected from being flooded by players via chat","default":"1"},
+        {"at":"g_doWarmup","type":"switch","bools":["0","1"],"label":"Enable Warmup","help":"If set, the warmup period will be enabled","default":"0"},
+        {"at":"g_warmup","type":"number","min":0,"unit":"seconds","label":"Player Warmup Time","help":"Sets the amount of warmup time allotted to connected clients, assuming warmup is enabled","default":"30"},
+        {"at":"g_spectatorInactivity","type":"number","min":0,"unit":"seconds","label":"Spectator Inactivity Timeout","help":"Sets the maximum time a spectator can remain idle before being kicked from the server. 0 = disabled","default":"0"},
+        {"at":"match_latejoin","type":"switch","bools":["0","1"],"label":"Enable Late Joining","help":"If enabled, players will be allowed to join a match in progress","default":"1"},
+        {"at":"match_mutespecs","type":"switch","bools":["0","1"],"label":"Mute Spectators","default":"0"},
+        {"at":"match_readypercent","type":"number","min":0,"max":100,"unit":"%","label":"Ready Percentage To Start Round","help":"Sets the percentage of players required to have set ready before a round will commence","default":"100"},
+        {"at":"match_timeoutcount","type":"number","min":0,"label":"Timeout Count Per Team","help":"Sets the number of times non-referee players on each team can pause the match","default":"0"},
+        {"at":"match_warmupDamage","type":"switch","bools":["0","1"],"label":"Enable Warmup Friendly Fire","help":"If set, friendly fire during the warmup period will be enabled","default":"1"},
+        {"at":"team_maxplayers","type":"number","min":0,"unit":"players","label":"Maximum Players Per Team","help":"Sets the maximum number of players that can join each team. 0 = disabled","default":"0"},
+        {"at":"team_nocontrols","type":"switch","bools":["0","1"],"label":"Disable Team Controls","help":"If set, players will not have team controls, such as '/readyteam'","default":"1"},
+        {"at":"pmove_fixed","type":"switch","bools":["0","1"],"label":"Enable Fixed Rate Game Physics","help":"If set, the function responsible for game physics will be run at a fixed rate, as set under Game Physics Fixed Rate, to level the playing field","default":"0"},
+        {"at":"pmove_msec","type":"number","unit":"milliseconds","label":"Game Physics Fixed Rate","help":"Sets the fixed rate for the game physics function. Requires Enable Fixed Rate Game Physics to be set","default":"8"},
+        {"at":"g_lms_followTeamOnly","type":"switch","bools":["0","1"],"label":"LMS: Follow Team Only","help":"If set, players will be restricted to only being able to spectate their teammates in Last Man Standing (LMS)","default":"1"},
+        {"at":"g_lms_lockTeams","type":"switch","bools":["0","1"],"label":"LMS: Lock Teams","help":"If set, both teams will be locked when the warmup period is done and a match is started in Last Man Standing (LMS)","default":"0"},
+        {"at":"g_lms_matchlimit","type":"number","unit":"matches","label":"LMS: Match Limit","help":"Sets the number of matches to be played in Last Man Standing (LMS) before moving to the next map","default":"2"},
+        {"at":"g_lms_roundlimit","type":"number","unit":"rounds","label":"LMS: Round Limit","help":"Sets the maximum number of rounds to be played in Last Man Standing (LMS) to determine a team as the winner or a draw to finish a match. The winner is the first to reach (round limit / 2) + 1","default":"3"},
+        {"at":"g_lms_teamForceBalance","type":"switch","bools":["0","1"],"label":"LMS: Enable Team Balancing","help":"If set, team balancing will be enabled in Last Man Standing (LMS) matches","default":"1"}
+      ]
+    },
+    {
+      "label": ["Voting","Abstimmungen"],
+      "fields": [
+        {"at":"g_allowVote","type":"switch","bools":["0","1"],"label":"Allow Voting","help":"If set, connected players can call for and vote on changes permitted by the other settings in this menu, or otherwise as set in Additional Server Settings","default":"1"},
+        {"at":"vote_limit","type":"number","min":0,"unit":"votes","label":"Maximum Votes Per Map","help":"Sets the maximum number of votes allowed per map","default":"5"},
+        {"at":"vote_percent","type":"number","min":0,"max":100,"unit":"%","label":"Vote Approval Percentage","help":"Sets the required percentage of all players needed to vote 'yes' for a vote to pass","default":"50"},
+        {"at":"vote_allow_comp","type":"switch","bools":["0","1"],"label":"Allow Comp Settings Vote","help":"If enabled, voting to load 'comp' settings will be allowed","default":"1"},
+        {"at":"vote_allow_gametype","type":"switch","bools":["0","1"],"label":"Allow Gametype Vote","help":"If enabled, voting to change the gametype will be allowed","default":"1"},
+        {"at":"vote_allow_kick","type":"switch","bools":["0","1"],"label":"Allow Kick Vote","help":"If enabled, voting to kick players will be allowed","default":"1"},
+        {"at":"vote_allow_map","type":"switch","bools":["0","1"],"label":"Allow Map Vote","help":"If enabled, voting to change the map will be allowed","default":"1"},
+        {"at":"vote_allow_matchreset","type":"switch","bools":["0","1"],"label":"Allow Match Reset Vote","help":"If enabled, voting to reset a match will be allowed","default":"1"},
+        {"at":"vote_allow_mutespecs","type":"switch","bools":["0","1"],"label":"Allow Mute Spectators Vote","help":"If enabled, voting to mute spectators will be allowed","default":"1"},
+        {"at":"vote_allow_nextmap","type":"switch","bools":["0","1"],"label":"Allow Next Map Vote","help":"If enabled, voting to skip to the next map in the rotation configuration will be allowed","default":"1"},
+        {"at":"vote_allow_pub","type":"switch","bools":["0","1"],"label":"Allow Pub Settings Vote","help":"If enabled, voting to load 'pub' settings will be allowed","default":"1"},
+        {"at":"vote_allow_referee","type":"switch","bools":["0","1"],"label":"Allow Referee Vote","help":"If enabled, voting to assign someone as referee will be allowed","default":"1"},
+        {"at":"vote_allow_shuffleteams","type":"switch","bools":["0","1"],"label":"Allow Shuffle Teams Vote","help":"If enabled, voting to shuffle teams will be allowed","default":"1"},
+        {"at":"vote_allow_swapteams","type":"switch","bools":["0","1"],"label":"Allow Swap Teams Vote","help":"If enabled, voting to swap teams will be allowed","default":"1"},
+        {"at":"vote_allow_friendlyfire","type":"switch","bools":["0","1"],"label":"Allow Friendly Fire Vote","help":"If enabled, voting to toggle the friendly fire setting will be allowed","default":"1"},
+        {"at":"vote_allow_timelimit","type":"switch","bools":["0","1"],"label":"Allow Time Limit Vote","help":"If enabled, voting to change the map time limit will be allowed","default":"0"},
+        {"at":"vote_allow_warmupdamage","type":"switch","bools":["0","1"],"label":"Allow Warmup Damage Vote","help":"If enabled, voting to toggle the warmup damage setting will be allowed","default":"1"},
+        {"at":"vote_allow_antilag","type":"switch","bools":["0","1"],"label":"Allow Antilag Vote","help":"If enabled, voting to toggle the antilag setting will be allowed","default":"1"},
+        {"at":"vote_allow_balancedteams","type":"switch","bools":["0","1"],"label":"Allow Balanced Teams Vote","help":"If enabled, voting to toggle the balanced team requirement will be allowed","default":"1"},
+        {"at":"vote_allow_muting","type":"switch","bools":["0","1"],"label":"Allow Muting Vote","help":"If enabled, voting to mute individual players will be allowed","default":"1"}
+      ]
+    }
+  ]
+}

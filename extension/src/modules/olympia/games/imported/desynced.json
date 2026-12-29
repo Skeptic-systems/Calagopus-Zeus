@@ -1,0 +1,13 @@
+{
+  "id": "desynced",
+  "name": "Desynced",
+  "eggs": ["Desynced"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

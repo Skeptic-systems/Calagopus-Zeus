@@ -1,0 +1,38 @@
+{
+  "id": "raft",
+  "name": "Raft",
+  "eggs": ["Raft"],
+  "files": {
+    "rds-config": {"format":"ini","path":"RDS_Data/config/rds_config.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Authentication","MasterPrivateKey"],"type":"password","label":"Master Private Key","help":"The RDS private key required for the server to work. Create one at [master.raftmodding.com/keys](https://master.raftmodding.com/keys)"},
+        {"at":["Authentication","SteamAPIKey"],"type":"password","label":"Steam Web API Key","help":"Your [Steam Web API key](https://steamcommunity.com/dev/apikey). Used to verify player sessions on the RaftTCP networking layer"},
+        {"at":["General","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"The name shown in the server list"},
+        {"at":["General","Password"],"type":"password","label":["Server Password","Passwort"],"help":"The password required to join. Leave empty for no password"},
+        {"at":["General","ShownInServerlist"],"type":"switch","label":"Show In Server List","help":"If enabled, the server is listed in the public server list","default":"true"},
+        {"at":["General","Whitelist"],"type":"switch","label":"Whitelist","help":"If enabled, only whitelisted players can join. Manage the list with the whitelist console command","default":"false"},
+        {"at":["General","MaxPlayers"],"type":"number","min":1,"max":999,"unit":"players","label":["Max Players","Spielerplätze"],"help":"The maximum number of players that can be connected at once","default":"20"},
+        {"at":["General","PVP"],"type":"switch","label":["Enable PvP","PvP"],"help":"If enabled, players can attack each other","default":"true"},
+        {"at":["General","GameMode"],"type":"select","options":[["World","World"],["Creative","Creative","Kreativ"],["Peaceful","Peaceful"],["Easy","Easy","Leicht"],["Normal","Normal"],["Hardcore","Hardcore"]],"label":["Game Mode","Spielmodus"],"help":"The game mode. World keeps the mode of the loaded world","default":"World"},
+        {"at":["General","SleepMode"],"type":"select","options":[["Full","All players"],["Half","Half of the players"],["Single","One player"]],"label":"Sleep Mode","help":"How many players must sleep to skip the night","default":"Full"},
+        {"at":["General","EnforceMods"],"type":"switch","label":"Enforce Mods","help":"If enabled, players must have the same mods as the server to join","default":"false"},
+        {"at":["General","IconUrl"],"type":"text","label":"Server Icon URL","help":"URL of a PNG or JPG image shown as the server icon in the server list"},
+        {"at":["General","BannerUrl"],"type":"text","label":"Banner URL","help":"URL of a PNG or JPG image shown while connecting or in the server details"}
+      ]
+    },
+    {
+      "label": ["Advanced","Erweitert"],
+      "fields": [
+        {"at":["Advanced","NetworkingLayer"],"type":"select","options":[["1","Raft PlayFab"],["2","RaftModding PlayFab"]],"label":"Networking Layer","help":"RaftModding PlayFab only lets players using the RaftModLoader join. Raft PlayFab uses the game's own networking (crossplay codes for PC and consoles) but needs a second copy of Raft","default":"2"},
+        {"at":["Advanced","UpdateBranch"],"type":"select","options":[["public","Public","Öffentlich"],["indev","In development"]],"label":"Update Branch","help":"The RDS branch used by the built-in update checker","default":"public"},
+        {"at":["Advanced","MaxServerFPS"],"type":"number","min":0,"max":999,"unit":"FPS","label":"Max Server FPS","help":"The maximum frames per second for the server","default":"30"},
+        {"at":["General","RestartOnCrash"],"type":"switch","label":"Restart On Crash","default":"false"},
+        {"at":["Advanced","DisableSteamAuthentication"],"type":"switch","label":"Disable Steam Authentication","help":"WARNING: if enabled, players can fake their SteamID and pretend to be an admin. Only enable this for development","default":"false"}
+      ]
+    }
+  ]
+}

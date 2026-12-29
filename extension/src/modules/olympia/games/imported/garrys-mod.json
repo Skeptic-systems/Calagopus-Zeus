@@ -1,0 +1,80 @@
+{
+  "id": "garrys-mod",
+  "name": "Garry's Mod",
+  "eggs": ["Garry's Mod","Garrys Mod","gmod"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick \"{player}\"","say":"say {text}","map":{"command":"changelevel {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "server": {"format":"cvar","path":"garrysmod/cfg/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"sv_lan","type":"switch","bools":["0","1"],"label":["LAN Server","Nur im lokalen Netz"],"help":"If enabled, the server will operate as a LAN server: no heartbeat, no authentication, and no non-class C addresses","default":"0"},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"mp_timelimit","type":"number","min":0,"unit":"minutes","label":"Map Game Time Limit","help":"Sets the game time per map. 0 = disabled","default":"0"},
+        {"at":"sv_region","type":"select","options":[["0","East Coast US"],["1","West Coast US"],["2","South America","Südamerika"],["3","Europe","Europa"],["4","Asia","Asien"],["5","Australia"],["6","Middle East","Naher Osten"],["7","Africa","Afrika"],["255","World"],["-1","No region"]],"label":["Server Region","Region"],"help":"Sets the server region shown in the server browser","default":"-1"},
+        {"at":"mp_allowspectators","type":"switch","bools":["0","1"],"label":["Allow Spectators","Zuschauer erlauben"],"help":"If set, spectator mode will be enabled","default":"1"},
+        {"at":"sv_cheats","type":"switch","bools":["0","1"],"label":["Enable Cheats","Cheats"],"help":"If set, cheat convars will be allowed to be used on the server","default":"0"},
+        {"at":"sv_filterban","type":"switch","bools":["0","1"],"label":["Enable IP Packet Filter","Paketfilter"],"help":"If set, enables packet filtering by IP mode. If disabled, everyone will treated as IP-banned, but their IP won't be added to the banlist","default":"1"},
+        {"at":"sv_allowdownload","type":"switch","bools":["0","1"],"label":["Allow Download From Server","Downloads vom Server erlauben"],"help":"If set, clients will be allowed to download content from the server (maps, sprays and related)","default":"1"},
+        {"at":"sv_downloadurl","type":"text","label":["Fast Download URL","Adresse für schnelle Downloads"],"help":"Sets the URL for clients to download custom content from, instead of sourcing the content from the server. This allows for faster downloads"},
+        {"at":"sv_allowupload","type":"switch","bools":["0","1"],"label":["Allow Upload To Server","Uploads zum Server erlauben"],"help":"If set, clients will be allowed to upload customisation files to the server","default":"1"},
+        {"at":"net_maxfilesize","type":"number","min":0,"max":64,"unit":"MB","label":"Maximum Upload File Size","help":"Sets the maximum allowed file size for uploading to the server","default":"16"},
+        {"at":"sv_minrate","type":"number","min":0,"unit":"bytes/second","label":["Minimum Client Rate","Kleinste Datenrate pro Spieler"],"help":"Sets the minimum allowable bandwidth rate a client may have set when connected to the server. 0 = no minimum","default":"3500"},
+        {"at":"sv_maxrate","type":"number","min":0,"unit":"bytes/second","label":["Maximum Client Rate","Höchste Datenrate pro Spieler"],"help":"Sets the maximum allowable bandwidth rate a client may have set when connected to the server. 0 = no limit","default":"0"},
+        {"at":"sv_minupdaterate","type":"number","min":10,"label":["Minimum Server Update Rate","Kleinste Updaterate"],"help":"Sets the minimum number of updates per second of the positions of the server's models (players, guns, etc) that server sends to clients","default":"10"},
+        {"at":"sv_maxupdaterate","type":"number","min":10,"label":["Maximum Server Update Rate","Höchste Updaterate"],"help":"Sets the maximum number of updates per second of the positions of the server's models (players, guns, etc) that server sends to clients","default":"66"},
+        {"at":"decalfrequency","type":"number","min":0,"label":["Decal Frequency","Sprays höchstens alle"],"help":"Sets the time between decal sprays","default":"10"},
+        {"at":"mp_logmessages","type":"switch","bools":["0","1"],"label":["Log Chat Messages","Chat ins Log schreiben"],"default":"1"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"mp_friendlyfire","type":"switch","bools":["0","1"],"label":["Enable Friendly Fire","Eigenbeschuss"],"help":"If set, friendly fire will be enabled (teammates can cause damage to other teammates)","default":"0"},
+        {"at":"mp_flashlight","type":"switch","bools":["0","1"],"label":["Enable Flashlight","Taschenlampe"],"help":"If sets, allows the use of the flashlight by pressing the F button","default":"0"},
+        {"at":"mp_footsteps","type":"switch","bools":["0","1"],"label":["Enable Footsteps","Schritte hörbar"],"help":"If set, footstep sounds will be enabled","default":"1"},
+        {"at":"mp_autocrosshair","type":"switch","bools":["0","1"],"label":["Enable Auto Crosshair","Automatisches Fadenkreuz"],"default":"1"},
+        {"at":"sv_pausable","type":"switch","bools":["0","1"],"label":["Allow Players To Pause Server","Spieler dürfen pausieren"],"help":"If set, players will be able to pause the server. Not recommended","default":"0"},
+        {"at":"sv_alltalk","type":"switch","bools":["0","1"],"label":["Allow All Talk","Beide Teams hören sich"],"help":"If enabled, players can communicate with all other players, with no team restrictions","default":"0"},
+        {"at":"mp_fadetoblack","type":"switch","bools":["0","1"],"label":["Enable Fade To Black","Schwarzer Bildschirm nach dem Tod"],"help":"If enabled, a player's screen fades to black for the remainder of the round after death (HUD and chat still works)","default":"0"},
+        {"at":"mp_autokick","type":"switch","bools":["0","1"],"label":"Enable Auto Kick","help":"If set, automatic team-killer banning and idle client kicking will be enabled","default":"1"}
+      ]
+    },
+    {
+      "label": "Sandbox",
+      "fields": [
+        {"at":"sbox_godmode","type":"switch","bools":["0","1"],"label":"Enable God Mode","help":"If set, god mode will be enabled for all players, making them invincible","default":"0"},
+        {"at":"sbox_playershurtplayers","type":"switch","bools":["0","1"],"label":"Allow Player-to-Player Damage","help":"If set, players will be able to hurt each other","default":"1"},
+        {"at":"sv_noclipspeed","type":"number","min":0,"label":"Maximum Noclip Speed","help":"Sets the maximum speed a player can move during noclip","default":"5"},
+        {"at":"sv_noclipaccelerate","type":"number","min":0,"label":"Noclip Acceleration Rate","help":"Sets the speed at which a player accelerates during noclip","default":"5"},
+        {"at":"sbox_maxprops","type":"number","min":0,"label":"Maximum Props","help":"Sets the maximum props a single player can create","default":"200"},
+        {"at":"sbox_maxragdolls","type":"number","min":0,"label":"Maximum Ragdolls","help":"Sets the maximum ragdolls a single player can create","default":"5"},
+        {"at":"sbox_maxnpcs","type":"number","min":0,"label":"Maximum NPCs","help":"Sets the maximum NPCs a single player can create","default":"10"},
+        {"at":"sbox_maxballoons","type":"number","min":0,"label":"Maximum Balloons","help":"Sets the maximum balloons a single player can create","default":"100"},
+        {"at":"sbox_maxeffects","type":"number","min":0,"label":"Maximum Effects","help":"Sets the maximum effect props a single player can create","default":"200"},
+        {"at":"sbox_maxdynamite","type":"number","min":0,"label":"Maximum Dynamite","help":"Sets the maximum dynamites a single player can create","default":"10"},
+        {"at":"sbox_maxlamps","type":"number","min":0,"label":"Maximum Lamps","help":"Sets the maximum lamps a single player can create","default":"3"},
+        {"at":"sbox_maxthrusters","type":"number","min":0,"label":"Maximum Thrusters","help":"Sets the maximum thrusters a single player can create","default":"50"},
+        {"at":"sbox_maxwheels","type":"number","min":0,"label":"Maximum Wheels","help":"Sets the maximum wheels a single player can create","default":"50"},
+        {"at":"sbox_maxhoverballs","type":"number","min":0,"label":"Maximum Hoverballs","help":"Sets the maximum hoverballs a single player can create","default":"50"},
+        {"at":"sbox_maxvehicles","type":"number","min":0,"label":"Maximum Vehicles","help":"Sets the maximum vehicles a single player can create","default":"4"},
+        {"at":"sbox_maxbuttons","type":"number","min":0,"label":"Maximum Buttons","help":"Sets the maximum buttons a single player can create","default":"50"},
+        {"at":"sbox_maxsents","type":"number","min":0,"label":"Maximum Entities","help":"Sets the maximum entities a single player can create","default":"100"},
+        {"at":"sbox_maxemitters","type":"number","min":0,"label":"Maximum Emitters","help":"Sets the maximum emitters a single player can create","default":"20"}
+      ]
+    },
+    {
+      "label": "SourceTV",
+      "fields": [
+        {"at":"tv_autorecord","type":"switch","bools":["0","1"],"label":["Enable Automatic Demo Recording","Demos automatisch aufnehmen"],"help":"If set, all games will be recorded as SourceTV demos","default":"0"},
+        {"at":"tv_maxclients","type":"number","min":0,"max":255,"unit":"viewers","label":["SourceTV Viewer Limit","Zuschauerplätze bei SourceTV"],"help":"Sets the maximum number of clients allowed to connect to the server's SourceTV. 0 = no SourceTV viewers are allowed, the game will only be recorded locally","default":"64"},
+        {"at":"tv_maxrate","type":"number","min":0,"label":["Maximum SourceTV Bandwidth","Höchste Datenrate von SourceTV"],"help":"Sets the maximum SourceTV spectator bandwidth rate allowed. 0 = unlimited","default":"8000"}
+      ]
+    }
+  ]
+}

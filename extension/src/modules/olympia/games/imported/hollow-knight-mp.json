@@ -1,0 +1,43 @@
+{
+  "id": "hollow-knight-mp",
+  "name": "Hollow Knight MP Mod",
+  "eggs": ["Hollow Knight MP Mod"],
+  "files": {
+    "serversettings": {"format":"json","path":"serversettings.json"}
+  },
+  "groups": [
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"IsPvpEnabled","type":"switch","bools":["False","True"],"label":"PvP","help":"Allow players to damage each other","default":"False"},
+        {"at":"IsBodyDamageEnabled","type":"switch","bools":["False","True"],"label":"Body Damage","help":"With PvP on, touching another player's body deals damage","default":"True"},
+        {"at":"AlwaysShowMapIcons","type":"switch","bools":["False","True"],"label":"Always Show Map Icons","help":"Show every player's map icon to everyone, regardless of charms","default":"False"},
+        {"at":"OnlyBroadcastMapIconWithWaywardCompass","type":"switch","bools":["False","True"],"label":"Map Icons Only With Wayward Compass","help":"Only broadcast a player's map icon while they wear the Wayward Compass charm","default":"True"},
+        {"at":"DisplayNames","type":"switch","bools":["False","True"],"label":"Display Names","help":"Show player names above their characters","default":"True"},
+        {"at":"TeamsEnabled","type":"switch","bools":["False","True"],"label":"Teams","help":"Let players join teams; team members can't damage each other","default":"False"},
+        {"at":"AllowSkins","type":"switch","bools":["False","True"],"label":"Allow Skins","help":"Let players use custom skins","default":"True"},
+        {"at":"AllowParries","type":"switch","bools":["False","True"],"label":"Allow Parries","help":"Let players parry each other's nail attacks","default":"True"}
+      ]
+    },
+    {
+      "label": ["Damage","Schaden"],
+      "fields": [
+        {"at":"NailDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Nail Damage","help":"Damage dealt to other players by Nail when PvP is on","default":"1"},
+        {"at":"GrubberflyElegyDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Grubberfly's Elegy Damage","help":"Damage dealt to other players by Grubberfly's Elegy when PvP is on","default":"1"},
+        {"at":"VengefulSpiritDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Vengeful Spirit Damage","help":"Damage dealt to other players by Vengeful Spirit when PvP is on","default":"1"},
+        {"at":"ShadeSoulDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Shade Soul Damage","help":"Damage dealt to other players by Shade Soul when PvP is on","default":"2"},
+        {"at":"DesolateDiveDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Desolate Dive Damage","help":"Damage dealt to other players by Desolate Dive when PvP is on","default":"1"},
+        {"at":"DescendingDarkDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Descending Dark Damage","help":"Damage dealt to other players by Descending Dark when PvP is on","default":"2"},
+        {"at":"HowlingWraithDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Howling Wraiths Damage","help":"Damage dealt to other players by Howling Wraiths when PvP is on","default":"1"},
+        {"at":"AbyssShriekDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Abyss Shriek Damage","help":"Damage dealt to other players by Abyss Shriek when PvP is on","default":"2"},
+        {"at":"GreatSlashDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Great Slash Damage","help":"Damage dealt to other players by Great Slash when PvP is on","default":"2"},
+        {"at":"DashSlashDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Dash Slash Damage","help":"Damage dealt to other players by Dash Slash when PvP is on","default":"2"},
+        {"at":"CycloneSlashDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Cyclone Slash Damage","help":"Damage dealt to other players by Cyclone Slash when PvP is on","default":"1"},
+        {"at":"SporeShroomDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Spore Shroom Damage","help":"Damage dealt to other players by Spore Shroom when PvP is on","default":"1"},
+        {"at":"SporeDungShroomDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Spore Shroom with Defender's Crest Damage","help":"Damage dealt to other players by Spore Shroom with Defender's Crest when PvP is on","default":"1"},
+        {"at":"ThornOfAgonyDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Thorns of Agony Damage","help":"Damage dealt to other players by Thorns of Agony when PvP is on","default":"1"},
+        {"at":"SharpShadowDamage","type":"number","min":0,"max":255,"unit":"masks","label":"Sharp Shadow Damage","help":"Damage dealt to other players by Sharp Shadow when PvP is on","default":"1"}
+      ]
+    }
+  ]
+}

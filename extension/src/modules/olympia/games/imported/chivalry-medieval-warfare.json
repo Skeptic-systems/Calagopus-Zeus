@@ -1,0 +1,28 @@
+{
+  "id": "chivalry-medieval-warfare",
+  "name": "Chivalry: Medieval Warfare",
+  "eggs": ["Chivalry: Medieval Warfare"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "pcserver-udkgame": {"format":"ini","path":"UDKGame/Config/PCServer-UDKGame.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Engine.GameReplicationInfo","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that is displayed in the server list"},
+        {"at":["Engine.GameReplicationInfo","MessageOfTheDay"],"type":"text","label":["Server MOTD","Willkommensnachricht"],"help":"Sets the welcome message (MOTD) displayed when players join the server","default":"Welcome to my server!"},
+        {"at":["Engine.AccessControl","bAuthenticateServer"],"type":"switch","bools":["False","True"],"label":"Authenticate Server","default":"True"},
+        {"at":["Engine.AccessControl","GamePassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Default is no password"},
+        {"at":["Engine.AccessControl","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password for server admin login. Default is a strong, random password"},
+        {"at":["Engine.GameInfo","bAdminCanPause"],"type":"switch","label":"Admins Can Pause Server","default":"false"},
+        {"at":["AOC.AOCGame","bDontAddSdkMapsToList"],"type":"switch","label":"Disable Automatically Adding Custom Maps To List","help":"If set, downloaded custom maps will not be added to the maplist, unless they are specifically listed in 'PCServer-UDKGame.ini'","default":"false"},
+        {"at":["Engine.GameInfo","GameDifficulty"],"type":"number","min":0,"label":["Difficulty Level","Schwierigkeit"],"default":"1.000000"},
+        {"at":["Engine.GameInfo","bChangeLevels"],"type":"switch","bools":["False","True"],"label":"Change Levels","help":"If set, the level of the server can be changed","default":"True"},
+        {"at":["Engine.GameInfo","MaxPlayers"],"type":"number","min":1,"max":64,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"32"},
+        {"at":["Engine.GameInfo","MaxSpectators"],"type":"number","min":0,"unit":"spectators","label":["Spectator Limit","Zuschauerplätze"],"help":"Sets the maximum number of spectators allowed on the server at one time","default":"0"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "operation-harsh-doorstop",
+  "name": "Operation: Harsh Doorstop",
+  "eggs": ["Operation: Harsh Doorstop"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["HarshDoorstop/Saved/Config/LinuxServer/Game.ini","HarshDoorstop/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as it appears publicly in the server browser"},
+        {"at":"Map","type":"select","options":[["AAS-TestMap","AAS Test Map (default)"],["Argonne","WWI: Argonne"],["SaintQuentin","WWI: Saint Quentin (expansion)"],["Carentan","WWII: Carentan (expansion)"],["Montecassino","WWII: Monte Cassino"],["OmahaBeach","WWII: Omaha Beach (expansion)"],["LamDong","Vietnam: Lam Dong"],["Tan_Binh","Vietnam: Tan Binh (expansion)"],["Khafji_P","Gulf War: Khafji"],["Risala","Modern Era: Risala"]],"label":"Initial Map","help":"Sets the map for the server. If \"Custom\" is selected, Custom Map Name must also be set","default":"AAS-TestMap"},
+        {"at":"CustomMap","type":"text","label":"Custom Map Name","help":"Sets a custom map for the server. \"Custom\" type must be selected under Map, and the map files included in HarshDoorstop/Mods"},
+        {"at":"CustomBluforFaction","type":"text","label":"Custom BluFor Faction","help":"Sets a custom BluFor team faction. \"Custom\" type must be selected under BluFor Faction, and the faction files included in HarshDoorstop/Mods"},
+        {"at":"CustomOpforFaction","type":"text","label":"Custom OpFor Faction","help":"Sets a custom OpFor team faction. \"Custom\" type must be selected under OpFor Faction, and the faction files included in HarshDoorstop/Mods"}
+      ]
+    },
+    {
+      "label": ["Steam Downloads","Steam-Downloads"],
+      "fields": [
+        {"at":"ServerBuild","type":"select","options":[["736590","Release build (default)"],["1307180","Development build"]],"label":"Server Build","help":"Sets the server build to install. The client build must match. Update the server after changing this setting","default":"736590"}
+      ]
+    }
+  ]
+}

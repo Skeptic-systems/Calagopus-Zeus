@@ -1,0 +1,68 @@
+{
+  "id": "tmodloader14",
+  "name": "tModLoader",
+  "eggs": ["tModLoader","tModloader"],
+  "actions": {"kick":"kick {player}","ban":"ban {player}","say":"say {text}","save":"save"},
+  "files": {
+    "serverconfig": {"format":"key-value","path":"serverconfig.txt"}
+  },
+  "groups": [
+    {
+      "label": ["Server Updates","Updates"],
+      "fields": [
+        {"at":"Source","type":"select","options":[["GitHub","GitHub"],["Steam","Steam"]],"label":["Update Source","Quelle der Updates"],"help":"Select where to obtain tModLoader. Steam requires you to own [Terraria](https://store.steampowered.com/app/105600/Terraria/) & [tModLoader](https://store.steampowered.com/app/1281930/tModLoader/) on your account and accept tModLoader's ToS by installing it as a game to a device you can login from.","default":"GitHub"},
+        {"at":"DotnetVersion","type":"text","label":["Dotnet Version","Version von .NET"],"help":"Sets the .NET Runtime [8.0](https://dotnet.microsoft.com/en-us/download/dotnet/8.0) or [6.0](https://dotnet.microsoft.com/en-us/download/dotnet/6.0) version to install, as appropriate to the server version. Empty = latest version for the release stream specified under Dotnet Release Stream. Update the server after changing this setting"}
+      ]
+    },
+    {
+      "label": ["Generation","Welt erzeugen"],
+      "fields": [
+        {"at":"difficulty","type":"select","options":[["0","Classic","Klassisch"],["1","Expert","Experte"],["2","Master","Meister"],["3","Journey","Reise"]],"label":["Difficulty","Schwierigkeit"],"help":"The difficulty of a newly generated world","default":"0"},
+        {"at":"worldrollbackstokeep","type":"number","unit":"Backups","label":["Backup count","Aufbewahrte Backups"],"help":"Sets the number of rolling world backups to keep","default":"2"}
+      ]
+    },
+    {
+      "label": "ModLoader",
+      "fields": [
+        {"at":"modpath","type":"text","label":["Mod Path","Ordner der Mods"],"help":"Where tModLoader will read mods from. [instructions](https://github.com/jasperfirecai2/amp-templates/wiki/Managing-mods-with-tmodloader)","default":"ModLoader/Mods"},
+        {"at":"modpack","type":"text","label":["Mod Pack","Modpaket"],"help":"Which modpack to load (does not install mods for you!)"}
+      ]
+    },
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"worldpath","type":"text","label":["World Path","Ordner der Welten"],"help":"The relative path to save worlds in","default":"ModLoader/Worlds"},
+        {"at":"world","type":"text","label":["World Name","Name der Welt"],"help":"Which world to load on boot","default":"ModLoader/Worlds/world.wld"},
+        {"at":"maxplayers","type":"number","min":1,"unit":"Users","label":["Max Players","Spielerplätze"],"default":"8"},
+        {"at":"password","type":"password","label":["Password","Passwort"],"help":"The password players must enter to join"},
+        {"at":"banlist","type":"text","label":["Ban List","Bannliste"],"help":"Where to store the ban list","default":"banlist.txt"},
+        {"at":"motd","type":"text","label":["Motd","Willkommensnachricht"],"help":"The motto / message of the day","default":"Welcome!"},
+        {"at":"language","type":"select","options":[["en-US","English","Englisch"],["de-DE","German","Deutsch"],["it-IT","Italian","Italienisch"],["fr-FR","French","Französisch"],["es-ES","Spanish","Spanisch"],["ru-RU","Russian","Russisch"],["zh-Hans","Chinese","Chinesisch"],["pt-PT","Portuguese","Portugiesisch"],["pt-BR","Portuguese (Brazil)","Portugiesisch (Brasilien)"],["pl-PL","Polish","Polnisch"]],"label":["Language","Sprache"],"help":"The language of your server","default":"en-US"},
+        {"at":"priority","type":"select","options":[["0","Realtime","Echtzeit"],["1","High","Hoch"],["2","Above Normal","Höher als normal"],["3","Normal"],["4","Below Normal","Niedriger als normal"],["5","Idle","Leerlauf"]],"label":["Priority","Priorität"],"help":"The process priority","default":"1"},
+        {"at":"npcstream","type":"number","label":["NPC Stream","NPCs früher übertragen"],"help":"Reduces enemy skipping but increases bandwidth usage. The lower the number the less skipping will happen, but more data is sent. 0 is off.","default":"60"},
+        {"at":"slowliquids","type":"switch","bools":["0","1"],"label":["Slower Liquids","Langsamere Flüssigkeiten"],"help":"Reduces maximum liquids moving at the same time. If enabled may reduce lag but liquids may take longer to settle.","default":"1"},
+        {"at":"secure","type":"switch","bools":["0","1"],"label":["Cheat Protection","Schutz vor Cheats"],"help":"Enable/Disable additional cheat protection. This may cause unwanted automatic kicks","default":"0"}
+      ]
+    },
+    {
+      "label": ["Journey Permissions","Rechte im Reisemodus"],
+      "fields": [
+        {"at":"journeypermission_time_setfrozen","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Freeze time","Zeit anhalten"],"default":"2"},
+        {"at":"journeypermission_time_setdawn","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Set to Dawn","Auf Morgendämmerung stellen"],"default":"2"},
+        {"at":"journeypermission_time_setnoon","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Set to Noon","Auf Mittag stellen"],"default":"2"},
+        {"at":"journeypermission_time_setdusk","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Set to Dusk","Auf Abenddämmerung stellen"],"default":"2"},
+        {"at":"journeypermission_time_setmidnight","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Set to Midnight","Auf Mitternacht stellen"],"default":"2"},
+        {"at":"journeypermission_godmode","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["God Mode","Gottmodus"],"default":"2"},
+        {"at":"journeypermission_wind_setstrength","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Set wind intensity","Windstärke"],"default":"2"},
+        {"at":"journeypermission_rain_setstrength","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Set rain intensity","Regenstärke"],"default":"2"},
+        {"at":"journeypermission_time_setspeed","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Change game speed","Spieltempo"],"default":"2"},
+        {"at":"journeypermission_rain_setfrozen","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Lock rain conditions","Regen festhalten"],"default":"2"},
+        {"at":"journeypermission_wind_setfrozen","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Lock Wind conditions","Wind festhalten"],"default":"2"},
+        {"at":"journeypermission_increaseplacementrange","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Placement Range","Baureichweite"],"default":"2"},
+        {"at":"journeypermission_setdifficulty","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Difficulty changing","Schwierigkeit ändern"],"default":"2"},
+        {"at":"journeypermission_biomespread_setfrozen","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Biome / Evil Spreading","Ausbreitung der Biome"],"default":"2"},
+        {"at":"journeypermission_setspawnrate","type":"select","options":[["0","Locked for everyone","Für alle gesperrt"],["1","Can only be changed by host","Nur der Host"],["2","Can be changed by everyone","Alle"]],"label":["Spawn Rate","Spawnrate"],"default":"2"}
+      ]
+    }
+  ]
+}

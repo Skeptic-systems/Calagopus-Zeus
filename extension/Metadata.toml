@@ -1,0 +1,3 @@
+package_name = "dev.skeptic.zeus"
+name = "Zeus"
+panel_version = ">=1.3.0"

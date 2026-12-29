@@ -1,0 +1,25 @@
+{
+  "id": "killing-floor",
+  "name": "Killing Floor",
+  "eggs": ["Killing Floor"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "killingfloor": {"format":"ini","path":"System/KillingFloor.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["IpDrv.UdpGamespyQuery","OldQueryPortNumber"],"type":"number","label":"GameSpy Port"},
+        {"at":["Engine.GameReplicationInfo","AdminName"],"type":"text","label":"Admin Name"},
+        {"at":["Engine.GameReplicationInfo","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server to be displayed in the server browser"},
+        {"at":["UWeb.WebServer","bEnabled"],"type":"switch","bools":["False","True"],"label":"Enable Web Admin Interface","help":"If set, the web admin interface will be enabled, allowing the server to be managed in a browser","default":"True"},
+        {"at":["Engine.AccessControl","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password to become admin in-game or to use the web admin interface. Username is \"admin\""},
+        {"at":["Engine.AccessControl","GamePassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server. Empty = no password"},
+        {"at":["Engine.GameInfo","MaxSpectators"],"type":"number","label":["Spectator Limit","Zuschauerplätze"],"help":"Set the maximum number of spectators that can connect to the server at one time","default":"2"},
+        {"at":["Engine.GameInfo","bAdminCanPause"],"type":"switch","bools":["False","True"],"label":"Allow Admins To Pause","help":"If set, an admin will be able to pause the game","default":"False"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "dragons-dogma-online",
+  "name": "Dragons Dogma Online",
+  "eggs": ["Dragons Dogma Online"],
+  "files": {
+    "arrowgene-ddon-config": {"format":"json","path":"Server/Files/Arrowgene.Ddon.config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["GameServerSetting","ServerSetting","TcpServerSettings","MaxConnections"],"type":"number","min":1,"max":10000,"label":["Max Players","Spielerplätze"],"help":"Sets the maximum number of players that can be logged in to the channel, and the maximum connections the game and login servers accept","default":"100"},
+        {"at":["LoginServerSetting","ServerSetting","TcpServerSettings","MaxConnections"],"type":"number","min":1,"max":10000,"label":["Max Players","Spielerplätze"],"help":"Sets the maximum number of players that can be logged in to the channel, and the maximum connections the game and login servers accept","default":"100"},
+        {"at":["WebServerSetting","PublicWebEndPoint","DomainName"],"type":"text","label":"Public Web Endpoint Domain Name","help":"Sets the domain name the web server advertises for itself, if any"},
+        {"at":["WebServerSetting","WebSetting","WebEndpoints","0","IsHttps"],"type":"switch","label":"Web HTTPS","help":"If enabled, the web server serves HTTPS and advertises https links. Requires Web HTTPS Certificate Path","default":"false"},
+        {"at":["WebServerSetting","PublicWebEndPoint","IsHttps"],"type":"switch","label":"Web HTTPS","help":"If enabled, the web server serves HTTPS and advertises https links. Requires Web HTTPS Certificate Path","default":"false"},
+        {"at":["WebServerSetting","WebSetting","WebEndpoints","0","HttpsCertPath"],"type":"text","label":"Web HTTPS Certificate Path","help":"Sets the path of the PFX certificate file used when Web HTTPS is enabled"},
+        {"at":["WebServerSetting","WebSetting","WebEndpoints","0","HttpsCertPw"],"type":"password","label":"Web HTTPS Certificate Password","help":"Sets the password of the certificate file used when Web HTTPS is enabled"},
+        {"at":["WebServerSetting","WebSetting","ServerHeader"],"type":"text","label":"Web Server Header","help":"Sets the value of the Server header sent in web server responses. Empty = none"}
+      ]
+    },
+    {
+      "label": "Login Server",
+      "fields": [
+        {"at":["LoginServerSetting","AccountRequired"],"type":"switch","label":"Account Required","help":"If enabled, players must use an existing account to log in. If disabled, an account is created automatically on first login","default":"false"},
+        {"at":["LoginServerSetting","NoOperationTimeOutTime"],"type":"number","min":0,"unit":"seconds","label":"Idle Timeout","help":"Sets how long a client can stay idle before it is disconnected","default":"14400"},
+        {"at":["LoginServerSetting","KickOnMultipleLogin"],"type":"switch","label":"Kick on Multiple Login","help":"If enabled, an account that is already logged in is kicked when it logs in again","default":"false"},
+        {"at":["LoginServerSetting","KickOnMultipleLoginTries"],"type":"number","min":0,"label":"Kick on Multiple Login Tries","help":"Sets how many times the server checks for the previous session to end when Kick on Multiple Login is enabled","default":"3"},
+        {"at":["LoginServerSetting","KickOnMultipleLoginTimer"],"type":"number","min":0,"unit":"ms","label":"Kick on Multiple Login Timer","help":"Sets the wait between those checks when Kick on Multiple Login is enabled","default":"5000"}
+      ]
+    },
+    {
+      "label": ["Database","Datenbank"],
+      "fields": [
+        {"at":["DatabaseSetting","Type"],"type":"select","options":[["sqlite","SQLite (default)"],["SQLiteInMemory","SQLite In Memory"],["PostgreSQL","PostgreSQL"]],"label":"Database Type","help":"Sets the database the server uses. SQLite stores the database in Server/Files/Database/db.sqlite. SQLite In Memory keeps it in memory and backs it up to that file on start and stop. PostgreSQL connects to the external server set below","default":"sqlite"},
+        {"at":["DatabaseSetting","Host"],"type":"text","label":"Database Host","help":"Sets the PostgreSQL server host. Only used if Database Type is PostgreSQL","default":"localhost"},
+        {"at":["DatabaseSetting","User"],"type":"text","label":"Database User","help":"Sets the PostgreSQL user. Only used if Database Type is PostgreSQL"},
+        {"at":["DatabaseSetting","Password"],"type":"password","label":"Database Password","help":"Sets the PostgreSQL password. Only used if Database Type is PostgreSQL"},
+        {"at":["DatabaseSetting","Database"],"type":"text","label":"Database Name","help":"Sets the PostgreSQL database name. Only used if Database Type is PostgreSQL","default":"Ddon"},
+        {"at":["DatabaseSetting","WipeOnStartup"],"type":"switch","label":"Wipe Database on Startup","help":"If enabled, the database is wiped every time the server starts. All accounts and characters are lost","default":"false"},
+        {"at":["DatabaseSetting","EnableTracing"],"type":"switch","label":"Database Tracing","help":"If enabled, SQLite logs extra trace output and PostgreSQL includes error details","default":"true"},
+        {"at":["DatabaseSetting","BufferSize"],"type":"number","min":0,"label":"Database Buffer Size","help":"Sets the SQLite cache size in KiB, or the PostgreSQL read, write and socket buffer sizes in bytes","default":"32768"},
+        {"at":["DatabaseSetting","EnablePooling"],"type":"switch","label":"Database Connection Pooling","help":"If enabled, the database driver pools connections. Disable when an external pool such as PgBouncer is used","default":"true"},
+        {"at":["DatabaseSetting","NoResetOnClose"],"type":"switch","label":"No Reset on Close","help":"PostgreSQL only. If enabled, pooled connections are not reset when closed. Enable when using PgBouncer","default":"true"},
+        {"at":["DatabaseSetting","MaxAutoPrepare"],"type":"number","min":0,"label":"Max Auto Prepare","help":"PostgreSQL only. Sets how many statements are automatically prepared and kept at most","default":"200"}
+      ]
+    },
+    {
+      "label": "Mail",
+      "fields": [
+        {"at":["WebServerSetting","MailSetting","MailRequired"],"type":"switch","label":"Mail Required","help":"If enabled, new accounts must verify an email address","default":"false"},
+        {"at":["WebServerSetting","MailSetting","IsHttps"],"type":"switch","label":"Mail Links Use HTTPS","help":"If enabled, links in emails use https","default":"false"},
+        {"at":["WebServerSetting","MailSetting","DomainUrl"],"type":"text","label":"Mail Domain URL","help":"Sets the domain used in links in emails","default":"www.dd.on"},
+        {"at":["WebServerSetting","MailSetting","SmtpServer"],"type":"text","label":"SMTP Server","help":"Sets the SMTP server used to send emails","default":"smtp.dd.on"},
+        {"at":["WebServerSetting","MailSetting","SmtpUser"],"type":"text","label":"SMTP User","default":"no-reply@dd.on"},
+        {"at":["WebServerSetting","MailSetting","SmtpPassword"],"type":"password","label":"SMTP Password"},
+        {"at":["WebServerSetting","MailSetting","FromAddress"],"type":"text","label":"From Address","help":"Sets the address emails are sent from","default":"no-reply@dd.on"},
+        {"at":["WebServerSetting","MailSetting","LogoLink"],"type":"text","label":"Logo Link","help":"Sets the URL of the logo image shown in emails"},
+        {"at":["WebServerSetting","MailSetting","SubjectNewAccount"],"type":"text","label":"New Account Subject","help":"Sets the subject of the new account email","default":"DDON - Welcome to Ddon!"},
+        {"at":["WebServerSetting","MailSetting","SubjectVerifyEmail"],"type":"text","label":"Verify Email Subject","help":"Sets the subject of the email verification email","default":"DDON - Verify your email address"},
+        {"at":["WebServerSetting","MailSetting","SubjectPasswordReset"],"type":"text","label":"Password Reset Subject","help":"Sets the subject of the password reset email","default":"DDON - Password reset request"}
+      ]
+    },
+    {
+      "label": ["Logging","Logs"],
+      "fields": [
+        {"at":["GameServerSetting","ServerSetting","LogLevel"],"type":"number","min":0,"label":"Game Server Log Level","help":"Sets the game server log verbosity. 0 = default; higher values log more","default":"0"},
+        {"at":["GameServerSetting","ServerSetting","LogUnknownPackets"],"type":"switch","label":"Game Server Log Unknown Packets","help":"If enabled, the game server logs packets it has no handler for","default":"false"},
+        {"at":["GameServerSetting","ServerSetting","LogIncomingPackets"],"type":"switch","label":"Game Server Log Incoming Packets","help":"If enabled, the game server logs the headers of packets it receives","default":"false"},
+        {"at":["GameServerSetting","ServerSetting","LogIncomingPacketPayload"],"type":"switch","label":"Game Server Log Incoming Packet Payload","help":"If enabled, the game server logs the full payload of packets it receives","default":"false"},
+        {"at":["GameServerSetting","ServerSetting","LogIncomingPacketStructure"],"type":"switch","label":"Game Server Log Incoming Packet Structure","help":"If enabled, the game server logs the decoded fields of packets it receives","default":"false"},
+        {"at":["GameServerSetting","ServerSetting","LogOutgoingPackets"],"type":"switch","label":"Game Server Log Outgoing Packets","help":"If enabled, the game server logs the headers of packets it sends","default":"false"},
+        {"at":["GameServerSetting","ServerSetting","LogOutgoingPacketPayload"],"type":"switch","label":"Game Server Log Outgoing Packet Payload","help":"If enabled, the game server logs the full payload of packets it sends","default":"false"},
+        {"at":["GameServerSetting","ServerSetting","LogOutgoingPacketStructure"],"type":"switch","label":"Game Server Log Outgoing Packet Structure","help":"If enabled, the game server logs the decoded fields of packets it sends","default":"false"},
+        {"at":["GameServerSetting","ServerSetting","ConsumerQueueCapacityPerLane"],"type":"number","min":1,"label":"Game Server Queue Capacity Per Lane","help":"Sets how many network events the game server can queue per lane before networking stalls","default":"100000"},
+        {"at":["LoginServerSetting","ServerSetting","LogLevel"],"type":"number","min":0,"label":"Login Server Log Level","help":"Sets the login server log verbosity. 0 = default; higher values log more","default":"0"},
+        {"at":["LoginServerSetting","ServerSetting","LogUnknownPackets"],"type":"switch","label":"Login Server Log Unknown Packets","help":"If enabled, the login server logs packets it has no handler for","default":"false"},
+        {"at":["LoginServerSetting","ServerSetting","LogIncomingPackets"],"type":"switch","label":"Login Server Log Incoming Packets","help":"If enabled, the login server logs the headers of packets it receives","default":"false"},
+        {"at":["LoginServerSetting","ServerSetting","LogIncomingPacketPayload"],"type":"switch","label":"Login Server Log Incoming Packet Payload","help":"If enabled, the login server logs the full payload of packets it receives","default":"false"},
+        {"at":["LoginServerSetting","ServerSetting","LogIncomingPacketStructure"],"type":"switch","label":"Login Server Log Incoming Packet Structure","help":"If enabled, the login server logs the decoded fields of packets it receives","default":"false"},
+        {"at":["LoginServerSetting","ServerSetting","LogOutgoingPackets"],"type":"switch","label":"Login Server Log Outgoing Packets","help":"If enabled, the login server logs the headers of packets it sends","default":"false"},
+        {"at":["LoginServerSetting","ServerSetting","LogOutgoingPacketPayload"],"type":"switch","label":"Login Server Log Outgoing Packet Payload","help":"If enabled, the login server logs the full payload of packets it sends","default":"false"},
+        {"at":["LoginServerSetting","ServerSetting","LogOutgoingPacketStructure"],"type":"switch","label":"Login Server Log Outgoing Packet Structure","help":"If enabled, the login server logs the decoded fields of packets it sends","default":"false"},
+        {"at":["LoginServerSetting","ServerSetting","ConsumerQueueCapacityPerLane"],"type":"number","min":1,"label":"Login Server Queue Capacity Per Lane","help":"Sets how many network events the login server can queue per lane before networking stalls","default":"100000"}
+      ]
+    },
+    {
+      "label": "Metrics",
+      "fields": [
+        {"at":["GameMetricSettings","Enabled"],"type":"switch","label":"Game Server Metrics","help":"If enabled, the game server records metrics snapshots to files under Server/Files/www/metrics","default":"false"},
+        {"at":["GameMetricSettings","SamplingIntervalMs"],"type":"number","min":100,"unit":"ms","label":"Game Metrics Sampling Interval","help":"Sets how often game server metrics are sampled","default":"1000"},
+        {"at":["GameMetricSettings","FileMetricsSinkRetentionMin"],"type":"number","min":1,"unit":"minutes","label":"Game Metrics Retention","help":"Sets how long game server metrics are kept","default":"1440"},
+        {"at":["GameMetricSettings","FileMetricsExportIntervalMs"],"type":"number","min":1000,"unit":"ms","label":"Game Metrics Export Interval","help":"Sets how often game server metrics are written to file","default":"30000"},
+        {"at":["LoginMetricSettings","Enabled"],"type":"switch","label":"Login Server Metrics","help":"If enabled, the login server records metrics snapshots to files under Server/Files/www/metrics","default":"false"},
+        {"at":["LoginMetricSettings","SamplingIntervalMs"],"type":"number","min":100,"unit":"ms","label":"Login Metrics Sampling Interval","help":"Sets how often login server metrics are sampled","default":"1000"},
+        {"at":["LoginMetricSettings","FileMetricsSinkRetentionMin"],"type":"number","min":1,"unit":"minutes","label":"Login Metrics Retention","help":"Sets how long login server metrics are kept","default":"1440"},
+        {"at":["LoginMetricSettings","FileMetricsExportIntervalMs"],"type":"number","min":1000,"unit":"ms","label":"Login Metrics Export Interval","help":"Sets how often login server metrics are written to file","default":"30000"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "nuclear-option",
+  "name": "Nuclear Option",
+  "eggs": ["Nuclear Option"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "dedicatedserverconfig": {"format":"json","path":"DedicatedServerConfig.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Port","Value"],"type":"number","label":"Port"},
+        {"at":["Port","IsOverride"],"type":"text","label":"Override Port","default":"true"},
+        {"at":["QueryPort","Value"],"type":"number","label":"Query Port"},
+        {"at":["QueryPort","IsOverride"],"type":"text","label":"Override Query Port","default":"true"},
+        {"at":"MissionDirectory","type":"text","label":"Mission Directory"},
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as it appears in the server list"},
+        {"at":"Password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server"},
+        {"at":"ModdedServer","type":"switch","label":"Modded Server","help":"If set, the server will be specified as a modded server","default":"false"},
+        {"at":"MaxPlayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"16"},
+        {"at":"NoPlayerStopTime","type":"number","min":0,"unit":"seconds","label":"No Player Stop Time","help":"Sets the time before the server stops when no players are connected","default":"30.0"},
+        {"at":"RotationType","type":"select","options":[["0","Sequential (default)"],["1","Random"]],"label":"Mission Rotation Mode","help":"Sets the mission rotation mode. Missions can be [configured](https://gist.github.com/James-Frowen/fb12f73c28ff455430dcc288b7010319#loading-missions) in 'DedicatedServerConfig.json'","default":"0"}
+      ]
+    }
+  ]
+}

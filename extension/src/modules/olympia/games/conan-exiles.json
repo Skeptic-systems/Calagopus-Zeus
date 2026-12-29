@@ -1,0 +1,70 @@
+{
+  "id": "conan-exiles",
+  "name": "Conan Exiles",
+  "eggs": ["Conan Exiles Enhanced"],
+  "query": { "protocol": "source" },
+  "connect": "steam://connect/{address}",
+  "lists": [
+    { "id": "whitelist", "path": "ConanSandbox/Saved/whitelist.txt", "hint": ["One Steam ID per line", "Eine Steam-ID pro Zeile"] },
+    { "id": "bans", "path": "ConanSandbox/Saved/blacklist.txt", "hint": ["One Steam ID per line", "Eine Steam-ID pro Zeile"] }
+  ],
+  "files": {
+    "settings": {
+      "path": ["ConanSandbox/Saved/Config/LinuxServer/ServerSettings.ini", "ConanSandbox/Saved/Config/WindowsServer/ServerSettings.ini"],
+      "format": "ini",
+      "exclusive": true
+    }
+  },
+  "groups": [
+    {
+      "label": ["Server", "Server"],
+      "fields": [
+        { "at": ["ServerSettings", "AdminPassword"], "type": "password", "label": ["Admin password", "Admin-Passwort"] },
+        { "at": ["ServerSettings", "ServerMessageOfTheDay"], "type": "text", "label": ["Welcome message", "Willkommensnachricht"] },
+        { "at": ["ServerSettings", "serverRegion"], "type": "select", "label": ["Region", "Region"], "options": [["0", "Europe", "Europa"], ["1", "North America", "Nordamerika"], ["2", "Asia", "Asien"], ["3", "Australia", "Australien"], ["4", "South America", "Südamerika"], ["5", "Japan", "Japan"]], "default": "0" },
+        { "at": ["ServerSettings", "ServerCommunity"], "type": "select", "label": ["Style of play", "Spielstil"], "options": [["0", "Not set", "Keine Angabe"], ["1", "Purist", "Puristisch"], ["2", "Relaxed", "Entspannt"], ["3", "Hard core", "Hardcore"], ["4", "Role playing", "Rollenspiel"], ["5", "Experimental", "Experimentell"]], "default": "0" },
+        { "at": ["ServerSettings", "MaxNudity"], "type": "select", "label": ["Nudity", "Nacktheit"], "options": [["0", "None", "Keine"], ["1", "Partial", "Teilweise"], ["2", "Full", "Vollständig"]], "default": "0" },
+        { "at": ["ServerSettings", "IsBattlEyeEnabled"], "type": "switch", "bools": ["False", "True"], "label": ["BattlEye", "BattlEye"], "default": "False" },
+        { "at": ["ServerSettings", "IsVACEnabled"], "type": "switch", "bools": ["False", "True"], "label": ["Valve Anti-Cheat", "Valve Anti-Cheat"], "default": "False" },
+        { "at": ["ServerSettings", "ClanMaxSize"], "type": "number", "min": 1, "label": ["Largest clan", "Größe eines Clans"], "default": "10" }
+      ]
+    },
+    {
+      "label": ["Fights and death", "Kampf und Tod"],
+      "fields": [
+        { "at": ["ServerSettings", "PVPEnabled"], "type": "switch", "bools": ["False", "True"], "label": ["Players can hurt each other", "Spieler können sich verletzen"], "default": "False" },
+        { "at": ["ServerSettings", "CanDamagePlayerOwnedStructures"], "type": "switch", "bools": ["False", "True"], "label": ["Buildings of players can be damaged", "Gebäude von Spielern sind zerstörbar"], "default": "False" },
+        { "at": ["ServerSettings", "AvatarsDisabled"], "type": "switch", "bools": ["False", "True"], "label": ["No avatars of gods", "Keine Avatare der Götter"], "default": "False" },
+        { "at": ["ServerSettings", "DropEquipmentOnDeath"], "type": "switch", "bools": ["False", "True"], "label": ["Drop the equipment at death", "Ausrüstung beim Tod verlieren"], "default": "True" },
+        { "at": ["ServerSettings", "DropBackpackOnDeath"], "type": "switch", "bools": ["False", "True"], "label": ["Drop the backpack at death", "Rucksack beim Tod verlieren"], "default": "True" },
+        { "at": ["ServerSettings", "EverybodyCanLootCorpse"], "type": "switch", "bools": ["False", "True"], "label": ["Everybody can loot bodies", "Jeder darf Leichen plündern"], "default": "True" },
+        { "at": ["ServerSettings", "PlayerDamageMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Damage by players", "Schaden durch Spieler"], "default": "1.0" },
+        { "at": ["ServerSettings", "NPCDamageMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Damage by creatures", "Schaden durch Kreaturen"], "default": "1.0" },
+        { "at": ["ServerSettings", "NPCHealthMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Health of creatures", "Leben von Kreaturen"], "default": "1.0" }
+      ]
+    },
+    {
+      "label": ["Progress and harvest", "Fortschritt und Ernte"],
+      "fields": [
+        { "at": ["ServerSettings", "PlayerXPRateMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Experience", "Erfahrung"], "default": "1.0" },
+        { "at": ["ServerSettings", "PlayerXPKillMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Experience for kills", "Erfahrung für Kills"], "default": "1.0" },
+        { "at": ["ServerSettings", "PlayerXPHarvestMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Experience for harvesting", "Erfahrung fürs Ernten"], "default": "1.0" },
+        { "at": ["ServerSettings", "PlayerXPCraftMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Experience for crafting", "Erfahrung fürs Herstellen"], "default": "1.0" },
+        { "at": ["ServerSettings", "HarvestAmountMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Harvest", "Erntemenge"], "default": "1.0" },
+        { "at": ["ServerSettings", "ResourceRespawnSpeedMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Resources come back", "Rohstoffe wachsen nach"], "default": "1.0" },
+        { "at": ["ServerSettings", "NPCRespawnMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Creatures come back", "Kreaturen kommen zurück"], "default": "1.0" },
+        { "at": ["ServerSettings", "ItemSpoilRateScale"], "type": "number", "min": 0, "unit": "×", "label": ["Food spoils", "Nahrung verdirbt"], "default": "1.0" },
+        { "at": ["ServerSettings", "StaminaCostMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Used stamina", "Ausdauerverbrauch"], "default": "1.0" },
+        { "at": ["ServerSettings", "LandClaimRadiusMultiplier"], "type": "number", "min": 0, "unit": "×", "label": ["Claimed land around buildings", "Beanspruchtes Land um Gebäude"], "default": "1.0" }
+      ]
+    },
+    {
+      "label": ["Day and night", "Tag und Nacht"],
+      "fields": [
+        { "at": ["ServerSettings", "DayCycleSpeedScale"], "type": "number", "min": 0, "unit": "×", "label": ["Speed of time", "Geschwindigkeit der Zeit"], "default": "1.0" },
+        { "at": ["ServerSettings", "DayTimeSpeedScale"], "type": "number", "min": 0, "unit": "×", "label": ["Speed of the day", "Geschwindigkeit des Tages"], "default": "1.0" },
+        { "at": ["ServerSettings", "NightTimeSpeedScale"], "type": "number", "min": 0, "unit": "×", "label": ["Speed of the night", "Geschwindigkeit der Nacht"], "default": "1.0" }
+      ]
+    }
+  ]
+}

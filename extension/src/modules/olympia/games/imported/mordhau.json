@@ -1,0 +1,23 @@
+{
+  "id": "mordhau",
+  "name": "Mordhau",
+  "eggs": ["Mordhau","Mordhau Wine"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["Mordhau/Saved/Config/LinuxServer/Game.ini","Mordhau/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/Mordhau.MordhauGameSession","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Name of the server in the browser."},
+        {"at":["/Script/Mordhau.MordhauGameSession","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"The password users need to join the server."},
+        {"at":["/Script/Mordhau.MordhauGameSession","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"The password to become admin in the server."},
+        {"at":["/Script/Mordhau.MordhauGameSession","MaxSlots"],"type":"number","min":1,"label":["Max Players","Spielerplätze"],"help":"Max players that can join at a time.","default":"16"},
+        {"at":["/Script/Mordhau.MordhauGameSession","bAdvertiseServerViaSteam"],"type":"switch","bools":["False","True"],"label":"Advertise on Steam","help":"Enable to display the server in the Steam browser list.","default":"True"},
+        {"at":["/Script/Mordhau.MordhauGameSession","RconTimeout"],"type":"number","label":"RconTimeout","default":"0"}
+      ]
+    }
+  ]
+}

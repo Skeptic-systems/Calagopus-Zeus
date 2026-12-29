@@ -1,0 +1,28 @@
+{
+  "id": "goldeneye-source",
+  "name": "GoldenEye: Source",
+  "eggs": ["GoldenEye: Source"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"cvar","path":"gesource/cfg/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"rcon_password","type":"text","label":["RCON Password","RCON-Passwort"]},
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Password players must enter to join. Leave blank for a public server"},
+        {"at":"sv_lan","type":"switch","bools":["0","1"],"label":["LAN Server","Nur im lokalen Netz"],"help":"If enabled, the server will operate as a LAN server: no heartbeat, no authentication, and no non-class C addresses","default":"0"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"sv_voiceenable","type":"switch","bools":["0","1"],"label":["Enable Voice Chat","Sprachchat"],"help":"If enabled, players can use voice chat","default":"1"},
+        {"at":"sv_alltalk","type":"switch","bools":["0","1"],"label":"All Talk","help":"If enabled, all players can hear each other's voice chat regardless of team","default":"0"}
+      ]
+    }
+  ]
+}

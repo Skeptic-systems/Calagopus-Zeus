@@ -1,0 +1,44 @@
+{
+  "id": "holdfast",
+  "name": "Holdfast: Nations At War",
+  "eggs": ["Holdfast: Nations At War","Holdfast NaW"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "serverconfig-default": {"format":"cvar","path":"serverconfig_default.txt","quote":false}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"server_name","type":"text","label":["Server Name","Servername"],"help":"Name of the server shown in the server browser. Do not use the # character, the game treats it as the start of a comment"},
+        {"at":"server_region","type":"select","options":[["Europe","Europe","Europa"],["USA","USA"],["USAEast","USA East"],["USAWest","USA West"],["Australia","Australia"],["Brazil","Brazil"],["China","China"],["Japan","Japan"],["Russia","Russia","Russland"],["SouthKorea","South Korea"],["SEA","Southeast Asia"]],"label":"Region","help":"Region the server is listed under in the server browser","default":"Europe"},
+        {"at":"server_password","type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Leave empty for a public server. Do not use the # character"},
+        {"at":"server_admin_password","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Password for remote console commands. Log in from the in-game console (F1) with: rc login <password>. Do not use the # character"},
+        {"at":"server_admin_senior_password","type":"password","label":"Senior Admin Password","help":"Optional second admin password with senior admin rights. Leave empty to disable. Do not use the # character"},
+        {"at":"maximum_players","type":"number","min":1,"max":255,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may be connected at one time. A maximum_players line in the map rotation file overrides this","default":"150"},
+        {"at":"maximum_queue_size","type":"number","min":0,"max":255,"unit":"players","label":"Queue Size","help":"Number of players that can wait in a queue when the server is full. 0 disables the queue","default":"0"},
+        {"at":"server_welcome_message","type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Message shown to players in chat when they join","default":"Welcome to the server!"},
+        {"at":"server_intro_title","type":"text","label":"Intro Title","help":"Title of the popup shown to players when they join","default":"Welcome!"},
+        {"at":"server_intro_body","type":"text","label":"Intro Body","help":"Text of the popup shown to players when they join","default":"Have fun and follow the rules."},
+        {"at":"network_broadcast_mode","type":"select","options":[["Standard","Standard"],["Competitive","Competitive"]],"label":"Network Broadcast Mode","help":"Network update mode. Competitive sends more updates for close-range combat and suits lower player counts","default":"Standard"},
+        {"at":"server_hibernation_enabled","type":"switch","label":"Hibernation","help":"Lowers the server frame rate while no players are connected, to save CPU","default":"false"},
+        {"at":"server_hibernation_fps","type":"number","min":1,"max":120,"unit":"FPS","label":"Hibernation FPS","help":"Server frame rate while hibernating","default":"5"},
+        {"at":"show_serverperformance_warning","type":"switch","label":"Show Performance Warning","help":"Shows players a warning when the server is struggling to keep up","default":"true"},
+        {"at":"antigriefing_enabled","type":"switch","label":"Artillery Anti-Griefing","help":"Enables the anti-griefing mechanics for artillery pieces","default":"false"}
+      ]
+    },
+    {
+      "label": ["Maps","Karten"],
+      "fields": [
+        {"at":"map_rotation_start_randomise","type":"switch","label":"Randomize Rotation Start","help":"Starts the map rotation at a random entry instead of the first. Map rotations are edited in serverconfig_rotations.txt in the File Manager","default":"false"},
+        {"at":"map_voting_enabled","type":"switch","label":"Map Voting","help":"Lets players vote on the next map from the map rotations at the end of each round","default":"false"},
+        {"at":"map_voting_duration","type":"number","min":1,"unit":"seconds","label":"Map Voting Duration","help":"How long the map vote stays open","default":"15"},
+        {"at":"map_voting_allow_same_map","type":"switch","label":"Map Voting Allows Same Map","help":"Allows the same map to be offered more than once in a vote, for example with different rotation settings","default":"false"},
+        {"at":"map_voting_history_count","type":"number","min":0,"unit":"rounds","label":"Map Voting History","help":"Number of rounds a map must not have been played before it can be voted for again","default":"3"},
+        {"at":"map_voting_include_random_choice","type":"switch","label":"Map Voting Random Choice","help":"Adds a random map option to each vote","default":"false"},
+        {"at":"map_voting_gameplay_modes","type":"text","label":"Map Voting Game Modes","help":"Space-separated order of game modes the vote cycles through, for example: ArmyBattlefield ArmyConquest ArmySiege. Repeat a mode to make it more frequent. Leave empty when map voting is off"}
+      ]
+    }
+  ]
+}

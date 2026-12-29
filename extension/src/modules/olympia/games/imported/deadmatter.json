@@ -1,0 +1,20 @@
+{
+  "id": "deadmatter",
+  "name": "Dead Matter",
+  "eggs": ["Dead Matter"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["DeadMatter/Saved/Config/LinuxServer/Game.ini","DeadMatter/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/DeadMatter.DMGameSession","ServerName"],"type":"text","label":"Lobby Header","help":"Sets the server title displayed in the lobby"},
+        {"at":["/Script/DeadMatter.DMGameSession","MOTD"],"type":"text","label":["MOTD","Willkommensnachricht"],"help":"Sets the server Message of the Day (MOTD)"},
+        {"at":["/Script/DeadMatter.DMGameSession","PVP"],"type":"switch","label":["Enable PvP","PvP"],"default":"true"}
+      ]
+    }
+  ]
+}

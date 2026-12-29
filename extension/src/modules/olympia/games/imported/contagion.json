@@ -1,0 +1,25 @@
+{
+  "id": "contagion",
+  "name": "Contagion",
+  "eggs": ["Contagion"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"cvar","path":"contagion/cfg/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"The name displayed in the server browser"}
+      ]
+    },
+    {
+      "label": ["Security","Sicherheit"],
+      "fields": [
+        {"at":"rcon_password","type":"password","label":["RCON Password","RCON-Passwort"]},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Leave blank for a public server. Set a password to restrict access"}
+      ]
+    }
+  ]
+}

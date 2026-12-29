@@ -1,0 +1,31 @@
+{
+  "id": "icarus",
+  "name": "Icarus",
+  "eggs": ["Icarus","Icarus-Dedicated"],
+  "query": {"protocol":"source"},
+  "files": {
+    "serversettings": {"format":"ini","path":["Icarus/Saved/Config/LinuxServer/ServerSettings.ini","Icarus/Saved/Config/WindowsServer/ServerSettings.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/Icarus.DedicatedServerSettings","LoadProspect"],"type":"text","label":"Load Prospect"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","CreateProspect"],"type":"text","label":"Create Prospect"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","ResumeProspect"],"type":"text","label":"Resume Prospect","default":"False"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","SessionName"],"type":"text","label":"Session Name","help":"Sets the session name for the server to be displayed in the server browser. Limit of 64 characters"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","JoinPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server. Default is no password"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","AdminPassword"],"type":"password","label":["RCON Password","RCON-Passwort"],"help":"Sets the admin RCON password. Default is a random, strong password"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server at one time","default":"8"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","ShutdownIfNotJoinedFor"],"type":"number","min":-1,"unit":"seconds","label":"No Join Shutdown Interval","default":"300"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","ShutdownIfEmptyFor"],"type":"number","min":-1,"unit":"seconds","label":"Empty Shutdown Interval","default":"300"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","AllowNonAdminsToLaunchProspects"],"type":"switch","bools":["False","True"],"label":"Allow Non-Admins To Load Prospects","help":"If set, anyone who joins the lobby can create a new prospect or load an existing one. Otherwise, only admins can","default":"True"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","AllowNonAdminsToDeleteProspects"],"type":"switch","bools":["False","True"],"label":"Allow Non-Admins To Delete Prospects","help":"If set, anyone who joins the lobby can delete existing prospects from the server. Otherwise, only admins can","default":"False"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","FiberFoliageRespawn"],"type":"switch","bools":["False","True"],"label":"Enable Fiber Foliage Respawn","default":"True"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","LargeStonesRespawn"],"type":"switch","bools":["False","True"],"label":"Enable Large Stones Respawn","default":"True"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","GameSaveFrequency"],"type":"number","min":0,"unit":"minutes","label":["Autosave Interval","Automatisch speichern alle"],"help":"Sets the time interval between automatic game saves","default":"10.000000"},
+        {"at":["/Script/Icarus.DedicatedServerSettings","SaveGameOnExit"],"type":"switch","bools":["False","True"],"label":"Save Game On Exit","help":"If set, the server will be saved when the server is stopped","default":"True"}
+      ]
+    }
+  ]
+}

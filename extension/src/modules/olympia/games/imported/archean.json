@@ -1,0 +1,32 @@
+{
+  "id": "archean",
+  "name": "Archean",
+  "eggs": ["Archean"],
+  "files": {
+    "server": {"format":"ini","path":"Archean-data/server/server.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["server","server_public_name"],"type":"text","label":["Server Name","Servername"],"help":"The public name of the server shown in the server list."},
+        {"at":["server","game_mode"],"type":"select","options":[["0","Creative","Kreativ"],["1","Adventure"]],"label":["Game Mode","Spielmodus"],"default":"0"},
+        {"at":["server","max_simultaneous_players"],"type":"number","min":1,"max":64,"label":["Max Players","Spielerplätze"],"help":"Maximum number of players that can be connected at the same time.","default":"16"},
+        {"at":["server","password"],"type":"password","label":["Password","Passwort"],"help":"Leave empty for no password protection."},
+        {"at":["server","server_online"],"type":"switch","bools":["no","yes"],"label":"Server Online","help":"Whether the server should appear in the public server list.","default":"yes"},
+        {"at":["server","accept_remote_connections"],"type":"switch","bools":["no","yes"],"label":"Accept Remote Connections","help":"Allow external players to connect to the server.","default":"yes"},
+        {"at":["server","external_mods_dir"],"type":"text","label":"External Mods Dir","help":"Optional path to an external mods directory."},
+        {"at":["game","megalodon"],"type":"switch","bools":["no","yes"],"label":"Spawn Megalodon","help":"Allow the April Fool's Megalodon spawn at all time","default":"no"},
+        {"at":["networking","listen_new_connection_timeout_ms"],"type":"number","unit":"ms","label":"Listen New Connection Timeout","help":"Connection timeout in milliseconds.","default":"500"},
+        {"at":["networking","automatic_blacklist"],"type":"switch","bools":["no","yes"],"label":"Automatic Blacklist","help":"Automatically blacklist players with bad behavior.","default":"no"},
+        {"at":["game","spawn"],"type":"text","label":"Spawn","help":"Spawn location for new players (e.g. 'earth').","default":"earth"},
+        {"at":["game","world"],"type":"text","label":"World","help":"Name of the world to load. Optional, leave empty for default."},
+        {"at":["performance","auto_save_interval_seconds"],"type":"number","min":10,"max":3600,"unit":"s","label":["Auto Save Interval","Abstand der Speicherungen"],"help":"How often the world is automatically saved.","default":"30"},
+        {"at":["performance","updates_per_second"],"type":"number","min":1,"max":64,"label":"Updates Per Second","help":"Number of server ticks per second.","default":"25"},
+        {"at":["performance","physics_steps_per_update"],"type":"number","min":1,"max":32,"label":"Physics Steps Per Update","help":"Number of physics simulation steps per server tick.","default":"8"},
+        {"at":["performance","screens_compression_level"],"type":"number","min":0,"max":9,"label":"Screens Compression Level","help":"Compression level for screen streaming (0 = off).","default":"2"},
+        {"at":["performance","server_loop_thread_cpu_affinity"],"type":"number","min":-1,"label":"Server Loop Thread CPU Affinity","help":"CPU core affinity for the server loop thread (-1 = automatic).","default":"-1"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+/* The menus of the panel are built before it is known who may use the AI. */
+html:not([data-zeus-ai]) a:is([href='/account/ai'], [href^='/server/'][href$='/ai']) {
+  display: none;
+}

@@ -1,0 +1,28 @@
+{
+  "id": "xonotic",
+  "name": "Xonotic",
+  "eggs": ["Xonotic"],
+  "query": {"protocol":"quake3"},
+  "actions": {"say":"say {text}","kick":"kick \"{player}\"","map":{"command":"map {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "server": {"format":"cvar","path":[".xonotic/data/server.cfg","data/server.cfg"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"log_file","type":"text","label":["Log File","Logdatei"],"default":"server.log"},
+        {"at":"ServerVersion","type":"text","label":["Server Version","Version"],"help":"[Stable build version](https://xonotic.org/download/) or [Autobuild version](https://beta.xonotic.org/autobuild/) to install. Set \"Server Release Stream\" as appropriate. NOTE: Update the server after changing this setting!","default":"0.8.5"},
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Server name visible in the server list (\"$g_xonoticversion\" is replaced with the current version)"},
+        {"at":"sv_public","type":"select","options":[["0","Public but not included in server list"],["1","Public and included in server list"],["-1","Not public"]],"label":"Server Public Status","help":"Sets the public status of the server and whether it is included in the master server list","default":"1"},
+        {"at":"sv_motd","type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Welcome message when players join the server","default":"Welcome to Xonotic Server"},
+        {"at":"maxplayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server (including spectators)","default":"8"},
+        {"at":"g_start_delay","type":"number","unit":"seconds","label":"Game Start Delay","help":"Sets the delay before the game starts to let players join the server first","default":"15"},
+        {"at":"g_maplist","type":"text","label":["Maps","Karten"],"help":"Space-separated list of maps for the server. Empty = all maps","default":"afterslime atelier boil catharsis courtfun dance drain erbium finalrage fuse geoplanetary glowplant implosion leave_em_behind nexballarena oilrig runningman runningmanctf silentsiege solarium space-elevator stormkeep techassault vorix warfare xoylent"},
+        {"at":"g_maplist_shuffle","type":"switch","bools":["0","1"],"label":"Shuffle Map List","help":"If enabled, a random map will be selected for each game. Otherwise the maps will be selected in sequence","default":"1"},
+        {"at":"g_maplist_mostrecent_count","type":"number","unit":"maps","label":"Minimum Maps Before Repeat","help":"Number of maps that have to be played before a map can be repeated","default":"3"},
+        {"at":"sv_status_privacy","type":"switch","bools":["0","1"],"label":"Hide IPs from Clients","help":"If enabled, IP addresses are hidden from \"status\" replies shown to clients","default":"1"}
+      ]
+    }
+  ]
+}

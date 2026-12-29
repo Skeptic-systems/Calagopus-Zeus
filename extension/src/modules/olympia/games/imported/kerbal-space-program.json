@@ -1,0 +1,102 @@
+{
+  "id": "kerbal-space-program",
+  "name": "Kerbal Space Program (Luna Multiplayer)",
+  "eggs": ["Kerbal Space Program (Luna Multiplayer)","KSP - LMP","Luna Multiplayer"],
+  "files": {
+    "generalsettings": {"format":"xml","path":["LMPServer/Config/GeneralSettings.xml","Config/GeneralSettings.xml"]}
+  },
+  "groups": [
+    {
+      "label": ["General","Allgemein"],
+      "fields": [
+        {"at":["GeneralSettingsDefinition","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server. Maximum 30 characters","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","Description"],"type":"text","label":["Server Description","Beschreibung"],"help":"Sets the description of the server. Maximum 200 characters","default":"My Luna Multiplayer KSP Server","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","CountryCode"],"type":"text","label":"Country Code","help":"Overrides the default country code given by the master server. Maximum 2 characters","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","WebsiteText"],"type":"text","label":"Website Text","help":"Sets the website text to display (discord, website, forum, etc). Maximum 15 characters","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","Website"],"type":"text","label":"Website URL","help":"Sets the actual website URL. Maximum 60 characters","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Leave empty for a public server. Maximum 30 characters","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the admin password for server administration. Leave empty to disable server administration from KSP. Maximum 30 characters","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","ServerMotd"],"type":"text","label":["Server MOTD","Willkommensnachricht"],"help":"Sets the message of the day (MOTD). Maximum 255 characters. Separate lines with \\n","default":"Hi %Name%!\nWelcome to %ServerName%.\nOnline players: %PlayerCount%","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","PrintMotdInChat"],"type":"switch","label":"Display MOTD In Chat","help":"If set, the server's MOTD will be displayed in the chat of a user who joins","default":"false","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can join the server at one time","default":"20","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","MaxUsernameLength"],"type":"number","label":"Maximum Username Length","default":"15","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","AutoDekessler"],"type":"number","min":0,"unit":"minutes","label":"Auto Dekessler Interval","help":"Sets how often /dekessler automatically runs. 0 = disabled","default":"0.5","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","AutoNuke"],"type":"number","min":0,"unit":"minutes","label":"Auto Nuke Interval","help":"Sets how often /nukeksc automatically runs. 0 = disabled","default":"0","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","Cheats"],"type":"switch","label":["Enable Cheats","Cheats"],"help":"If set, the use of cheats in-game will be allowed","default":"true","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","AllowSackKerbals"],"type":"switch","label":"Allow Sack Kerbals","help":"If set, players will be allowed to sack kerbals","default":"false","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","ConsoleIdentifier"],"type":"text","label":"Console Identifier","help":"Sets the name that will appear when sending a message using the server's console","default":"Server","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","GameDifficulty"],"type":"select","options":[["Easy","Easy","Leicht"],["Normal","Normal"],["Moderate","Moderate"],["Hard","Hard","Schwer"],["Custom","Custom","Eigene Einstellungen"]],"label":["Game Difficulty","Schwierigkeit"],"default":"Normal","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","GameMode"],"type":"select","options":[["Sandbox","Sandbox (default)"],["Career","Career"],["Science","Science"]],"label":["Game Mode","Spielmodus"],"default":"Sandbox","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","ModControl"],"type":"switch","label":"Enable Mod Control","help":"If set, mod control will be enabled. WARNING: Only consider turning off mod control for private servers","default":"true","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","NumberOfAsteroids"],"type":"number","min":0,"unit":"asteroids","label":"Asteroids Amount","help":"Sets how many untracked asteroids to spawn into the universe. 0 = disabled","default":"5","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","NumberOfComets"],"type":"number","min":0,"unit":"comets","label":"Comets Amount","help":"Sets how many untracked comets to spawn into the universe. 0 = disabled","default":"5","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","TerrainQuality"],"type":"select","options":[["Low","Low","Niedrig"],["Default","Default","Standard"],["High","High","Hoch"],["Ignore","Ignore"]],"label":"Terrain Quality","help":"Sets the terrain quality. All clients will need to have this setting in their KSP to avoid terrain differences","default":"High","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","SafetyBubbleDistance"],"type":"number","label":"Safety Bubble Distance","help":"Sets the minimum distance in which vessels can interact with each other at the launch pad and runway","default":"100","file":"generalsettings"},
+        {"at":["GeneralSettingsDefinition","MaxVesselParts"],"type":"number","label":"Maximum Vessel Parts","help":"Sets the maximum number of parts that a vessel can have when spawning","default":"200","file":"generalsettings"},
+        {"at":["WarpSettingsDefinition","WarpMode"],"type":"select","options":[["Subspace","Subspace (default)"],["None","None","Keine"]],"label":"Warp Mode","help":"Sets how time warp works. Subspace lets each player warp independently; None disables warping","default":"Subspace","file":"generalsettings"}
+      ]
+    },
+    {
+      "label": ["Connection","Verbindung"],
+      "fields": [
+        {"at":["ConnectionSettingsDefinition","HearbeatMsInterval"],"type":"number","unit":"ms","label":"Heartbeat Interval","help":"Sets the heartbeat interval. MUST be lower than the Connection Timeout value","default":"1000","file":"generalsettings"},
+        {"at":["ConnectionSettingsDefinition","ConnectionMsTimeout"],"type":"number","unit":"ms","label":"Connection Timeout","help":"Sets the connection timeout. If no heartbeats are received after this interval, the client is disconnected","default":"30000","file":"generalsettings"},
+        {"at":["ConnectionSettingsDefinition","Upnp"],"type":"switch","label":["Enable UPnP","UPnP"],"help":"If set, the server will attempt to UPnP to open ports on compatible routers","default":"false","file":"generalsettings"},
+        {"at":["ConnectionSettingsDefinition","UpnpMsTimeout"],"type":"number","unit":"ms","label":"UPnP Timeout","help":"Sets the UPnP timeout for trying to open ports","default":"5000","file":"generalsettings"},
+        {"at":["ConnectionSettingsDefinition","MaximumTransmissionUnit"],"type":"number","min":1,"max":8192,"unit":"bytes","label":"Maximum Transmission Unit","help":"Sets the maximum transmission unit (MTU) size","default":"1408","file":"generalsettings"},
+        {"at":["ConnectionSettingsDefinition","AutoExpandMtu"],"type":"switch","label":"Auto Expand MTU","help":"If set, the server will attempt to expand the MTU size","default":"false","file":"generalsettings"}
+      ]
+    },
+    {
+      "label": "Website",
+      "fields": [
+        {"at":["WebsiteSettingsDefinition","EnableWebsite"],"type":"switch","label":"Enable Website","help":"If set, the website system that allows retrieving server information in JSON format will be enabled. Data can be obtained at http://YourIP:Port","default":"true","file":"generalsettings"},
+        {"at":["WebsiteSettingsDefinition","RefreshIntervalMs"],"type":"number","min":1,"unit":"ms","label":"Website Refresh Interval","help":"Sets the interval for refreshing the information of players and vessels","default":"5000","file":"generalsettings"}
+      ]
+    },
+    {
+      "label": ["Server List","Serverliste"],
+      "fields": [
+        {"at":["MasterServerSettingsDefinition","RegisterWithMasterServer"],"type":"switch","label":"Register With Master Server","help":"If set, the server appears in the in-game server list. When set, players can join without the server port being opened on a router","default":"true","file":"generalsettings"},
+        {"at":["MasterServerSettingsDefinition","MasterServerRegistrationMsInterval"],"type":"number","min":5000,"unit":"ms","label":"Master Server Update Interval","help":"Sets how often the server info is updated on the master server. Minimum 5000","default":"5000","file":"generalsettings"},
+        {"at":["DedicatedServerSettingsDefinition","UseRainbowEffect"],"type":"switch","label":"Rainbow Server Name","help":"If set, the server is shown with a rainbow effect in the server list. If not set, the Red, Green and Blue values set its colour","default":"true","file":"generalsettings"},
+        {"at":["DedicatedServerSettingsDefinition","Red"],"type":"number","min":0,"max":255,"label":"Server Name Colour (Red)","help":"Sets the red component of the server colour in the server list when Rainbow Server Name is off","default":"255","file":"generalsettings"},
+        {"at":["DedicatedServerSettingsDefinition","Green"],"type":"number","min":0,"max":255,"label":"Server Name Colour (Green)","help":"Sets the green component of the server colour in the server list when Rainbow Server Name is off","default":"0","file":"generalsettings"},
+        {"at":["DedicatedServerSettingsDefinition","Blue"],"type":"number","min":0,"max":255,"label":"Server Name Colour (Blue)","help":"Sets the blue component of the server colour in the server list when Rainbow Server Name is off","default":"0","file":"generalsettings"}
+      ]
+    },
+    {
+      "label": "Intervals",
+      "fields": [
+        {"at":["IntervalSettingsDefinition","VesselUpdatesMsInterval"],"type":"number","min":1,"unit":"ms","label":"Vessel Update Interval","help":"Sets how often clients send position and flight state updates of their vessel when other players are nearby","default":"50","file":"generalsettings"},
+        {"at":["IntervalSettingsDefinition","SecondaryVesselUpdatesMsInterval"],"type":"number","min":1,"unit":"ms","label":"Secondary Vessel Update Interval","help":"Sets how often clients send position and flight state updates for nearby uncontrolled vessels","default":"150","file":"generalsettings"},
+        {"at":["IntervalSettingsDefinition","SendReceiveThreadTickMs"],"type":"number","min":1,"unit":"ms","label":"Send/Receive Tick","help":"Sets the network send/receive tick. Keep this low but above 2 ms to avoid high CPU usage","default":"5","file":"generalsettings"},
+        {"at":["IntervalSettingsDefinition","MainTimeTick"],"type":"number","min":1,"unit":"ms","label":"Main Thread Tick","help":"Sets the main thread polling interval. Keep this low but above 2 ms to avoid high CPU usage","default":"5","file":"generalsettings"},
+        {"at":["IntervalSettingsDefinition","BackupIntervalMs"],"type":"number","min":1,"unit":"ms","label":"Backup Interval","help":"Sets how often the universe (vessels, subspaces, scenarios) is saved to disk","default":"30000","file":"generalsettings"},
+        {"at":["IntervalSettingsDefinition","GcMinutesInterval"],"type":"number","min":0,"unit":"minutes","label":"Garbage Collection Interval","help":"Sets how often a garbage collection is forced to reduce memory usage. 0 = disabled","default":"5","file":"generalsettings"},
+        {"at":["IntervalSettingsDefinition","MemoryDiagnosticsMinutesInterval"],"type":"number","min":0,"unit":"minutes","label":"Memory Diagnostics Interval","help":"Sets how often a memory diagnostics line is written to the log. 0 = disabled","default":"1","file":"generalsettings"}
+      ]
+    },
+    {
+      "label": ["Logging","Logs"],
+      "fields": [
+        {"at":["LogSettingsDefinition","LogLevel"],"type":"select","options":[["Normal","Normal"],["Debug","Debug (default)"],["NetworkDebug","Network Debug"],["VerboseNetworkDebug","Verbose Network Debug"]],"label":["Log Level","Ausführlichkeit des Logs"],"help":"Sets the minimum log level. Player leave detection needs Debug or higher","default":"Debug","file":"generalsettings"},
+        {"at":["LogSettingsDefinition","ExpireLogs"],"type":"number","min":0,"unit":"days","label":"Log Retention","help":"Sets after how many days log files are deleted. 0 = disabled","default":"14","file":"generalsettings"},
+        {"at":["LogSettingsDefinition","UseUtcTimeInLog"],"type":"switch","label":"Use UTC Time In Log","help":"If set, log files use UTC instead of the system time","default":"false","file":"generalsettings"}
+      ]
+    },
+    {
+      "label": "Screenshots and Crafts",
+      "fields": [
+        {"at":["ScreenshotSettingsDefinition","MinScreenshotIntervalMs"],"type":"number","min":0,"unit":"ms","label":"Screenshot Interval","help":"Sets the minimum interval between screenshots uploaded by a player","default":"30000","file":"generalsettings"},
+        {"at":["ScreenshotSettingsDefinition","MaxScreenshotWidth"],"type":"number","min":1,"unit":"px","label":"Maximum Screenshot Width","default":"1920","file":"generalsettings"},
+        {"at":["ScreenshotSettingsDefinition","MaxScreenshotHeight"],"type":"number","min":1,"unit":"px","label":"Maximum Screenshot Height","default":"1080","file":"generalsettings"},
+        {"at":["ScreenshotSettingsDefinition","MaxScreenshotsPerUser"],"type":"number","min":0,"unit":"screenshots","label":"Screenshots Per Player","help":"Sets the maximum number of screenshots kept per player","default":"30","file":"generalsettings"},
+        {"at":["ScreenshotSettingsDefinition","MaxScreenshotsFolders"],"type":"number","min":0,"unit":"folders","label":"Screenshot Folders","help":"Sets the maximum number of screenshot folders kept","default":"50","file":"generalsettings"},
+        {"at":["CraftSettingsDefinition","MinCraftLibraryRequestIntervalMs"],"type":"number","min":0,"unit":"ms","label":"Craft Library Interval","help":"Sets the minimum interval between craft uploads or requests by a player","default":"5000","file":"generalsettings"},
+        {"at":["CraftSettingsDefinition","MaxCraftsPerUser"],"type":"number","min":0,"unit":"crafts","label":"Crafts Per Player","help":"Sets the maximum number of crafts kept per player for each type (VAB, SPH and subassembly)","default":"10","file":"generalsettings"},
+        {"at":["CraftSettingsDefinition","MaxCraftFolders"],"type":"number","min":0,"unit":"folders","label":"Craft Folders","help":"Sets the maximum number of craft folders kept","default":"50","file":"generalsettings"}
+      ]
+    }
+  ]
+}

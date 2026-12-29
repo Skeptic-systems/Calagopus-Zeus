@@ -1,0 +1,30 @@
+{
+  "id": "astro-colony",
+  "name": "Astro Colony",
+  "eggs": ["Astro Colony"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "serversettings": {"format":"ini","path":["AstroColony/Saved/Config/LinuxServer/ServerSettings.ini","AstroColony/Saved/Config/WindowsServer/ServerSettings.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/ACFeature.EHServerSubsystem","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","MapName"],"type":"text","label":"Map Name","help":"Sets the map name to be displayed in the server list","default":"MyAstroColony"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"5"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","AdminList"],"type":"text","label":"Server Admins","help":"Comma separated list of [Steam64 IDs](https://steamid.io/) of server admins"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","Seed"],"type":"number","min":1,"max":2147483647,"label":"Seed","help":"Sets a seed to create a new savegame with. Default is a random seed"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","ShouldLoadLatestSavegame"],"type":"switch","bools":["False","True"],"label":"Load Latest Savegame","help":"If enabled, the latest savegame will be loaded on server start","default":"True"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","SharedTechnologies"],"type":"switch","bools":["False","True"],"label":"Enable Shared Technologies","help":"If enabled, technologies will be shared between players, so that research is not duplicated","default":"True"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","OxygenConsumption"],"type":"switch","bools":["False","True"],"label":"Enable Oxygen Consumption","help":"If enabled, players will consume oxygen. If disabled, oxygen will not be required by players","default":"True"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","FreeConstruction"],"type":"switch","bools":["False","True"],"label":"Enable Free Construction","help":"If enabled, construction will be allowed without cost or spending of resources","default":"False"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","UnlimitedResourceStack"],"type":"switch","bools":["False","True"],"label":"Enable Unlimited Resource Stack","help":"If enabled, resource stack sizes will be unlimited","default":"False"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","Sandbox"],"type":"switch","bools":["False","True"],"label":"Enable Sandbox Mode","help":"If set, sanbox mode will be enabled, allowing all technologies","default":"False"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","AutosaveInterval"],"type":"number","min":0,"unit":"minutes","label":["Autosave Interval","Automatisch speichern alle"],"help":"Sets the server autosave interval. 0 = disabled","default":"5.0"},
+        {"at":["/Script/ACFeature.EHServerSubsystem","AutosavesCount"],"type":"number","min":0,"unit":"autosaves","label":"Autosave Count","help":"Sets the limit on the number of autosaves that are retained","default":"10"}
+      ]
+    }
+  ]
+}

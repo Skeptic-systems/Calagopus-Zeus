@@ -1,0 +1,23 @@
+{
+  "id": "exfil",
+  "name": "EXFIL",
+  "eggs": ["EXFIL"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "dedicatedsettings": {"format":"json","path":"Exfil/Saved/ServerSettings/DedicatedSettings.JSON"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that will appear in the server browser"},
+        {"at":"ServerPassword","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Default is no password"},
+        {"at":"MaxPlayerCount","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"32"},
+        {"at":"AutoStartTimer","type":"number","min":0,"unit":"seconds","label":"Auto Start Timer","help":"Sets the timer for auto start. 0 = disabled","default":"0"},
+        {"at":"MinAutoStartPlayers","type":"number","min":1,"unit":"players","label":"Minimum Auto Start Players","help":"Sets the minimum number of players required to auto start","default":"2"},
+        {"at":"AddAutoStartTimeOnPlayerJoin","type":"number","min":0,"unit":"seconds","label":"Auto Start Additional Time On Player Join","help":"Adds additional time to the auto start timer when a player joins","default":"20"}
+      ]
+    }
+  ]
+}

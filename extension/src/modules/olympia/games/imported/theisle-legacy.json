@@ -1,0 +1,45 @@
+{
+  "id": "theisle-legacy",
+  "name": "The Isle",
+  "eggs": ["The Isle"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["TheIsle/Saved/Config/LinuxServer/Game.ini","TheIsle/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/script/theisle.igamesession","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"The name of the server as it appears publicly","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Password required to connect to the server. Default is no password","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerSteamGroup"],"type":"number","label":"Server Steam Group (Whitelist)","help":"Sets the required SteamGroup64ID membership for players to join (whitelist server). Default is none","file":"game"},
+        {"at":["/script/theisle.igamesession","bFamilySharing"],"type":"switch","label":"Enable Family Sharing","help":"If enabled, Steam family account players can join the server","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerTag"],"type":"select","options":[["0","Standard"],["1","Realism"],["2","Roleplay"],["3","Experimental"]],"label":"Server Type","help":"Server type as it appears in the Steam browser","default":"0","file":"game"},
+        {"at":["/script/engine.gamesession","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server","default":"50","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerNameTags"],"type":"switch","label":"Enable Player Name Tags","help":"If enabled, name tags will be shown above players","default":"true","file":"game"},
+        {"at":["/script/engine.gamesession","MaxSpectators"],"type":"number","unit":"spectators","label":["Spectator Limit","Zuschauerplätze"],"help":"Maximum number of spectators","default":"0","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerAllowChat"],"type":"switch","label":"Enable Chat","help":"If enabled, players will be able to chat","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerGlobalChat"],"type":"switch","label":["Enable Global Chat","Globaler Chat"],"help":"If enabled, all players will be able to use the global chat channel, not just admins","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerAI"],"type":"switch","label":"Enable AI Dinosaurs","help":"If enabled, AI dinosaurs will be spawned","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerAIMax"],"type":"number","unit":"dinosaurs","label":"AI Dinosaur Limit","help":"Maximum number of AI dinosaurs that can spawn (if enabled)","default":"100","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerAIRate"],"type":"number","label":"AI Dinosaur Multiplier","help":"Sets AI spawn multiplier around each player (if enabled)","default":"1.0","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerAIPlayerSpawns"],"type":"switch","label":"Enable AI Player Spawn Points","help":"If enabled, allows the AI to use spawn points defined in the map for players and not only AI spawn points","default":"false","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerGrowth"],"type":"switch","label":"Enable Dinosaur Growth","help":"If enabled, dinosaurs will grow over time","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerNesting"],"type":"switch","label":"Enable Nesting Dinosaurs","help":"If enabled, nesting baby dinosaurs will be allowed","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerScent"],"type":"switch","label":"Enable Scent Tracking","help":"Enables scent tracking","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerAllowTurnInPlace"],"type":"switch","label":"Enable Turning In Place","help":"If enabled, dinosaurs can turn in place without moving forward","default":"false","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerFallDamage"],"type":"switch","label":"Enable Fall Damage","help":"If enabled, falls cause damage","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerDeadBodyTime"],"type":"number","unit":"seconds","label":"Corpse Retention Period","help":"Time period for corpses to remain before respawning. Recommended to keep below 1,200 seconds","default":"10","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerRespawnTime"],"type":"number","unit":"seconds","label":"Player Respawn Interval","help":"Time interval before players respawn after death","default":"45","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerLogoutTime"],"type":"number","unit":"seconds","label":"Minimum Player Logout Period","help":"Time period before players can safely logout","default":"60","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerFootprintLifetime"],"type":"number","unit":"seconds","label":"Footprint Lifetime","help":"Time period before footprints fade","default":"60","file":"game"},
+        {"at":["/script/theisle.igamemode","ServerStartingTime"],"type":"number","label":"Server Starting Time","help":"Time of day at which the server starts (military time)","default":"1350","file":"game"},
+        {"at":["/script/theisle.igamemode","ServerDayLength"],"type":"number","unit":"minutes","label":["Day Length","Länge eines Tages"],"default":"45","file":"game"},
+        {"at":["/script/theisle.igamesession","bServerAllowReplayRecording"],"type":"switch","label":"Enable Video Replay Recording","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerDatabase"],"type":"switch","label":"Enable Internal Database","help":"If enabled, the internal database will be used, instead of an external SQL server","default":"true","file":"game"},
+        {"at":["/script/theisle.igamesession","ServerDiscord"],"type":"text","label":"Discord Address","help":"ID for a Discord server (the ID after \"discord.gg/\") to provide a link to","file":"game"}
+      ]
+    }
+  ]
+}

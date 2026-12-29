@@ -1,0 +1,57 @@
+{
+  "id": "space-station14",
+  "name": "Space Station 14",
+  "eggs": ["Space Station 14","Spacestation 14","SS14"],
+  "files": {
+    "server-config": {"format":"toml","path":"server_config.toml"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["game","hostname"],"type":"text","label":["Server Name","Servername"],"help":"Name shown in the server list and lobby"},
+        {"at":["game","desc"],"type":"text","label":["Server Description","Beschreibung"],"help":"Description shown in the server list","default":"My SS14 server!"},
+        {"at":["chat","motd"],"type":"text","label":"Message of the Day","help":"Message shown to each player that joins","default":"Welcome to my SS14 server!"},
+        {"at":["net","max_connections"],"type":"number","min":1,"max":256,"unit":"players","label":"Connection Limit","help":"Maximum number of connected players, admins included","default":"256"},
+        {"at":["game","soft_max_players"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Player cap shown in the server list, admins excluded. Join requests above it are refused","default":"30"},
+        {"at":["game","lobbyenabled"],"type":"switch","label":"Enable Lobby","help":"Players wait in the lobby between rounds, rather than joining the round directly","default":"true"},
+        {"at":["game","lobbyduration"],"type":"number","min":0,"unit":"seconds","label":"Lobby Duration","help":"Time the lobby waits before starting the next round","default":"150"},
+        {"at":["game","disallowlatejoins"],"type":"switch","label":"Disallow Late Joins","help":"Players who join after the round has started can only observe","default":"false"},
+        {"at":["game","role_timers"],"type":"switch","label":"Role Timers","help":"Restrict jobs by playtime. New servers have no playtime recorded, so senior jobs stay locked until players earn it","default":"true"},
+        {"at":["game","auto_pause_empty"],"type":"switch","label":["Pause When Empty","Ohne Spieler pausieren"],"help":"Pause the simulation while no players are connected","default":"true"},
+        {"at":["net","tickrate"],"type":"number","min":1,"unit":"tps","label":"Tick Rate","help":"Simulation and network update rate. 30 is what most public servers use","default":"30"},
+        {"at":["log","level"],"type":"select","options":[["0","Verbose"],["1","Debug"],["2","Info"]],"label":["Log Level","Ausführlichkeit des Logs"],"default":"2"}
+      ]
+    },
+    {
+      "label": ["Server List","Serverliste"],
+      "fields": [
+        {"at":["hub","advertise"],"type":"switch","label":["Advertise Server","In der Serverliste zeigen"],"help":"Show the server on the public server list. Read the [hub rules](https://docs.spacestation14.com/en/community/space-wizards-hub-rules.html) first","default":"false"},
+        {"at":["hub","tags"],"type":"text","label":["Server Tags","Tags"],"help":"Comma-separated tags for the server list. [Standard tags](https://docs.spacestation14.com/en/robust-toolbox/server-http-api.html#standard-tags)"},
+        {"at":["hub","server_url"],"type":"text","label":"Server URL","help":"Public address of the status API, as an ss14:// or ss14s:// URI. Only needed for a domain name or a reverse proxy"},
+        {"at":["hub","hub_urls"],"type":"text","label":"Hub URLs","help":"Comma-separated list of hubs to advertise to","default":"https://hub.spacestation14.com/"}
+      ]
+    },
+    {
+      "label": ["Access","Zugang"],
+      "fields": [
+        {"at":["auth","mode"],"type":"select","options":[["0","Optional"],["1","Required"],["2","Disabled","Aus"]],"label":"Authentication Mode","help":"Optional lets guests join, Required needs a Space Station 14 account","default":"0"},
+        {"at":["auth","allowlocal"],"type":"switch","label":"Allow Local Without Authentication","help":"Clients on this machine can join without an account even when authentication is required","default":"true"},
+        {"at":["console","loginlocal"],"type":"switch","label":"Make Local Clients Admin","help":"Clients connecting from this machine get full admin. Turn off if the server sits behind a tunnel or proxy","default":"true"},
+        {"at":["console","login_host_user"],"type":"text","label":"Host User","help":"Player name that gets full admin on join. Use it to give yourself admin, then set permanent admins in game (F7)"},
+        {"at":["whitelist","enabled"],"type":"switch","label":["Enable Whitelist","Whitelist"],"help":"Only whitelisted players can join. Manage it with the whitelistadd and whitelistremove console commands","default":"false"}
+      ]
+    },
+    {
+      "label": ["Network","Netzwerk"],
+      "fields": [
+        {"at":["net","bindto"],"type":"text","label":"Bind Addresses","help":"Comma-separated addresses the game port binds to","default":"0.0.0.0,::"},
+        {"at":["status","enabled"],"type":"switch","label":"Enable Status API","help":"HTTP status API on the game port (TCP). The launcher needs it to connect","default":"true"},
+        {"at":["status","connectaddress"],"type":"text","label":"Launcher Connect Address","help":"Game address the launcher should use, if it differs from the status API address (e.g. behind a proxy)"},
+        {"at":["net","upnp"],"type":"switch","label":["Enable UPnP","UPnP"],"help":"Ask the router to forward the game port","default":"false"},
+        {"at":["metrics","enabled"],"type":"switch","label":"Enable Metrics","help":"Serve Prometheus metrics on the Metrics Port","default":"false"},
+        {"at":["metrics","host"],"type":"text","label":"Metrics Bind Address","help":"Address the metrics server binds to. Use * to allow remote scrapers","default":"localhost"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "id": "ground-branch",
+  "name": "Ground Branch",
+  "eggs": ["Ground Branch"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"ini","path":"GroundBranch/ServerConfig/Server.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/RBZooKeeper.ZKServer","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server browser. Maximum 64 characters","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","ServerMOTD"],"type":"text","label":["MOTD","Willkommensnachricht"],"help":"Sets the player welcome message (MOTD). Maximum 512 characters. <br> = line break, <b> = bold line, <h1 - 3> = heading 1, 2, 3 etc","default":"<h1>Welcome!<br>This is my Ground Branch server.<br><b>Enjoy!","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","ServerWebBanner"],"type":"text","label":"Server Web Banner","help":"Sets the URL of a jpg image to act as a server banner in-game where possible. Recommended resolution = 788 x 386","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password for players to join the server. Default is no password","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","SpectatorOnlyPassword"],"type":"password","label":["Spectator Password","Passwort für Zuschauer"],"help":"Sets the password to join the server as a permanent spectator. Default is no password","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","MaxPlayers"],"type":"number","min":1,"max":16,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time. Recommended maximums: PvE/Co-op = 8, PvP = 16","default":"16","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","MaxSpectators"],"type":"number","min":0,"unit":"spectators","label":["Spectator Limit","Zuschauerplätze"],"help":"Sets the maximum number of spectators that may connect to the server at one time","default":"0","file":"server"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["/Script/RBZooKeeper.ZKServer","PVEMatchType"],"type":"select","options":[["Continuous","Continuous (default)"],["BestOf","Best Of"],["FirstTo","First To"],["Play","Play"],["PlayUntilWin","Play Until Win"],["TimeLimit","Time Limit","Zeitlimit"]],"label":"Default PvE/Co-op Match Type","help":"Sets the default match type for the PvE/Co-op game mode","default":"Continuous","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","PVERoundLimit"],"type":"number","min":1,"unit":"rounds/minutes","label":"Default PvE/Co-op Round Limit","help":"Sets the default number of rounds (or default number of minutes in the case of the Time Limit match type) for the PvE/Co-op game mode","default":"2","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","PVPMatchType"],"type":"select","options":[["Continuous","Continuous (default)"],["BestOf","Best Of"],["FirstTo","First To"],["Play","Play"],["PlayUntilWin","Play Until Win"],["TimeLimit","Time Limit","Zeitlimit"]],"label":"Default PvP Match Type","help":"Sets the default match type for the PvP game mode","default":"Continuous","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","PVPRoundLimit"],"type":"number","min":1,"unit":"rounds/minutes","label":"Default PvP Round Limit","help":"Sets the default number of rounds (or default number of minutes in the case of the Time Limit match type) for the PvP game mode","default":"3","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","PVPFFAMatchType"],"type":"select","options":[["Continuous","Continuous (default)"],["BestOf","Best Of"],["FirstTo","First To"],["Play","Play"],["PlayUntilWin","Play Until Win"],["TimeLimit","Time Limit","Zeitlimit"]],"label":"Default PvP Free-For-All Match Type","help":"Sets the default match type for the PvP free-for-all game mode","default":"Continuous","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","PVPFFARoundLimit"],"type":"number","min":1,"unit":"rounds/minutes","label":"Default PvP Free-For-All Round Limit","help":"Sets the default number of rounds (or default number of minutes in the case of the Time Limit match type) for the PvP free-for-all game mode","default":"1","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKServer","GameRules"],"type":"text","label":"Game Rules","help":"Sets the default game rules for the server","default":"((\"AllowCheats\", False),(\"AllowDeadChat\", True),(\"AllowUnrestrictedRadio\", False),(\"AllowUnrestrictedVoice\", False),(\"SpectateEnemies\", True),(\"SpectateForceFirstPerson\", False),(\"SpectateFreeCam\", True),(\"UseTeamRestrictions\", False))","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKBan","DefaultBanDuration"],"type":"number","min":0,"unit":"minutes","label":"Default Ban Duration","help":"Sets the default time period that will populate in the Ban Duration prompt when a player moves to ban someone","default":"720","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKVote","VoteDuration"],"type":"number","min":1,"unit":"seconds","label":"Vote Duration","help":"Sets the time period for voting","default":"30","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKVote","VoteSucceededTimeout"],"type":"number","min":1,"unit":"seconds","label":"Successful Vote Timeout","help":"Sets the time period that must pass after a successful vote before another vote can be called","default":"60","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKVote","VoteFailedTimeout"],"type":"number","min":1,"unit":"seconds","label":"Failed Vote Timeout","help":"Sets the time period that must pass after a failed vote before another vote can be called","default":"180","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKVote","MapVoteTimeout"],"type":"number","min":1,"unit":"seconds","label":"Map Vote Timeout","help":"Sets the time period that must pass before another map vote can be called","default":"300","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKVote","MinPlayers"],"type":"number","min":1,"unit":"players","label":"Minimum Players For Voting","help":"Sets the minimum number of players required to cast a vote","default":"1","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKVote","bAllowVotingOffMapList"],"type":"switch","bools":["False","True"],"label":"Allow Voting Off Map List","help":"If enabled, players can vote for maps outside of the server map list, assuming the \"changemap\" VotingCommands is specified in Vote.ini, and subject to any PermittedGameModes restrictions in Vote.ini","default":"False","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKTeamKill","MaxTeamKills"],"type":"number","min":1,"unit":"teamkills","label":"Maximum Teamkills","help":"Sets the threshold number of teamkills before the server automoderates by banning the relevant player","default":"3","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKTeamKill","BanTime"],"type":"number","min":1,"unit":"minutes","label":"Teamkill Ban Time","help":"Sets the time period for which a player will be banned if the teamkill server automoderation is activated","default":"60","file":"server"},
+        {"at":["/Script/RBZooKeeper.ZKTeamKill","TeamKillExpireTime"],"type":"number","min":1,"unit":"minutes","label":"Teamkill Expire Time Period","help":"Sets the time period after which a teamkill will not be counted towards the Maximum Teamkills number","default":"30","file":"server"}
+      ]
+    }
+  ]
+}

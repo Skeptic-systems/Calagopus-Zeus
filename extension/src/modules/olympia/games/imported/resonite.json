@@ -1,0 +1,24 @@
+{
+  "id": "resonite",
+  "name": "Resonite",
+  "eggs": ["Resonite"],
+  "files": {
+    "config": {"format":"json","path":"Config/Config.json"}
+  },
+  "groups": [
+    {
+      "label": "Headless",
+      "fields": [
+        {"at":"loginCredential","type":"text","label":"Resonite Login Username","help":"Sets the Resonite username for the headless client to use"},
+        {"at":"loginPassword","type":"password","label":"Resonite Login Password","help":"Sets the Resonite user password for the headless client to use"},
+        {"at":"usernameOverride","type":"text","label":"Username Override","help":"Sets a username that will override the Resonite Login Credential shown in the world browser, etc"},
+        {"at":"universeId","type":"text","label":"Universe ID","help":"Optionally sets which [universe](https://wiki.resonite.com/Universes) the headless client will be in"},
+        {"at":"tickRate","type":"number","min":1,"unit":"tps","label":"Tick Rate","help":"Sets how many ticks (updates) should occur per second","default":"60.0"},
+        {"at":"maxConcurrentAssetTransfers","type":"number","min":1,"label":"Maximum Concurrent Asset Transfers","help":"Sets the maximum concurrent asset transfers for the headless client","default":"4"},
+        {"at":"allowedUrlHosts","type":"list","label":"Allowed URL Hosts","help":"Sets a list of hosts that will automatically be allowed for in-Resonite HTTP/WebSocket operations"},
+        {"at":"autoSpawnItems","type":"list","label":"Auto Spawn Items","help":"Sets a list of item URIs to spawn in when a world starts"},
+        {"at":["startWorlds","0","maxUsers"],"type":"number","unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players in the first world. Other worlds use their own 'maxUsers' in Config.json","default":"16"}
+      ]
+    }
+  ]
+}

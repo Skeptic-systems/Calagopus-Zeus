@@ -1,0 +1,13 @@
+{
+  "id": "jc3mp",
+  "name": "Just Cause 3 Multiplayer Mod",
+  "eggs": ["Just Cause 3 Multiplayer Mod","Just Cause 3 Multiplayer","JC3MP"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

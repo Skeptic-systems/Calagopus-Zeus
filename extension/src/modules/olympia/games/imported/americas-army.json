@@ -1,0 +1,12 @@
+{
+  "id": "americas-army",
+  "name": "America's Army: Proving Grounds",
+  "eggs": ["America's Army: Proving Grounds"],
+  "query": {"protocol":"source"},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

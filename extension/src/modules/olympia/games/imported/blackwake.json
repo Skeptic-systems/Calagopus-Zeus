@@ -1,0 +1,47 @@
+{
+  "id": "blackwake",
+  "name": "Blackwake",
+  "eggs": ["Blackwake"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"key-value","path":"Server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"serverName","type":"text","label":["Server Name","Servername"]},
+        {"at":"hideFromList","type":"switch","bools":["0","1"],"label":"Hide Server","help":"If enabled, the server will be hidden from the Steam server list","default":"0"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server. Must be longer than three characters. Default is no password"},
+        {"at":"discordLink","type":"text","label":"Discord Link","help":"Sets the discord link to show in the server list browser. A server name that is too long may cause the link not to display"},
+        {"at":"restartHour","type":"number","min":-1,"max":23,"label":"Restart Time","help":"Sets the local hour to automatically restart the game server. -1 = disabled","default":"-1"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"useBots","type":"switch","bools":["0","1"],"label":"Enable Bots","help":"If enabled, bots will be allowed on the server. Disabling bots requires a server password to be set","default":"1"},
+        {"at":"compCTB","type":"switch","bools":["0","1"],"label":"Disable Time Limit","help":"If enabled, the time limit for tournaments will be disabled","default":"0"},
+        {"at":"teamCount","type":"select","options":[["2","Two (1 vs 1)"],["4","Four (2 vs 2)"],["6","Six (3 vs 3)"]],"label":"Total Team Count","help":"Sets the total team count, with the number of teams dividend evenly between each faction","default":"6"},
+        {"at":"captureSpeedMultiplier","type":"number","min":0,"label":"Capture Speed Multiplier","help":"Sets the capture speed multiplier (0.5 = 50%, 1 = 100%, 2 = 200% and so on)","default":"1"},
+        {"at":"resourceGainMultiplier","type":"number","min":0,"label":"Resource Gain Multiplier","help":"Sets the resource gain multiplier (0.5 = 50%, 1 = 100%, 2 = 200% and so on)","default":"1"},
+        {"at":"useAndWinByTickets","type":"switch","bools":["0","1"],"label":"Use Tickets","default":"1"},
+        {"at":"ticketAmount","type":"number","min":1,"unit":"tickets","label":"Ticket Amount","help":"Sets the number of tickets. Requires Use Tickets to be enabled","default":"300"},
+        {"at":"useTicketScaling","type":"switch","bools":["0","1"],"label":"Enable Ticket Scaling","help":"If enabled, tickets will be scaled","default":"1"},
+        {"at":"friendlyFireCanToggle","type":"switch","bools":["0","1"],"label":"Enable Friendly Fire Toggle","help":"If enabled, friendly fire can be toggled","default":"0"},
+        {"at":"allowFortModes","type":"switch","bools":["0","1"],"label":"Enable Fort Modes","default":"1"},
+        {"at":"shipSpeedFactor","type":"number","min":0,"label":"Ship Speed Multiplier","help":"Sets the ship speed multiplier (0.5 = 50%, 1 = 100%, 2 = 200% and so on)","default":"1"},
+        {"at":"gateExplosiveAmount","type":"number","label":"Gate Explosive Amount","default":"10"},
+        {"at":"towerHealthHits","type":"number","label":"Tower Health Hits","default":"10"},
+        {"at":"friendlyPlayerCollision","type":"switch","bools":["0","1"],"label":"Enable Player Collison","help":"If enabled, collision of friendly players will be possible","default":"0"},
+        {"at":"friendlySpreadFires","type":"switch","bools":["0","1"],"label":"Enable Fire Spread","help":"If enabled, fires will spread fires when friendly players collide. Requires Player Collision to be enabled","default":"0"},
+        {"at":"friendlyFire","type":"switch","bools":["0","1"],"label":"Enable Hand Weapon Damage","help":"If enabled, hand weapons can cause damage to friendly players","default":"0"},
+        {"at":"friendlyShipDamage","type":"switch","bools":["0","1"],"label":"Enable Ship Weapon Damage","help":"If enabled, ship weapons can cause damage to friendly players","default":"0"},
+        {"at":"forceEqualFactions","type":"switch","bools":["0","1"],"label":"Enable Auto Team Balance","default":"1"},
+        {"at":"playerUpdateRate","type":"number","min":10,"label":"Position Update Rate","help":"Sets the times per second a player's position is updated. Higher values cause more network usage but will reduce sliding/delay during melee fighting","default":"15"},
+        {"at":"allowGlobalVoice","type":"switch","bools":["0","1"],"label":"Enable Global Voice","help":"If enabled, global voice will be allowed during the round. Otherwise it only be allowed during voting and the win screen","default":"0"}
+      ]
+    }
+  ]
+}

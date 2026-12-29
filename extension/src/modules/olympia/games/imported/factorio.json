@@ -1,0 +1,48 @@
+{
+  "id": "factorio",
+  "name": "Factorio",
+  "eggs": ["Factorio","Factorio ARM64","Factorio-ModUpdate"],
+  "actions": {"kick":"/kick {player}","ban":"/ban {player}","op":"/promote {player}","deop":"/demote {player}","say":"{text}","save":"/server-save"},
+  "lists": [{"id":"admins","path":"server-adminlist.json","format":"json","add":"/promote {player}","remove":"/demote {player}"},{"id":"whitelist","path":"server-whitelist.json","format":"json","add":"/whitelist add {player}","remove":"/whitelist remove {player}"},{"id":"bans","path":"server-banlist.json","format":"json","key":"username","add":"/ban {player}","remove":"/unban {player}"}],
+  "files": {
+    "server-settings": {"format":"json","path":"data/server-settings.json"},
+    "config-path": {"format":"key-value","path":"config-path.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"SaveFile","type":"text","label":["Save File","Spielstand"],"help":"Sets the name of the save file in the 'saves' directory to load on server start, if applicable to the Server Start Mode. If the file does not exist, it will be created. It will be overwritten if 'Create and start server' is the Server Start Mode","default":"default.zip","file":"config-path"},
+        {"at":"name","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as it will appear in the game listing","file":"server-settings"},
+        {"at":"description","type":"text","label":["Server Description","Beschreibung"],"help":"Sets the description of the server as it will appear in the game listing. [Rich text formatting](https://wiki.factorio.com/Rich_text) and newlines are permitted","file":"server-settings"},
+        {"at":"tags","type":"list","label":["Server Tags","Tags"],"help":"Sets a list of tags for the server that will appear in the game listing","file":"server-settings"},
+        {"at":"max_players","type":"number","min":0,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time. Admins can still join a full server, as can returning players if Ignore Player Limit For Returning Players is enabled. 0 = unlimited","default":"0","file":"server-settings"},
+        {"at":"ignore_player_limit_for_returning_players","type":"switch","label":["Ignore Player Limit For Returning Players","Bekannte Spieler auch bei vollem Server"],"help":"If enabled, players that have played on this map already can join even when the Player Limit is reached","default":"false","file":"server-settings"},
+        {"at":["visibility","public"],"type":"switch","label":["Make Server Visible Publicly","In der öffentlichen Serverliste"],"help":"If set, the server will be published on the official Factorio matching server. Requires the Factorio.com Username and either Factorio.com Password or Factorio.com Auth Token to be set. Not supported when the server IP is an IPv6 address: Factorio exits at startup, so turn this off","default":"true","file":"server-settings"},
+        {"at":["visibility","lan"],"type":"switch","label":["Make Server Visible On LAN","Im lokalen Netz sichtbar"],"help":"If set, the server will be broadcast on LAN","default":"true","file":"server-settings"},
+        {"at":"username","type":"text","label":["Factorio.com Username","Benutzername bei Factorio.com"],"help":"Sets the factorio.com login username for the server owner. Required for the server to be visible publicly","file":"server-settings"},
+        {"at":"password","type":"password","label":["Factorio.com Password","Passwort bei Factorio.com"],"help":"Sets the factorio.com login password for the server owner. Required for the server to be visible publicly. Alternatively set the Factorio.com Auth Token","file":"server-settings"},
+        {"at":"token","type":"password","label":["Factorio.com Auth Token","Token von Factorio.com"],"help":"Sets the factorio.com authentication token for the server owner. Required for the server to be visible publicly. Alternatively set the Factorio.com Password","file":"server-settings"},
+        {"at":"game_password","type":"password","label":["Game Password","Passwort"],"help":"Sets the password required to join the server. Default is no password","file":"server-settings"},
+        {"at":"require_user_verification","type":"switch","label":["Require User Verification","Konten prüfen"],"help":"If enabled, allow clients that have a valid Factorio.com account will be allowed to connect to the server","default":"true","file":"server-settings"},
+        {"at":"max_upload_in_kilobytes_per_second","type":"number","min":0,"unit":"kB/second","label":["Maximum Upload Speed","Höchste Uploadrate"],"help":"Sets the maximum upload speed. 0 = unlimited","default":"0","file":"server-settings"},
+        {"at":"max_upload_slots","type":"number","min":0,"unit":"slots","label":["Maximum Upload Slots","Gleichzeitige Uploads"],"help":"Sets the maximum number of upload slots. 0 = unlimited","default":"5","file":"server-settings"},
+        {"at":"minimum_latency_in_ticks","type":"number","min":0,"unit":"ticks","label":["Minimum Latency","Kleinste Verzögerung"],"help":"Sets the minimum latency allowed for clients (one tick is 16ms). 0 = no minimum","default":"0","file":"server-settings"},
+        {"at":"max_heartbeats_per_second","type":"number","min":6,"max":240,"label":["Maximum Heartbeats","Höchste Zahl an Signalen"],"help":"Sets the network tick rate, being the maximum rate game update packets are sent at before bundling them together","default":"60","file":"server-settings"},
+        {"at":"allow_commands","type":"select","options":[["admins-only","Admins only (default)","Nur Admins (Standard)"],["true","Everyone","Alle"],["false","No-one","Niemand"]],"label":["Commands Permission Level","Wer Befehle nutzen darf"],"help":"Sets the permission level for allowing commands to be run by clients on the server","default":"admins-only","file":"server-settings"},
+        {"at":"autosave_interval","type":"number","min":0,"unit":"minutes","label":["Autosave Interval","Automatisch speichern alle"],"default":"10","file":"server-settings"},
+        {"at":"autosave_slots","type":"number","min":0,"unit":"slots","label":["Autosave Slots","Automatische Spielstände"],"help":"Sets the number of server autosave slots, cycled through when the server autosaves","default":"5","file":"server-settings"},
+        {"at":"afk_autokick_interval","type":"number","min":0,"unit":"minutes","label":["AFK Autokick Interval","Untätige Spieler kicken nach"],"help":"Sets the period until someone is kicked when doing nothing. 0 = never kick","default":"0","file":"server-settings"},
+        {"at":"auto_pause","type":"switch","label":["Enable Auto Pause","Ohne Spieler pausieren"],"help":"If enabled, the server will be paused when no players are present","default":"true","file":"server-settings"},
+        {"at":"auto_pause_when_players_connect","type":"switch","label":["Auto Pause When Players Connect","Pausieren, während Spieler beitreten"],"default":"false","file":"server-settings"},
+        {"at":"only_admins_can_pause_the_game","type":"switch","label":["Only Admins Can Pause","Nur Admins dürfen pausieren"],"help":"If enabled, only admins will be able to pause the server","default":"true","file":"server-settings"},
+        {"at":"autosave_only_on_server","type":"switch","label":["Enable Autosave Only On Server","Nur auf dem Server speichern"],"help":"If enabled, autosaves will be saved only on the server. Otherwise, they will also be saved on all connected clients","default":"true","file":"server-settings"},
+        {"at":"non_blocking_saving","type":"switch","label":["Enable Non-Blocking Saving","Im Hintergrund speichern"],"help":"Highly experimental feature. Enable only at your own risk of losing saves. On Linux systems, the server will fork itself to create an autosave. Autosaving on connected Windows clients will be disabled regardless of Enable Autosave Only On Server","default":"false","file":"server-settings"},
+        {"at":"minimum_segment_size","type":"number","min":0,"label":["Minimum Segment Size","Kleinste Segmentgröße"],"help":"Sets the minimum segment size for long network messages. Increasing the segment size will increase upload bandwidth requirement for the server and download bandwidth requirement for clients","default":"25","file":"server-settings"},
+        {"at":"minimum_segment_size_peer_count","type":"number","min":0,"label":["Minimum Segment Size Peer Count","Spielerzahl für kleinste Segmente"],"help":"Sets the number of peers required for the minimum segment size","default":"20","file":"server-settings"},
+        {"at":"maximum_segment_size","type":"number","min":0,"label":["Maximum Segment Size","Größte Segmentgröße"],"help":"Sets the maximum segment size for long network messages. Increasing the segment size will increase upload bandwidth requirement for the server and download bandwidth requirement for clients","default":"100","file":"server-settings"},
+        {"at":"maximum_segment_size_peer_count","type":"number","min":0,"label":["Maximum Segment Size Peer Count","Spielerzahl für größte Segmente"],"help":"Sets the number of peers required for the maximum segment size","default":"10","file":"server-settings"}
+      ]
+    }
+  ]
+}

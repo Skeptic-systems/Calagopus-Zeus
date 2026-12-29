@@ -1,0 +1,73 @@
+{
+  "id": "insurgencysandstorm",
+  "name": "Insurgency Sandstorm",
+  "eggs": ["Insurgency Sandstorm","Insurgency: Sandstorm"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["Insurgency/Saved/Config/LinuxServer/Game.ini","Insurgency/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["/Script/Insurgency.INSGameMode","bKillFeed"],"type":"switch","bools":["False","True"],"label":"Kill Feed Enabled","default":"False"},
+        {"at":["/Script/Insurgency.INSGameMode","bKillFeedSpectator"],"type":"switch","bools":["False","True"],"label":"Kill Feed Spectator","help":"Is the kill feed enabled for dedicated spectators and replays?","default":"True"},
+        {"at":["/Script/Insurgency.INSGameMode","bKillerInfo"],"type":"switch","bools":["False","True"],"label":"Display Killer Info","help":"Show information about a death (killer, weapon) to the victim?","default":"True"},
+        {"at":["/Script/Insurgency.INSGameMode","bKillerInfoRevealDistance"],"type":"switch","bools":["False","True"],"label":"Kill Distance Reveal","default":"True"},
+        {"at":["/Script/Insurgency.INSGameMode","TeamKillLimit"],"type":"number","label":"Team Kill Limit","help":"Limit for the number of team kills one player can perform before being kicked.","default":"3"},
+        {"at":["/Script/Insurgency.INSGameMode","TeamKillGrace"],"type":"number","label":"Team Kill Grace Timer","help":"Grace timer between team killing incidents.","default":"0.2"},
+        {"at":["/Script/Insurgency.INSGameMode","TeamKillReduceTime"],"type":"number","label":"Team Kill Reduce Time","help":"How long until a player’s TK count reduces by 1.","default":"90"},
+        {"at":["/Script/Insurgency.INSGameMode","bDeadSay"],"type":"switch","bools":["False","True"],"label":"Can the dead speak?","help":"Can alive players see messages from the dead?","default":"False"},
+        {"at":["/Script/Insurgency.INSGameMode","bDeadSayTeam"],"type":"switch","bools":["False","True"],"label":"Can the dead speak to teammates?","help":"Can alive players see messages from dead teammates using team-only chat?","default":"True"},
+        {"at":["/Script/Insurgency.INSGameMode","bVoiceAllowDeadChat"],"type":"switch","bools":["False","True"],"label":"Allow Dead Players Voice Chat?","help":"Can alive players hear voice chat from dead players?","default":"False"},
+        {"at":["/Script/Insurgency.INSGameMode","bVoiceEnemyHearsLocal"],"type":"switch","bools":["False","True"],"label":"Allow enemies to hear proximity chat?","help":"Can proximity voice chat be heard by enemies?","default":"True"},
+        {"at":["/Script/Insurgency.INSGameMode","bVoiceRadioBroadcastLocal"],"type":"switch","bools":["False","True"],"label":"Allow radio chat to broadcast on local channel","help":"Can radio chat also broadcast on the local channel?","default":"False"},
+        {"at":["/Script/Insurgency.INSGameMode","ObjectiveCaptureTime"],"type":"number","label":"Objective Capture Time","help":"How long it takes to capture territorial objectives.","default":"30"},
+        {"at":["/Script/Insurgency.INSGameMode","ObjectiveResetTime"],"type":"number","label":"Objective Reset Time","help":"How long objective progress decays with no one on the point. Negative value disables.","default":"-1"},
+        {"at":["/Script/Insurgency.INSGameMode","ObjectiveSpeedup"],"type":"number","label":"Objective Speed Up Time","help":"Additional capture speed-up for each player on the point.","default":"0.25"},
+        {"at":["/Script/Insurgency.INSGameMode","ObjectiveMaxSpeedupPlayers"],"type":"number","label":"Objective Speed Up Players","help":"Maximum players taken into account for capture speed-up.","default":"4"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bKillFeedGameStartingIntermissionTime"],"type":"number","label":"Kill Feed Game Starting Intermission time","help":"How long after a round starts before showing a kill feed","default":"5"}
+      ]
+    },
+    {
+      "label": ["Multiplayer","Mehrspieler"],
+      "fields": [
+        {"at":["/Script/Insurgency.INSMultiplayerMode","GameStartingIntermissionTime"],"type":"number","label":"Game Start Intermission Timer","help":"The additional time to wait for additional players during the starting intermission.","default":"5"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","WinTime"],"type":"number","label":"Win Time","help":"How long players are frozen before transitioning to the round intermission screen.","default":"5"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","PostRoundTime"],"type":"number","label":"Time Spent on Intermision Screen.","help":"How long is spent on the intermission screen.","default":"15"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","PostGameTime"],"type":"number","label":"Time Spent inbetween rounds","help":"How much time is spent between last post round and game over.","default":"15"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bAutoAssignTeams"],"type":"switch","bools":["False","True"],"label":"Auto Assign Teams?","help":"Should teams be assigned on connect?","default":"True"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bAllowFriendlyFire"],"type":"switch","bools":["False","True"],"label":"Allow Friendly Fire?","help":"Enables friendly fire.","default":"True"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","FriendlyFireModifier"],"type":"number","label":"Friendly Fire Damage Modifier","default":"0.2"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","FriendlyFireReflect"],"type":"number","label":"Friendly Fire Reflect Damage","help":"Damage modifier for friendly fire that is mirrored back at the attacker.","default":"0"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bAutoBalanceTeams"],"type":"switch","bools":["False","True"],"label":"Auto Balance Teams","help":"Enables auto team balancing.","default":"True"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","AutoBalanceDelay"],"type":"number","label":"Auto Balance Delay","help":"How long to wait after detecting unbalanced teams.","default":"10"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bMapVoting"],"type":"switch","bools":["False","True"],"label":"Map Voting","help":"Enabled map voting at the end of each game.","default":"True"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bUseMapCycle"],"type":"switch","bools":["False","True"],"label":"Enable Map Cycle","help":"Enables the use of the map cycle. If disabled, the current map loops indefinitely.","default":"True"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bVoiceIntermissionAllowAll"],"type":"switch","bools":["False","True"],"label":"Allow Voice During Intermission?","help":"Allow both teams to talk to each other between rounds.","default":"True"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","IdleLimit"],"type":"number","label":"Idle Kick Timer","help":"How long a player can be idle for before being kicked.","default":"150"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","IdleLimitLowReinforcements"],"type":"number","label":"Low Reinforcements Idle Timer","help":"How long a player can idle for when there are low reinforcements.","default":"90"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","IdleCheckFrequency"],"type":"number","label":"Check For Idle Players Timer","help":"How frequently to check for idle players.","default":"30"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bAllowThirdPersonSpectate"],"type":"switch","bools":["False","True"],"label":"Allow 3rd Person Spectate?","help":"Can Players use 3rd person spectator mode?","default":"False"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","MinimumPlayers"],"type":"number","label":"Minimum Players to start the game.","help":"Minimum players required on each team to start the game.","default":"1"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","RoundLimit"],"type":"number","label":"Round Limit","help":"Maximum number of rounds to play.","default":"3"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","WinLimit"],"type":"number","label":"Win Limit","help":"Number of rounds required for game victory.","default":"1"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","GameTimeLimit"],"type":"number","label":"Game Time Limit","help":"Number of rounds required for game victory.","default":"-1"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","PreRoundLimit"],"type":"number","label":"Pre Round Limit","help":"Amount of “freeze time” at the start of a round.","default":"10"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","RoundTime"],"type":"number","label":"Round Time","help":"Duration of the round.","default":"1080"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","OverTime"],"type":"number","label":"Overtime","help":"Amount of overtime given when there is an objective being contested after the round timer expires.","default":"60"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","TeamSwitchTime"],"type":"number","label":"Team Switch Time","help":"Minimum additional time spent between team switches.","default":"10"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","SwitchTeamsEveryRound"],"type":"number","label":"Switch Team Every Round","help":"How often to switch teams. 0 = never, 1 = every round, 2 = every other round, etc.","default":"1"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bAllowPlayerTeamSelect"],"type":"switch","bools":["False","True"],"label":"Allow Players to Switch Teams","help":"Allow players to switch to the other team?","default":"True"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bBots"],"type":"switch","bools":["False","True"],"label":"Enable Bots?","help":"Enables Bots","default":"False"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","BotQuota"],"type":"number","label":"Bot Quota Fill","default":"5"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","InitialSupply"],"type":"number","label":"Initial Supply Points","help":"Amount of starting supply points.","default":"15"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","MaximumSupply"],"type":"number","label":"Maximum Supply Points","help":"Maximum supply that can be earned.","default":"15"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bSupplyGainEnabled"],"type":"switch","bools":["False","True"],"label":"Enable Supply Gain","help":"Enable supply gain throughout the round.","default":"False"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","bAwardSupplyInstantly"],"type":"switch","bools":["False","True"],"label":"Instant Supply Gain","help":"Should supply gain be awarded instantly?","default":"False"},
+        {"at":["/Script/Insurgency.INSMultiplayerMode","SupplyGainFrequency"],"type":"number","label":"Supply Gain Frequency","help":"Score threshold for earning supply.","default":"150"}
+      ]
+    }
+  ]
+}

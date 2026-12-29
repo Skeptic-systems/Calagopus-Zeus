@@ -1,0 +1,44 @@
+{
+  "id": "tarkov-fika",
+  "name": "SPT / Fika",
+  "eggs": ["SPT / Fika","Stay In Tarkov","SPT","Fika"],
+  "files": {
+    "http": {"format":"json","path":["SPT_Data/Server/configs/http.json","Aki_Data/Server/configs/http.json"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["client","useBtr"],"type":"switch","label":"Spawn BTR On Streets","default":"true","file":"http"},
+        {"at":["client","friendlyFire"],"type":"switch","label":["Enable Friendly Fire","Eigenbeschuss"],"default":"true","file":"http"},
+        {"at":["client","dynamicVExfils"],"type":"switch","label":"Enable Dynamic Vehicle Exfils","help":"If set, vehicle exfils will scale to the number of players in the raid","default":"false","file":"http"},
+        {"at":["client","allowFreeCam"],"type":"switch","label":"Allow Free Camera","help":"If set, the free camera can be toggled freely","default":"false","file":"http"},
+        {"at":["client","blacklistedItems"],"type":"list","label":"Blacklisted Items","help":"Sets a list of item template IDs that cannot be sent. Requires SPT-AKI 3.9+","file":"http"},
+        {"at":["client","forceSaveOnDeath"],"type":"switch","label":"Force Save On Death","help":"If set, saving will be forced upon death, preventing ALT+F4 cheese. Requires SPT-AKI 3.9+","default":"false","file":"http"},
+        {"at":["client","mods","required"],"type":"list","label":"Required Mods","help":"Sets a list of required mods on the server. If enabled, always include standard SPT mods: com.SPT.custom, com.SPT.singleplayer, com.SPT.core, com.SPT.debugging, com.fika.core, com.bepis.bepinex.configurationmanager. Requires SPT-AKI 3.9+","file":"http"},
+        {"at":["client","mods","optional"],"type":"list","label":"Optional Mods","help":"Sets a list of mods that are allowed in addition to Required Mods. Requires SPT-AKI 3.9+","file":"http"},
+        {"at":["client","useInertia"],"type":"switch","label":"Enable Inertia","help":"If set, intertia will be enabled. Requires SPT-AKI 3.9+","default":"true","file":"http"},
+        {"at":["client","sharedQuestProgression"],"type":"switch","label":"Enable Shared Quest Progression","help":"If set, quest progression in raid will be shared. Requires SPT-AKI 3.9+","default":"false","file":"http"},
+        {"at":["client","canEditRaidSettings"],"type":"switch","label":"Allow Editing Raid Settings","help":"If set, clients can modify the raid settings before starting a raid","default":"true","file":"http"},
+        {"at":["client","enableTransits"],"type":"switch","label":"Enable Transits","default":"false","file":"http"},
+        {"at":["client","anyoneCanStartRaid"],"type":"switch","label":"Anyone Can Start Raid","help":"If set, anyone can click 'START RAID'. Requires Fika 2.4.0+","default":"false","file":"http"},
+        {"at":["server","SPT","disableSPTChatBots"],"type":"switch","label":"Disable Chat Bots","help":"If set, chat bots will not be disabled. Requires Fika 2.4.0+","default":"true","file":"http"},
+        {"at":["client","allowItemSending"],"type":"switch","label":"Enable Item Sending","default":"true","file":"http"},
+        {"at":["server","giftedItemsLoseFIR"],"type":"switch","label":"Gifted Items Lose FiR Status","help":"If set, sent items will lose their FiR status","default":"true","file":"http"},
+        {"at":["server","launcherListAllProfiles"],"type":"switch","label":"List All Profiles In Launcher","default":"false","file":"http"},
+        {"at":["server","sessionTimeout"],"type":"number","min":0,"unit":"seconds","label":"Session Timeout","help":"Sets how long the server waits for a keepalive ping from a client until the session is considered crashed. Requires SPT-AKI 3.9+","default":"5","file":"http"},
+        {"at":["server","showDevProfile"],"type":"switch","label":"Enable Dev Profiles","help":"If set, dev profiles will be able to be created. Requires SPT-AKI 3.9+","default":"false","file":"http"},
+        {"at":["server","showNonStandardProfile"],"type":"switch","label":"Enable Non-Standard Profiles","help":"If set, non-standard EFT profiles will be able to be created. Requires SPT-AKI 3.9+","default":"false","file":"http"},
+        {"at":["server","logClientModsInConsole"],"type":"switch","label":"Log Client Mods In Console","help":"If set, all mods of a client connecting will be printed in the console. Requires Fika 2.4.0+","default":"false","file":"http"},
+        {"at":["natPunchServer","enable"],"type":"switch","label":"Enable NAT Punching","help":"If set, the NAT punch server will be installed when the Tarkov server is updated and enabled when it is started. Requires SPT-AKI 3.9+ on Windows, 3.10+ on Linux","default":"false","file":"http"},
+        {"at":["natPunchServer","natIntroduceAmount"],"type":"number","label":"NAT Punching Amount","help":"Sets the NAT punching amount. Requires SPT-AKI 3.9+","default":"1","file":"http"},
+        {"at":["headless","profiles","amount"],"type":"number","min":0,"label":"Headless Client Profiles Amount","help":"Sets the number of headless profiles to generate automatically, one per [headless client](https://github.com/project-fika/Fika-Headless)","default":"0","file":"http"},
+        {"at":["headless","scripts","generate"],"type":"switch","label":"Generate Scripts For Headless Clients","help":"If set, a startup script will be automatically generated for each headless client profile. Required unless you know what you are doing","default":"true","file":"http"},
+        {"at":["headless","setLevelToAverageOfLobby"],"type":"switch","label":"Set Headless Client Level To Average Of Lobby","help":"If set, the level of headless clients will be set to the average level of the lobby. Requires Fika 2.4.0+","default":"true","file":"http"},
+        {"at":["headless","restartAfterAmountOfRaids"],"type":"number","min":0,"label":"Restart Headless Clients After Amount Of Raids","help":"Sets the number of raids after which the headless client will restart. Set to 0 to disable. Requires Fika 2.4.0+","default":"0","file":"http"},
+        {"at":["background","enable"],"type":"switch","label":"Enable Launcher Background","help":"If set, the launcher background will be enabled. Requires SPT-AKI 3.10+","default":"true","file":"http"},
+        {"at":["background","easteregg"],"type":"switch","label":"Enable Launcher Background Easter Egg","help":"If set, the launcher background easter egg will be enabled. Requires SPT-AKI 3.10+","default":"false","file":"http"}
+      ]
+    }
+  ]
+}

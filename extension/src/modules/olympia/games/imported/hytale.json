@@ -1,0 +1,25 @@
+{
+  "id": "hytale",
+  "name": "Hytale",
+  "eggs": ["Hytale"],
+  "query": {"protocol":"source"},
+  "actions": {"kick":"/kick {player}","op":"/op add {player}","deop":"/op remove {player}"},
+  "files": {
+    "config": {"format":"json","exclusive":true,"path":["config.json","Server/config.json"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Sets the server name shown to players"},
+        {"at":"MOTD","type":"text","label":["Server MOTD","Willkommensnachricht"],"help":"Sets the message of the day (MOTD) shown to players on join"},
+        {"at":"Password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Default is no password"},
+        {"at":"MaxPlayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect to the server at one time","default":"100"},
+        {"at":["Defaults","World"],"type":"text","label":["World Name","Name der Welt"],"help":"Sets the name of the world to load, or to create if it does not exist. Worlds are stored in 'universe/worlds'","default":"default"},
+        {"at":["Defaults","GameMode"],"type":"select","options":[["Adventure","Adventure (default)","Abenteuer (Standard)"],["Creative","Creative","Kreativ"]],"label":["Game Mode","Spielmodus"],"help":"Sets the default game mode for new players","default":"Adventure"},
+        {"at":"MaxViewRadius","type":"number","min":1,"unit":"chunks","label":["Maximum View Radius","Größte Sichtweite"],"help":"Sets how far players can see. Recommended to limit to 12 for both performance and gameplay. Higher values will significantly increase RAM usage","default":"12"},
+        {"at":"LocalCompressionEnabled","type":"switch","label":["Enable Local Compression","Lokale Verbindungen komprimieren"],"help":"If set, local network compression will be enabled","default":"false"}
+      ]
+    }
+  ]
+}

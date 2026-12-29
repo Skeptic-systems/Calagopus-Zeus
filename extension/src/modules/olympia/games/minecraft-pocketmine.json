@@ -1,0 +1,39 @@
+{
+  "id": "minecraft-pocketmine",
+  "name": "PocketMine / Nukkit",
+  "eggs": ["PocketmineMP", "PocketMine-MP", "Pocketmine MP", "Nukkit", "NukkitX", "PowerNukkitX", "PowerNukkit", "Cloudburst"],
+  "query": { "protocol": "bedrock" },
+  "actions": { "kick": "kick \"{player}\"", "ban": "ban \"{player}\"", "op": "op \"{player}\"", "deop": "deop \"{player}\"", "say": "say {text}", "save": "save-all" },
+  "lists": [
+    { "id": "admins", "path": "ops.txt", "add": "op \"{player}\"", "remove": "deop \"{player}\"", "hint": ["One player name per line", "Ein Spielername pro Zeile"] },
+    { "id": "whitelist", "path": "white-list.txt", "add": "whitelist add \"{player}\"", "remove": "whitelist remove \"{player}\"", "hint": ["One player name per line", "Ein Spielername pro Zeile"] }
+  ],
+  "files": { "server": { "path": "server.properties", "format": "key-value" } },
+  "groups": [
+    {
+      "label": ["Server", "Server"],
+      "fields": [
+        { "at": "motd", "type": "text", "label": ["Server name", "Servername"] },
+        { "at": "sub-motd", "type": "text", "present": true, "label": ["Second line in the server list", "Zweite Zeile in der Serverliste"] },
+        { "at": "max-players", "type": "number", "min": 1, "label": ["Player slots", "Spielerplätze"], "default": "20" },
+        { "at": "white-list", "type": "switch", "bools": ["off", "on"], "label": ["Whitelist", "Whitelist"], "default": "off" },
+        { "at": "xbox-auth", "type": "switch", "bools": ["off", "on"], "label": ["Check accounts with Xbox Live", "Konten bei Xbox Live prüfen"], "default": "on" },
+        { "at": "enable-query", "type": "switch", "bools": ["off", "on"], "label": ["Query", "Query"], "default": "on" }
+      ]
+    },
+    {
+      "label": ["Game", "Spiel"],
+      "fields": [
+        { "at": "gamemode", "type": "text", "label": ["Game mode", "Spielmodus"], "default": "SURVIVAL" },
+        { "at": "force-gamemode", "type": "switch", "bools": ["off", "on"], "label": ["Reset the game mode when joining", "Spielmodus beim Beitreten zurücksetzen"], "default": "off" },
+        { "at": "difficulty", "type": "select", "label": ["Difficulty", "Schwierigkeit"], "options": [["0", "Peaceful", "Friedlich"], ["1", "Easy", "Einfach"], ["2", "Normal", "Normal"], ["3", "Hard", "Schwer"]], "default": "2" },
+        { "at": "pvp", "type": "switch", "bools": ["off", "on"], "label": ["Players can hurt each other", "Spieler können sich verletzen"], "default": "on" },
+        { "at": "hardcore", "type": "switch", "bools": ["off", "on"], "label": ["Hardcore", "Hardcore"], "default": "off" },
+        { "at": "level-name", "type": "text", "label": ["World name", "Name der Welt"], "default": "world" },
+        { "at": "level-seed", "type": "text", "label": ["Seed", "Seed"] },
+        { "at": "view-distance", "type": "number", "min": 2, "max": 64, "unit": ["chunks", "Chunks"], "label": ["View distance", "Sichtweite"], "default": "16" },
+        { "at": "auto-save", "type": "switch", "bools": ["off", "on"], "label": ["Save automatically", "Automatisch speichern"], "default": "on" }
+      ]
+    }
+  ]
+}

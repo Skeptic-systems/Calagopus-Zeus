@@ -1,0 +1,71 @@
+{
+  "id": "motortown",
+  "name": "Motor Town: Behind The Wheel",
+  "eggs": ["Motor Town: Behind The Wheel"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "dedicatedserverconfig": {"format":"json","path":"DedicatedServerConfig.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server displayed in the server list"},
+        {"at":"ServerMessage","type":"text","label":"Server Message","help":"Sets the message shown to players after connecting","default":"Welcome!\nHave fun!"},
+        {"at":"Password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Default is no password"},
+        {"at":"MaxPlayers","type":"number","min":1,"max":100,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect at one time. Recommended 20 for an average system","default":"10"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"MaxVehiclePerPlayer","type":"number","min":1,"max":100,"unit":"vehicles","label":"Maximum Vehicles Per Player","help":"Sets the maximum number of vehicles a single player can spawn","default":"5"},
+        {"at":"bPauseSimulationWhileNoPlayers","type":"switch","label":"Pause Simulation While No Players","help":"If set, the world simulation is paused while no players are connected, and resumes when the first player connects","default":"false"},
+        {"at":"Rain","type":"select","options":[["0","Disabled","Aus"],["1","Low","Niedrig"],["2","Medium","Mittel"],["3","High","Hoch"],["4","Always"],["-1","Use GameUserSettings.ini"]],"label":"Rain","help":"Sets how often it rains","default":"2"},
+        {"at":"Fire","type":"select","options":[["0","Disabled","Aus"],["1","Low","Niedrig"],["2","Medium","Mittel"],["3","High","Hoch"],["4","Very High","Sehr hoch"],["-1","Use GameUserSettings.ini"]],"label":"Wildfires","help":"Sets how often wildfires occur","default":"2"},
+        {"at":"NPCVehicleDensity","type":"number","min":0,"max":10,"label":"NPC Traffic Density","help":"Sets the density of NPC traffic. 0 = none, 10 = maximum","default":"1.0"},
+        {"at":"NPCPoliceDensity","type":"number","min":0,"max":10,"label":"NPC Police Density","help":"Sets the density of NPC police vehicles. 0 = none, 10 = maximum","default":"1.0"},
+        {"at":"AISpeederDensity","type":"number","min":0,"max":10,"label":"AI Speeder Density","help":"Sets the density of speeding NPC drivers. 0 = none, 10 = maximum","default":"1.0"},
+        {"at":"TimeOfDayMinutes","type":"number","min":-1,"max":120,"unit":"minutes","label":["Day Length","Länge eines Tages"],"help":"Sets the real minutes for one full in-game day/night cycle (5 to 120). -1 = use the value in GameUserSettings.ini","default":"30"}
+      ]
+    },
+    {
+      "label": "Housing and Companies",
+      "fields": [
+        {"at":"bAllowPlayerToJoinWithCompanyVehicles","type":"switch","label":"Allow Player To Join With Company Vehicles","default":"false"},
+        {"at":"bAllowCompanyAIDriver","type":"switch","label":"Allow Company AI Driver","default":"true"},
+        {"at":"bAllowCorporation","type":"switch","label":"Allow Corporations","help":"If set, players can create corporations","default":"true"},
+        {"at":"bAllowCorporationAIDriver","type":"switch","label":"Allow Corporation AI Driver","default":"true"},
+        {"at":"MaxHousingPlotRentalPerPlayer","type":"number","min":1,"max":100,"label":"Maximum Housing Plot Rental Per Player","help":"Sets the maximum number of housing plots a player can rent at once","default":"1"},
+        {"at":"MaxHousingPlotRentalDays","type":"number","min":1,"max":365,"unit":"days","label":"Maximum Housing Plot Rental Days","help":"Sets the maximum number of days a housing plot can be rented","default":"7"},
+        {"at":"HousingPlotRentalPriceRatio","type":"number","min":0.01,"max":1,"label":"Housing Plot Rental Price Ratio","help":"Sets the multiplier applied to housing plot rental prices","default":"0.1"}
+      ]
+    },
+    {
+      "label": ["Security","Sicherheit"],
+      "fields": [
+        {"at":"bAllowModdedVehicle","type":"switch","label":"Allow Modded Vehicle","help":"If set, vehicles altered by an external program will be allowed, otherwise they will be despawned","default":"false"},
+        {"at":["GameDataValidation","bAllowVehicleAndPartsMismatch"],"type":"switch","label":"Allow Vehicle And Parts Mismatch","help":"If set, clients whose vehicle and parts game data differs from the server are allowed. Unsetting any mismatch option starts periodic game data validation","default":"true"},
+        {"at":["GameDataValidation","bAllowCargoMismatch"],"type":"switch","label":"Allow Cargo Mismatch","help":"If set, clients whose cargo game data differs from the server are allowed","default":"true"},
+        {"at":["GameDataValidation","bAllowItemMismatch"],"type":"switch","label":"Allow Item Mismatch","help":"If set, clients whose item game data differs from the server are allowed","default":"true"},
+        {"at":["GameDataValidation","bAllowConsoleVariableMismatch"],"type":"switch","label":"Allow Console Variable Mismatch","help":"If set, clients whose console variables differ from the server are allowed","default":"true"},
+        {"at":["GameDataValidation","bAllowBalanceTableMismatch"],"type":"switch","label":"Allow Balance Table Mismatch","help":"If set, clients whose balance table game data differs from the server are allowed","default":"true"}
+      ]
+    },
+    {
+      "label": ["Admins and Roles","Admins und Rollen"],
+      "fields": [
+        {"at":"bAllowPoliceVehicleByPlayerRole","type":"switch","label":"Restrict Police Vehicles To Police Role","help":"If set, only players with the police role can use police vehicles. Grant the role in game, via the Web API, or by editing PoliceRolePlayers in DedicatedServerConfig.json","default":"false"},
+        {"at":"bAllowAdminToRemoveAdmin","type":"switch","label":"Allow Admins To Remove Admins","help":"If set, admins can remove other admins. Admins are listed under Admins in DedicatedServerConfig.json","default":"false"}
+      ]
+    },
+    {
+      "label": "Web API",
+      "fields": [
+        {"at":"bEnableHostWebAPIServer","type":"switch","label":"Enable Host Web API Server","help":"If set, the Web API server is enabled to get server status and player information. Note: server version 0.7.19 serves the Web API even when this is unset, so always keep a strong Web API password","default":"false"},
+        {"at":"HostWebAPIServerPassword","type":"password","label":"Web API Server Password","help":"Sets the password for the Web API server. Defaults to a random value"}
+      ]
+    }
+  ]
+}

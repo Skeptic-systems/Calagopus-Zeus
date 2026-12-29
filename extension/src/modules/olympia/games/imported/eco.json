@@ -1,0 +1,32 @@
+{
+  "id": "eco",
+  "name": "Eco",
+  "eggs": ["Eco"],
+  "query": {"protocol":"eco"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "network": {"format":"json","path":"Configs/Network.eco"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"Name","type":"text","label":["Server Name","Servername"],"help":"Name of the server as it appears in the client server browser"},
+        {"at":"Description","type":"text","label":["Server Name","Servername"],"help":"Name of the server as it appears in the client server browser"},
+        {"at":"DetailedDescription","type":"text","label":["Server Description","Beschreibung"],"help":"Long form description of the server when clicked on in the client server browser"},
+        {"at":"AuthMode","type":"select","options":[["","None","Keine"],["-offline ","Offline mode"]],"label":"Strange Cloud Authentication Mode","help":"Sets the Strange Cloud authentication mode for the server. Note: Eco fails to start in 'None' mode - configure the relevant authentication settings accordingly"},
+        {"at":"AuthUsername","type":"text","label":"Strange Cloud Auth Username","help":"Sets the authentication username if 'Username and password' is selected under Strange Cloud Authentication Mode"},
+        {"at":"AuthPassword","type":"password","label":"Strange Cloud Auth Password","help":"Sets the authentication password if 'Username and password' is selected under Strange Cloud Authentication Mode"},
+        {"at":"AuthUserToken","type":"text","label":"Strange Cloud Auth User Token","help":"Sets the authentication user token if 'User token' is selected under Strange Cloud Authentication Mode"},
+        {"at":"AuthSteamTicket","type":"text","label":"Strange Cloud Auth Steam Ticket","help":"Sets the authentication Steam ticket if 'Steam ticket' is selected under Strange Cloud Authentication Mode"},
+        {"at":"PublicServer","type":"switch","label":["Make Server Public","In der Serverliste zeigen"],"help":"If enabled, server will appear in the client server browser","default":"false"},
+        {"at":"Password","type":"password","label":["Server Password","Passwort"],"help":"Password required to connect to the server (except for whitelisted players). Default is no password"},
+        {"at":"ServerCategory","type":"select","options":[["None","None","Keine"],["Beginner","Beginner"],["Established","Established"],["BeginnerHard","Beginner Hard"],["Strange","Strange"]],"label":"Server Category","help":"Category of the server shown when clients first select a new game","default":"None"},
+        {"at":"DefaultSlots","type":"number","min":-1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server. Default is no limit (-1)","default":"-1"},
+        {"at":"ManualRemoteAddress","type":"text","label":"Manual Remote Address","help":"Sets the public/external endpoint address (IP:port or domain:port) for the server, if 'Address manually set' is selected as the Remote Address Selection Mode"},
+        {"at":"DiscordAddress","type":"text","label":"Discord Address","help":"ID for a Discord server (the ID after \"discord.gg/\") to provide a link to"},
+        {"at":"UPnPEnabled","type":"switch","label":["Enable UPnP","UPnP"],"help":"If enabled, UPnP will be enabled on the server. Requires a UPnP-enabled router to work","default":"false"}
+      ]
+    }
+  ]
+}

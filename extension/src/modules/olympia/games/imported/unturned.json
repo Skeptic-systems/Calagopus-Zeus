@@ -1,0 +1,14 @@
+{
+  "id": "unturned",
+  "name": "Unturned",
+  "eggs": ["Unturned"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick {player}","ban":"ban {player}","say":"say {text}","save":"save"},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

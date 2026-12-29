@@ -1,0 +1,51 @@
+{
+  "id": "marvel-heroes",
+  "name": "Marvel Heroes (MHServerEmu)",
+  "eggs": ["Marvel Heroes (MHServerEmu)"],
+  "files": {
+    "configoverride": {"format":"ini","path":"ConfigOverride.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Frontend","PublicAddress"],"type":"text","label":"Public Address","default":"127.0.0.1"},
+        {"at":["WebFrontend","Address"],"type":"text","label":"Web Frontend Address","default":"localhost"},
+        {"at":["WebFrontend","EnableDashboard"],"type":"switch","label":"Enable Dashboard","help":"Serves the account creation dashboard at /Dashboard/ on the Web Frontend Port","default":"true"},
+        {"at":["WebFrontend","EnableLoginRateLimit"],"type":"switch","label":"Enable Login Rate Limit","help":"Rate limits login attempts to slow down password guessing","default":"false"},
+        {"at":["GroupingManager","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Server name shown to players","default":"MHServerEmu"},
+        {"at":["GroupingManager","MotdText"],"type":"text","label":"Message of the Day","help":"Chat message every player receives when they log in","default":"Welcome to Marvel Heroes! Type !commands for a list of available server commands."},
+        {"at":["PlayerManager","ServerCapacity"],"type":"number","min":0,"label":"Server Capacity","help":"Players allowed online before new logins are queued. 0 = unlimited","default":"0"},
+        {"at":["PlayerManager","ShowNewsOnLogin"],"type":"switch","label":"Show News on Login","help":"Opens the news panel when players log in","default":"false"},
+        {"at":["PlayerManager","NewsUrl"],"type":"text","label":"News Page URL","help":"URL of the in-game news page","default":"http://localhost/news/index.html"}
+      ]
+    },
+    {
+      "label": ["Accounts","Konten"],
+      "fields": [
+        {"at":["PlayerManager","UseWhitelist"],"type":"switch","label":"Use Whitelist","help":"Only whitelisted accounts can log in. Manage with !account whitelist and toggle at runtime with !server whitelist","default":"false"},
+        {"at":["PlayerManager","UseJsonDBManager"],"type":"switch","label":"Use JSON Save File","help":"Saves player data to a JSON file instead of the SQLite account database. Supports one account only","default":"false"},
+        {"at":["PlayerManager","AllowClientVersionMismatch"],"type":"switch","label":"Allow Client Version Mismatch","help":"Lets clients that don't match the server's game version (1.52.0.1700) connect","default":"false"},
+        {"at":["MTXStore","GazillioniteBalanceForNewAccounts"],"type":"number","min":0,"label":"Starting Gazillionite","help":"Gazillionite balance given to new accounts","default":"10000"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["CustomGameOptions","AutosaveIntervalMinutes"],"type":"number","min":1,"label":["Autosave Interval","Automatisch speichern alle"],"help":"Minutes between player data autosaves","default":"15"},
+        {"at":["CustomGameOptions","AutoUnlockAvatars"],"type":"switch","label":"Unlock All Heroes","help":"Every account has all heroes unlocked","default":"false"},
+        {"at":["CustomGameOptions","AutoUnlockTeamUps"],"type":"switch","label":"Unlock All Team-Ups","help":"Every account has all team-ups unlocked","default":"false"},
+        {"at":["CustomGameOptions","DisableMovementPowerChargeCost"],"type":"switch","label":"Free Movement Powers","help":"Movement powers don't use charges","default":"false"},
+        {"at":["CustomGameOptions","EnableUltimatePrestige"],"type":"switch","label":"Enable Ultimate Prestige","help":"Lets players reset prestige after reaching the prestige cap","default":"false"}
+      ]
+    },
+    {
+      "label": ["Logging","Logs"],
+      "fields": [
+        {"at":["Logging","ConsoleMinLevel"],"type":"select","options":[["0","Trace"],["1","Debug"],["2","Info"],["3","Warn"],["4","Error"],["5","Fatal"]],"label":"Console Log Level","default":"2"},
+        {"at":["Logging","EnableFile"],"type":"switch","label":"Write Log Files","help":"Also writes logs to the Logs folder","default":"false"},
+        {"at":["Logging","HideSensitiveInformation"],"type":"switch","label":"Hide Sensitive Information","help":"Hides emails and IP addresses in logs","default":"false"}
+      ]
+    }
+  ]
+}

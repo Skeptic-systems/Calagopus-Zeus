@@ -1,0 +1,52 @@
+{
+  "id": "call-of-dutymw3-plutonium",
+  "name": "Call of Duty: Modern Warfare 3 (2011 - Plutonium Mod)",
+  "eggs": ["Call of Duty: Modern Warfare 3 (2011 - Plutonium Mod)","Plutonium IW5"],
+  "query": {"protocol":"quake3"},
+  "files": {
+    "server": {"format":"cvar","prefix":"set","path":"IW5/admin/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"rcon_password","type":"text","label":["RCON Password","RCON-Passwort"]},
+        {"at":"g_logSync","type":"number","label":"Continuous Log","default":"1"},
+        {"at":"g_log","type":"text","label":["Log File Name","Name der Logdatei"],"default":"logs\\games_mp.log"},
+        {"at":"ServerKey","type":"password","label":"Server Key","help":"Sets the [server key](https://platform.plutonium.pw/serverkeys) required to run the server. This also sets the server name. A Plutonium account must be at least one week old to create a key, and game ownership must be [verified](https://forum.plutonium.pw/topic/32250/an-update-on-game-ownership-verification)"},
+        {"at":"sv_motd","type":"text","label":["Server MOTD","Willkommensnachricht"],"help":"Sets a custom message of the day which is shown on the intel message loading screen when a player joins. Leave blank for default intel messages"},
+        {"at":"g_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server. Default is no password"},
+        {"at":"fs_game","type":"text","label":"Mod Name","help":"Sets the mod name to load"},
+        {"at":"sv_maprotation","type":"text","label":"Map Rotation List","help":"Sets the map rotation list. See 'server.cfg' for gametypes and map names","default":"dsr TDM_default map mp_rust map mp_terminal_cls map mp_alpha map mp_bootleg map mp_bravo map mp_carbon map mp_dome map mp_exchange map mp_hardhat map mp_interchange map mp_lambeth map mp_mogadishu map mp_paris map mp_plaza2 map mp_radar map mp_seatown map mp_underground map mp_village"},
+        {"at":"sv_maxclients","type":"number","min":1,"max":18,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"18"},
+        {"at":"sv_privateClients","type":"number","min":0,"max":18,"label":"Private Player Limit","help":"The maximum number of private players allowed on the server (those that can use non-public reserved slots). Will be limited to the Player Limit","default":"0"},
+        {"at":"sv_privatePassword","type":"password","label":"Private Player Password","help":"Sets the password for private players to join the server. Private players entering this password have access to all slots on the server, otherwise the players only have access to the public slots (Player Limit less Private Player Limit)"},
+        {"at":"sv_pure","type":"switch","bools":["0","1"],"label":["Enable Pure Server","Nur unveränderte Spieldateien"],"help":"If set, client files will be verified to ensure integrity and prevent cheating","default":"1"},
+        {"at":"sv_timeout","type":"number","unit":"seconds","label":"Connection Timeout","help":"Sets the connection timeout period. Players will timeout after this duration when attempting to connect or experiencing connection interruptions","default":"20"},
+        {"at":"sv_reconnectlimit","type":"number","label":"Reconnection Limit","help":"Sets the maximum number of times a player can attempt to reconnect to the server","default":"3"},
+        {"at":"rcon_rate_limit","type":"number","min":0,"max":10000,"unit":"milliseconds","label":"RCON Rate Limit","help":"Sets the RCON rate limit (per IP). Localhost RCON commands are not rate limited","default":"500"},
+        {"at":"sv_sayName","type":"text","label":"Server Say Name","help":"Sets the name that server-side 'say' commands show up as. Colour tags are supported","default":"^7Server^7"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"sv_allowClientConsole","type":"switch","bools":["0","1"],"label":"Allow Client Console","help":"If set, players have access to server commands through their client console","default":"1"},
+        {"at":"sv_floodProtect","type":"switch","bools":["0","1"],"label":"Enable Flood Protection","help":"If enabled, flood protection applies, so user commands are throttled. Should be enabled on non-password-protected public servers","default":"1"},
+        {"at":"g_allowVote","type":"switch","bools":["0","1"],"label":"Enable Voting","help":"If enabled, voting is allowed for player kick, map restart and next map","default":"1"},
+        {"at":"g_inactivity","type":"number","min":0,"max":10000,"unit":"seconds","label":"Inactivity Kick Period","help":"Sets the time before the server will kick a player for inactivity","default":"120"},
+        {"at":"sv_kickBanTime","type":"number","min":0,"max":3600,"unit":"seconds","label":"Temporary Ban Period","help":"Sets the time for a player temporary ban (on kick/tempban)","default":"300"},
+        {"at":"sv_voice","type":"select","options":[["0","Disabled","Aus"],["1","Everyone hears"],["2","Teams only (default)"]],"label":["Voice Chat Mode","Sprachchat"],"default":"2"},
+        {"at":"sv_voicequality","type":"number","min":0,"max":9,"label":"Server Voice Chat Quality","help":"Sets the server voice quality level","default":"3"},
+        {"at":"g_deadChat","type":"switch","bools":["0","1"],"label":"Enable Dead Chat","help":"If enabled, dead players will be allowed to chat with living players","default":"0"},
+        {"at":"sv_allowAimAssist","type":"switch","bools":["0","1"],"label":"Allow Aim Assist","help":"If set, Aim Assist will be allowed on gamepads","default":"1"},
+        {"at":"g_playerCollision","type":"select","options":[["0","Everyone (default)","Alle (Standard)"],["1","Enemies"],["2","Nobody"]],"label":"Player Collision Mode","help":"Sets whom player collision applies to","default":"0"},
+        {"at":"g_playerEjection","type":"select","options":[["0","Everyone (default)","Alle (Standard)"],["1","Enemies"],["2","Nobody"]],"label":"Player Ejection Mode","help":"Sets whom player ejection applies to","default":"0"},
+        {"at":"scr_teambalance","type":"switch","bools":["0","1"],"label":"Enable Team Balance","help":"If set, players will be automatically balanced between teams in team-based games for fair play","default":"1"},
+        {"at":"sv_enableBounces","type":"switch","bools":["0","1"],"label":"Enable Bounces","help":"If set, bouncing mechanics will be allowed on the server","default":"0"},
+        {"at":"sv_enableDoubleTaps","type":"switch","bools":["0","1"],"label":"Enable Double Taps","help":"If set, double tap functionality will be allowed on weapon switching","default":"1"},
+        {"at":"sv_allowThirdPersonSpectator","type":"switch","bools":["0","1"],"label":"Allow Third Person Spectator","help":"If set, clients will be allowed to spectate players in third-person view","default":"1"}
+      ]
+    }
+  ]
+}

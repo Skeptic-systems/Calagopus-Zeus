@@ -1,0 +1,46 @@
+{
+  "id": "assetto-corsa-comp",
+  "name": "Assetto Corsa Competizione",
+  "eggs": ["Assetto Corsa Competizione"],
+  "files": {
+    "configuration": {"format":"json","path":"server/cfg/configuration.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"serverName","type":"text","label":["Server Name","Servername"],"help":"The name of the server as it appears publicly","file":"configuration"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Password to connect to the server as a player. Default is no password","file":"configuration"},
+        {"at":"spectatorPassword","type":"password","label":["Spectator Password","Passwort für Zuschauer"],"help":"Password to connect to the server as a spectator. Must be different to server password if both are set. Default is no password","file":"configuration"},
+        {"at":"adminPassword","type":"password","label":["Admin Password","Admin-Passwort"],"help":"In-game \"admin\" user password. NOTE: Change this after installing the server!","file":"configuration"},
+        {"at":"maxConnections","type":"number","min":1,"unit":"connections","label":"Connection Limit","help":"Maximum number of players and spectators that can connect to the server at one time","default":"85","file":"configuration"},
+        {"at":"maxCarSlots","type":"number","unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server at one time","default":"30","file":"configuration"},
+        {"at":"trackMedalsRequirement","type":"select","options":[["0","None","Keine"],["1","One"],["2","Two"],["3","Three"]],"label":"Track Medals Required","help":"Sets the number of track medals that a player must have","default":"3","file":"configuration"},
+        {"at":"safetyRatingRequirement","type":"number","min":-1,"max":100,"label":"Safety Rating Required","help":"Sets the Safety Rating (SA) that a player must have to join the server. -1 = no rating","default":"49","file":"configuration"},
+        {"at":"racecraftRatingRequirement","type":"number","min":-1,"max":100,"label":"Racecraft Rating Required","help":"Sets the Racecraft Rating (RC) that a player must have to join the server. -1 = no rating","default":"-1","file":"configuration"},
+        {"at":"dumpLeaderboards","type":"switch","bools":["0","1"],"label":"Save Leaderboard","help":"If enabled, leaderboards are saved to the \"results\" folder","default":"0","file":"configuration"},
+        {"at":"dumpEntryList","type":"switch","bools":["0","1"],"label":"Save Entry List","help":"If enabled, entry lists are saved at the end of any qualifying session","default":"0","file":"configuration"},
+        {"at":"centralEntryListPath","type":"text","label":"Central Entry List Path","help":"Sets a custom path to a central entry list, for sharing across servers","file":"configuration"},
+        {"at":"ignorePrematureDisconnects","type":"switch","bools":["0","1"],"label":"Ignore Premature Disconnects","help":"If enabled, less arbitrary connections lost. On Linux hosts, disable this setting","default":"0","file":"configuration"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"track","type":"select","options":[["barcelona","Barcelona"],["brands_hatch","Brands Hatch"],["cota","Circuit of the Americas"],["donington","Donington"],["hungaroring","Hungaroring"],["imola","Imola"],["indianapolis","Indianapolis"],["kyalami","Kyalami"],["laguna_seca","Laguna Seca"],["misano","Misano"],["monza","Monza"],["mount_panorama","Mount Panorama"],["nurburgring","Nurburgring"],["nurburgring_24h","Nurburgring 24h"],["oulton_park","Oulton Park"],["paul_ricard","Paul Ricard"],["red_bull_ring","Red Bull Ring"],["silverstone","Silverstone"],["snetterton","Snetterton"],["spa","Spa"],["suzuka","Suzuka"],["valencia","Valencia"],["watkins_glen","Watkins Glen"],["zandvoort","Zandvoort"],["zolder","Zolder"]],"label":"Track Selection","default":"mount_panorama","file":"configuration"},
+        {"at":"carGroup","type":"select","options":[["FreeForAll","Free For All"],["GT3","GT3"],["GT4","GT4"],["GTC","GTC"],["TCX","TCX"]],"label":"Car Group Selection","help":"Sets the car group that is allowed on the server","default":"GT4","file":"configuration"},
+        {"at":"isRaceLocked","type":"switch","bools":["0","1"],"label":"Lock Race","help":"If enabled, the server will not allow players to join during a race session","default":"1","file":"configuration"},
+        {"at":"randomizeTrackWhenEmpty","type":"switch","bools":["0","1"],"label":"Enable Random Track","help":"If enabled, the server will change to a random track when the last driver leaves. \"Track Selection\" will only apply for the first session","default":"0","file":"configuration"},
+        {"at":"allowAutoDQ","type":"switch","bools":["0","1"],"label":"Enable Auto Disqualification","help":"If this is disabled, drivers receive 30 second penalties rather than automatic disqualification, allowing time for incident review","default":"1","file":"configuration"},
+        {"at":"shortFormationLap","type":"select","options":[["0","Long","Lang"],["1","Short","Kurz"]],"label":"Formation Lap Length","help":"Sets the formation lap length. \"Long\" is only usable on private servers","default":"1","file":"configuration"},
+        {"at":"formationLapType","type":"select","options":[["0","Old limiter lap"],["1","Free lap"],["3","Default formation"]],"label":"Formation Lap Type","default":"3","file":"configuration"},
+        {"at":"preRaceWaitingTimeSeconds","type":"number","min":30,"unit":"seconds","label":"Race Wait Time","help":"Sets the preparation time before a race (minimum 30s)","default":"60","file":"configuration"},
+        {"at":"sessionOverTimeSeconds","type":"number","unit":"seconds","label":"Race Over Time","help":"Sets the time to forcibly close a session once the timer reaches 0:00 (recommended 107% of the expected laptime)","default":"120","file":"configuration"},
+        {"at":"ambientTemp","type":"number","unit":"°C","label":"Ambient Temperature","help":"Sets the baseline ambient temperature in °C","default":"26","file":"configuration"},
+        {"at":"cloudLevel","type":"number","min":0,"max":1,"label":"Cloud Level","help":"Sets the baseline cloud level","default":"0.3","file":"configuration"},
+        {"at":"rain","type":"number","min":0,"max":1,"label":"Rain Level","help":"Sets the static rain level if weather is static, or the expected rain level if weather is dynamic","default":"0.0","file":"configuration"},
+        {"at":"weatherRandomness","type":"number","min":0,"max":7,"label":"Dynamic Weather","help":"Sets the dynamic weather level. 0 = static, 1-4 = fairly realistic, 5-7 = more sensational","default":"3","file":"configuration"}
+      ]
+    }
+  ]
+}

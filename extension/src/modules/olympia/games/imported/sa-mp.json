@@ -1,0 +1,39 @@
+{
+  "id": "sa-mp",
+  "name": "SA-MP",
+  "eggs": ["SA-MP","San Andreas Multiplayer"],
+  "query": {"protocol":"samp"},
+  "connect": "samp://{address}",
+  "files": {
+    "server": {"format":"cvar","quote":false,"path":"server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server browser and when players connect to the server"},
+        {"at":"mapname","type":"text","label":"Map Name","help":"Sets the map name as shown in the server browser. This can be anything","default":"My SA-MP Map"},
+        {"at":"weburl","type":"text","label":"Web URL","help":"Sets the URL of a website that will be displayed in the server browser and that has more information about the server","default":"www.sa-mp.com"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Default is no password"},
+        {"at":"rcon_password","type":"password","label":["RCON Password","RCON-Passwort"],"help":"Sets the password required to connect to the server's RCON. Default is a strong, random password"},
+        {"at":"gamemode0","type":"select","options":[["grandlarc","Grand Larceny"],["rivershell","Rivershell"],["lvdm","LVDM (Ventura's DeathMatch) ~ Moneygrub"],["timertest","Timer Test"],["barron","RC Barnstorm"],["bare","Bare Script"]],"label":"Initial Gamemode","help":"Sets the gamemode to start the server with. If \"Custom\" is selected, Custom Initial Gamemode must also be specified. Subsequent gamemodes (gamemode1 to gamemode15) can be set under Additional Server Settings","default":"grandlarc"},
+        {"at":"filterscripts","type":"text","label":"Filterscripts","help":"Space-separated list of filterscripts (scripts that run in the background of the gamemode and add extras to the server without editing the gamemode). Specify the names of scripts (without the .amx extension) in the filterscripts directory or using a path relative to that directory","default":"base gl_actions gl_property gl_realtime"},
+        {"at":"plugins","type":"text","label":"Plugins","help":"Space-separated list of plugins (scripts designed to enhance gamemodes and filterscripts). Specify the names of scripts (without the .dll or .so extension) in the plugins directory"},
+        {"at":"lanmode","type":"switch","bools":["0","1"],"label":"Enable LAN Mode","help":"If set, the server will run in LAN mode, allowing higher bandwidth","default":"0"},
+        {"at":"announce","type":"switch","bools":["0","1"],"label":"Announce To Master Server List","default":"0"},
+        {"at":"query","type":"switch","bools":["0","1"],"label":"Display In Server Browser","help":"If set, information on the server will be displayed in the server browser","default":"1"},
+        {"at":"maxplayers","type":"number","min":1,"max":1000,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"50"},
+        {"at":"language","type":"text","label":["Language","Sprache"],"help":"Sets the language of the server that appears in the server browser","default":"English"},
+        {"at":"maxnpc","type":"number","min":0,"max":1000,"unit":"NPCs","label":"Maximum NPCs","help":"Sets the maximum number of NPCs (bots) that the server can hold, limiting how many player slots can be taken by NPCs","default":"0"},
+        {"at":"onfoot_rate","type":"number","min":1,"unit":"milliseconds","label":"On-Foot Update Rate","help":"Sets the time that a client should update the server with new data while on foot","default":"40"},
+        {"at":"incar_rate","type":"number","min":1,"unit":"milliseconds","label":"In-Vehicle Update Rate","help":"Sets the time that a client should update the server with new data while in a vehicle","default":"40"},
+        {"at":"weapon_rate","type":"number","min":1,"unit":"milliseconds","label":"Weapon Rate","help":"Sets the time that a client should update the server with new data while firing a weapon","default":"40"},
+        {"at":"stream_distance","type":"number","min":50,"max":400,"label":"Stream Distance","help":"Sets the distance on the X,Y plane that players will stream in server entities. Higher values makes players see server entities at a greater distance, but requires more client processing and potentially more bandwidth","default":"300.0"},
+        {"at":"stream_rate","type":"number","min":500,"max":5000,"unit":"milliseconds","label":"Stream Rate","help":"Sets the time before the streaming in of server entities is retested for each player. Lower values increases server processing as it has to recheck streaming conditions more frequently for each player","default":"1000"},
+        {"at":"lagcompmode","type":"select","options":[["0","Disabled","Aus"],["1","Full (default)"],["2","Position only"]],"label":"Lag Compensation Mode","default":"1"},
+        {"at":"chatlogging","type":"switch","bools":["0","1"],"label":"Show Player Chat In Console","default":"1"},
+        {"at":"logtimeformat","type":"text","label":"Log Time Format","help":"Sets the logfile timestamp format that should be used, based on the [strftime format](https://cplusplus.com/reference/ctime/strftime/)","default":"[%H:%M:%S]"}
+      ]
+    }
+  ]
+}

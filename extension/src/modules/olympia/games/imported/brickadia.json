@@ -1,0 +1,43 @@
+{
+  "id": "brickadia",
+  "name": "Brickadia",
+  "eggs": ["Brickadia","Brickadia (Omegga)"],
+  "files": {
+    "gameusersettings": {"format":"ini","path":["Data/Saved/Config/LinuxServer/GameUserSettings.ini",".config/Epic/Brickadia/Saved/Config/LinuxServer/GameUserSettings.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","MaxPlayers"],"type":"number","min":1,"max":30,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"20","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the server name shown in the server list","default":"Brickadia Server","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","ServerDescription"],"type":"text","label":["Server Description","Beschreibung"],"help":"Sets the server description shown in the server list","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password players must enter to join. Leave empty for no password","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","bPubliclyListed"],"type":"switch","bools":["False","True"],"label":"Publicly Listed","help":"If enabled, the server is shown in the public server list","default":"True","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","WelcomeMessage"],"type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Sets the chat message shown to players when they join. Supports rich text tags; {1} is the player name and {2} is the server name","default":"\"<color=\\\"0055ff\\\">Welcome to <b>{2}</>, {1}.</>\"","file":"gameusersettings"}
+      ]
+    },
+    {
+      "label": ["Rules","Regeln"],
+      "fields": [
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","bGlobalRulesetSelfDamage"],"type":"switch","bools":["False","True"],"label":"Self Damage","help":"If enabled, players can damage themselves","default":"True","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","bGlobalRulesetPhysicsDamage"],"type":"switch","bools":["False","True"],"label":"Physics Damage","help":"If enabled, players take damage from physics objects","default":"False","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","bGlobalRulesetEnableCameraBlockedEffects"],"type":"switch","bools":["False","True"],"label":"Camera Blocked Effects","help":"If enabled, players see visual effects when their camera is blocked by bricks","default":"False","file":"gameusersettings"}
+      ]
+    },
+    {
+      "label": ["Building Limits","Baugrenzen"],
+      "fields": [
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","UploadTimeout"],"type":"number","min":0,"unit":"seconds","label":"Upload Timeout","help":"Sets the timeout for uploads from players to the server","default":"5","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","MaxPrefabBricks"],"type":"number","min":0,"unit":"bricks","label":"Max Prefab Bricks","help":"Sets the maximum number of bricks in a single prefab","default":"1000","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","MaxPrefabComponents"],"type":"number","min":0,"unit":"components","label":"Max Prefab Components","help":"Sets the maximum number of components in a single prefab","default":"20","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","MaxPhysicsObjects"],"type":"number","min":0,"unit":"objects","label":"Max Physics Objects","help":"Sets the maximum number of physics objects in the world","default":"2000","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","MaxPlacementBricks"],"type":"number","min":0,"unit":"bricks","label":"Max Placement Bricks","help":"Sets the maximum number of bricks a player can place at once","default":"2000","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","MaxPlacementEntities"],"type":"number","min":0,"unit":"entities","label":"Max Placement Entities","help":"Sets the maximum number of entities a player can place at once","default":"10","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","TemplatePlacementTimeout"],"type":"number","min":0,"unit":"seconds","label":"Template Placement Timeout","help":"Sets the timeout for placing templates","default":"2","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","MaxSelectedBricks"],"type":"number","min":0,"unit":"bricks","label":"Max Selected Bricks","help":"Sets the maximum number of bricks a player can select at once","default":"1000","file":"gameusersettings"},
+        {"at":["Server__BP_ServerSettings_General_C BP_ServerSettings_General_C","SelectionTimeout"],"type":"number","min":0,"unit":"seconds","label":"Selection Timeout","help":"Sets the timeout for brick selections","default":"2","file":"gameusersettings"}
+      ]
+    }
+  ]
+}

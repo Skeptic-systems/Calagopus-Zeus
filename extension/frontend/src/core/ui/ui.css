@@ -1,0 +1,419 @@
+/*
+ * What the pages of all modules share. They have to stay usable with every theme, also with the
+ * panel's own one in light, so they read the colours of Mantine and only their shape is theirs.
+ */
+
+.zx {
+  --x-line: var(--mantine-color-default-border);
+  --x-panel: color-mix(in srgb, var(--mantine-color-default) 60%, var(--mantine-color-body));
+  --x-raised: var(--mantine-color-default);
+  --x-active: color-mix(in srgb, var(--mantine-color-text) 14%, var(--mantine-color-default));
+  --x-text: var(--mantine-color-text);
+  --x-dim: var(--mantine-color-dimmed);
+  --x-accent: var(--zeus-accent, var(--mantine-primary-color-filled));
+  --x-radius: var(--mantine-radius-md);
+  --x-radius-s: var(--mantine-radius-sm);
+
+  color: var(--x-text);
+  font-size: 0.9375rem;
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-size: 1.0625rem;
+    font-weight: 600;
+  }
+
+  h3 {
+    font-size: 0.9375rem;
+    font-weight: 500;
+  }
+
+  p {
+    color: var(--x-dim);
+    font-size: 0.875rem;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  button:not(.zx-button):disabled {
+    opacity: 0.5;
+  }
+
+  .zeus-dots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    max-width: none;
+    image-rendering: pixelated;
+
+    /* Thumbnails are smaller than their picture, so they are blended instead of losing dots. */
+    &[data-small] {
+      image-rendering: auto;
+    }
+  }
+}
+
+.zx-button {
+  height: 2.25rem;
+  padding: 0 0.95rem;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius-s);
+  background: var(--x-raised);
+  color: var(--x-text);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.15s;
+
+  &:hover:not(:disabled) {
+    background: var(--x-active);
+  }
+
+  &:disabled {
+    color: var(--x-dim);
+  }
+}
+
+.zx-button-main:not(:disabled) {
+  border-color: transparent;
+  background: var(--x-text);
+  color: var(--mantine-color-body);
+
+  &:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--x-text) 88%, var(--mantine-color-body));
+  }
+}
+
+.zx .zx-danger {
+  color: var(--mantine-color-red-text);
+}
+
+.zx-actions {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.zx-choice {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius-s);
+  background: var(--x-raised);
+
+  label {
+    position: relative;
+    flex: 1 1 auto;
+    cursor: pointer;
+  }
+
+  input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+
+  span {
+    display: grid;
+    place-items: center;
+    min-height: 1.95rem;
+    padding: 0 0.7rem;
+    border-radius: calc(var(--x-radius-s) * 0.75);
+    color: var(--x-dim);
+    font-size: 0.875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+
+  label:hover span {
+    color: var(--x-text);
+  }
+
+  input:checked + span {
+    background: var(--x-active);
+    color: var(--x-text);
+  }
+
+  input:focus-visible + span {
+    outline: 2px solid var(--x-accent);
+    outline-offset: 1px;
+  }
+
+  input:disabled + span {
+    opacity: 0.55;
+  }
+}
+
+.zx-input,
+.zx-color {
+  width: 100%;
+  min-height: 2.35rem;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius-s);
+  background: var(--x-raised);
+  color: var(--x-text);
+  font-size: 0.875rem;
+}
+
+.zx-input {
+  padding: 0.5rem 0.8rem;
+}
+
+.zx-input::placeholder,
+.zx-search input::placeholder {
+  color: var(--x-dim);
+}
+
+.zx-code {
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  tab-size: 2;
+  resize: vertical;
+}
+
+.zx-link {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--x-dim);
+  font-size: 0.875rem;
+
+  &:hover:not(:disabled) {
+    color: var(--x-text);
+  }
+}
+
+.zx-switch {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+
+  > svg {
+    color: var(--x-dim);
+  }
+}
+
+label.zx-switch {
+  cursor: pointer;
+}
+
+.zx-toggle {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.zx-badge {
+  margin-left: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: calc(var(--x-radius-s) * 0.75);
+  background: color-mix(in srgb, var(--x-accent) 18%, transparent);
+  color: var(--zeus-accent-text, var(--x-accent));
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.zx .zx-hint {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin: 0.9rem 0;
+}
+
+.zx-diamond {
+  display: inline-block;
+  flex: none;
+  width: 7px;
+  height: 7px;
+  background: currentcolor;
+  box-shadow: 0 0 9px 1px color-mix(in srgb, currentcolor 55%, transparent);
+  transform: rotate(45deg);
+}
+
+.zx-tabs {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  button {
+    display: inline-flex;
+    gap: 0.75rem;
+    align-items: center;
+    padding: 0.4rem 0.15rem;
+    color: var(--x-dim);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  button:hover,
+  button[aria-current] {
+    color: var(--x-text);
+  }
+
+  .zx-diamond {
+    display: none;
+    color: var(--x-accent);
+  }
+
+  button[aria-current] .zx-diamond {
+    display: inline-block;
+  }
+}
+
+.zx-columns {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.zx-side {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.zx-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius);
+  background: var(--x-panel);
+}
+
+.zx-card-head {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.5rem;
+  padding: 0 1.25rem;
+  border-bottom: 1px solid var(--x-line);
+}
+
+.zx-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.85rem 1.25rem;
+  align-items: center;
+  padding: 1rem 1.25rem;
+
+  & + & {
+    border-top: 1px solid var(--x-line);
+  }
+
+  p {
+    font-size: 0.8125rem;
+  }
+}
+
+header.zx-row {
+  display: none;
+  color: var(--x-dim);
+  font-size: 0.8125rem;
+}
+
+.zx-row-control {
+  display: grid;
+  grid-row: 2;
+  grid-column: 1 / -1;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.zx-count {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+  padding: 1.25rem;
+
+  b {
+    color: var(--x-text);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  button {
+    margin-top: 0.4rem;
+  }
+}
+
+.zx-form {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.25rem;
+
+  > * {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  > * > h3 + p {
+    margin-top: -0.4rem;
+  }
+}
+
+.zx-search {
+  display: flex;
+  flex: 1;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--x-dim);
+
+  input {
+    width: 11rem;
+    background: none;
+    color: var(--x-text);
+    font-size: 0.875rem;
+    outline: none;
+  }
+}
+
+.zx-search:focus-within {
+  color: var(--x-text);
+}
+
+@container page (width >= 48rem) {
+  .zx-row {
+    grid-template-columns: minmax(9rem, 1fr) minmax(0, 1.5fr) 7.5rem;
+  }
+
+  header.zx-row {
+    display: grid;
+
+    span:last-child {
+      text-align: right;
+    }
+  }
+
+  .zx-row-control {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+
+@container page (width >= 64rem) {
+  .zx-columns {
+    grid-template-columns: minmax(0, 1.55fr) minmax(20rem, 1fr);
+  }
+}

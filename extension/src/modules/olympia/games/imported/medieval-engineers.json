@@ -1,0 +1,12 @@
+{
+  "id": "medieval-engineers",
+  "name": "Medieval Engineers",
+  "eggs": ["Medieval Engineers"],
+  "query": {"protocol":"source"},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

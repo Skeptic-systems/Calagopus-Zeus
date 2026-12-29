@@ -1,0 +1,33 @@
+{
+  "id": "mumble",
+  "name": "Mumble",
+  "eggs": ["Mumble","Mumble Server","Murmur"],
+  "query": {"protocol":"mumble"},
+  "connect": "mumble://{address}",
+  "files": {
+    "mumble-server": {"format":"key-value","path":["mumble-server.ini","murmur.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"database","type":"text","label":"Database Location","default":"mumble-server.sqlite"},
+        {"at":"SuperUserPassword","type":"password","label":"SuperUser Password","help":"Sets the password for the SuperUser admin account, applied each time the server starts. Leave empty to keep the current password (a random one is shown in the console on first start). Must not contain single quotes"},
+        {"at":"serverpassword","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for clients to join the server. Must be empty for a public server. Must not contain commas or quotes"},
+        {"at":"welcometext","type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Sets the welcome message shown to clients when they connect. Supports basic HTML","default":"<br />Welcome to this server running <b>Mumble</b>.<br />Enjoy your stay!<br />"},
+        {"at":"registerName","type":"text","label":"Root Channel Name","help":"Sets the name of the root (top) channel. Also used as the server name in the public server list. Must not contain commas or quotes","default":"Root"},
+        {"at":"users","type":"number","min":1,"unit":"clients","label":"Client Limit","help":"Sets the maximum number of clients allowed on the server at once","default":"100"},
+        {"at":"bandwidth","type":"number","min":1,"unit":"bits/sec","label":"Maximum Bandwidth","help":"Sets the maximum bandwidth each client may use to send speech","default":"558000"},
+        {"at":"LinuxExecutable","type":"text","label":"Executable Path (Linux)","help":"Path to the Mumble server executable on Linux. Without a container you must install the mumble-server package yourself. Only change this if your distro installs it elsewhere","default":"/usr/bin/mumble-server"}
+      ]
+    },
+    {
+      "label": "Ice",
+      "fields": [
+        {"at":"IceHost","type":"text","label":"Ice Listen Address","help":"Sets the address Ice listens on. 127.0.0.1 only allows tools on the same machine (and does not work from outside a container in bridge mode). Use 0.0.0.0 for remote or container access, but note the Ice port is then reachable through the firewall and the secret is sent unencrypted","default":"127.0.0.1"},
+        {"at":"icesecretwrite","type":"password","label":"Ice Secret","help":"Sets the secret Ice clients must send for both read and write access. While empty, all Ice calls are refused. Must not contain commas or quotes"},
+        {"at":"icesecretread","type":"text","label":"Ice Read Secret"}
+      ]
+    }
+  ]
+}

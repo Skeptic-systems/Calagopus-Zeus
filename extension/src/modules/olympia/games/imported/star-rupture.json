@@ -1,0 +1,20 @@
+{
+  "id": "star-rupture",
+  "name": "StarRupture",
+  "eggs": ["StarRupture","StarRupture Wine"],
+  "files": {
+    "dssettings": {"format":"json","path":"DSSettings.txt"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"SessionName","type":"text","label":"Session Name","help":"Sets the save game session name, as stored in 'StarRupture/Saved/SaveGames'. Maximum 20 characters","default":"MySaveGame","file":"dssettings"},
+        {"at":"SaveGameInterval","type":"number","min":0,"unit":"seconds","label":"Save Game Interval","help":"Sets the server's auto-save interval. The Session Name must have been saved at least once from in-game for auto-saving to work. [More information](https://wiki.starrupture-utilities.com/en/dedicated-server/configuration#creating-a-new-save-new-world)","default":"300","file":"dssettings"},
+        {"at":"StartNewGame","type":"switch","label":"Start New Game","help":"If set, creates a new world when the server starts. [More information](https://wiki.starrupture-utilities.com/en/dedicated-server/configuration#creating-a-new-save-new-world)","default":"false","file":"dssettings"},
+        {"at":"LoadSavedGame","type":"switch","label":"Load Saved Game","help":"If set, loads an existing save game when the server starts, as specified under Save Game Name. The Session Name and Save Game Name must already exist on the server. [More information](https://wiki.starrupture-utilities.com/en/dedicated-server/configuration#loading-an-existing-save)","default":"false","file":"dssettings"},
+        {"at":"SaveGameName","type":"text","label":"Save Game Name","help":"Sets the save file name to load when Load Saved Game is enabled","default":"AutoSave0.sav","file":"dssettings"}
+      ]
+    }
+  ]
+}

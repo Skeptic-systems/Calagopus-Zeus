@@ -1,0 +1,58 @@
+{
+  "id": "luanti",
+  "name": "Luanti",
+  "eggs": ["Luanti","Minetest"],
+  "files": {
+    "minetest": {"format":"key-value","path":[".minetest/minetest.conf","minetest.conf"]}
+  },
+  "groups": [
+    {
+      "label": ["Server Updates","Updates"],
+      "fields": [
+        {"at":"ServerVersion","type":"select","options":[["5.10.0","5.10.0"],["5.11.0","5.11.0"],["5.12.0","5.12.0"],["5.13.0","5.13.0"],["5.14.0","5.14.0"],["5.15.0","5.15.0"],["5.15.1","5.15.1"],["5.15.2","5.15.2"],["5.16.1","5.16.1"],["5.17.0","5.17.0"]],"label":["Server Version","Version"],"help":"Sets the server version to install. Update the server after changing this setting","default":"5.17.0"},
+        {"at":"CustomVersion","type":"text","label":"Custom Server Version","help":"Sets a custom version for the server. \"Custom\" type must be selected under Server Version. A list of releases is available on [GitHub](https://github.com/luanti-org/luanti/releases)"}
+      ]
+    },
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"server_announce","type":"switch","label":"Announce Server","help":"If enabled, the server will be automatically reported to the server list that is specified under Server List URL. The server port must be accessible externally for the server to be listed","default":"false"},
+        {"at":"serverlist_url","type":"text","label":"Server List URL","help":"Sets the URL of the server list to which the server can be announced","default":"servers.luanti.org"},
+        {"at":"server_name","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server to be displayed in the server list and when players join the server"},
+        {"at":"server_description","type":"text","label":["Server Description","Beschreibung"],"help":"Sets the description of the server to be displayed in the server list and when players join the server","default":"Mine here!"},
+        {"at":"motd","type":"text","label":["MOTD","Willkommensnachricht"],"help":"Sets the message of the day (MOTD) displayed when players connect to the server"},
+        {"at":"worldname","type":"text","label":["World Name","Name der Welt"],"help":"Sets the name of the world to create on server start if it does not exist in the 'worlds' directory, or otherwise to load from that directory","default":"world"},
+        {"at":"name","type":"text","label":"Server Admin Name","help":"Sets the player name that is an admin on the server. Any player connecting with that name will be an admin"},
+        {"at":"default_password","type":"text","label":"Server Default Password","help":"Sets the password that new players need to input to register on the server. Empty = no default password (new players can select their own, or not have any password if Disallow Empty Password is disabled)"},
+        {"at":"disallow_empty_password","type":"switch","label":"Disallow Empty Password","help":"If enabled, players cannot register on the server without a password or change their password later to an empty password","default":"false"},
+        {"at":"max_users","type":"number","min":0,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"15"},
+        {"at":"default_privs","type":"text","label":"Default Player Privileges","help":"Comma-separated list of [privileges](https://wiki.luanti.org/Privileges) that new players automatically receive. See '/privs' in-game for a full list","default":"interact,shout"},
+        {"at":"basic_privs","type":"text","label":"Basic Player Privileges","help":"Comma-separated list of [privileges](https://wiki.luanti.org/Privileges) that players with basic_privs can grant","default":"interact,shout"},
+        {"at":"static_spawnpoint","type":"text","label":"Static Spawnpoint","help":"If set, players will always spawn/respawn at the specified position. Format: x,y,z"},
+        {"at":"strict_protocol_version_checking","type":"switch","label":"Enable Strict Protocol Version Checking","help":"If enabled, older clients will not be allowed to connect to the server. Older clients won't crash when connecting to new servers, but they may not support all new features that are expected","default":"false"},
+        {"at":"disable_anticheat","type":"switch","label":"Disable Anticheat","help":"If set, the server anticheat system will be disabled","default":"false"},
+        {"at":"enable_rollback_recording","type":"switch","label":"Enable Rollback Recording","help":"If enabled, player actions are recorded for rollback. This setting is only read when the server starts","default":"false"}
+      ]
+    },
+    {
+      "label": ["World","Welt"],
+      "fields": [
+        {"at":"fixed_map_seed","type":"text","label":"Fixed Map Seed","help":"Sets a specific map seed to be used when creating a new world. Empty = random"},
+        {"at":"mg_name","type":"select","options":[["carpathian","Carpathian"],["flat","Flat"],["fractal","Fractal"],["singlenode","Single Node"],["v5","V5"],["v6","V6"],["v7","V7 (default)"],["valleys","Valleys"]],"label":"Map Generator Name","help":"Sets the map generator to be used when creating a new world","default":"v7"},
+        {"at":"water_level","type":"number","min":-31000,"max":31000,"label":"Water Level","help":"Sets the water surface level when creating a new world","default":"1"},
+        {"at":"max_block_generate_distance","type":"number","min":1,"max":32767,"unit":"mapblocks","label":"Maximum Block Generation Distance","help":"Sets how far blocks are generated for clients. 1 mapblock = 16 nodes","default":"10"},
+        {"at":"mapgen_limit","type":"number","min":0,"max":31007,"unit":"nodes","label":"Map Generation Limit","help":"Sets the map generation limit in all 6 directions from (0, 0, 0). Only mapchunks completely within the mapgen limit are generated","default":"31007"},
+        {"at":"mg_flags","type":"text","label":"Map Generation Flags","help":"Comma-separated list of global map generation attributes. Options: biomes, caves, decorations, dungeons, light, nobiomes, nocaves, nodecorations, nodungeons, nolight, noores, ores. Specific map generator settings can be configured in minetest.conf","default":"caves,dungeons,light,decorations,biomes,ores"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"time_speed","type":"number","min":0,"label":"Time Speed","help":"Sets the length of the day/night cycle. For example: 72 = 20min, 360 = 4min, 1 = 24hour, 0 = day/night/whatever stays unchanged","default":"72"},
+        {"at":"world_start_time","type":"number","min":0,"max":23999,"unit":"millihours","label":"World Start Time","help":"Sets the time of day when a new world is started","default":"6125"},
+        {"at":"item_entity_ttl","type":"number","min":-1,"unit":"seconds","label":"Item Entity Time To Live","help":"Sets the time to live for item entities (dropped items). -1 = disabled","default":"900"},
+        {"at":"default_stack_max","type":"number","min":1,"max":65535,"label":"Default Stack Size","help":"Sets the default stack size of nodes, items and tools. Note that mods or games may explicitly set a stack for certain (or all) items","default":"99"}
+      ]
+    }
+  ]
+}

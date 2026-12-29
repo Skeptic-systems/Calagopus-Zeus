@@ -1,0 +1,58 @@
+{
+  "id": "scp-5k",
+  "name": "SCP: 5K",
+  "eggs": ["SCP: 5K"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "serverconfig": {"format":"ini","path":["LinuxServer/Pandemic/Saved/Config/ServerConfig.ini","WindowsServer/Pandemic/Saved/Config/ServerConfig.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server browser"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","MaxPlayerCount"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"4"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","ServerMapList"],"type":"text","label":"Server Map List","help":"Sets the map collection stored in ServerConfig.ini. The rotation itself is set with Map Rotation","default":"Area12"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bShouldAdvertise"],"type":"switch","bools":["False","True"],"label":"Show on Server List","help":"If enabled, the server is advertised in the public server list","default":"True"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bUseLAN"],"type":"switch","bools":["False","True"],"label":["LAN Server","Nur im lokalen Netz"],"help":"If enabled, the server is run as a LAN server","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bRestartServerEachGame"],"type":"switch","bools":["False","True"],"label":"Restart Server Each Game","help":"If enabled, the server restarts at the end of each game","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","EmptyServerRestartTime"],"type":"number","min":0,"label":"Empty Server Restart Time","help":"Sets the time after which an empty server restarts","default":"15.000000"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bUseSeamlessTravel"],"type":"switch","bools":["False","True"],"label":"Use Seamless Travel","help":"If enabled, players stay connected while the server changes map","default":"True"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","SteamAPIKey"],"type":"password","label":"Steam Web API Key","help":"Sets a Steam Web API key, used by the server to check players for VAC and game bans"}
+      ]
+    },
+    {
+      "label": ["Access","Zugang"],
+      "fields": [
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bUseServerPassword"],"type":"switch","bools":["False","True"],"label":"Use Server Password","help":"If enabled, players need the Server Password to join","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password players need to join when Use Server Password is enabled"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bUseWhitelist"],"type":"switch","bools":["False","True"],"label":"Use Whitelist","help":"If enabled, only whitelisted players can join","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bFriendsOnly"],"type":"switch","bools":["False","True"],"label":"Friends Only","help":"If enabled, only Steam friends of the server owner can join","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bAdminsAlwaysJoin"],"type":"switch","bools":["False","True"],"label":"Admins Always Join","help":"If enabled, admins can join even when the server is full","default":"True"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bDevsAlwaysJoin"],"type":"switch","bools":["False","True"],"label":"Developers Always Join","help":"If enabled, game developers can join even when the server is full","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bAnyoneUseAdminCam"],"type":"switch","bools":["False","True"],"label":"Anyone Can Use Admin Camera","help":"If enabled, all players can use the admin camera","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bDenyVACBan"],"type":"switch","bools":["False","True"],"label":"Deny VAC Banned Players","help":"If enabled, players with more than the allowed number of VAC bans can't join. Needs a Steam Web API key","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","MaxVACBans"],"type":"number","min":0,"label":"Max VAC Bans","help":"Sets the number of VAC bans a player may have before being denied, when Deny VAC Banned Players is enabled","default":"1"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bDenyGameBan"],"type":"switch","bools":["False","True"],"label":"Deny Game Banned Players","help":"If enabled, players with more than the allowed number of game bans can't join. Needs a Steam Web API key","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","MaxGameBans"],"type":"number","min":0,"label":"Max Game Bans","help":"Sets the number of game bans a player may have before being denied, when Deny Game Banned Players is enabled","default":"1"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","AFKTimer"],"type":"number","min":0,"unit":"seconds","label":"AFK Timer","help":"Sets how long a player can be idle before being kicked","default":"180.000000"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","EnemySpawnMultiplier"],"type":"number","min":0,"label":"Enemy Spawn Multiplier","help":"Sets the multiplier for the number of enemies spawned","default":"1.000000"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","RespawnTime"],"type":"number","min":0,"unit":"seconds","label":"Respawn Time","help":"Sets the time players wait before respawning","default":"15.000000"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","ResetSpawners"],"type":"switch","bools":["False","True"],"label":"Reset Spawners","help":"If enabled, enemy spawners are reset after the Reset Spawner Time","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","ResetSpawnerTime"],"type":"number","min":0,"unit":"seconds","label":"Reset Spawner Time","help":"Sets the time after which enemy spawners are reset, when Reset Spawners is enabled","default":"600"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","DisableSpawners"],"type":"switch","bools":["False","True"],"label":"Disable Spawners","help":"If enabled, enemy spawners are disabled","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","DisableGodmode"],"type":"switch","bools":["False","True"],"label":"Disable Godmode","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","ScoreToWin"],"type":"number","min":0,"label":"Score To Win","help":"Sets the score needed to win a PvP game","default":"25.000000"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","bTeamDamageEnabled"],"type":"switch","bools":["False","True"],"label":"Team Damage","help":"If enabled, players can damage teammates","default":"False"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","TeamDamageReflection"],"type":"number","min":0,"label":"Team Damage Reflection","help":"Sets the fraction of team damage reflected back to the attacker","default":"0.000000"},
+        {"at":["/Game/SCPPandemic/Blueprints/GI_PandemicGameInstance.GI_PandemicGameInstance_C","GameplayConfig"],"type":"text","label":"Gameplay Config","help":"Sets the gameplay overrides (recoil, spread, movement, damage, health and aiming multipliers). Set bOverrideDefaults=True inside the value for the overrides to apply. Keep the value on a single line","default":"(bOverrideDefaults=False,RecoilMultiplier=1.000000,SpreadMultiplier=1.000000,bCanSprint=True,MovementSpeedMultiplier=1.000000,CharacterDamageMultiplier=1.000000,CharacterHealthMultiplier=1.000000,LandingSprintDelay=0.400000,LandingJumpDelay=0.750000,bForceFreeAimMultiplier=False,FreeAimMultiplier=0.200000,ADSFreeAimMultiplier=0.000000,bForceCanReloadWhileAiming=False,bForceNoReloadWhileSprinting=False,ReloadSpeedMultiplier=1.000000,ADSSpeedMultiplier=1.000000,SmoothAimMultiplier=1.000000,bCanADSInNightVision=False,bCanBracedAim=True,bUseHeightOverBore=False)"}
+      ]
+    }
+  ]
+}

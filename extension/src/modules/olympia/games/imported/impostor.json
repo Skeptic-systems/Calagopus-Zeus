@@ -1,0 +1,19 @@
+{
+  "id": "impostor",
+  "name": "Among Us (Impostor)",
+  "eggs": ["Among Us (Impostor)","Among Us - Impostor Server","Impostor"],
+  "files": {
+    "config": {"format":"json","path":"config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["HttpServer","UseHttps"],"type":"switch","label":"Enable HTTPS For HTTP Matchmaking Plugin","help":"If set, the Impostor.Http plugin server (if used) will use its own HTTPS (encrypted HTTP) rather than plain HTTP. Requires the HTTP Matchmaking Plugin Certificate Path to be set. Using a reverse proxy to provide HTTPS is preferred instead of using this setting. Note: HTTPS is required for mobile devices to connect","default":"false","file":"config"},
+        {"at":["HttpServer","CertificatePath"],"type":"text","label":"HTTP Matchmaking Plugin Certificate Path","help":"Sets the path to an SSL certificate (in PFX format) to enable the Impostor.Http plugin server (if used) to use its own HTTPS","file":"config"},
+        {"at":["AntiCheat","Enabled"],"type":"switch","label":"Enable Anticheat","default":"true","file":"config"},
+        {"at":["AntiCheat","BanIpFromGame"],"type":"switch","label":"Ban IP","help":"If enabled, anticheat will ban a hacking player from the server rather than just kicking them. The banned player will not be able to rejoin that game","default":"true","file":"config"}
+      ]
+    }
+  ]
+}

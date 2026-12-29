@@ -1,0 +1,37 @@
+{
+  "id": "longvinter",
+  "name": "Longvinter",
+  "eggs": ["Longvinter"],
+  "files": {
+    "game": {"format":"ini","path":["longvinter-linux-server/Longvinter/Saved/Config/LinuxServer/Game.ini","Longvinter/Saved/Config/LinuxServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C","RestartTime24h"],"type":"text","label":"Disable Restart"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name shown in the server browser. Don't use OFFICIAL in the name"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","Tag"],"type":"text","label":"Server Tag","help":"Sets a single tag that allows for easier search for the server. Don't use OFFICIAL","default":"none"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","Password"],"type":"password","label":["Password","Passwort"],"help":"Sets a password for the server. Default is no password. Use only numbers and letters"},
+        {"at":["/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C","AdminSteamID"],"type":"text","label":"Server Admins","help":"Space separated list of EOS IDs for server admins. Press ESC > Options > General in-game to find your EOS ID"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect to the server at any given time","default":"64"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","ServerMOTD"],"type":"text","label":["MOTD","Willkommensnachricht"],"help":"Sets the server message displayed on signs around the island","default":"Welcome to Longvinter Island!"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","CommunityWebsite"],"type":"text","label":"Community Website","help":"Sets a website that is displayed in-game alongside the MOTD. The website link can be opened in-game"},
+        {"at":["/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C","SaveBackups"],"type":"switch","label":"Enable Save Backups","help":"If enabled, backups will be saved once a day to two different folders","default":"true"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C","PVP"],"type":"switch","label":"Enable PVP","help":"If enabled, Player vs Player combat will be allowed","default":"false"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","CoopPlay"],"type":"switch","label":"Enable Co-op","help":"If enabled, players will spawn at the same location (as set under Co-op Spawn Location)","default":"false"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","CoopSpawn"],"type":"number","label":"Co-op Spawn Location","help":"Sets the spawn point location for players if Co-op is enabled","default":"0"},
+        {"at":["/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C","TentDecay"],"type":"switch","label":"Enable Tent Decay","help":"If enabled, tent decay will occur, to ensure there aren't excessive abandoned tents in the server","default":"true"},
+        {"at":["/Game/Blueprints/Server/GM_Longvinter.GM_Longvinter_C","MaxTents"],"type":"number","unit":"tents","label":"Maximum Tents Allowed","help":"Sets the maximum number of tents allowed to be placed in the server","default":"3"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","ChestRespawnTime"],"type":"number","unit":"seconds","label":"Maximum Chest Respawn Period","help":"Sets the maximum respawn time for loot chests","default":"900"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","DisableWanderingTraders"],"type":"switch","label":"Disable Wandering Traders","help":"If set, wandering traders will not spawn","default":"false"},
+        {"at":["/Game/Blueprints/Server/GI_AdvancedSessions.GI_AdvancedSessions_C","CheckVPN"],"type":"switch","label":"Check VPN","help":"If set, VPN checking for connecting players will be enabled","default":"true"}
+      ]
+    }
+  ]
+}

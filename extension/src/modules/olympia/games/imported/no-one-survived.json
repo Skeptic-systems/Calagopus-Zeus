@@ -1,0 +1,47 @@
+{
+  "id": "no-one-survived",
+  "name": "No One Survived",
+  "eggs": ["No One Survived"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["WRSH/Saved/Config/LinuxServer/Game.ini","WRSH/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["ServerSetting","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name shown in the server browser","file":"game"},
+        {"at":["ServerSetting","SaveName"],"type":"text","label":["Save Name","Name des Spielstands"],"help":"Sets the name of the server save file, which will also be the save loaded by default","default":"MySave","file":"game"},
+        {"at":["ServerSetting","NeedPassword"],"type":"switch","bools":["False","True"],"label":"Require Server Password","help":"If enabled, the password set under \"Server Password\" will be required to connect to the server","default":"False","file":"game"},
+        {"at":["ServerSetting","Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password for the server. Default is no password. Only applies if \"Require Server Password\" is enabled","file":"game"},
+        {"at":["ServerSetting","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the server administrator password. Default is a strong random password","file":"game"},
+        {"at":["ServerSetting","OpenMap"],"type":"select","options":[["Map01","Large map (default)"],["Map02","Small map"]],"label":"Server Map","default":"Map01","file":"game"},
+        {"at":["ServerSetting","MaxPlayers"],"type":"number","min":2,"max":50,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect to the server at any given time","default":"50","file":"game"},
+        {"at":["ServerSetting","Region"],"type":"select","options":[["All","All / Non-registered region"],["AF","Africa","Afrika"],["AS","Asia","Asien"],["EU","Europe","Europa"],["NA","North America","Nordamerika"],["OC","Oceania","Ozeanien"],["SA","South America","Südamerika"]],"label":["Server Region","Region"],"default":"All","file":"game"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["GameSettings","PVP"],"type":"switch","bools":["False","True"],"label":"Enable PvP / Disable PvE","help":"If set, PvP mode will be enabled, and PvE mode disabled","default":"False","file":"game"},
+        {"at":["GameSettings","ZombieAttack"],"type":"switch","bools":["False","True"],"label":"Enable Zombie Attack Wave","default":"True","file":"game"},
+        {"at":["ServerSetting","NumOfZombieSpawn"],"type":"number","min":25,"max":100,"unit":"zombies","label":"Zombie Spawn Amount","help":"Sets the number of zombies spawned per player in the attack wave","default":"50","file":"game"},
+        {"at":["GameSettings","ZombieAttackDay"],"type":"number","min":1,"max":30,"unit":"days","label":"Zombie Attack Cycle","help":"Sets the number of days between zombie attack waves","default":"7","file":"game"},
+        {"at":["GameSettings","AttackZombieNum"],"type":"number","min":1,"max":5,"label":"Zombie Attack Multiplier","help":"Sets the multiplier for the zombie attack wave","default":"2","file":"game"},
+        {"at":["GameSettings","ZombieNum"],"type":"number","min":1,"max":3,"label":"Zombie Respawn Multiplier","help":"Sets the multiplier for the respawn of zombies (higher = more difficult)","default":"2","file":"game"},
+        {"at":["GameSettings","RunZombiePercent"],"type":"number","min":0,"max":1,"label":"Sprinter Zombies Proportion","default":"0.5","file":"game"},
+        {"at":["GameSettings","ZombieStreng"],"type":"select","options":[["0","Weak"],["1","Average (default)"],["2","Strong"],["3","Very strong"]],"label":"Zombie Strength","default":"1","file":"game"},
+        {"at":["GameSettings","SpecialZombie"],"type":"switch","bools":["False","True"],"label":"Enable Special Zombies","default":"True","file":"game"},
+        {"at":["GameSettings","YearDay"],"type":"number","min":1,"max":365,"unit":"days","label":"Year Duration","help":"Sets the number of days in one in-game year","default":"40","file":"game"},
+        {"at":["GameSettings","DayLength"],"type":"select","options":[["45","45 minutes"],["90","90 minutes"],["120","120 minutes (default)"]],"label":["Day Length","Länge eines Tages"],"help":"Sets the length of an in-game day (in real-world minutes)","default":"120","file":"game"},
+        {"at":["GameSettings","PermanentDead"],"type":"switch","bools":["False","True"],"label":"Enable Permanent Death","default":"True","file":"game"},
+        {"at":["GameSettings","MaterialNum"],"type":"select","options":[["0","Rare","Selten"],["1","Normal (default)","Normal (Standard)"],["2","Abundant"],["3","Very abundant"]],"label":"Loot Distribution","help":"Sets how abundant loot is","default":"1","file":"game"},
+        {"at":["GameSettings","ItemSpawn"],"type":"number","min":0,"unit":"days","label":"Loot Respawn Time","help":"Sets the number of days before loot is respawned. 0 = disabled","default":"15","file":"game"},
+        {"at":["GameSettings","NPCItemSpawn"],"type":"number","min":1,"unit":"days","label":"Merchant Restock Time","help":"Sets the number of days before merchant items are restocked","default":"5","file":"game"},
+        {"at":["GameSettings","VirusFatalityRate"],"type":"number","min":0,"max":1,"label":"Virus Fatality Rate","default":"0.5","file":"game"},
+        {"at":["GameSettings","GiftBagForNovices"],"type":"switch","bools":["False","True"],"label":"Starter Kits","help":"If set, starter kits will be enabled for novices","default":"False","file":"game"}
+      ]
+    }
+  ]
+}

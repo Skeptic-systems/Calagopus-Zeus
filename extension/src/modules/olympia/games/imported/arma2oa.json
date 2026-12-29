@@ -1,0 +1,68 @@
+{
+  "id": "arma2oa",
+  "name": "Arma 2: Operation Arrowhead",
+  "eggs": ["Arma 2: Operation Arrowhead"],
+  "query": {"protocol":"source"},
+  "files": {
+    "server": {"format":"code","path":"server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the server name visible in the game browser","file":"server"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password","file":"server"},
+        {"at":"passwordAdmin","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password required for admin access to the server. Default is no password","file":"server"},
+        {"at":"serverCommandPassword","type":"password","label":"Command Password","help":"Sets the password required by alternate syntax of \"serverCommand\" server-side scripting. Default is no password","file":"server"},
+        {"at":"motdInterval","type":"number","unit":"seconds","label":"MOTD Interval","help":"Sets the time interval between display of each line of the MOTD","default":"5","file":"server"},
+        {"at":"maxPlayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of clients (including headless clients) that may connect to the server at one time","default":"64","file":"server"},
+        {"at":"kickDuplicate","type":"switch","bools":["0","1"],"label":"Disallow Duplicate Game IDs","help":"If enabled, players with an ID that is identical to another player will be kicked","default":"1","file":"server"},
+        {"at":"verifySignatures","type":"switch","bools":["0","2"],"label":"Addon Signature Verification","help":"If enabled, players with unknown or unsigned mods will not be allowed to join","default":"2","file":"server"},
+        {"at":"requiredBuild","type":"number","label":"Minimum Client Version","help":"Sets the minimum client version, below which clients won't be allowed to join. Default of 99999999 equates to the server version","default":"99999999","file":"server"},
+        {"at":"loopback","type":"switch","label":"Force LAN Mode","help":"If enabled, the server will be forced into LAN mode - only local clients can connect","default":"false","file":"server"},
+        {"at":"BattlEye","type":"switch","bools":["0","1"],"label":"Enable BattlEye","default":"1","file":"server"},
+        {"at":"upnp","type":"switch","label":["Enable UPnP","UPnP"],"help":"If enabled, the server will automatically create port mappings on UPnP/IGD enabled routers","default":"false","file":"server"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"skipLobby","type":"switch","label":"Skip Lobby","help":"If enabled, joining players will skip role selection","default":"false","file":"server"},
+        {"at":"voteMissionPlayers","type":"number","min":1,"label":"Minimum Players For Mission Selection","help":"Sets the minimum number of players required before displaying the mission selection screen","default":"1","file":"server"},
+        {"at":"voteThreshold","type":"number","min":0,"label":"Minimum Voting Threshold","help":"Sets the fraction (0.00 to 1.00) of players needed to vote something into effect","default":"0.33","file":"server"},
+        {"at":"forceRotorLibSimulation","type":"select","options":[["0","Player decides (default)"],["1","Force Advanced Flight Model"],["2","Force Simple Flight Model"]],"label":"Advanced Flight Model","default":"0","file":"server"},
+        {"at":"disableVoN","type":"switch","bools":["0","1"],"label":"Disable Voice Chat","help":"If set, players will not be able to use in-game voice chat","default":"0","file":"server"},
+        {"at":"vonCodec","type":"select","options":[["0","Old SPEEX codec"],["1","New OPUS codec (default)"]],"label":"Voice Chat Codec","help":"Sets the voice chat codec type","default":"1","file":"server"},
+        {"at":"vonCodecQuality","type":"number","min":1,"max":30,"label":"Voice Chat Quality","help":"Sets the voice sound range: 1-10 is 8kHz (narrowband), 11-20 is 16kHz (wideband), 21-30 is 32kHz (SPEEX) or 48kHz (OPUS) (ultrawideband)","default":"3","file":"server"},
+        {"at":"persistent","type":"switch","bools":["0","1"],"label":"Persistent Mission","help":"If enabled, the mission keeps running when all players disconnect","default":"0","file":"server"},
+        {"at":"autoSelectMission","type":"switch","label":"Enable Automatic Mission Selection","help":"If enabled, the server auto-starts the next mission in the mission cycle and waits for players in the role selection. Requires a [mission cycle](https://community.bistudio.com/wiki/Arma_2:_Server_Config_File#Mission_rotation) to be specified in AMP_server.cfg","default":"false","file":"server"},
+        {"at":"randomMissionOrder","type":"switch","label":"Enable Random Mission Order","help":"If enabled, the server randomly chooses a mission from the mission cycle for starting or auto-starting. Requires a [mission cycle](https://community.bistudio.com/wiki/Arma_2:_Server_Config_File#Mission_rotation) to be specified in AMP_server.cfg","default":"false","file":"server"}
+      ]
+    },
+    {
+      "label": ["Miscellaneous","Sonstiges"],
+      "fields": [
+        {"at":"timeStampFormat","type":"select","options":[["none","None (default)","Keiner (Standard)"],["short","Short","Kurz"],["full","Full"]],"label":"Log Time Stamp Format","help":"Sets the format of the time stamps used in the log file","default":"none","file":"server"},
+        {"at":"enablePlayerDiag","type":"switch","bools":["0","1"],"label":"Log Player Info","help":"If enabled, the server logs players' bandwidth and desync info every 60 seconds, as well as \"network message is pending\" owner identity","default":"0","file":"server"},
+        {"at":"onUserConnected","type":"text","label":"Run Script On User Connected","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a user has connected","file":"server"},
+        {"at":"onUserDisconnected","type":"text","label":"Run Script On User Disconnected","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a user has disconnected","file":"server"},
+        {"at":"doubleIdDetected","type":"text","label":"Run Script On Double ID Detected","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a second user with the same ID is detected","file":"server"},
+        {"at":"onUserKicked","type":"text","label":"Run Script On User Kicked","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a user is kicked","file":"server"},
+        {"at":"onUnsignedData","type":"text","label":"Run Script On Unsigned Data","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when unsigned data is detected","default":"kick (_this select 0)","file":"server"},
+        {"at":"onHackedData","type":"text","label":"Run Script On Hacked Data","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a modification of a signed pbo is detected","default":"ban (_this select 0)","file":"server"},
+        {"at":"onDifferentData","type":"text","label":"Run Script On Different Data","help":"Sets [server side scripting](https://community.bistudio.com/wiki/ArmA:_Armed_Assault:_Server_Side_Scripting) to run when a signed pbo is detected with a valid signature, but is a different version than a server has. Use with caution","file":"server"},
+        {"at":"callExtReportLimit","type":"number","unit":"milliseconds","label":"Call Extension Report Limit","help":"If a server-initiated callExtension takes longer than the specified limit, a warning will be logged as well as reflected in the extension return result","default":"1000","file":"server"}
+      ]
+    },
+    {
+      "label": ["Limits","Grenzen"],
+      "fields": [
+        {"at":"disconnectTimeout","type":"number","min":5,"max":90,"unit":"seconds","label":"Disconnect Timeout","help":"Sets the server wait time before disconnecting a player after loss of an active traffic connection (if Kick On Disconnect Timeout is enabled)","default":"90","file":"server"},
+        {"at":"maxDesync","type":"number","label":"Maximum Desync","help":"Sets the maximum desync value before the server kicks a player (if Kick On Maximum Desync is enabled)","default":"150","file":"server"},
+        {"at":"maxPing","type":"number","unit":"milliseconds","label":["Maximum Ping","Höchster Ping"],"help":"Sets the maximum latency (ping) before the server kicks a player (if Kick On Maximum Ping is enabled)","default":"200","file":"server"},
+        {"at":"maxPacketLoss","type":"number","label":"Maximum Packet Loss","help":"Sets the maximum packet loss before the server kicks a player (if Kick On Maximum Packet Loss is enabled)","default":"50","file":"server"},
+        {"at":"lobbyIdleTimeout","type":"number","unit":"seconds","label":"Lobby Idle Timeout","help":"Sets the time limit for lobby idle","default":"300","file":"server"}
+      ]
+    }
+  ]
+}

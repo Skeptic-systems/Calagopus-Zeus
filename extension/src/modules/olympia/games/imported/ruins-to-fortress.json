@@ -1,0 +1,43 @@
+{
+  "id": "ruins-to-fortress",
+  "name": "Ruins To Fortress",
+  "eggs": ["Ruins To Fortress"],
+  "files": {
+    "server": {"format":"key-value","path":"RTFServer_Data/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"servername","type":"text","label":["Server Name","Servername"],"help":"The server name shown in the server browser"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"The password players need to join. Leave blank for no password"},
+        {"at":"rconpassword","type":"password","label":["RCON Password","RCON-Passwort"],"help":"The password for in-game admin console access. 0 disables it"},
+        {"at":"maxplayers","type":"number","min":1,"max":100,"unit":"players","label":["Max Players","Spielerplätze"],"help":"The maximum number of players on the server at once","default":"10"},
+        {"at":"tickrate","type":"number","min":10,"max":120,"unit":"ticks/s","label":"Tick Rate","help":"Server updates per second while players are online","default":"60"},
+        {"at":"idletickrate","type":"number","min":1,"max":120,"unit":"ticks/s","label":"Idle Tick Rate","help":"Server updates per second while no players are online","default":"15"},
+        {"at":"loadlastsavedgameonstart","type":"switch","label":"Load Last Saved Game On Start","help":"If set, the server loads the newest saved world when it starts. If not set, every start begins a new world. The server only reloads worlds that at least one player has joined","default":"true"},
+        {"at":"disableautosave","type":"switch","label":"Disable Auto Save","help":"If set, the world is not saved automatically","default":"false"},
+        {"at":"allowdualmodeipv4ipv6","type":"switch","label":"Allow Dual Mode IPv4/IPv6","help":"If set, the server accepts both IPv4 and IPv6 connections","default":"false"},
+        {"at":"outputservermetrics","type":"switch","label":"Output Server Metrics","help":"If set, the server writes performance metrics to the console every minute","default":"false"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"gamemode","type":"select","options":[["PvP","PvP"],["PvE","PvE"],["Deathmatch","Deathmatch"]],"label":["Game Mode","Spielmodus"],"help":"The core rules of the world. Applies to new worlds","default":"PvP"},
+        {"at":"difficulty","type":"select","options":[["Easy","Easy","Leicht"],["Normal","Normal"],["Hard","Hard","Schwer"],["Hardcore","Hardcore"]],"label":["Difficulty","Schwierigkeit"],"help":"The difficulty of the world. On Hard and Hardcore players cannot respawn by choice. Applies to new worlds","default":"Normal"},
+        {"at":"worldsize","type":"select","options":[["auto","Auto"],["small","Small"],["medium","Medium","Mittel"],["large","Large"]],"label":["World Size","Größe der Welt"],"help":"The size of the generated world. Auto picks a size from the max players and bots. Applies to new worlds","default":"auto"},
+        {"at":"voice","type":"switch","bools":["0","1"],"label":"Voice Chat","help":"If set, proximity voice chat is enabled","default":"1"},
+        {"at":"voicerange","type":"number","min":1,"max":200,"unit":"m","label":"Voice Range","help":"How far proximity voice chat carries","default":"20"}
+      ]
+    },
+    {
+      "label": "Mothership",
+      "fields": [
+        {"at":"mothership_passes","type":"number","min":0,"max":4,"unit":"passes","label":"Mothership Passes Per Day","help":"How many times a day the AI-02 Mothership crosses the sky in the current world","default":"2"},
+        {"at":"mothership_passes_default","type":"number","min":0,"max":4,"unit":"passes","label":"Default Mothership Passes Per Day","help":"How many times a day the Mothership crosses the sky in new worlds","default":"2"},
+        {"at":"mothership_pvp_siege","type":"switch","bools":["off","on"],"label":"Mothership PvP Siege","help":"If set, the Mothership can besiege player bases in PvP worlds","default":"on"}
+      ]
+    }
+  ]
+}

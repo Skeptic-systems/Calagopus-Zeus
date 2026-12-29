@@ -1,0 +1,30 @@
+{
+  "id": "the-riftbreaker",
+  "name": "The Riftbreaker",
+  "eggs": ["The Riftbreaker"],
+  "files": {
+    "config": {"format":"cvar","prefix":"set","path":"config.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"app_mode","type":"text","label":"Server Mode","default":"server"},
+        {"at":"server_name","type":"text","label":["Server Name","Servername"],"help":"Sets the server name that appears in the client's server browser. Maximum 50 characters"},
+        {"at":"server_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Default is no password"},
+        {"at":"server_rcon_password","type":"password","label":"Remote Control Commands Password","help":"To enable remote control commands from a client, this password must be set on both the client and the server to the same value. Default is no password"},
+        {"at":"server_max_players_count","type":"number","unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"4"},
+        {"at":"server_broadcast_enabled","type":"switch","bools":["0","1"],"label":["Make Server Public","In der Serverliste zeigen"],"help":"If set, the server will be visible in the server browser","default":"1"},
+        {"at":"server_pause_game_when_empty","type":"switch","bools":["0","1"],"label":["Pause When Empty","Ohne Spieler pausieren"],"help":"Pauses the game server when no players are connected","default":"1"},
+        {"at":"disable_steam","type":"switch","bools":["0","1"],"label":"Disable Steam Networking","help":"Must stay off: players join by the server's Steam ID, which needs Steam networking","default":"0"},
+        {"at":"campaign","type":"select","options":[["open/open","Open (default)"],["mp_story/mp_story","Story"],["mp_survival/mp_survival","Survival"]],"label":"Campaign Mode","help":"Sets the campaign mode for a new campaign. Mission and Difficulty settings must match the selected campaign mode","default":"open/open"},
+        {"at":"mission","type":"select","options":[["","None (Story)"],["campaigns/open/headquarters_jungle","Open - Jungle Headquarters (default)"],["campaigns/open/headquarters_metallic","Open - Metallic Headquarters"],["campaigns/open/headquarters_acid","Open - Acid Headquarters"],["campaigns/open/headquarters_ice","Open - Ice Headquarters"],["campaigns/open/headquarters_swamp","Open - Swamp Headquarters"],["campaigns/open/headquarters_caverns","Open - Caverns Headquarters"],["campaigns/open/headquarters_desert","Open - Desert Headquarters"],["survival/jungle","Survival - Jungle"],["survival/acid","Survival - Acid"],["survival/desert","Survival - Desert"],["survival/magma","Survival - Magma"],["survival/ice","Survival - Ice"],["survival/metallic","Survival - Metallic"],["survival/caverns","Survival - Caverns"],["survival/swamp","Survival - Swamp"],["survival/swamp_lakes","Survival - Swamp Lakes"]],"label":"Mission","help":"Sets the starting mission. Must match the selected Campaign Mode. Story campaigns must use None, as they always begin in the Tropical Zone biome","default":"campaigns/open/headquarters_jungle"},
+        {"at":"difficulty","type":"select","options":[["easy","Open - Easy"],["normal","Open - Normal (default)"],["hard","Open - Hard"],["brutal","Open - Brutal"],["coop_campaign_easy","Story - Easy"],["coop_campaign_normal","Story - Normal"],["coop_campaign_hard","Story - Hard"],["coop_campaign_brutal","Story - Brutal"],["coop_easy","Survival - Easy"],["coop_normal","Survival - Normal"],["coop_hard","Survival - Hard"],["coop_brutal","Survival - Brutal"]],"label":["Difficulty","Schwierigkeit"],"help":"Sets the difficulty level. Must match the selected Campaign Mode","default":"normal"},
+        {"at":"disable_dlc_mounting","type":"switch","bools":["1","0"],"label":"Enable DLC Content","default":"0"},
+        {"at":"autosave_timer","type":"number","min":5,"unit":"minutes","label":["Autosave Interval","Automatisch speichern alle"],"help":"Sets how often the game autosaves, counted in unpaused play time. Minimum 5; lower values are ignored and no periodic autosave happens. The server does not save when stopped or when the last player leaves, so progress since the last autosave is lost on every stop or restart. The server owner can also Quick Save in game, which saves on the server","default":"5"},
+        {"at":"AutoLoadLatestSave","type":"switch","bools":["False","True"],"label":"Load Latest Save","help":"If set, each start resumes the newest save made in the selected Campaign Mode, or begins a new map if that mode has no saves yet. The game keeps only the 4 newest autosaves, shared across all Campaign Modes. Saves are stored in the-riftbreaker/saves/campaignV2","default":"True"},
+        {"at":"mission_save","type":"text","label":"Load Save","help":"Only used when Load Latest Save is disabled. Sets the name of an existing save to load, exactly as shown in game, such as 'Autosave: 2026.11.03 - 11:46'. If empty, every server start begins a new map. An invalid name, or a save the game has since rotated out, leaves the server stuck at startup"}
+      ]
+    }
+  ]
+}

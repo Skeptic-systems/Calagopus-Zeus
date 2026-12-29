@@ -1,0 +1,91 @@
+{
+  "id": "trackmania",
+  "name": "Trackmania",
+  "eggs": ["Trackmania"],
+  "files": {
+    "dedicated-cfg": {"format":"xml","path":"UserData/Config/dedicated_cfg.txt"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["dedicated","masterserver_account","login"],"type":"text","label":"Server Account Login","help":"Login of the dedicated server account created at [trackmania.com/player/dedicated-servers](https://www.trackmania.com/player/dedicated-servers). Required for an internet server; without it the server starts in LAN mode"},
+        {"at":["dedicated","masterserver_account","password"],"type":"password","label":"Server Account Password","help":"Password of the dedicated server account. Required for an internet server"},
+        {"at":["dedicated","server_options","name"],"type":"text","label":["Server Name","Servername"],"help":"Server name shown in the server browser"},
+        {"at":["dedicated","server_options","comment"],"type":"text","label":["Server Description","Beschreibung"],"help":"Description (comment) shown for the server"},
+        {"at":["dedicated","server_options","hide_server"],"type":"select","options":[["0","Always shown"],["1","Always hidden"],["2","Hidden from nations"]],"label":"Hidden Status","help":"Whether the server is shown in the server browser","default":"0"},
+        {"at":["dedicated","server_options","max_players"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server","default":"32"},
+        {"at":["dedicated","server_options","max_spectators"],"type":"number","min":0,"unit":"spectators","label":["Spectator Limit","Zuschauerplätze"],"help":"Maximum number of spectators that may connect to the server","default":"32"},
+        {"at":["dedicated","system_config","gsp_name"],"type":"text","label":"Game Server Provider Name","help":"Name of the game server provider, shown to players"},
+        {"at":["dedicated","system_config","gsp_url"],"type":"text","label":"Game Server Provider URL","help":"Information URL of the game server provider, shown to players"}
+      ]
+    },
+    {
+      "label": ["Access","Zugang"],
+      "fields": [
+        {"at":["dedicated","server_options","password"],"type":"password","label":"Player Password","help":"Password players need to join the server. Leave empty for none"},
+        {"at":["dedicated","server_options","password_spectator"],"type":"password","label":["Spectator Password","Passwort für Zuschauer"],"help":"Password spectators need to join the server. Leave empty for none"},
+        {"at":["dedicated","server_options","referee_password"],"type":"password","label":"Referee Password"},
+        {"at":["dedicated","server_options","referee_validation_mode"],"type":"select","options":[["0","Top 3 players only"],["1","All players"]],"label":"Referee Validation Mode","help":"Which players referees validate","default":"0"},
+        {"at":["dedicated","system_config","minimum_client_build"],"type":"text","label":"Minimum Client Build","help":"Only accept clients of this build date or newer. Leave empty to accept any"},
+        {"at":["dedicated","system_config","guestlist_filename"],"type":"text","label":"Guest List File","help":"Guest list file name, relative to UserData/Config"},
+        {"at":["dedicated","system_config","blacklist_filename"],"type":"text","label":"Blacklist File","help":"Blacklist file name, relative to UserData/Config"},
+        {"at":["dedicated","system_config","blacklist_url"],"type":"text","label":"Blacklist URL","help":"URL of a shared online blacklist"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["dedicated","server_options","keep_player_slots"],"type":"switch","bools":["False","True"],"label":"Keep Player Slots","help":"If enabled, a player keeps their slot and scores when switching to spectator","default":"False"},
+        {"at":["dedicated","server_options","ladder_mode"],"type":"select","options":[["inactive","Inactive"],["forced","Forced"]],"label":"Ladder Mode","default":"forced"},
+        {"at":["dedicated","server_options","allow_map_download"],"type":"switch","bools":["False","True"],"label":"Allow Map Download","help":"If enabled, players can download the maps played on the server","default":"True"},
+        {"at":["dedicated","server_options","autosave_replays"],"type":"switch","bools":["False","True"],"label":"Autosave Replays","help":"If enabled, replays are saved automatically","default":"False"},
+        {"at":["dedicated","server_options","autosave_validation_replays"],"type":"switch","bools":["False","True"],"label":"Autosave Validation Replays","help":"If enabled, validation replays are saved automatically","default":"False"},
+        {"at":["dedicated","server_options","use_changing_validation_seed"],"type":"switch","bools":["False","True"],"label":"Use Changing Validation Seed","help":"If enabled, the validation seed changes","default":"False"},
+        {"at":["dedicated","server_options","disable_horns"],"type":"switch","bools":["False","True"],"label":"Disable Horns","default":"False"},
+        {"at":["dedicated","server_options","disable_profile_skins"],"type":"switch","bools":["False","True"],"label":"Disable Profile Skins","help":"If enabled, players' chosen skins are ignored and only the default country skins are used","default":"False"},
+        {"at":["dedicated","system_config","disable_coherence_checks"],"type":"switch","bools":["False","True"],"label":"Disable Coherence Checks","help":"If enabled, disables the internal checks that detect issues and cheats and reject race times","default":"False"},
+        {"at":["dedicated","system_config","disable_replay_recording"],"type":"switch","bools":["False","True"],"label":"Disable Replay Recording","help":"If enabled, replays are not recorded in memory during the game, lowering memory usage","default":"False"},
+        {"at":["dedicated","system_config","save_all_individual_runs"],"type":"switch","bools":["False","True"],"label":"Save All Individual Runs","help":"If enabled, every ghost from the match replay is saved to its own ghost.gbx file in {servername}/Autosaves/Runs_{mapname}/","default":"False"}
+      ]
+    },
+    {
+      "label": ["Voting","Abstimmungen"],
+      "fields": [
+        {"at":["dedicated","server_options","callvote_timeout"],"type":"number","min":0,"unit":"milliseconds","label":"Vote Timeout","help":"How long a vote stays open","default":"60000"},
+        {"at":["dedicated","server_options","callvote_ratio"],"type":"number","min":-1,"max":1,"label":"Default Vote Ratio","help":"Share of yes votes needed for a vote to pass (0 to 1). -1 forbids votes","default":"0.5"},
+        {"at":["dedicated","server_options","callvote_ratios","voteratio[command=Ban]","@ratio"],"type":"number","min":-1,"max":1,"label":"Ban Vote Ratio","help":"Share of yes votes needed for a ban vote to pass (0 to 1). -1 forbids ban votes","default":"-1"}
+      ]
+    },
+    {
+      "label": ["Network and Performance","Netzwerk und Leistung"],
+      "fields": [
+        {"at":["dedicated","system_config","connection_uploadrate"],"type":"number","min":0,"unit":"Kbit/s","label":"Connection Upload Rate","help":"Upload bandwidth available to the server","default":"102400"},
+        {"at":["dedicated","system_config","connection_downloadrate"],"type":"number","min":0,"unit":"Kbit/s","label":"Connection Download Rate","help":"Download bandwidth available to the server","default":"102400"},
+        {"at":["dedicated","server_options","clientinputs_maxlatency"],"type":"number","min":0,"max":540,"unit":"ms","label":"Client Input Max Latency","help":"Players with a higher client-to-server latency will have difficulty playing; a lower value reduces client CPU usage. Maximum 540","default":"200"},
+        {"at":["dedicated","system_config","workerthreadcount"],"type":"number","min":1,"unit":"threads","label":"Worker Thread Count","help":"Number of worker threads the server uses","default":"2"},
+        {"at":["dedicated","system_config","packetassembly_multithread"],"type":"switch","bools":["False","True"],"label":"Multithreaded Packet Assembly","help":"If enabled, network packets are assembled on multiple threads","default":"True"},
+        {"at":["dedicated","system_config","packetassembly_packetsperframe"],"type":"number","min":1,"label":"Packets Per Frame","help":"Number of reduced simulation packets sent each 10 ms frame","default":"60"},
+        {"at":["dedicated","system_config","packetassembly_fullpacketsperframe"],"type":"number","min":1,"label":"Full Packets Per Frame","help":"Number of full simulation packets sent each 10 ms frame","default":"30"},
+        {"at":["dedicated","system_config","delayedvisuals_s2c_sendingrate"],"type":"number","min":1,"max":255,"label":"Delayed Visuals Sending Rate","help":"Share of frames in which the server sends car visuals to everyone. 255 = every frame, 128 = every other frame, 64 = every fourth frame","default":"128"},
+        {"at":["dedicated","system_config","delayedvisuals_restricttospectators"],"type":"switch","bools":["False","True"],"label":"Delayed Visuals Only For Spectators","help":"If enabled, car visuals are only sent to spectators, as if all players had hidden opponents","default":"False"},
+        {"at":["dedicated","system_config","trustclientsimu_c2s_sendingrate"],"type":"number","min":1,"max":255,"label":"Client Simulation Sending Rate","help":"Share of frames in which clients send simulation packets to the server. 255 = every frame, 128 = every other frame, 64 = every fourth frame","default":"64"},
+        {"at":["dedicated","system_config","allow_spectator_relays"],"type":"switch","bools":["False","True"],"label":"Allow Spectator Relays","help":"If enabled, spectator relay servers can connect to this server","default":"False"},
+        {"at":["dedicated","server_options","enable_p2p_upload"],"type":"switch","bools":["False","True"],"label":"Enable P2P Upload","help":"If enabled, the server uploads custom data to players peer-to-peer","default":"True"},
+        {"at":["dedicated","server_options","enable_p2p_download"],"type":"switch","bools":["False","True"],"label":"Enable P2P Download","help":"If enabled, the server downloads custom data from players peer-to-peer","default":"False"},
+        {"at":["dedicated","system_config","p2p_cache_size"],"type":"number","min":0,"label":"P2P Cache Size","help":"Size of the peer-to-peer cache","default":"600"},
+        {"at":["dedicated","system_config","use_proxy"],"type":"switch","bools":["False","True"],"label":"Use Proxy","help":"If enabled, the server connects to the internet through the proxy below","default":"False"},
+        {"at":["dedicated","system_config","proxy_url"],"type":"text","label":"Proxy URL","help":"Proxy URL, used when Use Proxy is enabled"}
+      ]
+    },
+    {
+      "label": "XML-RPC",
+      "fields": [
+        {"at":["dedicated","system_config","xmlrpc_allowremote"],"type":"text","label":"Allow Remote XML-RPC","help":"Whether XML-RPC connections are accepted from other machines: False (local only), True (any address), or a single IP address to accept. Change the SuperAdmin, Admin and User passwords before allowing remote connections","default":"False"},
+        {"at":["dedicated","authorization_levels","level[name='SuperAdmin']","password"],"type":"password","label":"SuperAdmin Password","help":"Password of the SuperAdmin XML-RPC level, used by server controllers"},
+        {"at":["dedicated","authorization_levels","level[name='Admin']","password"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Password of the Admin XML-RPC level"},
+        {"at":["dedicated","authorization_levels","level[name='User']","password"],"type":"password","label":"User Password","help":"Password of the User XML-RPC level"}
+      ]
+    }
+  ]
+}

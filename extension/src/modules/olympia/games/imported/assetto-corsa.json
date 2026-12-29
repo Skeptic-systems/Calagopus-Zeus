@@ -1,0 +1,62 @@
+{
+  "id": "assetto-corsa",
+  "name": "Assetto Corsa",
+  "eggs": ["Assetto Corsa","Assetto Corsa (Freeroam + AI)"],
+  "query": {"protocol":"assetto-corsa"},
+  "lists": [{"id":"bans","path":"blacklist.txt","hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]}],
+  "files": {
+    "server-cfg": {"format":"ini","path":"cfg/server_cfg.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["SERVER","NAME"],"type":"text","label":["Server Name","Servername"],"help":"The name of the server as it appears publicly"},
+        {"at":["SERVER","REGISTER_TO_LOBBY"],"type":"switch","bools":["0","1"],"label":["Make Server Public","In der Serverliste zeigen"],"help":"If enabled, the server will be registered in the in-game lobby","default":"1"},
+        {"at":["SERVER","PASSWORD"],"type":"password","label":["Server Password","Passwort"],"help":"Password to connect to the server. Default is no password"},
+        {"at":["SERVER","ADMIN_PASSWORD"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"In-game \"admin\" user password (can be used to join instead of the server password). NOTE: Change this after installing the server!"},
+        {"at":["SERVER","MAX_CLIENTS"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server. Must be less than the number of pits for the selected track","default":"18"},
+        {"at":["SERVER","BLACKLIST_MODE"],"type":"select","options":[["0","Kick and allow rejoin"],["1","Kick until server restart"],["2","Kick and add to blacklist"]],"label":"Blacklist Mode","default":"1"},
+        {"at":["SERVER","KICK_QUORUM"],"type":"number","unit":"%","label":"Kick Quorum","help":"Voting percentage threshold required to kick a player","default":"85"},
+        {"at":["SERVER","VOTING_QUORUM"],"type":"number","unit":"%","label":"Voting Quorum","help":"Voting percentage threshold required for the SESSION vote to pass","default":"80"},
+        {"at":["SERVER","VOTE_DURATION"],"type":"number","unit":"seconds","label":"Voting Duration","help":"Time during which a SESSION vote is open","default":"20"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["SERVER","TRACK"],"type":"text","label":"Track Selection","help":"Sets the track for the server. Select a track name from \"content/tracks\"","default":"magione"},
+        {"at":["SERVER","CONFIG_TRACK"],"type":"text","label":"Track Variant Selection","help":"Sets the variant of the server track. Select a variant name for the selected track from \"content/tracks/TRACK\""},
+        {"at":["SERVER","CARS"],"type":"text","label":"Car Selection","help":"Semi-colon separated list of car types that are allowed on the server. Select car name(s) from \"content/cars\"","default":"bmw_m3_e30"},
+        {"at":["RACE","NAME"],"type":"text","label":"Race Name","default":"Race"},
+        {"at":["RACE","LAPS"],"type":"number","label":"Race Laps","default":"5"},
+        {"at":["RACE","WAIT_TIME"],"type":"number","unit":"seconds","label":"Race Wait Time","help":"Sets the period of time before the start of the session","default":"60"},
+        {"at":["SERVER","RACE_OVER_TIME"],"type":"number","unit":"seconds","label":"Race Over Time","help":"Time remaining to finish the race from the moment the first player passes the finish line","default":"180"},
+        {"at":["RACE","IS_OPEN"],"type":"select","options":[["0","No join"],["1","Free join"],["2","Free join until 20 secs before green light"]],"label":"Race Join Status","default":"1"},
+        {"at":["QUALIFY","NAME"],"type":"text","label":"Qualifying Session Name","default":"Qualify"},
+        {"at":["QUALIFY","TIME"],"type":"number","unit":"minutes","label":"Qualifying Session Time","help":"Sets the period of time for the qualifying session","default":"10"},
+        {"at":["QUALIFY","IS_OPEN"],"type":"select","options":[["0","No join"],["1","Free join"]],"label":"Qualifying Session Join Status","default":"1"},
+        {"at":["PRACTICE","NAME"],"type":"text","label":"Practice Session Name","default":"Practice"},
+        {"at":["PRACTICE","TIME"],"type":"number","unit":"minutes","label":"Practice Session Time","help":"Sets the period of time for the practice session","default":"10"},
+        {"at":["PRACTICE","IS_OPEN"],"type":"select","options":[["0","No join"],["1","Free join"]],"label":"Practice Session Join Status","default":"1"},
+        {"at":["SERVER","LOOP_MODE"],"type":"switch","bools":["0","1"],"label":"Enable Loop Mode","help":"If enabled, the server restarts from the first track","default":"1"},
+        {"at":["SERVER","FUEL_RATE"],"type":"number","min":0,"max":100,"label":"Fuel Rate","help":"Sets the fuel usage rate. 0 = no fuel usage, 100 = a realistic rate","default":"100"},
+        {"at":["SERVER","DAMAGE_MULTIPLIER"],"type":"number","min":0,"max":100,"label":"Damage Multiplier","default":"100"},
+        {"at":["SERVER","LEGAL_TYRES"],"type":"text","label":"Tyre Types Allowed","help":"Semi-colon separated list of tyre shortnames that are allowed on the server. Select from SV, ST, SM, SS, S, M, H, SH, HR, I, V","default":"SV"},
+        {"at":["SERVER","TYRE_WEAR_RATE"],"type":"number","min":0,"max":100,"label":"Tyre Wear Rate","help":"Sets the tyre wear usage rate. 0 = no tyre wear, 100 = a realistic rate","default":"100"},
+        {"at":["SERVER","TYRE_BLANKETS_ALLOWED"],"type":"switch","bools":["0","1"],"label":"Enable Tyre Blankets","help":"If enabled, tyres will have optimal temperature at the start of a session and after a pitstop","default":"0"},
+        {"at":["SERVER","ALLOWED_TYRES_OUT"],"type":"number","label":"Allowed Tyres Out Number","help":"Sets the number of tyres allowed to be off-track without invalidating a lap","default":"2"},
+        {"at":["SERVER","ABS_ALLOWED"],"type":"select","options":[["0","No car can use"],["1","Only cars given ABS can use"],["2","Any car can use"]],"label":"Allow Anti-lock Braking System","default":"1"},
+        {"at":["SERVER","TC_ALLOWED"],"type":"select","options":[["0","No car can use"],["1","Only cars given TC can use"],["2","Any car can use"]],"label":"Allow Traction Control","default":"1"},
+        {"at":["SERVER","STABILITY_ALLOWED"],"type":"switch","bools":["0","1"],"label":"Enable Stability Assist","help":"If enabled, stability assist will apply","default":"0"},
+        {"at":["SERVER","AUTOCLUTCH_ALLOWED"],"type":"switch","bools":["0","1"],"label":"Enable Autoclutch Assist","help":"If enabled, autoclutch assist will apply","default":"0"},
+        {"at":["SERVER","FORCE_VIRTUAL_MIRROR"],"type":"switch","bools":["0","1"],"label":"Enable Virtual Mirror","help":"If enabled, a virtual mirror will be enabled for every player","default":"1"},
+        {"at":["SERVER","SUN_ANGLE"],"type":"number","unit":"degrees","label":"Sun Position Angle","default":"48"},
+        {"at":["DYNAMIC_TRACK","SESSION_START"],"type":"number","min":0,"max":100,"unit":"%","label":"Session Starting Grip","help":"Sets the percentage level of grip at the start of the session","default":"95"},
+        {"at":["DYNAMIC_TRACK","RANDOMNESS"],"type":"number","unit":"%","label":"Session Starting Grip Randomness","help":"Sets the level of randomness added to the session starting grip","default":"2"},
+        {"at":["DYNAMIC_TRACK","LAP_GAIN"],"type":"number","label":"Laps for Grip Gain","help":"Sets the number of laps needed to add 1% grip","default":"10"},
+        {"at":["DYNAMIC_TRACK","SESSION_TRANSFER"],"type":"number","min":0,"max":100,"unit":"%","label":"Grip Session Transfer","help":"Sets how much of the gained grip is to be added to the next session (as a percentage). 100 = all of the gained grip","default":"90"}
+      ]
+    }
+  ]
+}

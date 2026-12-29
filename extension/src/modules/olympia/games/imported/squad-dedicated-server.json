@@ -1,0 +1,45 @@
+{
+  "id": "squad-dedicated-server",
+  "name": "Squad",
+  "eggs": ["Squad"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"key-value","quote":true,"path":"SquadGame/ServerConfig/Server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"ServerName","type":"text","label":["Server Name","Servername"],"help":"Set the Name for the server in the Server Browser","file":"server"},
+        {"at":"MaxPlayers","type":"number","min":1,"unit":"players","label":["Max Players","Spielerplätze"],"help":"Set the max players allowed on the server (minus reserved slots)","default":"100","file":"server"},
+        {"at":"MaxTPS","type":"number","min":10,"unit":"tps","label":"Max TPS","help":"Set the maximum tickrate for the server (Set below 45 for best stability)","default":"40","file":"server"},
+        {"at":"IsLANMatch","type":"switch","label":["LAN Mode","Nur im lokalen Netz"],"default":"false","file":"server"},
+        {"at":"ShouldAdvertise","type":"switch","label":"Should Advertise","help":"Control visibility in the server browser - disabling removes the server from the Server Browser","default":"true","file":"server"},
+        {"at":"NumReservedSlots","type":"number","label":"Number of Reserved Slots","help":"Number of reserved slots for admins within the Admins.cfg file with the 'reserved' group permission","default":"0","file":"server"},
+        {"at":"PublicQueueLimit","type":"number","label":"Public Queue Limit","help":"Size of the server queuing, for regular user (Setting this to 0 disables the ability for players to join the server)","default":"25","file":"server"},
+        {"at":"MapRotationMode","type":"select","options":[["LevelList","LevelList"],["LayerList","LayerList"],["LevelList_Randomized","LevelList_Randomized"],["LayerList_Randomized","LayerList_Randomized"],["LayerList_Vote","LayerList_Vote"]],"label":"Map Rotation Mode","help":"Map rotation mode: Can be LevelList (use order in level rotation config file), LayerList (use order in layer rotation config file), the Randomized version of each, or the Voting enabled version of LayerList_Vote","default":"LayerList","file":"server"},
+        {"at":"RandomizeAtStart","type":"switch","label":"Randomize At Start","help":"Should the Map/Layer rotations list be randomized at start?","default":"true","file":"server"},
+        {"at":"UseVoteFactions","type":"switch","label":"Use Vote Factions","help":"Should Faction be voted for on generic layers?","default":"false","file":"server"},
+        {"at":"UseVoteLevel","type":"switch","label":"Vote for map at end of round","help":"Should next Map be voted for at end of round?","default":"false","file":"server"},
+        {"at":"UseVoteLayer","type":"switch","label":"Vote for layer at end of round","help":"Should next Layer be voted for at end of round?","default":"false","file":"server"},
+        {"at":"AllowTeamChanges","type":"switch","label":"Allow Team Change","help":"Completly Allow or Disallow Team change to all players. Only users with 'balance' permission within Admins.cfg can bypass this flag","default":"true","file":"server"},
+        {"at":"PreventTeamChangeIfUnbalanced","type":"switch","label":"Prevent Team Change If Unbalanced","help":"If set to false, players can change teams regardless of team balance. Otherwise, the NumPlayersDiffForTeamChanges Value is used","default":"true","file":"server"},
+        {"at":"NumPlayersDiffForTeamChanges","type":"number","label":"Max Allowed Difference in player count","help":"Maximum Allowed difference in player count between teams. This takes into account the team the player leaves and the team the player joins","default":"3","file":"server"},
+        {"at":"RejoinSquadDelayAfterKick","type":"number","unit":"seconds","label":"Rejoin Squad Delay After Kick","help":"Sets the delay after which a player is allowed to rejoin a squad after being kicked.","default":"180","file":"server"},
+        {"at":"RecordDemos","type":"switch","label":"Record Demos - Server","help":"Enable Demo Recording Server-side - the server will save a demo of every match","default":"false","file":"server"},
+        {"at":"AllowPublicClientsToRecord","type":"switch","label":"Record Demos - Client","help":"Enable Demo Recording Client-side, allowing players to record demos of matches","default":"false","file":"server"},
+        {"at":"ServerMessageInterval","type":"number","unit":"seconds","label":"Server Message Interval","help":"Frequency in which the server displays the information inside the ServerMessages.cfg file as a broadcast to all players","default":"300","file":"server"},
+        {"at":"ForceNonSeamlessTravelIntervalSeconds","type":"number","label":"Force Server Non-Seamless Travel","help":"Forces the server to do non-seamless travel (disconnect when changing maps) every X seconds","default":"43200","file":"server"},
+        {"at":"TKAutoKickEnabled","type":"switch","label":"Team Kill Auto Kick Enabled","default":"True","file":"server"},
+        {"at":"AutoTKBanNumberTKs","type":"number","label":"Auto Team Kill Ban Number","help":"Maximum allowed teamkills before an automatic ban","default":"7","file":"server"},
+        {"at":"AutoTKBanTime","type":"number","unit":"seconds","label":"Auto Team Kill Ban Timer","help":"Time a teamkiling player is banned for before being allowed to rejoin match.","default":"300","file":"server"},
+        {"at":"VehicleKitRequirementDisabled","type":"switch","label":"Vehicle Kit Requirement Disabled","help":"Toggle to disable vehicle kit requirement","default":"false","file":"server"},
+        {"at":"AllowCommunityAdminAccess","type":"switch","label":"Allow Community Admin Access","help":"Enable QA Admin Access (Required for Licensed Servers)","default":"true","file":"server"},
+        {"at":"AllowDevProfiling","type":"switch","label":"Offworld Developers only Admin","help":"Allow Offworld Industries QA Dev Profiling (Required for Licensed Servers)","default":"true","file":"server"},
+        {"at":"AllowQA","type":"switch","label":"Allow QA","help":"Allow Offworld Industries QA (Required for Licensed Servers)","default":"true","file":"server"},
+        {"at":"VehicleClaimingDisabled","type":"switch","label":"Vehicle Claiming Disabled","default":"false","file":"server"}
+      ]
+    }
+  ]
+}

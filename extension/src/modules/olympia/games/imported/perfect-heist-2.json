@@ -1,0 +1,46 @@
+{
+  "id": "perfect-heist-2",
+  "name": "Perfect Heist 2",
+  "eggs": ["Perfect Heist 2"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["PerfectHeist2/Saved/Config/LinuxServer/Game.ini","PerfectHeist2/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Server","name"],"type":"text","label":["Server Name","Servername"],"help":"Name shown in the server browser"},
+        {"at":["Server","pw"],"type":"switch","label":"Password Protected","help":"Require a password to join","default":"false"},
+        {"at":["Server","pws"],"type":"password","label":["Server Password","Passwort"],"help":"Password players need to join when Password Protected is enabled"},
+        {"at":["Advanced","ServerOwnerID"],"type":"text","label":"Server Owner SteamID64","help":"Your SteamID64. The owner can kick players without a vote"},
+        {"at":["Advanced","SteamTickets"],"type":"switch","label":"Steam Tickets","help":"Validate Steam tickets so banned Steam users can't join. Players may be unable to join while Steam is down","default":"false"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["Server","bots"],"type":"number","min":0,"max":16,"label":"Bots","help":"Number of bots added for a single player when no other humans are online","default":"2"},
+        {"at":["Advanced","roundtime"],"type":"number","min":30,"max":3600,"unit":"seconds","label":"Round Time","help":"Length of a round","default":"300"},
+        {"at":["Advanced","overtime"],"type":"switch","label":"Overtime","help":"Allow overtime at the end of a round","default":"true"},
+        {"at":["Advanced","overtimeduration"],"type":"number","min":0,"max":600,"unit":"seconds","label":"Overtime Duration","help":"Length of overtime","default":"60"},
+        {"at":["Advanced","picktime"],"type":"number","min":5,"max":120,"unit":"seconds","label":"Class Pick Time","help":"Time players have to pick a class","default":"20"},
+        {"at":["Advanced","copPercentage"],"type":"number","min":0,"max":100,"unit":"%","label":"Cop Percentage","help":"Share of players forced onto the cop team","default":"30"},
+        {"at":["Advanced","ignoreTeamLimits"],"type":"switch","label":"Ignore Team Limits","help":"Let players join either team regardless of the cop percentage","default":"false"},
+        {"at":["Advanced","minimumStolenAmount"],"type":"number","min":0,"max":10000000,"label":"Minimum Stolen Amount","help":"Minimum money the robbers must steal to win","default":"30000"},
+        {"at":["Advanced","RobberRespawns"],"type":"number","min":0,"max":100,"label":"Robber Respawns","help":"Number of times a robber can respawn","default":"0"},
+        {"at":["Advanced","infiniteCopRespawns"],"type":"switch","label":"Infinite Cop Respawns","help":"Cops respawn without limit","default":"false"},
+        {"at":["Advanced","copRespawnAfterNpcKill"],"type":"switch","label":"Cop Respawn After NPC Kill","help":"A cop who kills an NPC respawns instead of being out","default":"false"},
+        {"at":["Advanced","copsCantBeFired"],"type":"switch","label":"Cops Can't Be Fired","help":"Cops aren't fired for killing NPCs","default":"false"},
+        {"at":["Advanced","combatfireProtected"],"type":"switch","label":"Combat Fire Protected","help":"Cops returning fire in combat aren't penalised","default":"false"},
+        {"at":["Advanced","noRandomKills"],"type":"switch","label":"No Random Kills","help":"Discourage random kills","default":"false"},
+        {"at":["Advanced","NoTeamDamage"],"type":"switch","label":"No Team Damage","help":"Disable damage between teammates","default":"false"},
+        {"at":["Advanced","allowTP"],"type":"switch","label":"Allow Third Person","help":"Allow third-person view","default":"false"},
+        {"at":["Advanced","sprintingStamina"],"type":"switch","label":"Sprinting Uses Stamina","help":"Sprinting drains stamina","default":"false"},
+        {"at":["Advanced","noSprinting"],"type":"switch","label":"No Sprinting","help":"Disable sprinting","default":"false"},
+        {"at":["Advanced","spectators"],"type":"switch","label":"Spectators","help":"Allow spectators","default":"false"}
+      ]
+    }
+  ]
+}

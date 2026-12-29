@@ -1,0 +1,78 @@
+{
+  "id": "teeworlds",
+  "name": "Teeworlds",
+  "eggs": ["Teeworlds"],
+  "query": {"protocol":"teeworlds"},
+  "files": {
+    "autoexec": {"format":"cvar","path":["autoexec.cfg","user/serverconfig.cfg"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"logfile","type":"text","label":["Log File","Logdatei"],"default":"log"},
+        {"at":"sv_name","type":"text","label":["Server Name","Servername"]},
+        {"at":"sv_motd","type":"text","label":["Server MOTD","Willkommensnachricht"],"help":"Sets the server message of the day (MOTD), shown in server info and when joining a server"},
+        {"at":"sv_hostname","type":"text","label":"Server Hostname"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server"},
+        {"at":"sv_register","type":"switch","bools":["0","1"],"label":"Register Server Publicly","help":"If set, the server will be registered with the master server for public listing","default":"1"},
+        {"at":"sv_skill_level","type":"select","options":[["0","Casual"],["1","Normal"],["2","Competitive"]],"label":"Skill Level","help":"Sets the skill level shown in the server browser","default":"1"},
+        {"at":"sv_max_clients","type":"number","unit":"clients","label":"Client Limit","help":"Sets the maximum number of clients that can be connected to the server at one time","default":"12"},
+        {"at":"sv_player_slots","type":"number","unit":"slots","label":"Player Slots","help":"Sets the number of client slots to reserve for players","default":"8"},
+        {"at":"sv_rcon_password","type":"password","label":["RCON Password","RCON-Passwort"],"help":"Sets the password to access the remote console. Empty = RCON disabled"},
+        {"at":"sv_rcon_mod_password","type":"password","label":"RCON Moderator Password","help":"Sets the remote console password for moderators (limited access)"},
+        {"at":"sv_rcon_bantime","type":"number","unit":"minutes","label":"RCON Ban Time","help":"Sets the time a client gets banned for if remote console authentication fails. 0 = just use kick","default":"5"},
+        {"at":"sv_rcon_max_tries","type":"number","label":"RCON Maximum Tries","help":"Maximum number of tries for remote console authentication","default":"3"},
+        {"at":"sv_auto_demo_record","type":"switch","bools":["0","1"],"label":"Enable Auto Demo Recording","help":"If set, demos will be automatically recorded","default":"0"},
+        {"at":"sv_auto_demo_max","type":"number","label":"Maximum Auto Demo Recordings","help":"Sets the maximum number of automatically recorded demos. 0 = no limit","default":"10"},
+        {"at":"sv_high_bandwidth","type":"switch","bools":["0","1"],"label":"Enable High Bandwidth Mode","help":"If set, the server will use high bandwidth mode. Doubles the bandwidth required for the server. LAN use only","default":"0"},
+        {"at":"sv_inactivekick","type":"select","options":[["1","Move player to spectator"],["2","Move to free spectator slot, otherwise kick"],["3","Kick","Kicken"]],"label":"Inactive Kick Mode","help":"Sets how to deal with inactive clients","default":"2"},
+        {"at":"sv_inactivekick_spec","type":"switch","bools":["0","1"],"label":"Kick Inactive Spectators","default":"0"},
+        {"at":"sv_inactivekick_time","type":"number","unit":"minutes","label":"Inactive Kick Time","help":"Sets the time to wait before taking care of inactive clients","default":"3"},
+        {"at":"sv_map_download_speed","type":"number","label":"Map Download Speed","help":"Sets the number of map data packages a client gets on each request","default":"8"},
+        {"at":"sv_silent_spectator_mode","type":"switch","bools":["0","1"],"label":"Silent Spectator Mode","help":"If set, join/leave messages for spectators will be muted","default":"1"},
+        {"at":"sv_spamprotection","type":"switch","bools":["0","1"],"label":"Enable Spam Protection","default":"1"},
+        {"at":"console_output_level","type":"number","label":"Console Output Level","help":"Sets the output level for messages in the console","default":"0"},
+        {"at":"ec_bantime","type":"number","label":"External Console Ban Time","help":"Sets the time for which a client gets banned if external console authentication fails. 0 = connection just closed","default":"0"},
+        {"at":"ec_auth_timeout","type":"number","unit":"seconds","label":"External Console Auth Timeout","help":"Sets the before the external console authentication times out","default":"30"},
+        {"at":"ec_output_level","type":"number","label":"External Console Output Level","help":"Sets the output level for information in the external console","default":"1"},
+        {"at":"logfile_timestamp","type":"switch","bools":["0","1"],"label":"Log File Timestamp","default":"0"},
+        {"at":"net_tcp_abort_on_close","type":"switch","bools":["0","1"],"label":"Abort TCP Connection On Close","default":"0"},
+        {"at":"CustomMap","type":"text","label":"Custom Map","help":"Sets a custom map to use for the Map, if 'Custom' is selected"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"sv_gametype","type":"select","options":[["dm","Deathmatch"],["tdm","Team Deathmatch"],["ctf","Capture The Flag"],["lms","Last Man Standing"],["lts","Last Team Standing"]],"label":"Game Type","help":"Sets the game type. The map must be reloaded for any change to take effect","default":"dm"},
+        {"at":"sv_map","type":"select","options":[["dm1","Deathmatch 1"],["dm2","Deathmatch 2"],["dm3","Deathmatch 3"],["dm6","Deathmatch 6"],["dm7","Deathmatch 7"],["dm8","Deathmatch 8"],["dm9","Deathmatch 9"],["ctf1","Capture The Flag 1"],["ctf2","Capture The Flag 2"],["ctf3","Capture The Flag 3"],["ctf4","Capture The Flag 4"],["ctf5","Capture The Flag 5"],["ctf6","Capture The Flag 6"],["ctf7","Capture The Flag 7"],["ctf8","Capture The Flag 8"],["lms1","Last Man Standing 1"]],"label":["Map","Karte"],"help":"Sets the map to use on the server. If 'Custom' is selected, set Custom Map accordingly","default":"dm1"},
+        {"at":"sv_maprotation","type":"text","label":"Map Rotation List","help":"Sets the maps to rotate between"},
+        {"at":"sv_countdown","type":"number","min":-1,"unit":"seconds","label":"Match Countdown","help":"Sets the number of seconds to freeze the game in a countdown before the match starts. 0 = enabled only for survival gamemodes, -1 = disabled","default":"0"},
+        {"at":"sv_matches_per_map","type":"number","label":"Matches Per Map","help":"Sets the number of matches on each map before rotating","default":"1"},
+        {"at":"sv_match_swap","type":"switch","bools":["0","1"],"label":"Swap Teams Between Matches","default":"1"},
+        {"at":"sv_player_ready_mode","type":"switch","bools":["0","1"],"label":"Enable Player Ready Mode","help":"If set, players can pause/unpause the game and start the game on warmup via their ready state","default":"0"},
+        {"at":"sv_warmup","type":"number","unit":"seconds","label":"Warmup Time","help":"Sets the warmup time before a match starts. 0 = disabled. -1 = all players ready","default":"0"},
+        {"at":"sv_powerups","type":"switch","bools":["0","1"],"label":"Allow Powerups","help":"If set, powerups like ninja will be allowed","default":"1"},
+        {"at":"sv_respawn_delay_tdm","type":"number","label":"Respawn Delay (TDM)","help":"Sets the time needed to respawn after death in the Team Deathmatch gametype","default":"3"},
+        {"at":"sv_scorelimit","type":"number","label":"Score Limit","help":"Sets the score limit for the game. 0 = disabled","default":"20"},
+        {"at":"sv_timelimit","type":"number","unit":"minutes","label":["Time Limit","Zeitlimit"],"help":"Sets the time limit for the game (in case of equal points there will be sudden death). 0 = disabled","default":"0"},
+        {"at":"sv_strict_spectate_mode","type":"switch","bools":["0","1"],"label":"Enable Strict Spectator Mode","help":"If set, information like health, ammo and armour will be restricted in spectator mode","default":"0"},
+        {"at":"sv_teambalance_time","type":"number","unit":"minutes","label":"Team Auto Balance Delay","help":"Sets how long to wait before autobalancing teams","default":"1"},
+        {"at":"sv_teamdamage","type":"switch","bools":["0","1"],"label":"Enable Team Damage","default":"0"},
+        {"at":"sv_tournament_mode","type":"select","options":[["0","Disabled","Aus"],["1","Enabled"],["2","Enabled with restricted spectator chat"]],"label":"Tournament Mode","help":"Sets the tournament mode. When enabled, players join the server as spectators","default":"0"},
+        {"at":"sv_vote_kick","type":"switch","bools":["0","1"],"label":"Allow Vote Kick","help":"If set, voting to kick players will be allowed","default":"1"},
+        {"at":"sv_vote_kick_min","type":"number","label":"Vote Kick Minimum Players","help":"Sets the minimum number of players required to start a kick vote","default":"0"},
+        {"at":"sv_vote_kick_bantime","type":"number","unit":"minutes","label":"Vote Kick Ban Time","help":"Sets the time to ban a player if kicked by vote. 0 = just use kick","default":"5"},
+        {"at":"sv_vote_spectate","type":"switch","bools":["0","1"],"label":"Allow Spectator Move Voting","help":"If set, voting to move players to spectators will be allowed","default":"1"},
+        {"at":"sv_vote_spectate_rejoindelay","type":"number","unit":"minutes","label":"Spectator Move Rejoin Delay","help":"Sets how long to wait before a player can rejoin after being moved to spectator by vote","default":"3"}
+      ]
+    },
+    {
+      "label": "External console",
+      "fields": [
+        {"at":"ec_bindaddr","type":"text","label":"External Console Bind Address","default":"localhost"},
+        {"at":"ec_password","type":"password","label":"External Console Password"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "dyson-sphere-program",
+  "name": "Dyson Sphere Program",
+  "eggs": ["Dyson Sphere Program"],
+  "files": {
+    "nebula": {"format":"ini","path":"BepInEx/config/nebula.cfg"},
+    "nebulagamedescsettings": {"format":"ini","path":"BepInEx/config/nebulaGameDescSettings.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Nebula - Settings","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Empty = no password","file":"nebula"},
+        {"at":["Nebula - Settings","AutoPauseEnabled"],"type":"switch","label":"Auto Pause","help":"Pauses the game while no players are connected","default":"true","file":"nebula"},
+        {"at":["Nebula - Settings","RemoteAccessEnabled"],"type":"switch","label":"Remote Access","help":"Lets players who know the Remote Access Password run server commands from the in-game chat (e.g. /save, /server)","default":"false","file":"nebula"},
+        {"at":["Nebula - Settings","RemoteAccessPassword"],"type":"password","label":"Remote Access Password","help":"Password players use to log in for remote server commands","file":"nebula"},
+        {"at":["Nebula - Settings","SyncUps"],"type":"switch","label":"Sync UPS","help":"Syncs the logic frame rate of all players, so everyone runs a similar number of game ticks","default":"true","file":"nebula"},
+        {"at":["Nebula - Settings","SyncSoil"],"type":"switch","label":"Sync Soil","help":"Adds the soil pile of all players together into one shared pool","default":"false","file":"nebula"},
+        {"at":["Nebula - Settings","EnableAchievement"],"type":"switch","label":"Enable Achievements","help":"Allows achievements in the multiplayer game","default":"true","file":"nebula"}
+      ]
+    },
+    {
+      "label": ["Network","Netzwerk"],
+      "fields": [
+        {"at":["Nebula - Settings","CleanupInactiveSessions"],"type":"switch","label":"Clean Up Inactive Sessions","help":"Lets the networking library close inactive connections. Leave off if clients disconnect at random","default":"false","file":"nebula"},
+        {"at":["Nebula - Settings","EnableNgrok"],"type":"switch","label":"Ngrok Tunnel","help":"Downloads the Ngrok client and opens an Ngrok tunnel that players can join through (experimental, needs an Ngrok authtoken)","default":"false","file":"nebula"},
+        {"at":["Nebula - Settings","NgrokAuthtoken"],"type":"password","label":"Ngrok Authtoken","help":"Authtoken from a free account at https://ngrok.com/. Required for the Ngrok tunnel","file":"nebula"},
+        {"at":["Nebula - Settings","NgrokRegion"],"type":"select","options":[["","Automatic","Automatisch"],["us","United States"],["eu","Europe","Europa"],["au","Australia"],["ap","Asia/Pacific"],["sa","South America","Südamerika"],["jp","Japan"],["in","India"]],"label":"Ngrok Region","help":"Region of the Ngrok tunnel. Empty = Ngrok picks the closest","file":"nebula"},
+        {"at":["Nebula - Settings","EnableDiscordRPC"],"type":"text","label":"Discord Rich Presence","default":"false","file":"nebula"}
+      ]
+    },
+    {
+      "label": ["New Game","Neues Spiel"],
+      "fields": [
+        {"at":["Basic","galaxySeed"],"type":"number","min":-1,"max":99999999,"label":"Galaxy Seed","help":"Cluster seed for a new game (0 to 99999999). -1 = random","default":"-1","file":"nebulagamedescsettings"},
+        {"at":["Basic","starCount"],"type":"number","min":1,"max":1024,"label":"Star Count","help":"Number of stars in the cluster of a new game (the game's own range is 32 to 64)","default":"64","file":"nebulagamedescsettings"},
+        {"at":["Basic","resourceMultiplier"],"type":"select","options":[["1","Normal (1x)"],["2","2x"],["3","3x"],["5","5x"],["8","8x"],["100","Infinite"],["0.1","Very limited (0.1x)"],["0.5","Limited (0.5x)"],["0.8","Rare (0.8x)"],["1.5","Abundant (1.5x)"]],"label":"Resource Multiplier","help":"Amount of resources in a new game","default":"1","file":"nebulagamedescsettings"},
+        {"at":["General","isPeaceMode"],"type":"switch","label":"Peace Mode","help":"New games have no Dark Fog enemies. Turn off for combat mode","default":"false","file":"nebulagamedescsettings"},
+        {"at":["General","isSandboxMode"],"type":"switch","label":"Sandbox Mode","help":"New games use creative (sandbox) mode","default":"false","file":"nebulagamedescsettings"}
+      ]
+    },
+    {
+      "label": ["New Game - Combat","Neues Spiel: Kampf"],
+      "fields": [
+        {"at":["Combat","aggressiveness"],"type":"select","options":[["0","Passive"],["1","Normal"],["2","Sharp"],["3","Rampage"],["-1","Dummy"],["0.5","Torpid"]],"label":"Aggressiveness","help":"How aggressive the Dark Fog is in a new combat-mode game","default":"1","file":"nebulagamedescsettings"},
+        {"at":["Combat","initialLevel"],"type":"number","min":0,"max":30,"label":"Initial Level","help":"Starting level of the Dark Fog (the game's own range is 0 to 10)","default":"0","file":"nebulagamedescsettings"},
+        {"at":["Combat","initialGrowth"],"type":"number","min":0,"label":"Initial Growth","help":"Starting growth of the Dark Fog as a factor (game range 0 to 2, i.e. 0% to 200%)","default":"1","file":"nebulagamedescsettings"},
+        {"at":["Combat","initialColonize"],"type":"number","min":0,"label":"Initial Occupation","help":"Starting occupation of the Dark Fog as a factor (game range 0.01 to 2, i.e. 1% to 200%)","default":"1","file":"nebulagamedescsettings"},
+        {"at":["Combat","maxDensity"],"type":"number","min":0,"label":"Max Density","help":"Maximum density of Dark Fog bases (game range 1 to 3)","default":"1","file":"nebulagamedescsettings"},
+        {"at":["Combat","growthSpeedFactor"],"type":"number","min":0,"label":"Growth Speed","help":"Dark Fog growth speed as a factor (game range 0.25 to 3, i.e. 25% to 300%)","default":"1","file":"nebulagamedescsettings"},
+        {"at":["Combat","powerThreatFactor"],"type":"number","min":0,"label":"Power Threat Factor","help":"How much power use raises the threat level, as a factor (game range 0.01 to 10)","default":"1","file":"nebulagamedescsettings"},
+        {"at":["Combat","battleThreatFactor"],"type":"number","min":0,"label":"Combat Threat Factor","help":"How much combat raises the threat level, as a factor (game range 0.01 to 10)","default":"1","file":"nebulagamedescsettings"},
+        {"at":["Combat","battleExpFactor"],"type":"number","min":0,"label":"Combat XP Factor","help":"Combat experience gained, as a factor (game range 0.01 to 10)","default":"1","file":"nebulagamedescsettings"}
+      ]
+    }
+  ]
+}

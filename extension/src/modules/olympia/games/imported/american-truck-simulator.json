@@ -1,0 +1,37 @@
+{
+  "id": "american-truck-simulator",
+  "name": "American Truck Simulator",
+  "eggs": ["American Truck Simulator","American Truck Simulator Dedicated Server"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server-config": {"format":"key-value","path":".local/share/American Truck Simulator/server_config.sii","strict":true}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"lobby_name","type":"text","label":"Lobby Name","help":"Session name, limited to 63 characters."},
+        {"at":"description","type":"text","label":["Description","Beschreibung"],"help":"Session description, limited to 63 characters."},
+        {"at":"welcome_message","type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Session welcome message, limited to 127 characters."},
+        {"at":"password","type":"password","label":["Password","Passwort"],"help":"Session password, limited to 63 characters."},
+        {"at":"max_players","type":"number","min":1,"max":128,"label":["Max Players","Spielerplätze"],"help":"Maximum players in session. The game can handle 128 players, but the official limit is 8.","default":"8"},
+        {"at":"max_vehicles_total","type":"number","min":0,"label":"Max Vehicles Total","default":"100"},
+        {"at":"max_ai_vehicles_player","type":"number","min":0,"label":"Max AI Vehicles Player","default":"50"},
+        {"at":"max_ai_vehicles_player_spawn","type":"number","min":0,"label":"Max AI Vehicles Player Spawn","default":"50"},
+        {"at":"server_logon_token","type":"text","label":"Server Logon Token","help":"Use appid 270880 to create a [Steam Server Login Token](https://steamcommunity.com/dev/managegameservers)."},
+        {"at":"player_damage","type":"switch","label":"Player Damage","help":"Flag to allow players to receive damage from other players.","default":"true"},
+        {"at":"traffic","type":"switch","label":"Traffic","help":"Flag to enable traffic.","default":"true"},
+        {"at":"hide_in_company","type":"switch","label":"Hide In Company","help":"Flag to enable if remote players are hidden in company area.","default":"false"},
+        {"at":"hide_colliding","type":"switch","label":"Hide Colliding","help":"Flag to hide colliding vehicle after teleport.","default":"true"},
+        {"at":"force_speed_limiter","type":"switch","label":"Force Speed Limiter","help":"Flag to force speed limiter.","default":"false"},
+        {"at":"mods_optioning","type":"switch","label":"Mods Optioning","help":"Flag to enable mods marked as optional, to be really optional.","default":"false"},
+        {"at":"timezones","type":"select","options":[["0","Disabled","Aus"],["1","Time Only"],["2","Full Info"]],"label":"Timezones","help":"Sets whether the timezone updates as players change zones. It displays either the time or the time and timezone information.","default":"2"},
+        {"at":"service_no_collision","type":"switch","label":"Service No Collision","help":"Disable collisions on service area.","default":"false"},
+        {"at":"in_menu_ghosting","type":"switch","label":"In Menu Ghosting","help":"Disable collisions when game paused.","default":"false"},
+        {"at":"name_tags","type":"switch","label":"Name Tags","help":"Show player name tags above vehicles.","default":"true"},
+        {"at":"moderator_list","type":"number","label":"Moderator Count","help":"The number of moderators in the Moderator List setting.","default":"0"}
+      ]
+    }
+  ]
+}

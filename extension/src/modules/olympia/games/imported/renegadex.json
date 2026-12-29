@@ -1,0 +1,79 @@
+{
+  "id": "renegadex",
+  "name": "Renegade X",
+  "eggs": ["Renegade X"],
+  "files": {
+    "udkgame": {"format":"ini","path":"UDKGame/Config/UDKGame.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Engine.GameReplicationInfo","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server to display in the server list","file":"udkgame"},
+        {"at":["Engine.GameReplicationInfo","MessageOfTheDay"],"type":"text","label":"Message of the Day","help":"Sets the message (MOTD) the server sends as host in game when a player joins","default":"Play Nice, Play Hard!","file":"udkgame"},
+        {"at":["Engine.AccessControl","GamePassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Default is no password","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Rcon","bEnableRcon"],"type":"switch","bools":["False","True"],"label":["Enable RCON","RCON"],"help":"If set, the server's RCON will be enabled on the Server Port","default":"True","file":"udkgame"},
+        {"at":["Engine.AccessControl","AdminPassword"],"type":"password","label":"RCON/Admin Password","help":"Sets the RCON/admin password. Default is a strong random password","file":"udkgame"},
+        {"at":["RenX_Game.Rx_AccessControl","ModPassword"],"type":"text","label":"Moderator Password","help":"Sets the password for in-game moderators. Default is no password","file":"udkgame"},
+        {"at":["Engine.GameInfo","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect to the server at one time","default":"40","file":"udkgame"},
+        {"at":["RenX_Game.Rx_AccessControl","bSteamAuthAdmins"],"type":"switch","bools":["False","True"],"label":"Admins Steam Auto Login","help":"Automatic granting of administration privileges based on the user's Steam ID","default":"False","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Rcon","SubscriberLimit"],"type":"number","label":"RCON Max Clients","help":"How many connections to the server RCON can handle","default":"5","file":"udkgame"},
+        {"at":["Engine.AccessControl","IPPolicies"],"type":"text","label":"In-game Admin IPs","help":"The IP's that are allowed for admins to login to the game. Supports wildcards","default":"ACCEPT;*","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bListed"],"type":"switch","bools":["False","True"],"label":"List Server On Launcher","help":"Should the server show on the launcher?","default":"True","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bLogRcon"],"type":"switch","bools":["False","True"],"label":"Log RCON","help":"Should RCON events be logged","default":"True","file":"udkgame"},
+        {"at":["RenX_Game.Rx_AccessControl","bRequireSteam"],"type":"switch","bools":["False","True"],"label":"Require Steam","help":"Do players need to have Steam running","default":"False","file":"udkgame"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["RenX_Game.Rx_Game","bBotsDisabled"],"type":"switch","bools":["False","True"],"label":"Disable Bots","default":"False","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bAllowPowerUpDrop"],"type":"switch","bools":["False","True"],"label":"Allow PowerUp Drops","help":"If set, then when a player dies, there will be a random drop such as Health, Armour, and Ammo","default":"True","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bAllowPrivateMessaging"],"type":"switch","bools":["False","True"],"label":"Allow Private Messaging","help":"If set, players will be able to private message each other","default":"True","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bPrivateMessageTeamOnly"],"type":"switch","bools":["False","True"],"label":"Allow Private Messaging With Team Only","help":"If set, players will be able to private message only their teammates. Requires Allow Private Messaging to be enabled","default":"False","file":"udkgame"},
+        {"at":["UTGame.UTTeamGame","bPlayersBalanceTeams"],"type":"switch","bools":["False","True"],"label":"Balance Teams","help":"If set, the server will balance teams at match start","default":"True","file":"udkgame"},
+        {"at":["RenX_Game.Rx_AccessControl","bBroadcastAdminIdentity"],"type":"switch","bools":["False","True"],"label":"Broadcast Admins","help":"If set, the server will announce when admins log in","default":"False","file":"udkgame"},
+        {"at":["Engine.GameInfo","bAdminCanPause"],"type":"switch","bools":["False","True"],"label":"Allow Admins To Pause Game","help":"If set, server admins will be able to pause the game","default":"False","file":"udkgame"},
+        {"at":["Engine.GameInfo","bChangeLevels"],"type":"switch","bools":["False","True"],"label":"Allow Mods To Change Map","help":"If set, mods will be able change the map","default":"False","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","CrateRespawnAfterPickup"],"type":"number","label":"Crate Respawn Time","help":"Sets how long after being picked up the crate will respawn","default":"30","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bDisableDemoRequests"],"type":"switch","bools":["False","True"],"label":"Disable Demo Requests","help":"Should players be able to start a demo recording on the server","default":"False","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","DonationsDisabledTime"],"type":"number","label":"Donations Disable Time","help":"Sets the time period until donations can be made","default":"180","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bFixedMapRotation"],"type":"switch","bools":["False","True"],"label":"Fixed Match Rotation","help":"Should the map list rotation be enforced. No vote for map selection, etc","default":"False","file":"udkgame"},
+        {"at":["UTGame.UTGame","bPlayersMustBeReady"],"type":"switch","bools":["False","True"],"label":"Force Player Ready","help":"Should the game wait for the players to mark themselves ready before starting the match","default":"False","file":"udkgame"},
+        {"at":["UTGame.UTGame","bForceRespawn"],"type":"switch","bools":["False","True"],"label":["Force Respawn","Sofort wieder einsteigen"],"help":"Force player to respawn after spawn timer, or allow player to sit on class selection after spawn timer","default":"False","file":"udkgame"},
+        {"at":["Engine.GameInfo","GoreLevel"],"type":"number","label":"Gore Level","help":"How gory the deaths are","default":"6","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","CnCModeTimeLimit"],"type":"number","min":0,"unit":"minutes","label":"Match Time Limit","help":"Sets how long a Command & Conquer match lasts. 0 = no time limit (Marathon)","default":"50","file":"udkgame"},
+        {"at":["Engine.GameInfo","MaxIdleTime"],"type":"number","label":"Max Idle Time","help":"How long in seconds a player can be idle before being kicked","default":"300","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","MaxMapVoteSize"],"type":"number","label":"Max map voting size","help":"How many maps should be in the vote list","default":"5","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","RecentMapsToExclude"],"type":"number","label":"How many recent maps to exclude","help":"How many of the most recent maps should be removed from the voting options at the end of match","default":"3","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bReserveVehiclesToBuyer"],"type":"switch","bools":["False","True"],"label":"Reserve Vehicles","help":"Should a vehicle be locked to the player when they buy it, for a limited time?","default":"True","file":"udkgame"},
+        {"at":["UTGame.UTGame","RestartWait"],"type":"number","label":"Restart Wait","help":"How long the server should wait before moving onto the new map (after map voting has finished)","default":"30","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bWaitForNetPlayers"],"type":"switch","bools":["False","True"],"label":"Wait For Player Load","help":"If set, the server will wait some time for players to load the map","default":"True","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","SpawnCrates"],"type":"switch","bools":["False","True"],"label":"Spawn Crates","help":"Should there be crates on the maps","default":"True","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","InitialCredits"],"type":"number","label":"Initial Spawn Credits","help":"Sets how much money a player gets when they enter the match","default":"150","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","VehicleLimit"],"type":"number","min":1,"label":"Vehicle Limit","default":"20","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bUsePedestal"],"type":"switch","bools":["False","True"],"label":"Allow Pedestal Victory","help":"If set, victory can be enabled by a successful beacon on pedestal","default":"True","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","bEnableAirdrops"],"type":"switch","bools":["False","True"],"label":"Allow Airdrops","help":"If set, supplies can be airdropped","default":"True","file":"udkgame"}
+      ]
+    },
+    {
+      "label": ["Network","Netzwerk"],
+      "fields": [
+        {"at":["IpDrv.HTTPDownload","UseCompression"],"type":"switch","bools":["False","True"],"label":"HTTP Download Compressed","help":"Are the files in the HTTP download location compressed?","default":"false","file":"udkgame"},
+        {"at":["IpDrv.TcpNetDriver","MaxClientRate"],"type":"number","label":["Maximum Client Rate","Höchste Datenrate pro Spieler"],"help":"How much bandwidth is sent to each player","default":"15000","file":"udkgame"},
+        {"at":["IpDrv.TcpNetDriver","MaxInternetClientRate"],"type":"number","label":"Maximum Internet Client Rate","help":"How much bandwidth is sent to each player","default":"15000","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","ClientProcessingTimeout"],"type":"number","label":"Client Processing Time","help":"How long player’s computers have to load a map before being dropped","default":"30","file":"udkgame"},
+        {"at":["RenX_Game.Rx_Game","NetWait"],"type":"number","label":"Player Load Wait Time","help":"How long to wait for other players to load at the start of a match","default":"15","file":"udkgame"},
+        {"at":["IpDrv.TcpNetDriver","NetServerMaxTickRate"],"type":"number","label":"Server Tick Rate","help":"Sets the server tick/refresh rate. Increasing this settings with increase bandwidth","default":"30","file":"udkgame"},
+        {"at":["Engine.GameInfo","TotalNetBandwidth"],"type":"number","label":"Total Net Bandwidth","help":"Sets the total amount of bandwidth allowed to be sent by the server","default":"32000","file":"udkgame"}
+      ]
+    },
+    {
+      "label": ["Advanced","Erweitert"],
+      "fields": [
+        {"at":["Engine.DemoRecDriver","MaxRewindPoints"],"type":"number","label":"Maximum Rewind Points","help":"Sets the maximum number of rewind points that can be stored","default":"30","file":"udkgame"},
+        {"at":["Engine.Player","ConfiguredInternetSpeed"],"type":"number","label":"Configured Internet Speed","default":"60000","file":"udkgame"}
+      ]
+    }
+  ]
+}

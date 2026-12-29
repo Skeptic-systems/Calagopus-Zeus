@@ -1,0 +1,30 @@
+{
+  "id": "echoes-of-elysium",
+  "name": "Echoes of Elysium",
+  "eggs": ["Echoes of Elysium"],
+  "files": {
+    "config": {"format":"json","path":"config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"name","type":"text","label":["Server Name","Servername"],"help":"The name of the server as shown in the server browser"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"The password players need to join. Leave blank for no password"},
+        {"at":"maxConnections","type":"number","min":1,"max":64,"unit":"players","label":"Maximum Players","help":"The maximum number of players that can be connected at the same time","default":"16"},
+        {"at":"allPlayersAdmin","type":"switch","label":"All Players Are Admins","help":"If enabled, every player who joins has admin rights","default":"false"}
+      ]
+    },
+    {
+      "label": ["World","Welt"],
+      "fields": [
+        {"at":"seed","type":"text","label":["World Seed","Seed der Welt"],"help":"The seed used to generate a new world. Leave blank for a random seed. Only applies when a new world is created"},
+        {"at":"saveFreqMins","type":"number","min":1,"max":120,"unit":"minutes","label":"Save Interval","help":"How often the world is saved","default":"5"},
+        {"at":"maxSaves","type":"number","min":1,"max":100,"unit":"saves","label":"Saves To Keep","help":"The number of world save files to keep","default":"5"},
+        {"at":"gameDataDir","type":"text","label":"Game Data Directory","default":"./GameData/"},
+        {"at":"worldDataDir","type":"text","label":"World Directory","default":"./world/"},
+        {"at":"logsDir","type":"text","label":"Logs Directory","default":"./logs/"}
+      ]
+    }
+  ]
+}

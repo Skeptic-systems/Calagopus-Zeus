@@ -1,0 +1,32 @@
+{
+  "id": "pavlov-vr",
+  "name": "Pavlov VR",
+  "eggs": ["Pavlov VR"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["Pavlov/Saved/Config/LinuxServer/Game.ini","Pavlov/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/Pavlov.DedicatedServer","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the server name visible in the server list. Maximum 35 characters (approx)","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","bEnabled"],"type":"text","label":"Include In Server List","default":"true","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","ApiKey"],"type":"password","label":"API Key","help":"Sets a unique API key to allow the server to appear in the server list. [Get your API key](https://pavlov-ms.vankrupt.com/servers/v1/key)","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets a four digit PIN to connect to the server. NOTE: Change this after installing the server","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","bSecured"],"type":"switch","label":"Enable Valve Anti-Cheat (Steam VAC)","default":"true","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","bCustomServer"],"type":"switch","label":"Enable Custom Server","help":"If enabled, activates new modding tools. Required for blacklist functionality","default":"true","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","bCompetitive"],"type":"switch","label":"Enable Competitive Mode","help":"If enabled, sets the server to competitive mode for SND","default":"false","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server. No more than 20 to 24 recommended for large maps","default":"10","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","bWhitelist"],"type":"switch","label":["Enable Whitelist","Whitelist"],"help":"If enabled, only whitelisted players can join","default":"false","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","RefreshListTime"],"type":"number","unit":"seconds","label":"Refresh Interval","help":"Sets how often the server checks for updates in whitelist/blacklist/modlist","default":"120","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","TickRate"],"type":"number","min":1,"label":"Server Tick Rate","help":"Sets the server tickrate. Between 50 and 120 is most stable","default":"90","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","TimeLimit"],"type":"number","label":"Map Time Limit","help":"Sets the time limit for each map","default":"60","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","BalanceTableURL"],"type":"text","label":"Balance Table URL","help":"Reference for custom balance table on GitHub. [Follow the instructions](https://github.com/vankruptgames/BalancingTable) to create your own. Note: You may need to use the Beta_5.1 branch on GitHub for server builds based on Unity 5","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","LimitedAmmoType"],"type":"select","options":[["0","Unlimited"],["1","Limited Generic"],["2","Limited Specific"],["3","Custom (for modders)"],["4","Limited Special"],["5","Boxless Mode"]],"label":"Limited Ammo Mode","default":"0","file":"game"},
+        {"at":["/Script/Pavlov.DedicatedServer","bVerboseLogging"],"type":"switch","label":"Enable Verbose Logging","help":"If enabled, logging will be significantly increased, mostly with detailed statistics","default":"false","file":"game"}
+      ]
+    }
+  ]
+}

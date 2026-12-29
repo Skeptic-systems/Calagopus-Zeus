@@ -1,0 +1,12 @@
+{
+  "id": "zandronum",
+  "name": "Zandronum",
+  "eggs": ["Zandronum"],
+  "actions": {"say":"say {text}","kick":"kick \"{player}\"","map":{"command":"map {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

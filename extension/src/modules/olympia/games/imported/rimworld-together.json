@@ -1,0 +1,75 @@
+{
+  "id": "rimworld-together",
+  "name": "RimWorld Together",
+  "eggs": ["RimWorld Together","Rimworld Together"],
+  "files": {
+    "serverconfig": {"format":"json","path":"Configs/ServerConfig.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"Name","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server. Maximum 40 characters","file":"serverconfig"},
+        {"at":"Description","type":"text","label":["Server Description","Beschreibung"],"help":"Sets the description of the server. Maximum 200 characters","default":"Welcome to my Rimworld Together server!","file":"serverconfig"},
+        {"at":"EnableServerBrowser","type":"switch","label":"Show In Server Browser","help":"If enabled, the server will be visible in the public server browser","default":"false","file":"serverconfig"},
+        {"at":"MaxPlayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"100","file":"serverconfig"},
+        {"at":"UseWhitelist","type":"switch","label":["Enable Whitelist","Whitelist"],"help":"If set, allows only the usernames listed under Whitelisted Players to join the server","default":"false","file":"serverconfig"},
+        {"at":"WhitelistedUsers","type":"list","label":"Whitelisted Players","help":"Sets a list of in-game usernames for whitelisted players. Requires Enable Whitelist to be set","file":"serverconfig"},
+        {"at":"VerboseLogs","type":"switch","label":"Enable Verbose Logging","help":"If set, the server console will include additional logging output for developer or debugging purposes. Not recommended for normal use","default":"false","file":"serverconfig"},
+        {"at":"ExtremeVerboseLogs","type":"switch","label":"Enable Extreme Verbose Logging","help":"If set, the server console will include much more verbose logging","default":"false","file":"serverconfig"},
+        {"at":"DisplayChatInConsole","type":"switch","label":"Display Chat In Console","help":"If set, player chat will be displayed in the server console","default":"false","file":"serverconfig"},
+        {"at":"UseUPnP","type":"switch","label":"Use UPnP","help":"If set, UPnP will be used to automatically configure port forwarding on compatible routers","default":"false","file":"serverconfig"},
+        {"at":"SyncLocalSave","type":"switch","label":"Sync Local Save","default":"true","file":"serverconfig"},
+        {"at":"TemporalActivityProtection","type":"switch","label":"Enable Temporal Activity Protection","default":"false","file":"serverconfig"},
+        {"at":"TemporalActivityProtectionTime","type":"number","unit":"seconds","label":"Temporal Activity Protection Time","help":"Sets the cooldown between receiving activity requests. Temporal Activity Protection must be enabled","default":"3600","file":"serverconfig"},
+        {"at":"TemporalEventProtection","type":"switch","label":"Enable Temporal Event Protection","default":"true","file":"serverconfig"},
+        {"at":"TemporalEventProtectionTime","type":"number","unit":"seconds","label":"Temporal Event Protection Time","help":"Sets the cooldown between receiving player-sent events. Temporal Event Protection must be enabled","default":"3600","file":"serverconfig"},
+        {"at":"TemporalAidProtection","type":"switch","label":"Enable Temporal Aid Protection","default":"false","file":"serverconfig"},
+        {"at":"TemporalAidProtectionTime","type":"number","unit":"seconds","label":"Temporal Aid Protection Time","help":"Sets the cooldown between receiving player-sent aid. Temporal Aid Protection must be enabled","default":"3600","file":"serverconfig"},
+        {"at":"TemporalSpyProtection","type":"switch","label":"Enable Temporal Spy Protection","default":"true","file":"serverconfig"},
+        {"at":"TemporalSpyProtectionTime","type":"number","unit":"seconds","label":"Temporal Spy Protection Time","help":"Sets the cooldown between spying attempts. Temporal Spy Protection must be enabled","default":"3600","file":"serverconfig"},
+        {"at":"EnableMoTD","type":"switch","label":"Enable Server MOTD","help":"If enabled, sends a welcome message to all players that log in","default":"false","file":"serverconfig"},
+        {"at":"MessageOfTheDay","type":"text","label":["Server MOTD","Willkommensnachricht"],"help":"Sets message sent to players when they log in. Enable Server MOTD must be set","file":"serverconfig"},
+        {"at":"LoginNotifications","type":"switch","label":"Login Notifications","help":"If enabled, sends a message when a user logs in","default":"false","file":"serverconfig"},
+        {"at":"DisconnectNotifications","type":"switch","label":"Disconnect Notifications","help":"If enabled, sends a message when a user logs off","default":"false","file":"serverconfig"},
+        {"at":"AutomaticBackups","type":"switch","label":"Enable Automatic Backups","help":"If enabled, the server will automatically create backups at regular intervals","default":"true","file":"serverconfig"},
+        {"at":"IntervalHours","type":"number","min":0,"unit":"hours","label":"Backup Interval","help":"Sets the interval between automatic backups. A backup is also created when the server is started","default":"24.0","file":"serverconfig"},
+        {"at":"AutomaticDeletion","type":"switch","label":"Enable Automatic Backup Deletion","help":"If enabled, old backups will be automatically deleted, based on the Backup Retention Amount","default":"true","file":"serverconfig"},
+        {"at":"Amount","type":"number","label":"Backup Retention Amount","help":"Sets the number of backups to keep before older backups are deleted, if Automatic Backup Deletion is enabled","default":"3","file":"serverconfig"}
+      ]
+    },
+    {
+      "label": ["Actions","Aktionen"],
+      "fields": [
+        {"at":"EnableActivities","type":"switch","label":"Enable Offline Activities","help":"If set, offline visting and raiding will be enabled","default":"true","file":"serverconfig"},
+        {"at":"EnableEvents","type":"switch","label":"Enable Events","default":"true","file":"serverconfig"},
+        {"at":"EnableSites","type":"switch","label":"Enable Sites","help":"If set, creation of sites will be enabled","default":"true","file":"serverconfig"},
+        {"at":"EnableRoads","type":"switch","label":"Enable Roads","help":"If set, creation of user-built roads will be enabled","default":"true","file":"serverconfig"},
+        {"at":"EnableFactions","type":"switch","label":["Enable Factions","Fraktionen"],"help":"If set, creation of user-made factions will be enabled","default":"true","file":"serverconfig"},
+        {"at":"EnableAids","type":"switch","label":"Enable Aids","help":"If set, transfer of pawns will be enabled","default":"true","file":"serverconfig"},
+        {"at":"EnableTrading","type":"switch","label":"Enable Trading","help":"If set, transfer of items will be enabled","default":"true","file":"serverconfig"},
+        {"at":"EnableSpying","type":"switch","label":"Enable Spying","help":"If set, spying on offline will be enabled","default":"true","file":"serverconfig"},
+        {"at":"EnableCustomScenarios","type":"switch","label":"Enable Custom Scenarios","help":"If set, selection by users of custom scenarios will be allowed","default":"true","file":"serverconfig"},
+        {"at":"EnableNPCDestruction","type":"switch","label":"Enable NPC Destruction","help":"If set, permanent destruction of NPC settlements by users will be allowed","default":"false","file":"serverconfig"},
+        {"at":"EnablePollutionSpread","type":"switch","label":"Enable Pollution Spread","help":"If set, users with Biotech will be allowed to spread pollution to world tiles, including other players","default":"true","file":"serverconfig"},
+        {"at":"EnforcedGameSpeed","type":"number","min":0,"label":"Enforced Game Speed","help":"Sets the game speed the server will be running at. 0 = no restriction","default":"0","file":"serverconfig"},
+        {"at":"SpyCost","type":"number","min":0,"unit":"silver","label":"Spy Cost","help":"Sets the cost of spying on a player","default":"100","file":"serverconfig"}
+      ]
+    },
+    {
+      "label": "Roads",
+      "fields": [
+        {"at":"AllowDirtPath","type":"switch","label":"Allow Dirt Path","help":"If set, user-built dirt paths will be allowed","default":"true","file":"serverconfig"},
+        {"at":"AllowDirtRoad","type":"switch","label":"Allow Dirt Road","help":"If set, user-built dirt roads will be allowed","default":"true","file":"serverconfig"},
+        {"at":"AllowStoneRoad","type":"switch","label":"Allow Stone Road","help":"If set, user-built stone roads will be allowed","default":"true","file":"serverconfig"},
+        {"at":"AllowAsphaltPath","type":"switch","label":"Allow Asphalt Path","help":"If set, user-built asphalt paths will be allowed","default":"true","file":"serverconfig"},
+        {"at":"AllowAsphaltHighway","type":"switch","label":"Allow Asphalt Highway","help":"If set, user-built asphalt highways will be allowed","default":"true","file":"serverconfig"},
+        {"at":"DirtPathCost","type":"number","unit":"silver","label":"Dirt Path Cost","help":"Sets the cost of building a dirt path","default":"10","file":"serverconfig"},
+        {"at":"DirtRoadCost","type":"number","unit":"silver","label":"Dirt Road Cost","help":"Sets the cost of building a dirt road","default":"20","file":"serverconfig"},
+        {"at":"StoneRoadCost","type":"number","unit":"silver","label":"Stone Road Cost","help":"Sets the cost of building a stone road","default":"25","file":"serverconfig"},
+        {"at":"AsphaltPathCost","type":"number","unit":"silver","label":"Asphalt Path Cost","help":"Sets the cost of building an asphalt path","default":"30","file":"serverconfig"},
+        {"at":"AsphaltHighwayCost","type":"number","unit":"silver","label":"Asphalt Highway Cost","help":"Sets the cost of building an asphalt highway","default":"50","file":"serverconfig"}
+      ]
+    }
+  ]
+}

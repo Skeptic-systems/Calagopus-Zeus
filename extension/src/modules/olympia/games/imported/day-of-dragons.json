@@ -1,0 +1,37 @@
+{
+  "id": "day-of-dragons",
+  "name": "Day of Dragons",
+  "eggs": ["Day of Dragons"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["Dragons/Saved/Config/LinuxServer/Game.ini","Dragons/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","sServerMOTD"],"type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Welcome message when players join the server"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","sServerPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password for admins to access the admin panel. Default is no password"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","iMaxPlayers"],"type":"number","min":1,"max":200,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Maximum number of players that may connect to the server","default":"100"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bUseFriendsList"],"type":"switch","bools":["False","True"],"label":"Enable Friends List","help":"If enabled, only players with Steam IDs listed in Game.ini using \"sServerFriends\" can join the server. Other players will be kicked automatically","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","iMaxClanMembers"],"type":"number","min":8,"max":1024,"unit":"members","label":"Clan Size Limit","help":"Maximum number of members of a clan","default":"1024"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","iMaxClans"],"type":"number","min":0,"max":255,"unit":"clans","label":"Clan Number Limit","help":"Maximum number of clans that can be created. Set to 0 to disable clan creation","default":"255"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bDisablePVP"],"type":"switch","bools":["False","True"],"label":"Disable PvP","help":"If enabled, server will be a PvE server and player on player fighting will be disabled","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bDisableAI"],"type":"switch","bools":["False","True"],"label":"Disable AI","help":"If enabled, server will not spawn AI, allowing for a PvP only survival experience","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","iCorpseDespawnTime"],"type":"number","min":60,"max":86400,"unit":"seconds","label":"Corpse Despawn Time","help":"Sets how long corpses remain before despawning. Recommended to keep this low to free up resources","default":"300"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bRoleplay"],"type":"switch","bools":["False","True"],"label":"Enable Roleplay Features","help":"If enabled, the server browser type will be appended with the RP tag and roleplay features will be enabled, if available","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bEnableGroupDamage"],"type":"switch","bools":["False","True"],"label":"Enable Group Damage","help":"If enabled, group members will be allowed to damage each other when grouped","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bAlwaysShowAdminTags"],"type":"switch","bools":["False","True"],"label":"Show Admin Tags","help":"If enabled, admin tags will always show to all players on the server. Recommended for servers that want people to easily identify the admins","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bAlwaysShowPlayerTags"],"type":"switch","bools":["False","True"],"label":"Show Player Tags","help":"If enabled, player nametags will always show regardless if grouped or clanned. By default, nametags only show up on grouped or clanned players","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bChatShowClanTags"],"type":"switch","bools":["False","True"],"label":"Show Clan Tags","help":"If enabled, clan tags will show in the chat box","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bFlagHatchlingKillers"],"type":"switch","bools":["False","True"],"label":"Flag Hatchling Killers","help":"If enabled, adult or elder dragons that kill hatchlings will be flagged with red glowing eyes for 20 minutes. Safelog will be unavailable to them while flagged","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bDisableDD"],"type":"switch","bools":["False","True"],"label":"Disable Desync/Hack Checks","help":"If enabled, the server will not check for client desyncs or hacks. May be useful for personal servers, private servers experiencing frequent disconnects, or servers that allow cheating","default":"True"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","iAutoSaveSeconds"],"type":"number","min":60,"max":3600,"unit":"seconds","label":["Autosave Interval","Automatisch speichern alle"],"help":"Sets the time interval between each automatic save","default":"300"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","iMaxLatencyMS"],"type":"number","min":100,"max":800,"unit":"milliseconds","label":"Maximum Latency","help":"Sets the maximum allowed latency on the server. Players who exceed this will be auto-kicked. Requires Desync/Hack Checks to be disabled","default":"800"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","bUseLatencyHardCap"],"type":"switch","bools":["False","True"],"label":"Use Latency Hard Cap","help":"If enabled, server will kick players who exceed the Maximum Latency. Otherwise, the server will use a soft cap and kick players only if the Maximum Latency is exceeded due to a lag spike. Requires Desync/Hack Checks to be disabled","default":"False"},
+        {"at":["/Game/_Dev/Runtime/Classes/DragonsGI.DragonsGI_C","sServerDiscord"],"type":"text","label":"Discord Server","help":"Sets the link to a Discord server. Include the full URL"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "everlast-undying-tale",
+  "name": "Everlast: Undying Tale",
+  "eggs": ["Everlast: Undying Tale"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "appsettings": {"format":"json","path":"save-data/appsettings.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["NetworkConfig","Name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server shown in the Steam and in-game server browser (1 to 64 characters)"},
+        {"at":"Description","type":"text","label":["Server Description","Beschreibung"],"help":"Sets a short server description shown in the server browser (up to 120 characters)"},
+        {"at":["NetworkConfig","Location"],"type":"select","options":[["Usa","Americas (USA)"],["Eu","Europe (EU)"],["Oce","Oceania (OCE)"]],"label":"Server Browser Region","help":"Sets the geographic region tag displayed in the server browser","default":"Usa"},
+        {"at":"MaxPlayers","type":"number","min":1,"max":1000,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed online at one time","default":"100"},
+        {"at":"ServerPassword","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Empty = allow anyone to join"},
+        {"at":"Admins","type":"text","label":"Admin SteamIDs","help":"Comma-separated 17-digit SteamID64 values for server administrators. Note: in-game admin roles are disabled in the current dedicated server release"}
+      ]
+    },
+    {
+      "label": ["World & Gameplay","Welt und Spiel"],
+      "fields": [
+        {"at":"DisplayName","type":"text","label":"World Display Name","help":"Sets the world name displayed to players in-game","default":"Dedicated"},
+        {"at":"PvPEnabled","type":"switch","label":["Enable PvP","PvP"],"help":"If enabled, players can attack each other","default":"true"},
+        {"at":"DeathPenalty","type":"select","options":[["DeathContainer","Death's Shop (items go to Death's shop)"],["KeepInventory","Keep Inventory (players keep items)"]],"label":["Death Penalty","Strafe beim Tod"],"help":"Sets what happens to player items upon death. Note: some difficulties enforce their own death rules automatically","default":"DeathContainer"},
+        {"at":"XpRate","type":"number","min":0.1,"max":10,"unit":"x","label":"Experience Multiplier","help":"Multiplier for experience gained (0.1 to 10)","default":"1.0"},
+        {"at":"GatherRate","type":"number","min":0.1,"max":10,"unit":"x","label":"Gathering Multiplier","help":"Multiplier for resource gathering yields (0.1 to 10)","default":"1.0"},
+        {"at":"LootRate","type":"number","min":0.1,"max":10,"unit":"x","label":"Loot Multiplier","help":"Multiplier for loot drops (0.1 to 10)","default":"1.0"}
+      ]
+    },
+    {
+      "label": "Respawn Scaling",
+      "fields": [
+        {"at":["RespawnScalingConfig","Enabled"],"type":"switch","label":"Enable Dynamic Respawn Scaling","help":"If enabled, monsters, NPCs, and resource nodes respawn faster when multiple players are nearby","default":"true"},
+        {"at":["RespawnScalingConfig","RadiusMeters"],"type":"number","min":1,"max":500,"unit":"meters","label":"Nearby Player Radius","help":"Distance within which nearby players are counted for dynamic respawn scaling (1 to 500 meters)","default":"50.0"},
+        {"at":["RespawnScalingConfig","PerPlayerSpeedup"],"type":"number","min":0,"max":10,"label":"Per-Player Respawn Speedup","help":"Respawn speedup added by each extra nearby player after the first (0 to 10)","default":"0.5"},
+        {"at":["RespawnScalingConfig","MinMultiplier"],"type":"number","min":0.05,"max":1,"label":"Minimum Respawn Multiplier","help":"Shortest respawn timer allowed as a fraction of normal respawn length (0.05 to 1)","default":"0.25"}
+      ]
+    },
+    {
+      "label": "Characters & Transfers",
+      "fields": [
+        {"at":"MaxCharactersPerUser","type":"number","min":1,"max":100,"unit":"characters","label":"Max Characters Per Account","help":"Maximum number of characters each Steam account can create on this world (1 to 100)","default":"10"},
+        {"at":"AcceptsTransfers","type":"switch","label":"Allow Character Transfers","help":"If enabled, characters from other worlds may transfer into this world (One Shot worlds never accept transfers)","default":"false"},
+        {"at":"MaxImportLevel","type":"number","min":0,"label":"Maximum Import Character Level","help":"Highest character level allowed to transfer into this world (0 = allow any level)","default":"0"},
+        {"at":"ImportAllowlist","type":"text","label":"Transfer Allowlist SteamIDs","help":"Comma-separated 17-digit SteamID64 values allowed to import characters. Empty = allow everyone"}
+      ]
+    }
+  ]
+}

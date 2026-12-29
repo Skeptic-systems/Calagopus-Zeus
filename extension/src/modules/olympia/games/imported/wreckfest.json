@@ -1,0 +1,52 @@
+{
+  "id": "wreckfest",
+  "name": "Wreckfest",
+  "eggs": ["Wreckfest"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server-config": {"format":"key-value","path":"server_config.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"log","type":"text","label":["Log File","Logdatei"],"default":"log.txt"},
+        {"at":"server_name","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server shown publicly (63 character limit)"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server (31 character limit). You should change this after first installing the server"},
+        {"at":"welcome_message","type":"text","label":["Welcome Message","Willkommensnachricht"],"help":"Sets the player welcome message or MOTD (254 character limit)"},
+        {"at":"max_players","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"24"},
+        {"at":"exclude_from_quickplay","type":"switch","bools":["0","1"],"label":"Exclude Quick Match Users","help":"When enabled, users entering Quick Match cannot join the server","default":"0"},
+        {"at":"clear_users","type":"switch","bools":["0","1"],"label":"Clear User Privileges On Launch","help":"When enabled, clears previous user privileges when launching the server","default":"0"},
+        {"at":"owner_disabled","type":"switch","bools":["0","1"],"label":"No Owner Privileges For First User","help":"When set, owner privileges are not given to the first user who joins","default":"0"},
+        {"at":"admin_control","type":"switch","bools":["0","1"],"label":"Admin Controls Countdown","help":"When enabled, admin starts the countdown by setting themselves ready. Otherwise the countdown is automatic","default":"0"},
+        {"at":"lobby_countdown","type":"number","min":30,"max":127,"unit":"seconds","label":"Countdown Duration","default":"30"},
+        {"at":"ready_players_required","type":"number","min":0,"max":100,"unit":"%","label":"Required Players for Automatic Countdown","help":"Sets the percentage of players required to be ready to initiate automatic countdown, if enabled","default":"50"},
+        {"at":"admin_steam_ids","type":"text","label":"Admins","help":"Comma separated list of [Steam64 IDs](https://steamid.io/) of players automatically granted admin privileges"},
+        {"at":"op_steam_ids","type":"text","label":"Moderators","help":"Comma separated list of [Steam64 IDs](https://steamid.io/) of players automatically granted moderator privileges"},
+        {"at":"session_mode","type":"select","options":[["normal","Normal (single event, no cup mode) (default)"],["qualify-sprint","Qualifying sprint (finishing positions determine - needs \"Qualifying session\" grid order)"],["qualify-lap","Qualifying lap (lap times determine - needs \"Qualifying session\" grid order)"],["30p-aggr","Winner 30 (then 27, 25, 23, 20, followed by 1 point less per position)"],["25p-aggr","Winner 25 (then 18, 15, 12, 10, 8, 6, 4, 2, 1, followed by no points)"],["25p-mod","Winner 25 (then 20, 16, 11, followed by 1 point less per position up to position 15)"],["24p-lin","Winner 24 (then 1 point less per position)"],["16p-lin","Winner 16 (then 1 point less per position for next 15 positions)"],["10p-double","Winner 20 (then 2 points less per position for next 10 positions)"],["10p-lin","Winner 10 (then 1 point less per position for next 9 positions)"],["35p-folk","Winner 35 (then 30, 25, 20, 18, 16, followed by one 1 point less per position up to position 21)"],["f1-1991","Winner 10 (then 6, 4, 3, 2, 1, followed by no points)"],["f1-2003","Winner 10 (then 8, 6, 5, 4, 3, 2, 1, followed by no points)"],["f1-2010","Winner 25 (then 18, 15, 12, 10, 8, 6, 4, 2, 1, followed by no points)"],["player_count_1","Winner [player count] (then 1 less point per position)"]],"label":"Session Mode","help":"Sets the session mode for server side point counting across multiple events","default":"normal"},
+        {"at":"grid_order","type":"select","options":[["random","Random"],["perf_normal","Performance points (fastest at front) (default)"],["perf_reverse","Performance points (fastest at back)"],["qualifying","Qualifying session"],["cup_normal","Cup points (highest at front)"],["cup_reverse","Cup points (highest at back)"]],"label":"Grid Order","help":"Sets the method for sorting the grid order","default":"perf_normal"},
+        {"at":"enable_track_vote","type":"switch","bools":["0","1"],"label":"Enable Player Voting","help":"When enabled, players will vote for the next event after previous event has ended (event rotation needs to be configured and enabled). Can be triggered by command \"startvote\" when players in unlocked lobby","default":"1"},
+        {"at":"disable_idle_kick","type":"switch","bools":["0","1"],"label":"Don't Kick Idling Players","help":"When enabled, idling players will not be kicked while an event is in progress","default":"0"},
+        {"at":"track","type":"text","label":"Track","help":"Sets the track. List available track names with the command \"tracks\"","default":"speedway2_demolition_arena"},
+        {"at":"gamemode","type":"select","options":[["racing","Racing"],["derby","Derby"],["derby deathmatch","Derby deathmatch (default)"],["team derby","Team derby"],["team race","Team race"],["elimination race","Elimination race"]],"label":["Game Mode","Spielmodus"],"default":"derby deathmatch"},
+        {"at":"bots","type":"number","min":0,"max":24,"unit":"bots","label":"Bot Quantity","help":"Pre-populates the server with the set number of AI bots","default":"0"},
+        {"at":"ai_difficulty","type":"select","options":[["novice","Novice"],["amateur","Amateur (default)"],["expert","Expert","Experte"]],"label":"AI Difficulty","help":"Sets the difficulty setting of AI bots","default":"amateur"},
+        {"at":"num_teams","type":"select","options":[["2","2 (default)"],["3","3"],["4","4"]],"label":"Team Number","help":"Sets the number of teams in team racing and team deathmatch game modes","default":"2"},
+        {"at":"laps","type":"number","min":1,"max":60,"unit":"laps","label":"Lap Number","help":"Sets the number of laps in race game modes","default":"3"},
+        {"at":"time_limit","type":"number","min":0,"unit":"minutes","label":"Deathmatch Time Limit","help":"Sets the deathmatch game mode time limit","default":"5"},
+        {"at":"elimination_interval","type":"select","options":[["0","Each lap (default)"],["20","20"],["30","30"],["45","45"],["60","60"],["90","90"],["120","120"]],"label":"Elimination Interval Time","help":"Sets the elimination interval time for elimination races","default":"0"},
+        {"at":"vehicle_damage","type":"select","options":[["normal","Normal (default)","Normal (Standard)"],["intense","Intense"],["realistic","Realistic"],["extreme","Extreme","Extrem"]],"label":"Vehicle Damage Level","default":"normal"},
+        {"at":"car_class_restriction","type":"select","options":[["","No restriction (default)"],["a","Class A"],["b","Class B"],["c","Class C"]],"label":"Maximum Vehicle Class","help":"Allows only vehicles up to the class set"},
+        {"at":"car_restriction","type":"text","label":"Specific Car Allowed","help":"If enabled, allows only the specific car listed. Empty = no restriction. List available cars with the command \"cars\""},
+        {"at":"special_vehicles_disabled","type":"switch","bools":["0","1"],"label":"Disallow Special Vehicles","default":"0"},
+        {"at":"car_reset_disabled","type":"switch","bools":["0","1"],"label":"Disallow Car Reset","default":"0"},
+        {"at":"car_reset_delay","type":"number","min":0,"max":20,"unit":"seconds","label":"Car Reset Delay","default":"0"},
+        {"at":"wrong_way_limiter_disabled","type":"switch","bools":["0","1"],"label":"Disable Speed Limiter","help":"If set, disables the speed limiter for players that drive the wrong way","default":"0"},
+        {"at":"weather","type":"text","label":"Weather","help":"Sets the event weather. Empty = random weather. List available weather names with the command \"weathers\""},
+        {"at":"frequency","type":"select","options":[["low","Low","Niedrig"],["high","High","Hoch"]],"label":"Server Update Frequency","help":"Sets the frequency for the server updating clients. Low = reduced bandwidth used, but clients use more CPU for prediction. High = higher bandwidth, lower client CPU","default":"high"},
+        {"at":"mods","type":"text","label":"Enabled Mods","help":"Comma separated list of mod directories to enable on the server. Specify simply the mod ID for any mods downloaded under the Updates menu. All mod directories need to be in the server's \"mods\" folder"}
+      ]
+    }
+  ]
+}

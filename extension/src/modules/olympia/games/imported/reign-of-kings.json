@@ -1,0 +1,49 @@
+{
+  "id": "reign-of-kings",
+  "name": "Reign Of Kings",
+  "eggs": ["Reign Of Kings"],
+  "files": {
+    "serversettings": {"format":"key-value","path":"Configuration/ServerSettings.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"portNumber","type":"number","label":"Game Port","file":"serversettings"},
+        {"at":"saveLocation","type":"text","label":"Saves Location","default":"Saves/","file":"serversettings"},
+        {"at":"serverName","type":"text","label":["Server Name","Servername"],"file":"serversettings"},
+        {"at":"isPrivate","type":"switch","bools":["False","True"],"label":"Hide Server","help":"If enabled, the server will be hidden from the lobby","default":"False","file":"serversettings"},
+        {"at":"greeting","type":"text","label":"Server Greeting","help":"Sets the greeting displayed to players when they join. Empty = disabled. %user% = User who joined, %server% = Name of server","file":"serversettings"},
+        {"at":"worldSlot","type":"number","min":-1,"label":"World Slot","help":"Sets the world slot. -1 = create a new world","default":"1","file":"serversettings"},
+        {"at":"levelName","type":"select","options":[["CrownLand","CrownLand (default)"],["StormWall","StormWall"]],"label":"Level Name","default":"CrownLand","file":"serversettings"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server. Default is no password","file":"serversettings"},
+        {"at":"maxPlayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that can connect to the server at one time","default":"30","file":"serversettings"},
+        {"at":"restartTime","type":"number","min":0,"unit":"seconds","label":"Restart Time","help":"Sets the restart time. 0 = disabled","default":"0","file":"serversettings"},
+        {"at":"allowSaving","type":"switch","bools":["False","True"],"label":"Allow Saving","default":"True","file":"serversettings"},
+        {"at":"enableCommands","type":"switch","bools":["False","True"],"label":"Enable Commands","help":"If set, all commands will be enabled","default":"True","file":"serversettings"},
+        {"at":"flyDetection","type":"switch","bools":["False","True"],"label":"Enable Fly Detection","help":"If enabled, the server will check for players using fly hack","default":"False","file":"serversettings"},
+        {"at":"timeBetweenPlayerJoin","type":"number","min":0,"unit":"seconds","label":"Time Between Player Joins","help":"Sets the time that the server waits before allowing a player since the last player joined","default":"10","file":"serversettings"},
+        {"at":"targetFrameRate","type":"number","min":0,"unit":"fps","label":"Target Frame Rate","default":"60","file":"serversettings"},
+        {"at":"enablePingLimit","type":"switch","bools":["False","True"],"label":"Enable Ping Limit","help":"If enabled, players who exceed the Ping Limit will be kicked","default":"False","file":"serversettings"},
+        {"at":"pingLimit","type":"number","min":50,"max":10000,"unit":"milliseconds","label":["Ping Limit","Höchster Ping"],"help":"Sets an average ping limit for players connecting to the server","default":"200","file":"serversettings"},
+        {"at":"pingGraphLength","type":"number","min":10,"max":3600,"unit":"seconds","label":"Ping Graph Length","help":"Sets the length of the graph used to calculate the average ping. A longer graph gives more room for latency spikes","default":"60","file":"serversettings"},
+        {"at":"autoReportBanEnabled","type":"switch","bools":["False","True"],"label":"Enable Auto Report Ban","help":"If enabled, players who accumulate too many spam or exploit report points will be banned","default":"False","file":"serversettings"},
+        {"at":"reportThresholdSpam","type":"number","min":0,"max":100,"unit":"points","label":"Report Threshold For Spam","help":"Sets the point threshold used to ban players when valid spam reports are submitted. Reports are worth less points when repeated by players or guildmates. 0 = instant ban, 3 = ~3 valid reports","default":"3","file":"serversettings"},
+        {"at":"daysBannedForSpam","type":"number","min":0,"unit":"days","label":"Days Banned For Spam","help":"Sets the number of days a player will be banned for spam. 0 = banned forever. Repeat bans will increase the duration additively","default":"1","file":"serversettings"},
+        {"at":"reportThresholdExploit","type":"number","min":0,"max":100,"unit":"points","label":"Report Threshold For Exploit","help":"Sets the point threshold used to ban players when valid exploit reports are submitted. Reports are worth less points when repeated by players or guildmates. 0 = instant ban, 5 = ~5 valid reports","default":"5","file":"serversettings"},
+        {"at":"daysBannedForExploit","type":"number","min":0,"unit":"days","label":"Days Banned For Exploit","help":"Sets the number of days a player will be banned for exploit. 0 = banned forever. Repeat bans will increase the duration additively","default":"7","file":"serversettings"},
+        {"at":"decay","type":"switch","bools":["False","True"],"label":"Enable Decay","help":"If enabled, placed objects and blocks will decay and destroy over time","default":"False","file":"serversettings"},
+        {"at":"blockDecay","type":"number","min":-1,"unit":"seconds","label":"Block Decay Time","help":"Sets the time it takes for blocks to decay outside a crest area. -1 = default time. Changes will not affect pre-existing objects","default":"-1","file":"serversettings"},
+        {"at":"prefabDecay","type":"number","min":-1,"unit":"seconds","label":"Prefab Decay Time","help":"Sets the time it takes for non-blocks to decay outside a crest area. -1 = default time. Changes will not affect pre-existing objects","default":"-1","file":"serversettings"},
+        {"at":"crestSiege","type":"switch","bools":["False","True"],"label":"Allow Crest Siege","help":"If enabled, the crest area can be under siege. Changes will not affect pre-existing objects","default":"False","file":"serversettings"},
+        {"at":"blockCollapsing","type":"switch","bools":["False","True"],"label":"Enable Block Collapse","help":"If enabled, blocks will collapse when not attached to the ground. Changes will not affect pre-existing objects","default":"True","file":"serversettings"}
+      ]
+    },
+    {
+      "label": ["Runtime Configuration","Laufzeit"],
+      "fields": [
+        {"at":"InstalluMod","type":"switch","label":"Install uMod/Oxide","help":"If enabled, uMod/Oxide will be installed when the server is updated","default":"false","file":"serversettings"}
+      ]
+    }
+  ]
+}

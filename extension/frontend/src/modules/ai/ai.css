@@ -1,0 +1,1024 @@
+/*
+ * The chat with the AI and its settings. Built from the parts in `core/ui/ui.css`, so it fits to
+ * every theme. The chat fills the screen below the menu and scrolls inside.
+ */
+
+.za {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+/* Small screens show either the list or a chat. */
+.za[data-open] > .za-list,
+.za:not([data-open]) > .za-list + .za-main {
+  display: none;
+}
+
+.za-blank {
+  display: grid;
+  gap: 0.6rem;
+  align-content: center;
+  justify-items: center;
+  height: 100%;
+  max-width: 30rem;
+  margin: 0 auto;
+  padding: 1rem;
+  text-align: center;
+
+  h2 {
+    font-size: 1.5rem;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  p {
+    font-size: 0.9375rem;
+    text-wrap: pretty;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 0.6rem;
+  }
+}
+
+.za-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: var(--x-radius-s);
+  color: var(--x-dim);
+
+  &:hover {
+    background: var(--x-active);
+    color: var(--x-text);
+  }
+}
+
+/* List of chats ------------------------------------------------------------------------------- */
+.za-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-width: 0;
+  min-height: 0;
+
+  > header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  > ul {
+    display: grid;
+    flex: 1;
+    gap: 2px;
+    align-content: start;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  li {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+    min-width: 0;
+    padding-right: 0.35rem;
+    border-radius: var(--x-radius-s);
+  }
+
+  li:has(> .zx-input) {
+    padding: 0;
+  }
+
+  li:not(.za-none):hover,
+  li[data-current] {
+    background: var(--x-raised);
+  }
+
+  li[data-current] {
+    background: var(--x-active);
+  }
+}
+
+.za-new {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.za-waiting {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--x-accent) 45%, transparent);
+  border-radius: var(--x-radius-s);
+  background: color-mix(in srgb, var(--x-accent) 12%, transparent);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-align: left;
+
+  .zx-diamond {
+    color: var(--x-accent);
+  }
+}
+
+.za-chat {
+  display: grid;
+  flex: 1;
+  gap: 0.15rem;
+  min-width: 0;
+  padding: 0.55rem 0.35rem 0.55rem 0.75rem;
+  text-align: left;
+
+  b,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  > span {
+    display: flex;
+    gap: 0.5rem;
+    color: var(--x-dim);
+    font-size: 0.8125rem;
+  }
+
+  em {
+    flex: none;
+    color: var(--zeus-accent-text, var(--x-accent));
+    font-style: normal;
+  }
+
+  time {
+    flex: none;
+    margin-left: auto;
+  }
+}
+
+.za-busy {
+  margin: 0 0.4rem;
+  color: var(--x-dim);
+  animation: za-pulse 1.4s ease-in-out infinite;
+
+  &[data-waiting] {
+    color: var(--x-accent);
+  }
+}
+
+.za-none {
+  padding: 0.6rem 0.75rem;
+  color: var(--x-dim);
+  font-size: 0.875rem;
+}
+
+/* One chat ------------------------------------------------------------------------------------ */
+.za-main {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+
+  > header {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    min-width: 0;
+    padding-bottom: 0.75rem;
+
+    h1 {
+      overflow: hidden;
+      font-size: 1.0625rem;
+      letter-spacing: -0.01em;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+
+  > footer {
+    position: relative;
+    display: grid;
+    gap: 0.6rem;
+    width: 100%;
+    max-width: 50rem;
+    margin: 0 auto;
+    padding-top: 0.5rem;
+  }
+}
+
+.za-owner {
+  flex: none;
+  padding: 0.2rem 0.6rem;
+  border-radius: calc(var(--x-radius-s) * 0.75);
+  background: color-mix(in srgb, var(--x-accent) 18%, transparent);
+  color: var(--zeus-accent-text, var(--x-accent));
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.za-scroll {
+  min-width: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.za-messages {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1rem 0.25rem 1.5rem;
+}
+
+.za .za-question {
+  display: grid;
+  gap: 0.5rem;
+  justify-self: end;
+  max-width: min(85%, 38rem);
+  padding: 0.7rem 1rem;
+  border-radius: var(--x-radius);
+  background: var(--x-raised);
+
+  &[data-admin] {
+    background: color-mix(in srgb, var(--x-accent) 14%, var(--mantine-color-body));
+  }
+
+  header {
+    color: var(--x-dim);
+    font-size: 0.8125rem;
+    font-weight: 500;
+  }
+
+  p {
+    color: var(--x-text);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.za-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+
+  img {
+    max-width: 14rem;
+    max-height: 10rem;
+    border-radius: var(--x-radius-s);
+    object-fit: cover;
+  }
+}
+
+.za-answer {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+}
+
+.za-text {
+  min-width: 0;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+
+  > * + * {
+    margin-top: 0.8em;
+  }
+
+  p {
+    color: inherit;
+    font-size: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    margin-top: 1.3em;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  > :first-child {
+    margin-top: 0;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.35em;
+    list-style: disc;
+  }
+
+  ol {
+    list-style: decimal;
+  }
+
+  li + li {
+    margin-top: 0.3em;
+  }
+
+  a {
+    color: var(--zeus-accent-text, var(--x-accent));
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  blockquote {
+    padding-left: 1rem;
+    border-left: 1px solid var(--x-line);
+    color: var(--x-dim);
+  }
+
+  hr {
+    border-color: var(--x-line);
+  }
+
+  :not(pre) > code {
+    padding: 0.12em 0.4em;
+    border-radius: 5px;
+    background: var(--x-raised);
+    font-size: 0.875em;
+  }
+}
+
+.za-code {
+  position: relative;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius-s);
+  background: var(--x-panel);
+
+  pre {
+    padding: 0.8rem 3rem 0.8rem 1rem;
+    overflow-x: auto;
+    font-family: var(--mantine-font-family-monospace);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .za-icon {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+  }
+}
+
+.za-table {
+  overflow-x: auto;
+
+  table {
+    font-size: 0.875rem;
+  }
+
+  th,
+  td {
+    padding: 0.45rem 1.25rem 0.45rem 0;
+    border-bottom: 1px solid var(--x-line);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--x-dim);
+    font-weight: 500;
+  }
+}
+
+.za-steps {
+  min-width: 0;
+  color: var(--x-dim);
+  font-size: 0.875rem;
+
+  > button {
+    display: flex;
+    gap: 0.7rem;
+    align-items: center;
+    max-width: 100%;
+    min-height: 1.75rem;
+    text-align: left;
+
+    > span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    &:hover {
+      color: var(--x-text);
+    }
+  }
+
+  .zx-diamond {
+    margin: 0 0.1rem;
+    color: var(--x-accent);
+    animation: za-pulse 1.4s ease-in-out infinite;
+  }
+
+  .za-chevron {
+    width: 0.55rem;
+    font-size: 0.7rem;
+    transition: transform 0.15s;
+  }
+
+  > [aria-expanded='true'] .za-chevron {
+    transform: rotate(90deg);
+  }
+
+  code {
+    margin-left: 0.35rem;
+    color: var(--x-text);
+    font-family: var(--mantine-font-family-monospace);
+    font-size: 0.8125rem;
+  }
+
+  ol {
+    display: grid;
+    gap: 0.9rem;
+    margin-top: 0.6rem;
+    padding-left: 1.25rem;
+  }
+
+  li {
+    min-width: 0;
+  }
+
+  li p {
+    overflow-wrap: anywhere;
+  }
+
+  li[data-failed] p {
+    color: var(--mantine-color-red-text);
+  }
+
+  pre {
+    max-height: 18rem;
+    margin-top: 0.4rem;
+    padding: 0.7rem 0.9rem;
+    overflow: auto;
+    border-radius: var(--x-radius-s);
+    background: var(--x-panel);
+    font-family: var(--mantine-font-family-monospace);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+.za .za-working {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+
+  .zx-diamond {
+    margin: 0 0.1rem;
+    color: var(--x-accent);
+    animation: za-pulse 1.4s ease-in-out infinite;
+  }
+}
+
+.za-note {
+  font-size: 0.875rem;
+}
+
+.zx .za-error {
+  color: var(--mantine-color-red-text);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+
+  p {
+    color: inherit;
+    white-space: pre-wrap;
+  }
+
+  b {
+    font-weight: 500;
+  }
+}
+
+.za-approval {
+  display: grid;
+  gap: 0.9rem;
+  min-width: 0;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius);
+  background: var(--x-panel);
+
+  &[data-status='waiting'] {
+    border-color: color-mix(in srgb, var(--x-accent) 50%, transparent);
+  }
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1rem;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  h3 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  small {
+    display: block;
+  }
+
+  small,
+  header > span {
+    color: var(--x-dim);
+    font-size: 0.8125rem;
+    font-weight: 400;
+  }
+
+  pre {
+    max-height: 16rem;
+    padding: 0.7rem 0.9rem;
+    overflow: auto;
+    border-radius: var(--x-radius-s);
+    background: var(--x-raised);
+    font-family: var(--mantine-font-family-monospace);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Writing ------------------------------------------------------------------------------------- */
+.za-composer {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.6rem;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius);
+  background: var(--x-panel);
+  transition: border-color 0.15s;
+
+  &:focus-within {
+    border-color: color-mix(in srgb, var(--x-text) 30%, transparent);
+  }
+
+  textarea {
+    width: 100%;
+    max-height: 14rem;
+    padding: 0.4rem 0.5rem;
+    background: none;
+    color: var(--x-text);
+    font-size: 1rem;
+    line-height: 1.5;
+    outline: none;
+    resize: none;
+    scrollbar-width: thin;
+  }
+
+  textarea::placeholder {
+    color: var(--x-dim);
+  }
+}
+
+.za-tools {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.za-tip {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  color: var(--x-dim);
+  font-size: 0.8125rem;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-send {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-left: auto;
+  border-radius: var(--x-radius-s);
+  background: var(--x-text);
+  color: var(--mantine-color-body);
+}
+
+.za-server {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius-s);
+  background: var(--x-raised);
+  color: var(--x-dim);
+  font-size: 0.875rem;
+
+  button {
+    display: inline-flex;
+    gap: 0.55rem;
+    align-items: center;
+    min-width: 0;
+    height: 2rem;
+    padding: 0 0.7rem;
+  }
+
+  button:hover {
+    color: var(--x-text);
+  }
+
+  button + button {
+    flex: none;
+    padding-left: 0.1rem;
+    color: var(--x-dim);
+  }
+
+  span {
+    max-width: 14rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &[data-chosen] > button:first-child {
+    color: var(--x-text);
+
+    svg {
+      color: var(--x-accent);
+    }
+  }
+}
+
+.za-picker {
+  width: min(21rem, calc(100vw - 2.5rem));
+  padding: 0.5rem;
+
+  ul {
+    max-height: 17rem;
+    margin-top: 0.4rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+
+  button {
+    display: grid;
+    gap: 0.1rem;
+    width: 100%;
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--x-radius-s);
+    text-align: left;
+  }
+
+  button:hover,
+  button[aria-pressed='true'] {
+    background: var(--x-active);
+  }
+
+  b,
+  span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  b {
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  span {
+    color: var(--x-dim);
+    font-size: 0.8125rem;
+  }
+}
+
+.za-attached {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.3rem 0.4rem;
+
+  li {
+    position: relative;
+  }
+
+  img {
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--x-radius-s);
+    object-fit: cover;
+  }
+
+  button {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.4rem;
+    display: grid;
+    place-items: center;
+    width: 1.4rem;
+    height: 1.4rem;
+    border: 1px solid var(--x-line);
+    border-radius: 50%;
+    background: var(--mantine-color-body);
+    color: var(--x-text);
+    font-size: 0.7rem;
+  }
+}
+
+.za .za-end {
+  position: absolute;
+  top: -2.4rem;
+  left: calc(50% - 1.05rem);
+  border: 1px solid var(--x-line);
+  background: var(--x-raised);
+}
+
+@keyframes za-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .za-steps .zx-diamond,
+  .za-working .zx-diamond,
+  .za-busy {
+    animation: none !important;
+  }
+}
+
+/* Admin --------------------------------------------------------------------------------------- */
+.za-stack {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+
+.za-pad,
+.za-update {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+
+  .zx-actions {
+    flex-wrap: wrap;
+  }
+
+  a.zx-button {
+    display: inline-flex;
+    align-items: center;
+  }
+}
+
+.za-pad {
+  padding: 1.25rem;
+}
+
+.za-wrap {
+  overflow-x: auto;
+}
+
+.za-state {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: center;
+  color: var(--x-dim);
+  font-size: 0.875rem;
+
+  &::before {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: currentcolor;
+    content: '';
+  }
+
+  &[data-ok]::before {
+    background: var(--mantine-color-green-text);
+  }
+}
+
+.zx .za-strong {
+  color: var(--x-text);
+}
+
+.za-login {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+
+  strong {
+    margin-left: 0.5rem;
+    font-family: var(--mantine-font-family-monospace);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+}
+
+.za-limit {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.4rem 1rem;
+  color: var(--x-dim);
+  font-size: 0.875rem;
+
+  progress {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: 0.4rem;
+    overflow: hidden;
+    border: 0;
+    border-radius: 99px;
+    background: var(--x-active);
+    appearance: none;
+
+    &::-webkit-progress-bar {
+      background: transparent;
+    }
+
+    &::-webkit-progress-value {
+      border-radius: 99px;
+      background: var(--x-accent);
+    }
+
+    &::-moz-progress-bar {
+      border-radius: 99px;
+      background: var(--x-accent);
+    }
+  }
+}
+
+.za-inline {
+  color: var(--x-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.zx .za-number {
+  max-width: 8rem;
+}
+
+.za-role {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(8rem, 14rem);
+  gap: 1rem;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.za-checks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.65rem 1rem;
+
+  label {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    font-size: 0.875rem;
+    cursor: pointer;
+  }
+
+  input {
+    width: 1rem;
+    height: 1rem;
+    accent-color: var(--x-accent);
+  }
+}
+
+.za-model {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.za-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+
+  > span {
+    display: inline-flex;
+    gap: 0.6rem;
+    align-items: center;
+    height: 2.25rem;
+    padding: 0 0.8rem;
+    border-radius: var(--x-radius-s);
+    background: var(--x-active);
+    font-size: 0.875rem;
+  }
+
+  > span > button {
+    color: var(--x-dim);
+  }
+
+  > span > button:hover {
+    color: var(--x-text);
+  }
+}
+
+.za .zx-input option,
+.za-admin .zx-input option {
+  background: var(--mantine-color-body);
+  color: var(--x-text);
+}
+
+.za-document {
+  min-height: 24rem;
+  height: max(24rem, calc(100dvh - 30rem));
+}
+
+.za-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+
+  code {
+    flex: 1 1 14rem;
+    min-width: 0;
+    color: var(--x-dim);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
+
+  select {
+    width: auto;
+  }
+}
+
+.za-log {
+  padding: 0.6rem 1.25rem;
+  font-family: var(--mantine-font-family-monospace);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+
+  li {
+    display: grid;
+    gap: 0 1.25rem;
+    padding: 0.35rem 0;
+    overflow-wrap: anywhere;
+  }
+
+  time {
+    color: var(--x-dim);
+    white-space: nowrap;
+  }
+}
+
+@container page (width >= 48rem) {
+  .za-log li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .za-model {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  }
+
+  .za-admin .za-row {
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.2fr);
+  }
+}
+
+@container page (width >= 56rem) {
+  .za:has(> .za-list) {
+    grid-template-columns: 18rem minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .za[data-open] > .za-list {
+    display: flex;
+  }
+
+  .za:not([data-open]) > .za-list + .za-main {
+    display: grid;
+  }
+
+  .za-back {
+    display: none;
+  }
+}

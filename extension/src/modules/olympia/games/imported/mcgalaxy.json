@@ -1,0 +1,32 @@
+{
+  "id": "mcgalaxy",
+  "name": "MCGalaxy (ClassiCube)",
+  "eggs": ["MCGalaxy (ClassiCube)","ClassiCube(MGC)","ClassiCube","MCGalaxy"],
+  "files": {
+    "server": {"format":"key-value","path":"properties/server.properties"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"server-name","type":"text","label":["Server Name","Servername"],"help":"The name shown in the ClassiCube server list and when players join","default":"[MCGalaxy] Default"},
+        {"at":"motd","type":"text","label":"Message of the Day","help":"The message shown to players while they connect","default":"Welcome!"},
+        {"at":"server-owner","type":"text","label":"Server Owner","help":"The name of the server owner, shown to players in some messages","default":"the owner"},
+        {"at":"public","type":"switch","label":"Public Server","help":"If enabled, the server is listed on the ClassiCube server list. The server port must be reachable from the internet","default":"false"},
+        {"at":"max-players","type":"number","min":1,"max":256,"label":"Maximum Players","help":"The maximum number of players that can be connected at once","default":"16"},
+        {"at":"max-guests","type":"number","min":1,"max":256,"label":"Maximum Guests","help":"The maximum number of players with the guest rank that can be connected at once. Must not be higher than Maximum Players","default":"14"},
+        {"at":"verify-names","type":"switch","label":"Verify Names","help":"If enabled, players must log in with a ClassiCube account whose name matches their in-game name. Disabling this lets anyone join under any name, including yours","default":"true"},
+        {"at":"use-whitelist","type":"switch","label":"Whitelist Only","help":"If enabled, only players on the whitelist can join. Add players with /whitelist add <name>","default":"false"},
+        {"at":"support-web-client","type":"switch","label":"Support Web Client","help":"If enabled, players can join from the ClassiCube web client in a browser","default":"true"},
+        {"at":"check-updates","type":"switch","label":"Check for Updates","default":"true"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"main-name","type":"text","label":"Main Level","help":"The name of the level players join first. It is generated if it doesn't exist","default":"main"},
+        {"at":"default-rank","type":"text","label":"Default Rank","help":"The rank given to new players","default":"guest"}
+      ]
+    }
+  ]
+}

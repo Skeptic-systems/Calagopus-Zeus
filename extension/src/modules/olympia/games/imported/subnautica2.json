@@ -1,0 +1,49 @@
+{
+  "id": "subnautica2",
+  "name": "Subnautica (Nitrox)",
+  "eggs": ["Subnautica (Nitrox)","Subnautica","Nitrox"],
+  "files": {
+    "server": {"format":"key-value","path":"NitroxData/saves/nitrox_world/server.cfg","exclusive":true}
+  },
+  "groups": [
+    {
+      "label": ["Server Updates","Updates"],
+      "fields": [
+        {"at":"DisableClientDownload","type":"switch","label":"Disable Client Files Download","default":"false"},
+        {"at":"CustomClientFilesLocation","type":"text","label":"Custom Client Files Location","help":"Specifies the full path on this system to the location of the Subnautica 2 client files, if Client Files Location Mode is set to 'Custom'"},
+        {"at":"DotnetVersion","type":"text","label":["Dotnet Version","Version von .NET"],"help":"Sets the [.NET Runtime 9.0 version](https://dotnet.microsoft.com/en-us/download/dotnet/9.0) to install. Empty = latest. Update the server after changing this setting"}
+      ]
+    },
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"Seed","type":"text","label":"Seed","help":"Sets the seed to determine the spawn position for a new world. Empty = random"},
+        {"at":"GameMode","type":"select","options":[["SURVIVAL","Survival (default)"],["FREEDOM","Freedom"],["HARDCORE","Hardcode"],["CREATIVE","Creative","Kreativ"]],"label":["Game Mode","Spielmodus"],"default":"SURVIVAL"},
+        {"at":"MaxConnections","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"100"},
+        {"at":"DefaultPlayerPerm","type":"select","options":[["NONE","None","Keine"],["PLAYER","Player (default)"],["MODERATOR","Moderator"],["ADMIN","Admin"],["CONSOLE","Console"]],"label":"Default Player Permissions","default":"PLAYER"},
+        {"at":"ServerPassword","type":"password","label":["Server Password","Passwort"],"help":"Sets the password to connect to the server. Default is no password"},
+        {"at":"AdminPassword","type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the admin password. Default is a strong random password"},
+        {"at":"SaveInterval","type":"number","min":1000,"unit":"milliseconds","label":"Save Interval","help":"Sets the interval between server saves","default":"120000"},
+        {"at":"DisableAutoSave","type":"switch","bools":["False","True"],"label":"Disable Autosave","default":"False"},
+        {"at":"MaxBackups","type":"number","unit":"backups","label":"Maximum Backups","help":"Sets the maximum number of backups the server will keep","default":"10"},
+        {"at":"DisableAutoBackup","type":"switch","bools":["False","True"],"label":"Disable Auto Backup","help":"If set, the server's automatic backup system will be disabled","default":"False"},
+        {"at":"CreateFullEntityCache","type":"switch","bools":["False","True"],"label":"Create Full Entity Cache","help":"If enabled, entities will be cached for the whole map on next start. WARNING: server start will take longer but players will gain a performance boost when entering new areas","default":"False"},
+        {"at":"PostSaveCommandPath","type":"text","label":"Post Save Command Path","help":"Sets a command to run following a successful world save, such as .exe, .bat, or PowerShell script"},
+        {"at":"InitialSyncTimeout","type":"number","min":30000,"unit":"milliseconds","label":"Initial Sync Timeout","default":"300000"},
+        {"at":"DisableConsole","type":"switch","bools":["False","True"],"label":"Disable Console","default":"False"},
+        {"at":"LANDiscoveryEnabled","type":"switch","bools":["False","True"],"label":"Enable LAN Discovery","help":"If enabled, the server will listen for and reply to LAN discovery requests","default":"True"},
+        {"at":"SerializerMode","type":"select","options":[["PROTOBUF","PROTOBUF"],["JSON","JSON (default)"]],"label":"Serializer Mode","default":"JSON"},
+        {"at":"AutoPortForward","type":"switch","bools":["False","True"],"label":["Enable UPnP","UPnP"],"help":"If enabled, the server will attempt to open the server port on a UPnP-enabled router","default":"False"},
+        {"at":"KeepInventoryOnDeath","type":"switch","bools":["False","True"],"label":"Keep Inventory On Death","help":"If set, players will not lose items on death","default":"False"},
+        {"at":"DefaultOxygenValue","type":"number","min":0,"label":"Default Oxygen Value","help":"Sets the default oxygen value for new players","default":"45"},
+        {"at":"DefaultMaxOxygenValue","type":"number","min":0,"label":"Default Maximum Oxygen Value","help":"Sets the default maximum oxygen value for new players","default":"45"},
+        {"at":"DefaultHealthValue","type":"number","min":0,"label":"Default Health Value","help":"Sets the default health value for new players","default":"80"},
+        {"at":"DefaultHungerValue","type":"number","min":0,"label":"Default Hunger Value","help":"Sets the default hunger value for new players","default":"50.5"},
+        {"at":"DefaultThirstValue","type":"number","min":0,"label":"Default Thirst Value","help":"Sets the default thirst value for new players","default":"90.5"},
+        {"at":"DefaultInfectionValue","type":"number","min":0,"label":"Default Infection Value","help":"Sets the default infection value for new players. Default of 0.1 recommended. 0 = new players are cured by default","default":"0.1"},
+        {"at":"SafeBuilding","type":"switch","bools":["False","True"],"label":"Enable Safe Building","help":"If set, any build actions detected as desynced will be rejected","default":"True"},
+        {"at":"PvPEnabled","type":"switch","bools":["False","True"],"label":["Enable PvP","PvP"],"help":"If set, Player versus Player damage and interactions will be enabled","default":"True"}
+      ]
+    }
+  ]
+}

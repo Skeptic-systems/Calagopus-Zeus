@@ -1,0 +1,87 @@
+{
+  "id": "fistful-of-frags",
+  "name": "Fistful of Frags",
+  "eggs": ["Fistful of Frags","Fof"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick \"{player}\"","say":"say {text}","map":{"command":"changelevel {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "server": {"format":"cvar","path":"fof/cfg/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"rcon_password","type":"text","label":["RCON Password","RCON-Passwort"]},
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"sv_tags","type":"text","label":["Server Tags","Tags"],"help":"Comma-separated list of server tags that give additional information about the server in the server browser"},
+        {"at":"sv_steamgroup","type":"text","label":["Server Steam Group","Steam-Gruppe"],"help":"Sets the ID of the steam group that the server belongs to. You can find your group's ID on the admin profile page in the steam community"},
+        {"at":"fof_sv_motd_countdown","type":"number","min":0,"max":10,"unit":"seconds","label":"MOTD Countdown","help":"Sets how long the MOTD panel lasts before it can be closed by clients","default":"1"},
+        {"at":"sv_lan","type":"switch","bools":["0","1"],"label":["LAN Server","Nur im lokalen Netz"],"help":"If enabled, the server will operate as a LAN server: no heartbeat, no authentication, and no non-class C addresses","default":"0"},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"fof_sv_currentmode","type":"select","options":[["1","Shootout"],["2","Teamplay/Objectives"],["3","Break Bad"],["4","Elimination"],["5","Versus"],["6","Co-op"]],"label":"Initial Game Mode","default":"1"},
+        {"at":"sv_region","type":"select","options":[["0","East Coast US"],["1","West Coast US"],["2","South America","Südamerika"],["3","Europe","Europa"],["4","Asia","Asien"],["5","Australia"],["6","Middle East","Naher Osten"],["7","Africa","Afrika"],["255","World"],["-1","No region"]],"label":["Server Region","Region"],"help":"Sets the server region shown in the server list","default":"-1"},
+        {"at":"sv_visiblemaxplayers","type":"number","min":-1,"max":100,"unit":"players","label":["Visible Player Limit","Angezeigte Spielerplätze"],"help":"Sets the maximum players reported to prospective clients, regardless of the Player Limit. -1 = do not override","default":"-1"},
+        {"at":"mp_allowspectators","type":"switch","bools":["0","1"],"label":["Allow Spectators","Zuschauer erlauben"],"help":"If set, spectator mode will be enabled","default":"1"},
+        {"at":"sv_pure","type":"select","options":[["0","Apply rules in 'pure_server_minimal.txt' only"],["1","Apply rules in 'pure_server_full.txt' and then 'pure_server_whitelist.txt'"],["2","Apply rules in 'pure_server_full.txt'"],["-1","Do not restrict client files"]],"label":["Pure Server Mode","Nur unveränderte Spieldateien"],"help":"Sets whether clients are only allowed to use certain files","default":"-1"},
+        {"at":"sv_pure_kick_clients","type":"switch","bools":["0","1"],"label":["Kick Clients On Pure Server","Spieler mit veränderten Dateien kicken"],"help":"If enabled, the server will kick clients with mismatching files. Otherwise, it will issue a warning to the clients","default":"1"},
+        {"at":"sv_forcepreload","type":"switch","bools":["0","1"],"label":["Force Preload","Alles vorab laden"],"help":"If set, server side preloading will be forced","default":"0"},
+        {"at":"sv_cheats","type":"switch","bools":["0","1"],"label":["Enable Cheats","Cheats"],"help":"If set, cheat convars will be allowed to be used on the server","default":"0"},
+        {"at":"sv_filterban","type":"switch","bools":["0","1"],"label":["Enable IP Packet Filter","Paketfilter"],"help":"If set, enables packet filtering by IP mode. If disabled, everyone will treated as IP-banned, but their IP won't be added to the banlist","default":"1"},
+        {"at":"sv_allowdownload","type":"switch","bools":["0","1"],"label":["Allow Download From Server","Downloads vom Server erlauben"],"help":"If set, clients will be allowed to download content from the server (maps, sprays and related)","default":"1"},
+        {"at":"sv_downloadurl","type":"text","label":["Fast Download URL","Adresse für schnelle Downloads"],"help":"Sets the URL for clients to download custom content from, instead of sourcing the content from the server. This allows for faster downloads"},
+        {"at":"sv_allowupload","type":"switch","bools":["0","1"],"label":["Allow Upload To Server","Uploads zum Server erlauben"],"help":"If set, clients will be allowed to upload customisation files to the server","default":"0"},
+        {"at":"net_maxfilesize","type":"number","min":0,"max":64,"unit":"MB","label":["Maximum File Size","Größte Datei"],"help":"Sets the maximum allowed file size for uploading to the server","default":"16"},
+        {"at":"sv_minrate","type":"number","min":0,"unit":"bytes/second","label":["Minimum Client Rate","Kleinste Datenrate pro Spieler"],"help":"Sets the minimum allowable bandwidth rate a client may have set when connected to the server. 0 = no minimum","default":"3500"},
+        {"at":"sv_maxrate","type":"number","min":0,"unit":"bytes/second","label":["Maximum Client Rate","Höchste Datenrate pro Spieler"],"help":"Sets the maximum allowable bandwidth rate a client may have set when connected to the server. 0 = no limit","default":"0"},
+        {"at":"sv_minupdaterate","type":"number","min":0,"label":["Minimum Server Update Rate","Kleinste Updaterate"],"help":"Sets the minimum number of updates per second of the positions of the server's models (players, guns, etc) that server sends to clients","default":"10"},
+        {"at":"sv_maxupdaterate","type":"number","min":0,"label":["Maximum Server Update Rate","Höchste Updaterate"],"help":"Sets the maximum number of updates per second of the positions of the server's models (players, guns, etc) that server sends to clients","default":"66"},
+        {"at":"decalfrequency","type":"number","min":0,"unit":"seconds","label":["Decal Frequency","Sprays höchstens alle"],"help":"Sets the time between decal sprays","default":"10"},
+        {"at":"sv_stats","type":"switch","bools":["0","1"],"label":["Enable CPU Stats Collection","CPU-Werte sammeln"],"help":"If set, CPU stats will be collected","default":"1"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"mp_friendlyfire","type":"switch","bools":["0","1"],"label":["Enable Friendly Fire","Eigenbeschuss"],"help":"If set, friendly fire will be enabled (teammates can cause damage to other teammates)","default":"0"},
+        {"at":"mp_flashlight","type":"switch","bools":["0","1"],"label":["Enable Flashlight","Taschenlampe"],"help":"If sets, allows the use of the flashlight by pressing the F button","default":"0"},
+        {"at":"mp_footsteps","type":"switch","bools":["0","1"],"label":["Enable Footsteps","Schritte hörbar"],"help":"If set, the server will always play footstep sounds","default":"1"},
+        {"at":"mp_autocrosshair","type":"switch","bools":["0","1"],"label":["Enable Auto Crosshair","Automatisches Fadenkreuz"],"default":"1"},
+        {"at":"mp_teamplay","type":"switch","bools":["0","1"],"label":["Enable Teamplay","Teamspiel"],"help":"If enabled, teamplay game rules will apply","default":"0"},
+        {"at":"sv_pausable","type":"switch","bools":["0","1"],"label":["Allow Players To Pause Server","Spieler dürfen pausieren"],"help":"If set, players will be able to pause the server. Not recommended","default":"0"},
+        {"at":"sv_allow_wait_command","type":"switch","bools":["0","1"],"label":["Allow Wait Command","Befehl „wait“ erlauben"],"help":"If enabled, the wait command will be allowed on clients connected to the server. Recommended to keep disabled to prevent server crash exploits","default":"1"},
+        {"at":"sv_voiceenable","type":"switch","bools":["0","1"],"label":["Enable Voice Communication","Sprachchat"],"default":"1"},
+        {"at":"sv_alltalk","type":"switch","bools":["0","1"],"label":["Allow All Talk","Beide Teams hören sich"],"help":"If enabled, players can communicate with all other players, with no team restrictions","default":"0"},
+        {"at":"mp_fadetoblack","type":"switch","bools":["0","1"],"label":["Enable Fade To Black","Schwarzer Bildschirm nach dem Tod"],"help":"If enabled, a player's screen fades to black for the remainder of the round after death (HUD and chat still works)","default":"0"},
+        {"at":"mp_forcerespawn","type":"switch","bools":["0","1"],"label":["Force Respawn","Sofort wieder einsteigen"],"help":"If enabled, players will be forced to respawn after death","default":"1"},
+        {"at":"mp_autoteambalance","type":"select","options":[["0","Off","Aus"],["1","Forcibly switch (default)"],["2","Ask for volunteers"]],"label":["Automatic Team Balancing","Teams automatisch ausgleichen"],"help":"Sets whether to automatically balance teams based on the Teams Unbalance Limit","default":"1"},
+        {"at":"mp_teams_unbalance_limit","type":"number","min":0,"label":"Teams Unbalance Limit","help":"Teams will be considered unbalanced for the purpose of Automatic Team Balancing when one team has this many more players than the other team. 0 = check disabled","default":"1"},
+        {"at":"mp_stalemate_enable","type":"switch","bools":["0","1"],"label":"Enable Stalemate Mode","default":"0"},
+        {"at":"mp_stalemate_timelimit","type":"number","min":0,"unit":"seconds","label":"Stalemate Mode Time Limit","help":"Sets the time limit of the stalemate round","default":"240"},
+        {"at":"mp_timelimit","type":"number","min":0,"unit":"minutes","label":["Map Rotation Time Limit","Karte wechseln nach"],"help":"Sets the game time per map. 0 = disabled","default":"0"},
+        {"at":"mp_fraglimit","type":"number","min":0,"unit":"kills","label":["Round Kill Limit","Kills pro Runde"],"help":"Sets the number of kills at which the map ends. 0 = disabled","default":"0"},
+        {"at":"mp_maxrounds","type":"number","min":0,"unit":"rounds","label":"Map Rotation Round Limit","help":"Sets the maximum number of rounds to play before the map rotates. 0 = disabled","default":"0"},
+        {"at":"mp_winlimit","type":"number","min":0,"label":["Map Rotation Win Limit","Karte wechseln nach Siegen"],"help":"Sets the maximum score one team can reach before the map rotates. 0 = disabled","default":"0"},
+        {"at":"mp_forcecamera","type":"switch","bools":["0","1"],"label":["Restrict Spectator Mode","Zuschauer einschränken"],"help":"If set, the spectator mode for dead players will be restricted","default":"0"},
+        {"at":"fof_sv_maxteams","type":"select","options":[["2","2"],["3","3"],["4","4"]],"label":"Maximum Teams","default":"4"},
+        {"at":"fof_sv_bot_dynamicjoin","type":"switch","bools":["0","1"],"label":"Enable Bots Dynamic Join","help":"If set, the server will have bots join or leave automatically to fill slots","default":"0"},
+        {"at":"fof_sv_bot_slotpct","type":"number","min":0,"max":1,"label":"Bots Slot Fill Percentage","help":"Sets the slots percentage (expressed as a number between 0 and 1) filled by bots","default":"0"},
+        {"at":"fof_bot_skill","type":"select","options":[["0","Easy","Leicht"],["1","Medium","Mittel"],["2","Hard","Schwer"],["3","Expert","Experte"],["4","Veteran"],["5","Randomized"],["6","Defined in script"]],"label":"Bots Skill Level","default":"2"},
+        {"at":"fof_sv_maxidle_secs","type":"number","min":35,"max":120,"unit":"seconds","label":"AFK To Spectator Timer","help":"Sets how long players can be inactive before they are sent to spectator","default":"90"},
+        {"at":"fof_sv_obj_warmuptime","type":"number","min":0,"max":60,"unit":"seconds","label":"Warmup Duration","help":"Sets the warm-up duration","default":"25"},
+        {"at":"fof_sv_dm_comp","type":"switch","bools":["0","1"],"label":"Enable Competitive Mode","help":"If set, the competitive variant mode will be enabled: there is no time limit and the first player reaching the specified Notoriety Points To Win wins the game. The leader loses notoriety points when killed (same amount that their killer gets)","default":"0"},
+        {"at":"fof_sv_dm_comp_points","type":"number","min":500,"max":1000,"label":"Competitive Mode Notoriety Points To Win","help":"Sets the number of notoriety points required to win the game in competitive mode","default":"500"},
+        {"at":"fof_sv_shootout_custom","type":"switch","bools":["0","1"],"label":"Enable Custom Shootout Mode","help":"If set, a custom Shootout mode will be enabled: weapon crates, whiskey and physic items are placed by following a script instead of their default positions. Create a script using the bot editor","default":"0"},
+        {"at":"sv_alternateticks","type":"switch","bools":["0","1"],"label":["Alternate Ticks","Nur jeden zweiten Tick rechnen"],"help":"If set, the server only simulates entities on even numbered ticks","default":"0"}
+      ]
+    },
+    {
+      "label": "SourceTV",
+      "fields": [
+        {"at":"tv_autorecord","type":"switch","bools":["0","1"],"label":["Enable Automatic Demo Recording","Demos automatisch aufnehmen"],"help":"If set, all games will be recorded as SourceTV demos","default":"0"},
+        {"at":"tv_maxclients","type":"number","min":0,"max":255,"unit":"viewers","label":["SourceTV Viewer Limit","Zuschauerplätze bei SourceTV"],"help":"Sets the maximum number of clients allowed to connect to the server's SourceTV. 0 = no SourceTV viewers are allowed, the game will only be recorded locally","default":"128"},
+        {"at":"tv_maxrate","type":"number","min":0,"label":["Maximum SourceTV Bandwidth","Höchste Datenrate von SourceTV"],"help":"Sets the maximum SourceTV spectator bandwidth rate allowed. 0 = unlimited","default":"8000"}
+      ]
+    }
+  ]
+}

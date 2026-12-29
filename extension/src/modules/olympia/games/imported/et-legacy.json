@@ -1,0 +1,55 @@
+{
+  "id": "et-legacy",
+  "name": "ET: Legacy",
+  "eggs": ["ET: Legacy","ET Legacy"],
+  "query": {"protocol":"quake3"},
+  "actions": {"say":"say {text}","kick":"kick \"{player}\"","map":{"command":"map {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "etl-server": {"format":"cvar","prefix":"set","path":"etmain/etl_server.cfg"}
+  },
+  "groups": [
+    {
+      "label": ["Server Updates","Updates"],
+      "fields": [
+        {"at":"ServerVersion","type":"select","options":[["x86_64","64-bit (default)"],["i386","32-bit"]],"label":["Server Version","Version"],"help":"Sets whether to install the 64-bit or 32-bit version of the server. Update the server after changing this setting","default":"x86_64"},
+        {"at":"DisableWETDownload","type":"switch","label":"Disable Client Files Download","default":"false"}
+      ]
+    },
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"net_port6","type":"number","label":"Server Port"},
+        {"at":"g_log","type":"text","label":["Log File Name","Name der Logdatei"],"default":"etserver.log"},
+        {"at":"sv_protectLog","type":"text","label":"DDoS Protection Log","default":"sv_protect.log"},
+        {"at":"sv_hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list. Maximum 26 characters without colour codes"},
+        {"at":"server_motd0","type":"text","label":["Message Of The Day","Nachricht des Tages"],"help":"Sets the first line of the message of the day (MOTD) displayed when players join. Additional lines can be specified in 'etmain/etl_server.cfg'","default":"^NWelcome to ET: Legacy!"},
+        {"at":"mod","type":"text","label":"Server Mod Name","help":"Sets the name of the mod directory to load, allowing the use of different ET mods. Don't change this from the default 'legacy' unless you know what you are doing!","default":"legacy"},
+        {"at":"sv_advert","type":"switch","bools":["0","1"],"label":"Advertise To Master Server","help":"If enabled, the server will send heartbeats to the master server. This is important to enable","default":"1"},
+        {"at":"g_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"sv_privatepassword","type":"password","label":"Private Client Password","help":"Sets the password for private clients, if any, to connect to the server. Specify the required number of private clients under Private Client Number"},
+        {"at":"shoutcastPassword","type":"password","label":"Shoutcast Password","help":"Sets the shoutcast password. Default is no password"},
+        {"at":"refereePassword","type":"password","label":"Referee Status Password","help":"Sets the referee status password. Default is no password"},
+        {"at":"sv_pure","type":"switch","bools":["0","1"],"label":["Enable Pure Server","Nur unveränderte Spieldateien"],"help":"If set, only unmodified pak files that are also installed on the server can be used by clients, as a hacking and cheat protection","default":"1"},
+        {"at":"sv_maxclients","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time, including private clients","default":"24"},
+        {"at":"sv_privateclients","type":"number","min":0,"unit":"private players","label":"Private Client Number","help":"Sets the number of slots (out of the Player Limit) reserved for private players on a public server. 0 = disabled. Private Client Password must also be set","default":"4"},
+        {"at":"sv_timeout","type":"number","min":1,"unit":"seconds","label":"Timeout For Connected Clients","help":"Sets the time without any message from connected clients before a timeout occurs","default":"40"},
+        {"at":"net_ip6","type":"text","label":"IPv6 Server Binding","help":"Sets the IPv6 binding of the server. Empty = all IPs (default). Change to a specific IPv6 address on the host if really needed"},
+        {"at":"sv_allowDownload","type":"switch","bools":["0","1"],"label":"Allow Download From Server And Web","help":"If set, clients will be allowed to download content (maps, models, etc) from either the server or the web","default":"1"},
+        {"at":"sv_dlRate","type":"number","min":1,"label":"Maximum Download Rate","help":"Sets the maximum download rate from the server. Increase or decrease depending on available bandwidth","default":"100"},
+        {"at":"sv_wwwDownload","type":"switch","bools":["0","1"],"label":"Allow Download From Web","help":"If set, clients will be allowed to download content (maps, models, etc) from the web","default":"0"},
+        {"at":"sv_wwwBaseURL","type":"text","label":"Base Download URL","help":"Sets the base URL for download redirection"},
+        {"at":"sv_wwwFallbackURL","type":"text","label":"Fallback Download URL","help":"Sets the URL to send to if an http/ftp fails or is refused client side"},
+        {"at":"sv_dl_timeout","type":"number","min":1,"unit":"seconds","label":"Timeout For Downloading Clients","help":"Sets the time without any message from downloading or preparing clients before a timeout occurs","default":"240"},
+        {"at":"sv_wwwDlDisconnected","type":"switch","bools":["0","1"],"label":"Force Client Download While Disconnected","help":"If set, clients will perform their downloads while disconnected from the server","default":"0"},
+        {"at":"sv_minRate","type":"number","min":0,"unit":"bytes/second","label":["Minimum Client Rate","Kleinste Datenrate pro Spieler"],"help":"Sets the minimum allowable rate a client may have set when connected to the server. 0 = no minimum (default)","default":"0"},
+        {"at":"sv_maxRate","type":"number","min":0,"unit":"bytes/second","label":["Maximum Client Rate","Höchste Datenrate pro Spieler"],"help":"Sets the maximum allowable rate a client may have set when connected to the server. 0 = no limit (default). Otherwise recommended to be 25000 if slower clients are having issues","default":"25000"},
+        {"at":"sv_minping","type":"number","min":0,"unit":"milliseconds","label":"Minimum Client Ping","help":"Sets the minimum ping clients must have on connecting to the server. 0 = disabled","default":"0"},
+        {"at":"sv_maxping","type":"number","min":0,"unit":"milliseconds","label":"Maximum Client Ping","help":"Sets the maximum ping clients can have on connecting to the server. 0 = disabled","default":"0"},
+        {"at":"sv_protect","type":"select","options":[["1","Use ioquake3 getstatus, getchallenge protection (default)"],["2","Use OpenWolf getstatus, getinfo, getchallenge protection"]],"label":"DDoS Protection Mode","help":"Sets the level of DDoS protection","default":"1"},
+        {"at":"sv_ipMaxClients","type":"number","min":0,"unit":"clients","label":"Max Clients Per IP","help":"Sets the limit on the number of client connections per IP. 0 = no limit","default":"0"},
+        {"at":"sv_floodProtect","type":"switch","bools":["0","1"],"label":"Enable Flood Protection","help":"If set, the server will be protected from being flooded by players via chat","default":"1"},
+        {"at":"sv_userInfofloodProtect","type":"switch","bools":["0","1"],"label":"Enable User Info Flood Protection","help":"If set, the server will be protected against userinfo flooding","default":"1"}
+      ]
+    }
+  ]
+}

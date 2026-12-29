@@ -1,0 +1,12 @@
+{
+  "id": "rising-world-java",
+  "name": "Rising World Java",
+  "eggs": ["Rising World Java"],
+  "query": {"protocol":"source"},
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

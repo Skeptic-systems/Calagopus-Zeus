@@ -1,0 +1,13 @@
+{
+  "id": "bellwright",
+  "name": "Bellwright",
+  "eggs": ["Bellwright"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+
+  },
+  "groups": [
+
+  ]
+}

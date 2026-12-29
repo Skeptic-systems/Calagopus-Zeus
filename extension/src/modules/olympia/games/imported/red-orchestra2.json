@@ -1,0 +1,21 @@
+{
+  "id": "red-orchestra2",
+  "name": "Red Orchestra 2: Heroes of Stalingrad",
+  "eggs": ["Red Orchestra 2: Heroes of Stalingrad"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "rogame": {"format":"ini","path":"ROGame/Config/ROGame.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Engine.GameReplicationInfo","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server browser","file":"rogame"},
+        {"at":["Engine.AccessControl","GamePassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password for players to join the server. Leave blank for no password","file":"rogame"},
+        {"at":["Engine.AccessControl","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the server administrator password, also used to log in to the web admin panel as Admin. Default is a random password","file":"rogame"},
+        {"at":["IpDrv.WebServer","bEnabled"],"type":"switch","label":"Enable Web Admin Panel","help":"If set, the web admin panel is enabled on the Web Admin Port. Log in with the username Admin and the Admin Password","default":"false","file":"rogame"}
+      ]
+    }
+  ]
+}

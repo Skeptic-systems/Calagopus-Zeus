@@ -1,0 +1,23 @@
+{
+  "id": "soldat",
+  "name": "Soldat",
+  "eggs": ["Soldat"],
+  "files": {
+    "soldat": {"format":"ini","path":"soldat.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["NETWORK","Dedicated"],"type":"password","label":"Dedicated"},
+        {"at":["NETWORK","Server_Name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that will be displayed in the lobby list. Maximum 24 characters"},
+        {"at":["NETWORK","Lobby_Register"],"type":"switch","bools":["0","1"],"label":"Show In Lobby","help":"If set, the server will be visible in the lobby list","default":"1"},
+        {"at":["NETWORK","ASE_Register"],"type":"switch","bools":["0","1"],"label":"Register With All Seeing Eye","default":"0"},
+        {"at":["NETWORK","Connection"],"type":"select","options":[["Internet","Internet (default)"],["LAN","LAN"]],"label":"Connection Mode","help":"Sets the connection mode. LAN enables bullets hitting kits","default":"Internet"},
+        {"at":["NETWORK","Game_Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Default is no password"},
+        {"at":["NETWORK","Admin_Password"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the admin password for remote and in-game administration. Default is a random password"},
+        {"at":["NETWORK","Max_Players"],"type":"number","min":1,"max":20,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"10"}
+      ]
+    }
+  ]
+}

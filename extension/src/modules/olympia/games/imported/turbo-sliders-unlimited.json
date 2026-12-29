@@ -1,0 +1,23 @@
+{
+  "id": "turbo-sliders-unlimited",
+  "name": "Turbo Sliders Unlimited",
+  "eggs": ["Turbo Sliders Unlimited"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"json","path":"config/game.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["host","welcomeMessage"],"type":"text","label":"Server Welcome Message","help":"Sets the player welcome message (MOTD)","default":"Welcome to TSU!"},
+        {"at":["host","passwordRequired"],"type":"switch","label":"Require Server Password","help":"If enabled, the server will notify clients that it requires a password to connect. The password must be set under Server Password","default":"false"},
+        {"at":["host","password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password. Require Server Password must also be enabled"},
+        {"at":["host","remoteAdmins"],"type":"list","label":"Server Admins","help":"Sets the list of [Steam64 IDs](https://steamid.io/) for server admins"},
+        {"at":["host","maxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"20"},
+        {"at":["host","spectatorsAllowed"],"type":"number","min":1,"unit":"spectators","label":["Spectator Limit","Zuschauerplätze"],"help":"Sets the maximum number of spectators at one time","default":"5"}
+      ]
+    }
+  ]
+}

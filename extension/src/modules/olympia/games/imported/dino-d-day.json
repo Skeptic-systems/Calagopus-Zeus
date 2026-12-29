@@ -1,0 +1,41 @@
+{
+  "id": "dino-d-day",
+  "name": "Dino D-Day",
+  "eggs": ["Dino D-Day"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"cvar","path":"dinodday/cfg/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"sv_tags","type":"text","label":["Server Tags","Tags"],"help":"Comma-separated list of server tags shown in the server browser"},
+        {"at":"sv_lan","type":"switch","bools":["0","1"],"label":["LAN Server","Nur im lokalen Netz"],"help":"If enabled, the server will operate as a LAN server: no heartbeat, no authentication, and no non-class C addresses","default":"0"},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Leave empty for no password"},
+        {"at":"sv_region","type":"select","options":[["0","East Coast US"],["1","West Coast US"],["2","South America","Südamerika"],["3","Europe","Europa"],["4","Asia","Asien"],["5","Australia"],["6","Middle East","Naher Osten"],["7","Africa","Afrika"],["255","World"],["-1","No region"]],"label":["Server Region","Region"],"help":"Sets the server region shown in the server list","default":"-1"},
+        {"at":"sv_cheats","type":"switch","bools":["0","1"],"label":"Allow Cheats","help":"If enabled, cheat commands can be used on the server","default":"0"},
+        {"at":"sv_allowdownload","type":"switch","bools":["0","1"],"label":"Allow Downloads","help":"If enabled, clients can download missing files (such as custom maps) from the server","default":"1"},
+        {"at":"sv_allowupload","type":"switch","bools":["0","1"],"label":"Allow Uploads","help":"If enabled, clients can upload custom files (such as sprays) to the server","default":"1"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"mp_timelimit","type":"number","min":0,"unit":"minutes","label":"Map Time Limit","help":"Sets the game time per map. 0 = disabled","default":"30"},
+        {"at":"mp_friendlyfire","type":"switch","bools":["0","1"],"label":["Friendly Fire","Eigenbeschuss"],"help":"If enabled, players can damage their own team","default":"0"},
+        {"at":"sv_alltalk","type":"switch","bools":["0","1"],"label":"All Talk","help":"If enabled, players can hear voice chat from both teams","default":"0"},
+        {"at":"mp_allowspectators","type":"switch","bools":["0","1"],"label":["Allow Spectators","Zuschauer erlauben"],"help":"If enabled, players can join as spectators","default":"1"}
+      ]
+    },
+    {
+      "label": "SourceTV",
+      "fields": [
+        {"at":"tv_maxclients","type":"number","min":0,"unit":"clients","label":"SourceTV Maximum Clients","help":"Sets the maximum number of SourceTV spectators","default":"8"},
+        {"at":"tv_autorecord","type":"switch","bools":["0","1"],"label":"SourceTV Auto Record","help":"If enabled, SourceTV automatically records all games as demos","default":"0"}
+      ]
+    }
+  ]
+}

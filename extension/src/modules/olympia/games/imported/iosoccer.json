@@ -1,0 +1,44 @@
+{
+  "id": "iosoccer",
+  "name": "IOSoccer",
+  "eggs": ["IOSoccer","Iosoccer server"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick \"{player}\"","say":"say {text}","map":{"command":"changelevel {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "server": {"format":"cvar","path":"iosoccer/cfg/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"rcon_password","type":"text","label":["RCON Password","RCON-Passwort"]},
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"sv_tags","type":"text","label":["Server Tags","Tags"],"help":"Comma-separated list of server tags that give additional information about the server in the server browser"},
+        {"at":"sv_lan","type":"switch","bools":["0","1"],"label":["LAN Server","Nur im lokalen Netz"],"help":"If enabled, the server will operate as a LAN server: no heartbeat, no authentication, and no non-class C addresses","default":"0"},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Overrides the password set by the match configuration"},
+        {"at":"mapcyclefile","type":"select","options":[["mapcycle_4v4.txt","4v4 maps"],["mapcycle_5v5.txt","5v5 maps"],["mapcycle_6v6.txt","6v6 maps"],["mapcycle_8v8.txt","8v8 maps (default)"],["mapcycle_11v11.txt","11v11 maps"]],"label":"Map Cycle","help":"Sets the map cycle file the server rotates through","default":"mapcycle_8v8.txt"},
+        {"at":"exec","type":"select","options":[["shared_server.cfg","Public (default)","Öffentlich (Standard)"],["3v3.cfg","3v3 match"],["4v4.cfg","4v4 match"],["5v5.cfg","5v5 match"],["6v6.cfg","6v6 match"],["7v7.cfg","7v7 match"],["8v8.cfg","8v8 match"],["9v9.cfg","9v9 match"],["league.cfg","League"],["cup.cfg","Cup"],["training.cfg","Training"]],"label":"Match Configuration","help":"Sets the bundled match configuration to load before the settings below. \"Public\" suits open servers (bot keepers, no captains); the team-size, league and cup presets suit organised matches. Use Additional Server Settings to override individual rules such as mp_maxplayers or mp_botkeepers","default":"shared_server.cfg"},
+        {"at":"sv_custom_assets","type":"switch","bools":["0","1"],"label":"Custom Assets","help":"If enabled, the server allows custom assets such as custom kits and balls","default":"0"},
+        {"at":"sv_region","type":"select","options":[["0","East Coast US"],["1","West Coast US"],["2","South America","Südamerika"],["3","Europe","Europa"],["4","Asia","Asien"],["5","Australia"],["6","Middle East","Naher Osten"],["7","Africa","Afrika"],["255","World"],["-1","No region"]],"label":["Server Region","Region"],"help":"Sets the server region shown in the server list","default":"255"},
+        {"at":"sv_visiblemaxplayers","type":"number","min":-1,"max":100,"unit":"players","label":["Visible Player Limit","Angezeigte Spielerplätze"],"help":"Sets the maximum players reported to prospective clients, regardless of the Player Limit. -1 = do not override","default":"-1"},
+        {"at":"sv_pure","type":"select","options":[["0","Apply rules in 'pure_server_minimal.txt' only"],["1","Apply rules in 'pure_server_full.txt' and then 'pure_server_whitelist.txt'"],["2","Apply rules in 'pure_server_full.txt'"],["-1","Do not restrict client files"]],"label":["Pure Server Mode","Nur unveränderte Spieldateien"],"help":"Sets whether clients are only allowed to use certain files","default":"-1"},
+        {"at":"sv_pure_kick_clients","type":"switch","bools":["0","1"],"label":["Kick Clients On Pure Server","Spieler mit veränderten Dateien kicken"],"help":"If enabled, the server will kick clients with mismatching files. Otherwise, it will issue a warning to the clients","default":"1"},
+        {"at":"sv_cheats","type":"switch","bools":["0","1"],"label":["Enable Cheats","Cheats"],"help":"If set, cheat convars will be allowed to be used on the server","default":"0"},
+        {"at":"sv_filterban","type":"switch","bools":["0","1"],"label":["Enable IP Packet Filter","Paketfilter"],"help":"If set, enables packet filtering by IP mode. If disabled, everyone will treated as IP-banned, but their IP won't be added to the banlist","default":"1"},
+        {"at":"sv_allowdownload","type":"switch","bools":["0","1"],"label":["Allow Download From Server","Downloads vom Server erlauben"],"help":"If set, clients will be allowed to download content from the server (maps, sprays and related)","default":"1"},
+        {"at":"sv_downloadurl","type":"text","label":["Fast Download URL","Adresse für schnelle Downloads"],"help":"Sets the URL for clients to download custom content from, instead of sourcing the content from the server. This allows for faster downloads"},
+        {"at":"sv_allowupload","type":"switch","bools":["0","1"],"label":["Allow Upload To Server","Uploads zum Server erlauben"],"help":"If set, clients will be allowed to upload customisation files to the server","default":"0"},
+        {"at":"net_maxfilesize","type":"number","min":0,"max":64,"unit":"MB","label":["Maximum File Size","Größte Datei"],"help":"Sets the maximum allowed file size for uploading to the server","default":"16"}
+      ]
+    },
+    {
+      "label": "SourceTV",
+      "fields": [
+        {"at":"tv_autorecord","type":"switch","bools":["0","1"],"label":["Enable Automatic Demo Recording","Demos automatisch aufnehmen"],"help":"If set, all games will be recorded as SourceTV demos","default":"0"},
+        {"at":"tv_maxclients","type":"number","min":0,"max":255,"unit":"viewers","label":["SourceTV Viewer Limit","Zuschauerplätze bei SourceTV"],"help":"Sets the maximum number of clients allowed to connect to the server's SourceTV. 0 = no SourceTV viewers are allowed, the game will only be recorded locally","default":"128"},
+        {"at":"tv_maxrate","type":"number","min":0,"label":["Maximum SourceTV Bandwidth","Höchste Datenrate von SourceTV"],"help":"Sets the maximum SourceTV spectator bandwidth rate allowed. 0 = unlimited","default":"8000"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "theisle-evrima",
+  "name": "The Isle",
+  "eggs": ["The Isle"],
+  "files": {
+    "game": {"format":"ini","exclusive":true,"path":["TheIsle/Saved/Config/LinuxServer/Game.ini","TheIsle/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/TheIsle.TIGameSession","MapName"],"type":"select","options":[["Gateway","Gateway (default)"],["Isla_Spiro","Isla Spiro"]],"label":"Server Map/Branch","help":"Sets the server map to use, which determines the branch to install. NOTE: Update the server after changing this setting!","default":"Gateway"},
+        {"at":["/Script/TheIsle.TIGameSession","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"The name of the server as it appears publicly"},
+        {"at":["/Script/TheIsle.TIGameSession","MaxPlayerCount"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time. More than 100 not recommended","default":"100"},
+        {"at":["/Script/TheIsle.TIGameSession","bServerPassword"],"type":"switch","label":"Require Server Password","help":"If enabled, a password will be required to join the server. Specify the password under Server Password","default":"false"},
+        {"at":["/Script/TheIsle.TIGameSession","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password to connect to the server. Default is a strong random password. Require Server Password must be enabled. Even if Require Server Password is disabled, this setting must have a value for the server to appear in the server browser"},
+        {"at":["/Script/TheIsle.TIGameSession","bServerWhitelist"],"type":"switch","label":["Enable Whitelist","Whitelist"],"help":"If set, the server whitelist will be enabled, so that only players whose Steam64 IDs are listed under Whitelisted Players will be able to join the server (in addition to server admins)","default":"false"},
+        {"at":["/Script/TheIsle.TIGameSession","bRconEnabled"],"type":"switch","label":["Enable RCON","RCON"],"help":"If set, the server's RCON will be enabled. Specify the RCON password under RCON Password","default":"false"},
+        {"at":["/Script/TheIsle.TIGameSession","RconPassword"],"type":"password","label":["RCON Password","RCON-Passwort"],"help":"Sets the password to connect to the server's RCON. Default is a strong, random password"},
+        {"at":["/Script/TheIsle.TIGameSession","bQueueEnabled"],"type":"switch","label":"Enable Queue Server","help":"If enabled, players can queue to join a full server. Requires the Queue Port to be opened","default":"true"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["/Script/TheIsle.TIGameSession","bEnableHumans"],"type":"switch","label":"Enable Humans","help":"If set, human characters will be enabled on the server","default":"false"},
+        {"at":["/Script/TheIsle.TIGameSession","bServerDynamicWeather"],"type":"switch","label":"Enable Dynamic Weather","default":"true"},
+        {"at":["/Script/TheIsle.TIGameSession","bServerFallDamage"],"type":"switch","label":"Enable Fall Damage","help":"If enabled, falls cause damage","default":"true"},
+        {"at":["/Script/TheIsle.TIGameSession","ServerDayLengthMinutes"],"type":"number","unit":"minutes","label":["Day Length","Länge eines Tages"],"default":"45"},
+        {"at":["/Script/TheIsle.TIGameSession","ServerNightLengthMinutes"],"type":"number","unit":"minutes","label":"Night Length","default":"25"},
+        {"at":["/Script/TheIsle.TIGameSession","bSpawnPlants"],"type":"switch","label":"Enable Plant Spawning","help":"If enabled, plants will be spawned","default":"true"},
+        {"at":["/Script/TheIsle.TIGameSession","bEnableGlobalChat"],"type":"switch","label":["Enable Global Chat","Globaler Chat"],"default":"false"},
+        {"at":["/Script/TheIsle.TIGameSession","bSpawnAI"],"type":"switch","label":"Spawn AI","default":"true"},
+        {"at":["/Script/TheIsle.TIGameSession","AISpawnInterval"],"type":"number","min":0,"unit":"seconds","label":"AI Spawn Interval","help":"Sets how frequently the server checks to spawn new AI. Spawn AI must be enabled","default":"40"},
+        {"at":["/Script/TheIsle.TIGameSession","bEnableMigration"],"type":"switch","label":"Enable Migration","help":"If set, migration will be enabled, including patrols and mass migrations","default":"true"},
+        {"at":["/Script/TheIsle.TIGameSession","GrowthMultiplier"],"type":"number","min":0,"label":"Growth Multiplier","help":"Sets the universal multiplier for growth. Setting this too high will stop it working - recommendation is no higher than 20","default":"1"},
+        {"at":["/Script/TheIsle.TIGameSession","bAllowReplay"],"type":"switch","label":"Allow Replay","help":"If set, the server's replay system will be enabled. Recording can be started and stopped in-game via the F2 key. Replays must be a minimum of 5 seconds and cannot be viewed until 30 minutes has passed","default":"true"}
+      ]
+    }
+  ]
+}

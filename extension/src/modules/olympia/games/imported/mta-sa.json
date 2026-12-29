@@ -1,0 +1,80 @@
+{
+  "id": "mta-sa",
+  "name": "Multi Theft Auto",
+  "eggs": ["Multi Theft Auto","Multi Theft Auto: San Andreas","MTA"],
+  "query": {"protocol":"ase","offset":123},
+  "connect": "mtasa://{address}",
+  "actions": {"say":"say {text}","kick":"kick {player}","ban":"ban {player}"},
+  "files": {
+    "mtaserver": {"format":"xml","path":"mods/deathmatch/mtaserver.conf"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["config","logfile"],"type":"text","label":["Log File","Logdatei"],"default":"logs/server.log"},
+        {"at":["config","authfile"],"type":"text","label":"Auth File","default":"logs/server_auth.log"},
+        {"at":["config","dbfile"],"type":"text","label":"Database Log File","default":"logs/db.log"},
+        {"at":["config","loadstringfile"],"type":"text","label":"Loadstring Log File","default":"logs/loadstring.log"},
+        {"at":["config","acl"],"type":"text","label":"Access Control List File","default":"acl.xml"},
+        {"at":["config","scriptdebuglogfile"],"type":"text","label":"Script Debug Log File","default":"logs/scripts.log"},
+        {"at":["config","servername"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the in-game server browser and on Game-Monitor"},
+        {"at":["config","owner_email_address"],"type":"text","label":"Owner Email Address","help":"Comma-separated list of contact email addresses for the server owner(s). Only used by MTA administrators. Can affect visibility in the master server list if missing or incorrect"},
+        {"at":["config","password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to connect to the server. Default = no password"},
+        {"at":["config","ase"],"type":"switch","bools":["0","1"],"label":"Enable Game-Monitor Reporting","help":"If set, the server will report to the Game-Monitor master servers, allowing visibility in the in-game server browser","default":"1"},
+        {"at":["config","donotbroadcastlan"],"type":"switch","bools":["0","1"],"label":"Disable LAN Broadcasting","default":"0"},
+        {"at":["config","maxplayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"32"},
+        {"at":["config","httpserver"],"type":"switch","bools":["0","1"],"label":"Enable HTTP Server","help":"If set, the built-in [HTTP server](https://wiki.multitheftauto.com/wiki/Server_Manual#Using_the_web_interface) will be enabled. Note that only [administrators](https://wiki.multitheftauto.com/wiki/Server_Manual#Adding_administrators) can access the HTTP server","default":"1"},
+        {"at":["config","httpmaxconnectionsperclient"],"type":"number","min":1,"max":8,"label":"HTTP Max Connections Per Client","help":"Limits the number of HTTP connections each client can make. Relevant when using an external HTTP server","default":"5"},
+        {"at":["config","httpdosthreshold"],"type":"number","min":1,"max":100,"label":"HTTP DoS Threshold","help":"Limits the number of HTTP connections that an IP can initiate over a short period of time","default":"20"},
+        {"at":["config","http_dos_exclude"],"type":"text","label":"HTTP DoS Exclude","help":"Comma-separated list of IP addresses that are to be excluded from the HTTP DoS Threshold limits"},
+        {"at":["config","allow_gta3_img_mods"],"type":"switch","bools":["none","peds"],"label":"Allow GTA3 IMG Mods","help":"If set, locally customized gta3.img player skins can be used. Not recommended for competitive servers","default":"none"},
+        {"at":["config","disableac"],"type":"text","label":"Disable Anti-Cheat","help":"Comma-separated list of disabled anti-cheats. For example, to disable anti-cheat #2 and #3, use: 2,3. [More information](https://wiki.multitheftauto.com/wiki/Anti-cheat_guide#.3Cdisableac.3E.3C.2Fdisableac.3E)"},
+        {"at":["config","enablesd"],"type":"text","label":"Enable Special Detections","help":"Comma-separated list of enabled special detections (a type of anti-cheat for usually harmless game modifications). For example, to disable special detections #31 and #32, use: 31,32. [More information](https://wiki.multitheftauto.com/wiki/Anti-cheat_guide#.3Cenablesd.3E.3C.2Fenablesd.3E)"},
+        {"at":["config","minclientversion"],"type":"text","label":"Minimum Client Version","help":"Sets the minimum client version. Clients with a lower version will not be allowed to connect. Empty = disabled"},
+        {"at":["config","minclientversion_auto_update"],"type":"select","options":[["0","Disabled","Aus"],["1","Enabled (delayed for a few days) (default)"],["2","Enabled (instant)"]],"label":"Auto Update Minimum Client Version","help":"Sets whether and how the minimum client version setting is automatically updated. 'Instant' is only recommended for competitive servers","default":"1"},
+        {"at":["config","recommendedclientversion"],"type":"text","label":"Recommended Client Version","help":"Sets the recommended client version. Clients with a lower version will be prompted to update. Empty = disabled"},
+        {"at":["config","idfile"],"type":"text","label":"Server ID File","help":"Sets the location and file name of the server's unique private key. Used to prevent private files saved on the client from being read by other servers. [More information](http://wiki.multitheftauto.com/wiki/Filepath)","default":"server-id.keys"},
+        {"at":["config","bandwidth_reduction"],"type":"select","options":[["none","None","Keine"],["medium","Medium (default)","Mittel (Standard)"],["maximum","Maximum"]],"label":"Bandwidth Reduction Mode","help":"Sets the server's bandwidth reduction mode","default":"medium"},
+        {"at":["config","threadnet"],"type":"switch","bools":["0","1"],"label":"Thread Network Sync","help":"If set, the network synchronization will be run on another thread","default":"1"},
+        {"at":["config","backup_path"],"type":"text","label":"Backup Path","help":"Sets the path to use for a basic backup of some server files. Basic backups are only made during server startup","default":"backups"},
+        {"at":["config","backup_interval"],"type":"number","min":0,"max":30,"unit":"days","label":"Backup Interval","help":"Sets the period between each basic backup. Backups are only made during server startup, so the actual interval may be much longer. 0 = backups disabled","default":"3"},
+        {"at":["config","backup_copies"],"type":"number","min":0,"max":100,"unit":"backups","label":"Backup Copies","help":"Sets the maximum number of backup copies to keep. 0 = backups disabled","default":"5"},
+        {"at":["config","scriptdebugloglevel"],"type":"select","options":[["0","Off (default)","Aus (Standard)"],["1","Error"],["2","Warning"],["3","Info"]],"label":"Script Debug Log Level","help":"Sets the level of the debugscript log file","default":"0"},
+        {"at":["config","htmldebuglevel"],"type":"select","options":[["0","Off (default)","Aus (Standard)"],["1","Error"],["2","Warning"],["3","Info"]],"label":"HTML Debug Level","default":"0"},
+        {"at":["config","filter_duplicate_log_lines"],"type":"switch","bools":["0","1"],"label":"Filter Duplicate Log Lines","default":"1"},
+        {"at":["config","compact_internal_databases"],"type":"select","options":[["0","Never"],["1","On server start only after basic backup (default)"],["2","On server start always"]],"label":"Compact Internal Databases","help":"Sets if and when the internal sqlite databases should be defragmented","default":"1"},
+        {"at":["config","crash_dump_upload"],"type":"switch","bools":["0","1"],"label":"Enable Crash Dump Upload","help":"Sets whether server crash dump files should be sent to MTA HQ","default":"1"},
+        {"at":["config","fakelag"],"type":"switch","bools":["0","1"],"label":"Enable Fakelag and Sfakelag Commands","help":"If set, the [fakelag and sfakelag commands](https://wiki.multitheftauto.com/wiki/Command_fakelag) will be enabled","default":"0"},
+        {"at":["config","auth_serial_groups"],"type":"text","label":"Auth Serial Groups","help":"Comma-separated list of ACL groups that are protected by serial authorization. Login attempts to a protected account from a second serial are blocked until the serial is manually authorized via the authserial command. [More information](https://mtasa.com/authserial)","default":"Admin"},
+        {"at":["config","auth_serial_http"],"type":"switch","bools":["0","1"],"label":"Enable Auth Serial On HTTP","help":"Specifies if the authorized serial login checks should also apply to the HTTP interface. Protected account login attempts to the HTTP interface will only succeed if the IP address matches one recently used by the account holder in-game. [More information](https://mtasa.com/authserialhttp)","default":"1"},
+        {"at":["config","auth_serial_http_ip_exceptions"],"type":"text","label":"Auth Serial On HTTP IP Exceptions","help":"Specifies which IP addresses should always pass Auth Serial On HTTP checks","default":"127.0.0.1"},
+        {"at":["config","database_credentials_protection"],"type":"switch","bools":["0","1"],"label":"Enable Database Credentials Protection","help":"If set, extra security measures will be applied to resources which use dbConnect with MySQL","default":"1"},
+        {"at":["config","player_triggered_event_interval"],"type":"number","min":50,"max":5000,"unit":"milliseconds","label":"Player Triggered Event Interval","help":"Sets the time interval for counting max triggered events (via triggerServerEvent). Exceeding this will call onPlayerTriggerEventThreshold","default":"1000"},
+        {"at":["config","max_player_triggered_events_per_interval"],"type":"number","min":1,"max":1000,"label":"Maximum Player Triggered Events Per Interval","help":"Sets the maximum triggered amount of events (via triggerServerEvent) within the specified interval. Exceeding this will call onPlayerTriggerEventThreshold","default":"100"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["config","player_sync_interval"],"type":"number","min":50,"max":4000,"unit":"milliseconds","label":"Player Sync Interval","help":"Sets the time between player sync packets. [More information](https://wiki.multitheftauto.com/wiki/Sync_interval_settings)","default":"100"},
+        {"at":["config","lightweight_sync_interval"],"type":"number","min":200,"max":4000,"unit":"milliseconds","label":"Lightweight Sync Interval","help":"Determines the time between lightweight (player) sync packets. Used when players are far apart. [More information](https://wiki.multitheftauto.com/wiki/Sync_interval_settings)","default":"1500"},
+        {"at":["config","camera_sync_interval"],"type":"number","min":50,"max":4000,"unit":"milliseconds","label":"Camera Sync Interval","help":"Sets the time between camera sync packets. [More information](https://wiki.multitheftauto.com/wiki/Sync_interval_settings)","default":"500"},
+        {"at":["config","ped_sync_interval"],"type":"number","min":50,"max":4000,"unit":"milliseconds","label":"Ped Sync Interval","help":"Sets the time between ped sync packets when the ped is near the player. [More information](https://wiki.multitheftauto.com/wiki/Sync_interval_settings)","default":"400"},
+        {"at":["config","ped_far_sync_interval"],"type":"number","min":50,"max":4000,"unit":"milliseconds","label":"Ped Far Sync Interval","help":"Sets the time between ped sync packets when the ped is far away from the player. [More information](https://wiki.multitheftauto.com/wiki/Sync_interval_settings)","default":"2000"},
+        {"at":["config","unoccupied_vehicle_sync_interval"],"type":"number","min":50,"max":4000,"unit":"milliseconds","label":"Unoccupied Vehicle Sync Interval","help":"Sets the time between unoccupied vehicle sync packets. [More information](https://wiki.multitheftauto.com/wiki/Sync_interval_settings)","default":"400"},
+        {"at":["config","keysync_mouse_sync_interval"],"type":"number","min":50,"max":4000,"unit":"milliseconds","label":"Keysync Mouse Rotation Sync Interval","help":"Sets the minimum time between key sync packets due to mouse movement. [More information](https://wiki.multitheftauto.com/wiki/Sync_interval_settings)","default":"100"},
+        {"at":["config","keysync_analog_sync_interval"],"type":"number","min":50,"max":4000,"unit":"milliseconds","label":"Keysync Analog Movement Sync Interval","help":"Sets the minimum time between key sync packets due to joystick movement. [More information](https://wiki.multitheftauto.com/wiki/Sync_interval_settings)","default":"100"},
+        {"at":["config","bullet_sync"],"type":"switch","bools":["0","1"],"label":"Enable Bullet Sync","help":"If set, the reliability of shots will be improved when using certain weapons, but will use more bandwidth. Bullet sync will be active regardless of this setting when certain glitches are enabled","default":"1"},
+        {"at":["config","vehicle_contact_sync_radius"],"type":"number","min":0,"max":130,"label":"Vehicle Contact Sync Radius","help":"Sets the radius in which any contact with a vehicle will turn the player into its syncer. 0 = vehicles will not pick a new syncer based on which player is touching the vehicle","default":"30"},
+        {"at":["config","vehext_percent"],"type":"number","min":0,"max":100,"label":"Vehicle Extrapolation Percent","help":"Sets the amount of extrapolation that clients will apply to remote vehicles (experimental). Can reduce some latency induced location disparency by predicting where the remote vehicles will probably be, but an incorrect prediction may have a negative effect","default":"0"},
+        {"at":["config","vehext_ping_limit"],"type":"number","min":50,"max":500,"unit":"milliseconds","label":"Vehicle Extrapolation Ping Limit","help":"Sets a limit on how much time the vehicle extrapolation will attempt to compensate for. Only relevant if Vehicle Extrapolation Percent > 0","default":"150"},
+        {"at":["config","latency_reduction"],"type":"switch","bools":["0","1"],"label":"Enable Latency Reduction","help":"If set, reduces the delay of player actions appearing on remote clients by 2 frames (approx 50ms). Experimental","default":"0"},
+        {"at":["config","fpslimit"],"type":"number","min":0,"max":32767,"unit":"fps","label":"Frame Rate Limit","help":"Specifies the frame rate limit that will be applied to connecting clients. Range = 25 to 32767. 0 = uncapped","default":"74"},
+        {"at":["config","voice"],"type":"switch","bools":["0","1"],"label":["Enable Voice Chat","Sprachchat"],"help":"If set, player voice chat will be enabled in-game","default":"0"},
+        {"at":["config","voice_samplerate"],"type":"select","options":[["0","Narrowband (8kHz)"],["1","Wideband (16kHz)"],["2","Ultrawideband (32kHz)"]],"label":"Voice Sample Rate","help":"Sets the sample rate for voice chat. Voice Chat must be enabled for this to be effective. Higher settings use more bandwidth and increase the sampling quality of voice chat","default":"1"},
+        {"at":["config","voice_quality"],"type":"number","min":0,"max":10,"label":"Voice Quality","help":"Sets the voice quality for voice chat. Voice Chat must be enabled for this to be effective. Higher settings use more bandwidth and increase the overall quality of voice chat","default":"4"}
+      ]
+    }
+  ]
+}

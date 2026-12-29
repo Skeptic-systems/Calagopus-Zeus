@@ -1,0 +1,7 @@
+{
+  "id": "steam",
+  "name": "Steam game",
+  "eggs": [],
+  "query": { "protocol": "source" },
+  "connect": "steam://connect/{address}"
+}

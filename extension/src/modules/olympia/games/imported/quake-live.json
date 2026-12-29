@@ -1,0 +1,65 @@
+{
+  "id": "quake-live",
+  "name": "Quake Live",
+  "eggs": ["Quake Live"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}","kick":"kick \"{player}\"","map":{"command":"map {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "server": {"format":"cvar","prefix":"set","path":"baseq3/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"net_strict","type":"number","label":"Net Strict","default":"1"},
+        {"at":"sv_idleExit","type":"number","label":"Disable Idle Exit Timeout","default":"0"},
+        {"at":"g_accessFile","type":"text","label":"Access List File","default":"access.txt"},
+        {"at":"sv_hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"sv_tags","type":"text","label":["Server Tags","Tags"],"help":"Comma-separated list of server tags that give additional information about the server in the server browser. Will automatically include gametype and some gameplay modifications"},
+        {"at":"sv_serverType","type":"select","options":[["0","Offline server"],["1","LAN server"],["2","Internet server (default)"]],"label":"Server Type","default":"2"},
+        {"at":"sv_master","type":"switch","bools":["0","1"],"label":"Allow Server Query Response","help":"If enabled, the server will be able to respond to server queries. Disable this to stop the server from appearing in the server browser (affects LAN browser too)","default":"1"},
+        {"at":"serverstartup","type":"text","label":"Server Startup Command","help":"Sets the command to run when the server finishes initializing. Use 'startRandomMap' to start a random map, or specify a map and mode such as 'map campgrounds ffa' (factory is required)","default":"startRandomMap"},
+        {"at":"sv_mapPoolFile","type":"select","options":[["mappool.txt","Default (mappool.txt)"],["mappool_ca.txt","Clan Arena (mappool_ca.txt)"],["mappool_ctf.txt","Capture the Flag (mappool_ctf.txt)"],["mappool_duel.txt","Duel (mappool_duel.txt)"],["mappool_ffa.txt","Free For All (mappool_ffa.txt)"],["mappool_race.txt","Race (mappool_race.txt)"],["mappool_tdm.txt","Team Deathmatch (mappool_tdm.txt)"]],"label":"Map Pool File","help":"Specifies the map pool file that the server will use for the map cycle. See the default mappool.txt for format. If 'Custom' is selected, Custom Map Pool File must also be set","default":"mappool.txt"},
+        {"at":"CustomMapPoolFile","type":"text","label":"Custom Map Pool File","help":"Sets a custom map pool file to use for the Map Pool File, if \"Custom\" is selected"},
+        {"at":"g_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"sv_privatePassword","type":"password","label":"Private Client Password","help":"Sets the password for private clients, if any, to connect to the server. Specify the required number of private clients under Private Client Number. Server Password should not be set"},
+        {"at":"zmq_rcon_enable","type":"switch","bools":["0","1"],"label":["Enable RCON","RCON"],"help":"If enabled, the server's ZeroMQ RCON will operate","default":"0"},
+        {"at":"zmq_rcon_password","type":"password","label":["RCON Password","RCON-Passwort"],"help":"Sets the password required to connect to the server's ZeroMQ RCON"},
+        {"at":"zmq_stats_enable","type":"switch","bools":["0","1"],"label":"Enable Stats Reporting","help":"If enabled, the server will publish server statstics via ZeroMQ to [QLStats](https://qlstats.net/)","default":"0"},
+        {"at":"zmq_stats_password","type":"password","label":"Stats Password","help":"See the password to access the server's stats reporting via ZeroMQ"},
+        {"at":"sv_maxClients","type":"number","min":1,"max":32,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"16"},
+        {"at":"sv_privateClients","type":"number","min":0,"max":32,"unit":"private players","label":"Private Client Number","help":"Sets the number of slots (out of the Player Limit) reserved for private players. 0 = disabled. Private Client Password must also be set","default":"0"},
+        {"at":"sv_fps","type":"number","min":0,"unit":"frames/second","label":"Server FPS","help":"Sets the maximum frames per second (FPS) that the server run at","default":"40"},
+        {"at":"com_hunkMegs","type":"number","min":0,"unit":"MB","label":"Server Memory Allocation","help":"Sets the amount of memory allocated for map and item loading","default":"60"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"sv_floodprotect","type":"number","min":0,"label":"Flood Protection Threshold","help":"Sets the threshold for kicking players when they reach a certain number of commands. The count decreases by 1 every second","default":"10"},
+        {"at":"g_floodprot_maxcount","type":"number","min":0,"label":"Flood Protection Maximum Count","help":"Sets the maximum userinfo flood counter level before kicking the player","default":"10"},
+        {"at":"g_floodprot_decay","type":"number","min":0,"unit":"milliseconds","label":"Flood Protection Decay Interval","help":"Sets the interval for decreasing the userinfo flood counter by 1","default":"1000"},
+        {"at":"g_allowVote","type":"switch","bools":["0","1"],"label":"Allow Voting","help":"If set, connected players can call for and vote on changes including: map, map_restart, kick, and gametype","default":"1"},
+        {"at":"g_voteFlags","type":"number","label":"Disabled Voting Options","help":"Sets the combined value of the callvote options that are disabled on the server. The values are additive, meaning multiple options can be combined to disable specific types of votes. For example, 3 disables both map (1) and map_restart (2). See server.cfg for the options and their values","default":"0"},
+        {"at":"g_voteDelay","type":"number","min":0,"unit":"milliseconds","label":"Vote Delay","help":"Sets the delay before allowing votes after map load","default":"0"},
+        {"at":"g_voteLimit","type":"number","min":0,"label":"Vote Limit","help":"Limits users to the specified number of votes per map","default":"0"},
+        {"at":"g_allowVoteMidGame","type":"switch","bools":["0","1"],"label":"Allow Vote Mid-Game","help":"If enabled, callvotes are allowed once the map has started","default":"0"},
+        {"at":"g_allowSpecVote","type":"switch","bools":["0","1"],"label":"Allow Spectator Vote","help":"If enabled, spectators are allowed to call votes","default":"0"},
+        {"at":"sv_warmupReadyPercentage","type":"number","min":0,"max":1,"label":"Warmup Ready Percentage","help":"Sets the ratio of players that must be ready before the match starts","default":"0.51"},
+        {"at":"g_warmupDelay","type":"number","min":0,"unit":"seconds","label":"Warmup Delay","help":"Sets the delay before allowing the match to start to allow all players to connect","default":"15"},
+        {"at":"g_warmupReadyDelay","type":"number","min":0,"unit":"seconds","label":"Warmup Ready Delay","help":"Forces the game to start after the specified time after someone readies up","default":"0"},
+        {"at":"g_warmupReadyDelayAction","type":"select","options":[["1","Force players to spectator"],["2","Force ready up (default)"]],"label":"Warmup Ready Delay Action","help":"Sets the action after the warmup ready delay","default":"1"},
+        {"at":"g_inactivity","type":"number","min":0,"unit":"seconds","label":"Inactivity Kick Time","help":"Sets the time period after which inactive players will be kicked from the server. 0 = disabled","default":"0"},
+        {"at":"g_alltalk","type":"select","options":[["0","Team-only during match (default)"],["1","All players"],["2","Testing with self-feedback"]],"label":"Voice Communication Mode","default":"0"},
+        {"at":"g_allowSpectators","type":"switch","bools":["0","1"],"label":["Allow Spectators","Zuschauer erlauben"],"help":"If set, spectators are allowed to join the server","default":"1"}
+      ]
+    },
+    {
+      "label": ["Steam Downloads","Steam-Downloads"],
+      "fields": [
+        {"at":"ServerBranch","type":"select","options":[["public","Public (default)","Öffentlich (Standard)"],["beta","Beta"]],"label":"Server Branch","help":"Sets the server branch to install. Update the server after switching branches","default":"public"}
+      ]
+    }
+  ]
+}

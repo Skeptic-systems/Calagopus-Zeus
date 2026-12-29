@@ -1,0 +1,23 @@
+{
+  "id": "puck",
+  "name": "Puck",
+  "eggs": ["Puck"],
+  "files": {
+    "server-configuration": {"format":"json","path":["server_configuration.json","server_config.json"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"name","type":"text","label":["Server Name","Servername"],"help":"Sets the server name shown in the server browser. [Unity rich text formatting](https://docs.unity3d.com/Packages/com.unity.ugui@1.0/manual/StyledText.html) is supported"},
+        {"at":"password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"gameMode","type":"text","label":["Game Mode","Spielmodus"],"default":"public"},
+        {"at":"level","type":"text","label":"Level","help":"Sets the map/level to be loaded on the server","default":"default"},
+        {"at":"isPublic","type":"switch","label":["Make Server Public","In der Serverliste zeigen"],"help":"If set, the server will be visible in the server browser","default":"true"},
+        {"at":"maxPlayers","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"12"},
+        {"at":"tickRate","type":"number","unit":"Hz","label":"Tick Rate","help":"Sets the physics simulation and sync tick rate for the server","default":"200"},
+        {"at":"useWhitelist","type":"switch","label":"Use Whitelist","help":"If set, only whitelisted players can join the server. Whitelisted players must be listed in 'whitelisted_steam_ids.json'","default":"false"}
+      ]
+    }
+  ]
+}

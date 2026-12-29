@@ -1,0 +1,38 @@
+{
+  "id": "renown",
+  "name": "Renown",
+  "eggs": ["Renown"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["Renown_Combat/Saved/Config/LinuxServer/Game.ini","Renown_Combat/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","EnableRCON"],"type":"text","label":["Enable RCON","RCON"],"default":"True"},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","RCONPassword"],"type":"text","label":["RCON Password","RCON-Passwort"]},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that is displayed in the server browser"},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","PrivateSession"],"type":"switch","bools":["False","True"],"label":"Make Server Private","help":"If set, the server will not be listed in the server browser and can only be joined via direct connect","default":"False"},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","MOTD"],"type":"text","label":["Server MOTD","Willkommensnachricht"],"help":"Sets the message of the day (MOTD) shown to players when they join","default":"Welome to my server!"},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Empty = no password"},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the password for server admins in-game"},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","MaxPlayers"],"type":"number","min":1,"max":100,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"40"},
+        {"at":["/Script/Engine.GameSession","MaxPlayers"],"type":"number","min":1,"max":100,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time","default":"40"},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","GameSaveName"],"type":"text","label":"Game Save Name","default":"Save 1"},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","MaxPing"],"type":"number","min":0,"label":["Maximum Ping","Höchster Ping"],"help":"Sets the maximum ping allowed for players to join the server. 0 = no limit","default":"180"},
+        {"at":["/Game/Core/Blueprints/Renown_GameInstance.Renown_GameInstance_C","RCONChatMessagesLimit"],"type":"number","min":0,"label":"RCON Chat Messages Limit","default":"30"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["/Game/Core/Blueprints/GameModes/Renown_Survival_GameMode.Renown_Survival_GameMode_C","ResourceGainMultiplier"],"type":"number","min":0,"label":"Resource Gain Multiplier","help":"Sets the multiplier for resource gain, which determines how much players gather from resources","default":"1"},
+        {"at":["/Game/Core/Blueprints/GameModes/Renown_Survival_GameMode.Renown_Survival_GameMode_C","GoldCoinGainMultiplier"],"type":"number","min":0,"label":"Gold Coin Gain Multiplier","help":"Sets the multiplier for gold coin gain, which determines how much gold players earn","default":"1"},
+        {"at":["/Game/Core/Blueprints/GameModes/Renown_Survival_GameMode.Renown_Survival_GameMode_C","GlobalCraftingMultiplier"],"type":"number","min":0,"label":"Global Crafting Multiplier","help":"Sets the multiplier for crafting speed globally","default":"1"},
+        {"at":["/Game/Core/Blueprints/GameModes/Renown_Survival_GameMode.Renown_Survival_GameMode_C","GlobalSmeltingMultiplier"],"type":"number","min":0,"label":"Global Smelting Multiplier","help":"Sets the multiplier for smelting speed globally","default":"1"}
+      ]
+    }
+  ]
+}

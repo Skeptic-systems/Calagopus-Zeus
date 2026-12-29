@@ -1,0 +1,48 @@
+{
+  "id": "openarena",
+  "name": "OpenArena",
+  "eggs": ["OpenArena"],
+  "query": {"protocol":"quake3"},
+  "actions": {"say":"say {text}","kick":"kick \"{player}\"","map":{"command":"map {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "server": {"format":"cvar","path":".openarena/baseoa/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"set sv_hostname","type":"text","label":["Server Name","Servername"],"help":"Name of the server shown in the server browser"},
+        {"at":"set g_motd","type":"text","label":["Message Of The Day","Nachricht des Tages"],"help":"Message shown to players when they connect","default":"Welcome to OpenArena!"},
+        {"at":"set g_password","type":"password","label":["Server Password","Passwort"],"help":"Password players need to join. Leave empty for no password"},
+        {"at":"set sv_maxclients","type":"number","min":1,"max":64,"unit":"players","label":"Maximum Players","help":"Maximum number of clients, bots included","default":"12"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"set g_gametype","type":"select","options":[["0","Free For All (default)"],["1","Tournament"],["3","Team Deathmatch"],["4","Capture The Flag"],["5","One Flag CTF"],["6","Overload"],["7","Harvester"],["8","Elimination"],["9","CTF Elimination"],["10","Last Man Standing"],["11","Double Domination"],["12","Domination"]],"label":"Game Type","help":"Game mode to play. Use maps that support the selected mode","default":"0"},
+        {"at":"set fraglimit","type":"number","min":0,"label":"Frag Limit","help":"Frags needed to win a match. 0 means no limit","default":"20"},
+        {"at":"set timelimit","type":"number","min":0,"unit":"minutes","label":["Time Limit","Zeitlimit"],"help":"Length of a match. 0 means no limit","default":"15"},
+        {"at":"set capturelimit","type":"number","min":0,"label":"Capture Limit","help":"Captures needed to win in flag game types. 0 means no limit","default":"8"},
+        {"at":"set g_friendlyfire","type":"switch","bools":["0","1"],"label":["Friendly Fire","Eigenbeschuss"],"help":"Allow team mates to damage each other","default":"0"},
+        {"at":"set g_allowVote","type":"switch","bools":["0","1"],"label":"Allow Voting","help":"Allow players to call votes","default":"1"}
+      ]
+    },
+    {
+      "label": "Bots",
+      "fields": [
+        {"at":"set bot_enable","type":"switch","bools":["0","1"],"label":"Enable Bots","help":"Allow bots on the server","default":"1"},
+        {"at":"set bot_minplayers","type":"number","min":0,"max":64,"label":"Minimum Players","help":"Bots are added until this many players are on the server. 0 disables automatic bots","default":"4"},
+        {"at":"set g_spskill","type":"select","options":[["1","1 (easiest)"],["2","2"],["3","3 (default)"],["4","4"],["5","5 (hardest)"]],"label":"Bot Skill","help":"Skill level of automatically added bots","default":"3"}
+      ]
+    },
+    {
+      "label": ["Advanced","Erweitert"],
+      "fields": [
+        {"at":"set sv_pure","type":"switch","bools":["0","1"],"label":"Pure Server","help":"Require clients to use the same game files as the server","default":"1"},
+        {"at":"set sv_allowDownload","type":"switch","bools":["0","1"],"label":"Allow Downloads","help":"Let clients download missing maps and files from the server","default":"1"},
+        {"at":"set sv_floodProtect","type":"switch","bools":["0","1"],"label":"Flood Protection","help":"Limit how fast players can send chat and commands","default":"1"}
+      ]
+    }
+  ]
+}

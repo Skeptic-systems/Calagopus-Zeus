@@ -1,0 +1,22 @@
+{
+  "id": "crestfallen-medieval-survival",
+  "name": "Crestfallen: Medieval Survival",
+  "eggs": ["Crestfallen: Medieval Survival"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["cfv4/Saved/Config/LinuxServer/Game.ini","cfv4/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance.BP_GameInstance_C","Official"],"type":"text","label":"Official Server","default":"False"},
+        {"at":["/Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance.BP_GameInstance_C","Server Name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that will appear in the server browser. Keep it short: Steam truncates long server names"},
+        {"at":["/Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance.BP_GameInstance_C","Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required for players to join the server. Default is no password"},
+        {"at":["/Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance.BP_GameInstance_C","MaxPlayer"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"50"},
+        {"at":["/Game/EasySurvivalRPG/Blueprints/Game/GameInstance/BP_GameInstance.BP_GameInstance_C","Pvp"],"type":"switch","bools":["False","True"],"label":["Enable PvP","PvP"],"help":"If set, PvP mode will be enabled on the server","default":"False"}
+      ]
+    }
+  ]
+}

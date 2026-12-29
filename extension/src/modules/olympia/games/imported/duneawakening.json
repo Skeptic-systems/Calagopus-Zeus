@@ -1,0 +1,126 @@
+{
+  "id": "duneawakening",
+  "name": "Dune Awakening",
+  "eggs": ["Dune Awakening"],
+  "files": {
+    "userengine": {"format":"ini","path":"state/ue5-saved/UserSettings/UserEngine.ini"},
+    "ondemand": {"format":"key-value","path":"state/ondemand.ini"}
+  },
+  "groups": [
+    {
+      "label": ["Server & Networking","Server und Netzwerk"],
+      "fields": [
+        {"at":"FlsServiceAuthToken","type":"password","label":"Self-Host Service Token","help":"Your Funcom Self-Host Service Token. Generate one at [account.duneawakening.com](https://account.duneawakening.com/) and paste it here (starts with `eyJ...`).","file":"ondemand"},
+        {"at":"WorldNameOverride","type":"text","label":"FLS World Name (override)","help":"Leave blank for new deployments. Set this only to reclaim the FLS WorldName bound to your Service Token by a previous deployment.","file":"ondemand"},
+        {"at":"WorldTitle","type":"text","label":"Server Display Title","help":"Name shown in Funcom's server browser. FLS caches titles for a few minutes after change.","file":"ondemand"},
+        {"at":"Region","type":"select","options":[["Asia","Asia","Asien"],["Europe","Europe","Europa"],["North America","North America","Nordamerika"],["Oceania","Oceania","Ozeanien"],["South America","South America","Südamerika"],["Europe Test","Europe Test"],["North America Test","North America Test"]],"label":"Region","help":"Geographic region the server is registered under with FLS. Must match what Funcom authorised for your JWT.","default":"Europe","file":"ondemand"},
+        {"at":"ProviderName","type":"text","label":"Provider Name","help":"Locked.","file":"ondemand"},
+        {"at":["ConsoleVariables.Bgd","ServerDisplayName"],"type":"text","label":"In-game Server Name","help":"Name shown to players in the in-game server browser and UI.","default":"Sietch Cubern","file":"userengine"},
+        {"at":["ConsoleVariables.Bgd","ServerLoginPassword"],"type":"password","label":"Server Login Password","help":"Optional. Players must enter this password to join. Leave blank to disable.","file":"userengine"},
+        {"at":"MaxConcurrentInstances","type":"number","label":"Max concurrent instances","help":"Hard cap on UE5 server instances running at once. Must be at least the always-warm map count and no more than the GamePort/IgwPort Range.","default":"8","file":"ondemand"},
+        {"at":"AutomaticStopDuration","type":"text","label":"Idle timeout before despawn","help":"How long an empty on-demand instance stays warm before despawn. Go-style duration (e.g. 30s, 5m, 1h); 0s despawns immediately.","default":"10m","file":"ondemand"},
+        {"at":"AlwaysWarmMaps","type":"text","label":"Always-warm maps","help":"Comma-separated maps kept running at all times. Survival_1 and Overmap are always kept (the director can't start them on demand). Other maps, including the Deep Desert and Polar Sink, start when a player travels there and stop when empty; list one here to skip the wait (Deep Desert ~15 GB RAM, Polar Sink ~14 GB).","default":"Survival_1,Overmap","file":"ondemand"},
+        {"at":"MqStartTimeout","type":"number","min":30,"max":1800,"unit":"seconds","label":"RabbitMQ startup timeout","help":"How long to wait for each internal RabbitMQ broker to start listening before the start is aborted. Raise this if start fails with 'RabbitMQ ... broker failed to listen' on slower hosts (e.g. Docker on Windows).","default":"180","file":"ondemand"}
+      ]
+    },
+    {
+      "label": ["Multipliers","Multiplikatoren"],
+      "fields": [
+        {"at":["ConsoleVariables.Dune","GlobalMiningOutputMultiplier"],"type":"number","label":"Mining Output","help":"Hand-mined resource yield scalar (1.0 = normal).","default":"1.0","file":"userengine"},
+        {"at":["ConsoleVariables.Dune","GlobalVehicleMiningOutputMultiplier"],"type":"number","label":"Vehicle Mining Output","help":"Vehicle-mining resource yield scalar.","default":"1.0","file":"userengine"},
+        {"at":["ConsoleVariables.SecurityZones","PvpResourceMultiplier"],"type":"number","label":"PvP Zone Resource","help":"Bonus resource scalar applied inside PvP-enabled zones.","default":"2.5","file":"userengine"},
+        {"at":["ConsoleVariables.dw","VehicleDurabilityDamageMultiplier"],"type":"number","label":"Vehicle Durability Damage","help":"Damage scalar to vehicle durability. 0 disables damage; 10 = max.","default":"1.0","file":"userengine"},
+        {"at":["ConsoleVariables.Vehicle","SandwormInvulnerabilitySecondsOnExit"],"type":"number","label":"Sandworm Invuln (Vehicle Exit) seconds","help":"Vehicle invulnerability window after exiting a vehicle.","default":"900.0","file":"userengine"},
+        {"at":["ConsoleVariables.Vehicle","SandwormInvulnerabilitySecondsOnServerRestart"],"type":"number","label":"Sandworm Invuln (Server Restart) seconds","help":"Vehicle invulnerability window after a server restart.","default":"7200.0","file":"userengine"}
+      ]
+    },
+    {
+      "label": "World & Combat",
+      "fields": [
+        {"at":["/Script/DuneSandbox.PvpPveSettings","m_bShouldForceEnablePvpOnAllPartitions"],"type":"switch","label":"Force PvP On All Partitions","help":"If enabled, every map allows PvP regardless of partition setting.","default":"False","file":"userengine"},
+        {"at":["/Script/DuneSandbox.SecurityZonesSubsystem","m_bAreSecurityZonesEnabled"],"type":"switch","label":"Security Zones Enabled","help":"Disable to allow PvP and abilities everywhere on the map (no safe zones).","default":"True","file":"userengine"},
+        {"at":["ConsoleVariables.Vehicle","SandwormCollisionInteraction"],"type":"switch","label":"Sandworm Vehicle Collision","help":"Sandworms can push/damage vehicles.","default":"False","file":"userengine"},
+        {"at":["ConsoleVariables.Sandstorm","Enabled"],"type":"switch","label":"Sandstorms Enabled","help":"Enable sandstorm weather events.","default":"True","file":"userengine"},
+        {"at":["ConsoleVariables.Sandstorm.Treasure","Enabled"],"type":"switch","label":"Sandstorm Treasure Drops","help":"Loot drops during sandstorms.","default":"True","file":"userengine"},
+        {"at":["ConsoleVariables.sandworm.dune","Enabled"],"type":"switch","label":"Sandworms Enabled","help":"Enable sandworm spawns.","default":"True","file":"userengine"},
+        {"at":["ConsoleVariables.Sandworm","SandwormDangerZonesEnabled"],"type":"switch","label":"Sandworm Danger Zones","help":"Visible danger zones where sandworms can attack.","default":"True","file":"userengine"},
+        {"at":["/Script/DuneSandbox.SandStormConfig","m_bCoriolisAutoSpawnEnabled"],"type":"switch","label":"Coriolis Storm Auto-Spawn","default":"True","file":"userengine"}
+      ]
+    },
+    {
+      "label": "Persistence and Building",
+      "fields": [
+        {"at":["/DeteriorationSystem.ItemDeteriorationConstants","UpdateRateInSeconds"],"type":"number","label":"Item Deterioration Rate","help":"Item deterioration tick interval in seconds. 0 disables decay; 10 = fastest.","default":"1.0","file":"userengine"},
+        {"at":["/Script/DuneSandbox.BuildingSettings","m_MaxNumLandclaimSegments"],"type":"number","label":"Max Landclaim Segments","help":"Maximum number of land-claim flags a player may own.","default":"6","file":"userengine"},
+        {"at":["/Script/DuneSandbox.BuildingSettings","m_BuildingBlueprintMaxExtensions"],"type":"number","label":"Building Blueprint Max Extensions","help":"How many times a blueprinted building can be extended.","default":"4","file":"userengine"},
+        {"at":["/Script/DuneSandbox.BuildingSettings","m_BaseBackupMaxExtensions"],"type":"number","label":"Base Backup Max Extensions","help":"How many times a base backup can be extended.","default":"8","file":"userengine"},
+        {"at":["/Script/DuneSandbox.BuildingSettings","m_bBuildingRestrictionLimitsEnabled"],"type":"switch","label":"Building Restriction Limits","help":"Enforce limits on what may be built (e.g. inside dungeons).","default":"True","file":"userengine"}
+      ]
+    },
+    {
+      "label": ["Steam Downloads","Steam-Downloads"],
+      "fields": [
+        {"at":"ReleaseVersion","type":"select","options":[["3104830","Public Test (PTC)"],["4754530","Production (default)"]],"label":"Server Build","help":"Selects which Dune Awakening server build to install: the live Production release, or the Public Test (PTC) build. Re-run an update after changing this.","default":"4754530","file":"ondemand"}
+      ]
+    },
+    {
+      "label": ["Crafting & Harvesting","Herstellen und Ernten"],
+      "fields": [
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","CraftingTimeMultiplier"],"type":"number","label":"Crafting & Refining Time","help":"Multiplier on crafting and refining time. 0 = instant, 1 = normal, up to 5. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","CraftingCost"],"type":"number","label":"Crafting Cost","help":"Multiplier on crafting material costs. 0 removes crafting costs; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","BuildingCostMultiplier"],"type":"number","label":"Building Cost","help":"Multiplier on building material costs. 0 removes building costs; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","InventoryVolumeMultiplier"],"type":"number","label":"Inventory Volume","help":"Higher = players carry more. 0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","WaterExtractionRate"],"type":"number","label":"Water Extraction Time","help":"Lower = water extraction takes longer. 0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","ResourceRespawnSpeed"],"type":"number","label":"Resource Respawn Speed","help":"Higher = resource nodes respawn sooner. 0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","LootRespawnSpeed"],"type":"number","label":"Loot Respawn Time","help":"Higher = loot containers take longer to respawn. 0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","FuelBurnTimeMultiplier"],"type":"number","label":"Fuel Burn Time Multiplier","help":"Multiplier on fuel. 0 removes fuel burn; up to 10. 10 is more burn time per fuel cell (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"}
+      ]
+    },
+    {
+      "label": ["Combat & Progression","Kampf und Fortschritt"],
+      "fields": [
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","PlayerDamageToPlayer"],"type":"number","label":"Player Damage to Players","help":"0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","PlayerDamageToNPC"],"type":"number","label":"Player Damage to NPCs","help":"0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","PlayerDamageToVehicle"],"type":"number","label":"Player Damage to Vehicles","help":"0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","PVPDamageStructures"],"type":"number","label":"PvP Damage to Unshielded Bases","help":"How much damage players deal to unshielded bases. 0 = structures take no PvP damage; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","NPCHealth"],"type":"number","label":"NPC Health","help":"0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","NPCDamageToPlayer"],"type":"number","label":"NPC Damage to Players","help":"0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","NPCDamageToNPC"],"type":"number","label":"NPC Damage to NPCs","help":"0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","NPCRespawnMultiplier"],"type":"number","label":"NPC Respawn Speed","help":"Higher = NPCs respawn sooner. 0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","PlayerShieldDamageAbsorptionMultiplier"],"type":"number","label":"Player Shield Strength","help":"Higher = player shields last longer. 0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","NPCShieldDamageAbsorptionMultiplier"],"type":"number","label":"NPC Shield Strength","help":"Higher = NPC shields last longer. 0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","PlayerStaminaDrain"],"type":"number","label":"Stamina Drain","help":"Higher = stamina drains faster. 0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","GlobalXpMultiplier"],"type":"number","label":"Global XP","help":"0 = no XP; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","CombatXp"],"type":"number","label":"Combat XP","help":"0 = no combat XP; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","GatheringXp"],"type":"number","label":"Gathering XP","help":"0 = no gathering XP; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","MissionXp"],"type":"number","label":"Mission XP","help":"0 = no mission XP; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","IntelPointsGainMultiplier"],"type":"number","label":"Intel Points Gain","help":"0 = no Intel Points; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","ItemDurabilityDrainMultiplier"],"type":"number","label":"Item Durability Drain","help":"0 = items never wear out; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","bEnableItemMaxDurabilityLoss"],"type":"switch","bools":["False","True"],"label":"Item Max Durability Loss","help":"Whether repairs permanently reduce an item's maximum durability. (UserServerCustomSettings.ini; applies on next server start.)","default":"True","file":"userengine"}
+      ]
+    },
+    {
+      "label": ["Survival","Überleben"],
+      "fields": [
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","HeatBuildupRate"],"type":"number","label":"Heat Buildup","help":"0 disables heat buildup; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","ThirstMultiplier"],"type":"number","label":"Thirst","help":"0 disables thirst; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","DropEquipmentOnDeath"],"type":"select","options":[["Default","Default (game rules)"],["All","All items"],["Backpack","Backpack only"],["None","Nothing","Nichts"]],"label":"Drop on Death","help":"What a player drops when they die. (UserServerCustomSettings.ini; applies on next server start.)","default":"Default","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","SandwormConsequences"],"type":"select","options":[["Default","Default (game rules)"],["All","All items"],["Backpack","Backpack only"],["None","Nothing","Nichts"]],"label":"Sandworm Consequences","help":"What a player loses when eaten by a sandworm. (UserServerCustomSettings.ini; applies on next server start.)","default":"All","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","PlayerDeathLootRule"],"type":"select","options":[["DependsOnSecurityZone","Depends on security zone"],["NeverAllowOtherPlayers","Never other players"],["AlwaysAllowOtherPlayers","Always allow other players"]],"label":"Death Loot Access","help":"Who may loot a dead player's drop. (UserServerCustomSettings.ini; applies on next server start.)","default":"DependsOnSecurityZone","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","bAllowDynamicBuildingDamage"],"type":"switch","bools":["False","True"],"label":"Environmental Building Damage","help":"Whether buildings take damage from sandstorms, decay and other environmental sources. (UserServerCustomSettings.ini; applies on next server start.)","default":"True","file":"userengine"}
+      ]
+    },
+    {
+      "label": "Building & Landsraad",
+      "fields": [
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","BuildingPieceLimitMultiplier"],"type":"number","label":"Building Piece Limit","help":"Multiplier on the per-base building piece limit. 0.1 to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","bBuildingInfiniteStability"],"type":"switch","bools":["False","True"],"label":"Infinite Building Stability","help":"Ignore structural stability when building. (UserServerCustomSettings.ini; applies on next server start.)","default":"False","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","BaseBackupToolTimeRestriction"],"type":"number","label":"Base Backup Window (hours)","help":"How long after a base was built or last backed up its sub-fief console can still be backed up. (UserServerCustomSettings.ini; applies on next server start.)","default":"16.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","LandsraadContributionMultiplier"],"type":"number","label":"Landsraad Contribution","help":"0 = no Landsraad contribution; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","LandsraadSpecializationXpMultiplier"],"type":"number","label":"Landsraad Specialization XP","help":"0 = no specialization XP from the Landsraad; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","LandsraadFactionStandingMultiplier"],"type":"number","label":"Landsraad Faction Standing","help":"0 = faction standing never changes; up to 10. (UserServerCustomSettings.ini; applies on next server start.)","default":"1.000000","file":"userengine"},
+        {"at":["/Script/DuneSandbox.UserServerCustomSettings","bLandsraadDisableDecreeRerollLimit"],"type":"switch","bools":["False","True"],"label":"Unlimited Decree Rerolls","help":"Remove the limit on Landsraad decree rerolls. (UserServerCustomSettings.ini; applies on next server start.)","default":"False","file":"userengine"}
+      ]
+    }
+  ]
+}

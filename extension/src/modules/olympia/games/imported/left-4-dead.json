@@ -1,0 +1,50 @@
+{
+  "id": "left-4-dead",
+  "name": "Left 4 Dead",
+  "eggs": ["Left 4 Dead"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick \"{player}\"","say":"say {text}","map":{"command":"changelevel {text}","label":["Change map","Karte wechseln"]}},
+  "files": {
+    "server": {"format":"cvar","path":"left4dead/cfg/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"rcon_password","type":"text","label":["RCON Password","RCON-Passwort"]},
+        {"at":"hostname","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that appears in the server list"},
+        {"at":"sv_search_key","type":"text","label":"Server Search Key","help":"Sets a search key for finding the server in the lobby"},
+        {"at":"sv_tags","type":"text","label":["Server Tags","Tags"],"help":"Comma-separated list of server tags that give additional information about the server in the server browser"},
+        {"at":"sv_steamgroup","type":"text","label":["Server Steam Group","Steam-Gruppe"],"help":"Sets the ID of the steam group that the server belongs to. You can find your group's ID on the admin profile page in the steam community"},
+        {"at":"motd_enabled","type":"switch","bools":["0","1"],"label":"Enable MOTD","help":"If set, the server message of the day (MOTD) will be shown to clients when they connect. Configure the MOTD in 'left4dead/motd.txt'","default":"1"},
+        {"at":"sv_lan","type":"switch","bools":["0","1"],"label":["LAN Server","Nur im lokalen Netz"],"help":"If enabled, the server will operate as a LAN server: no heartbeat, no authentication, and no non-class C addresses","default":"0"},
+        {"at":"sv_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":"sv_gametypes","type":"text","label":"Allowed Game Modes","help":"Sets a comma-separated list of game modes allowed on the server. Choose from: coop, survival, versus, teamversus","default":"coop,survival,versus,teamversus"},
+        {"at":"mp_gamemode","type":"select","options":[["coop","Co-op"],["versus","Versus"],["survival","Survival"],["teamversus","Team Versus"]],"label":"Initial Game Mode","help":"Sets the game mode to start the server with. Should be one of the Allowed Game Modes","default":"coop"},
+        {"at":"sv_region","type":"select","options":[["0","East Coast US"],["1","West Coast US"],["2","South America","Südamerika"],["3","Europe","Europa"],["4","Asia","Asien"],["5","Australia"],["6","Middle East","Naher Osten"],["7","Africa","Afrika"],["255","World"],["-1","No region"]],"label":["Server Region","Region"],"help":"Sets the server region shown in the server browser","default":"-1"},
+        {"at":"sv_visiblemaxplayers","type":"number","min":-1,"unit":"players","label":["Visible Player Limit","Angezeigte Spielerplätze"],"help":"Sets the maximum players reported to prospective clients, regardless of the Player Limit. -1 = do not override","default":"-1"},
+        {"at":"sv_allow_lobby_connect_only","type":"switch","bools":["0","1"],"label":"Allow Lobby Connect Only","help":"Allow only connections to the server from the matchmaking lobby, and no direct connections","default":"0"},
+        {"at":"sv_pure_kick_clients","type":"switch","bools":["0","1"],"label":["Kick Clients On Pure Server","Spieler mit veränderten Dateien kicken"],"help":"If enabled, the server will kick clients with mismatching files. Otherwise, it will issue a warning to the clients","default":"0"},
+        {"at":"sv_consistency","type":"switch","bools":["0","1"],"label":"Require File Consistency","help":"If set, the server will enforce file consistency for critical files","default":"1"},
+        {"at":"sv_cheats","type":"switch","bools":["0","1"],"label":["Enable Cheats","Cheats"],"help":"If set, cheat convars will be allowed to be used on the server","default":"0"},
+        {"at":"sv_downloadurl","type":"text","label":["Fast Download URL","Adresse für schnelle Downloads"],"help":"Sets the URL for clients to download custom content from, instead of sourcing the content from the server. This allows for faster downloads"},
+        {"at":"sv_minrate","type":"number","min":0,"max":30000,"unit":"bytes/second","label":["Minimum Client Rate","Kleinste Datenrate pro Spieler"],"help":"Sets the minimum allowable bandwidth rate a client may have set when connected to the server. 0 = no minimum","default":"5000"},
+        {"at":"sv_maxrate","type":"number","min":0,"max":30000,"unit":"bytes/second","label":["Maximum Client Rate","Höchste Datenrate pro Spieler"],"help":"Sets the maximum allowable bandwidth rate a client may have set when connected to the server. 0 = no limit","default":"0"},
+        {"at":"sv_forcepreload","type":"switch","bools":["0","1"],"label":["Force Preload","Alles vorab laden"],"help":"If set, server side preloading will be forced","default":"0"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"z_difficulty","type":"select","options":[["Easy","Easy","Leicht"],["Normal","Normal"],["Hard","Advanced (Hard)"],["Impossible","Expert (Impossible)"]],"label":["Difficulty Level","Schwierigkeit"],"help":"Sets the game difficulty level","default":"Normal"},
+        {"at":"sv_pausable","type":"switch","bools":["0","1"],"label":["Allow Players To Pause Server","Spieler dürfen pausieren"],"help":"If set, players will be able to pause the server. Not recommended","default":"0"},
+        {"at":"sv_allow_wait_command","type":"switch","bools":["0","1"],"label":["Allow Wait Command","Befehl „wait“ erlauben"],"help":"If enabled, the wait command will be allowed on clients connected to the server. Recommended to keep disabled to prevent server crash exploits","default":"1"},
+        {"at":"sv_voiceenable","type":"switch","bools":["0","1"],"label":["Enable Voice Communication","Sprachchat"],"default":"1"},
+        {"at":"sv_alltalk","type":"switch","bools":["0","1"],"label":["Allow All Talk","Beide Teams hören sich"],"help":"If enabled, players can communicate with all other players, with no team restrictions","default":"0"},
+        {"at":"mp_roundlimit","type":"number","label":"Versus Round Limit","help":"Sets the number of rounds to play for the versus game mode","default":"3"},
+        {"at":"sv_alternateticks","type":"switch","bools":["0","1"],"label":["Alternate Ticks","Nur jeden zweiten Tick rechnen"],"help":"If set, the server only simulates entities on even numbered ticks","default":"0"}
+      ]
+    }
+  ]
+}

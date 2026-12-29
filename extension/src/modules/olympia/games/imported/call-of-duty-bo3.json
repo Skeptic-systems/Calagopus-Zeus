@@ -1,0 +1,52 @@
+{
+  "id": "call-of-duty-bo3",
+  "name": "Call of Duty: Black Ops III (T7x)",
+  "eggs": ["Call of Duty: Black Ops III (T7x)"],
+  "files": {
+    "server": {"format":"cvar","prefix":"set","path":"UnrankedServer/zone/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"rcon_password","type":"text","label":["RCON Password","RCON-Passwort"],"file":"server"},
+        {"at":"GameMode","type":"select","options":[["+exec server.cfg","Multiplayer"],["+exec server_zm.cfg","Zombies"],["+exec server_cp.cfg","Campaign"]],"label":["Game Mode","Spielmodus"],"default":"+exec server.cfg","file":"server"},
+        {"at":"live_steam_server_name","type":"text","label":["Server Name","Servername"],"help":"Sets the server name as it appears on the server list. Supports colour codes (^1 to ^9, ^0)","file":"server"},
+        {"at":"live_steam_server_description","type":"text","label":["Server Description","Beschreibung"],"help":"Sets the server description as it appears on the server list","file":"server"},
+        {"at":"g_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to join the server. Empty = no password","file":"server"},
+        {"at":"com_maxclients","type":"number","min":1,"max":18,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players allowed on the server at one time. Applies to all three game mode config files: up to 18 for Multiplayer, set 4 or fewer for Zombies and Campaign","default":"18","file":"server"},
+        {"at":"sv_privateClients","type":"number","min":0,"max":18,"unit":"slots","label":"Private Slots","help":"Sets the number of player slots reserved for private clients","default":"0","file":"server"},
+        {"at":"lobby_min_players","type":"number","min":1,"max":4,"unit":"players","label":"Minimum Players To Start","help":"Sets the number of players needed before a Zombies or Campaign match starts","default":"1","file":"server"},
+        {"at":"sv_skip_lobby","type":"switch","bools":["0","1"],"label":"Skip Lobby","help":"If enabled, the server loads the map straight away instead of waiting in the lobby. Disable to use playlists (currently needed for custom maps)","default":"1","file":"server"}
+      ]
+    },
+    {
+      "label": ["Connection","Verbindung"],
+      "fields": [
+        {"at":"sv_lanonly","type":"switch","bools":["0","1"],"label":"LAN Only","help":"If enabled, the server is not listed on the public server list and only accepts LAN players","default":"0","file":"server"},
+        {"at":"sv_timeout","type":"number","min":1,"unit":"seconds","label":"Connection Timeout","help":"Sets how long a client can stop responding before it is disconnected","default":"30","file":"server"},
+        {"at":"sv_reconnectlimit","type":"number","min":0,"label":"Reconnect Limit","help":"Sets how many times a client can try to reconnect","default":"3","file":"server"},
+        {"at":"sv_pure","type":"switch","bools":["0","1"],"label":"Pure Server","help":"If enabled, the server verifies clients' game files","default":"0","file":"server"},
+        {"at":"sv_floodProtect","type":"switch","bools":["0","1"],"label":"Chat Flood Protection","help":"If enabled, players are stopped from spamming chat","default":"1","file":"server"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":"scr_teambalance","type":"switch","bools":["0","1"],"label":"Team Balance","help":"If enabled, teams are auto-balanced (Multiplayer)","default":"1","file":"server"},
+        {"at":"cg_thirdPerson","type":"switch","bools":["0","1"],"label":"Third Person","help":"If enabled, players use a third-person camera","default":"0","file":"server"},
+        {"at":"g_deadChat","type":"switch","bools":["0","1"],"label":"Dead Chat Visible","help":"If enabled, dead players' chat messages can be seen by everyone","default":"0","file":"server"},
+        {"at":"scr_firstGumFree","type":"switch","bools":["0","1"],"label":"First Gobblegum Free","help":"If enabled, the first Gobblegum costs nothing instead of 500 points (Zombies)","default":"1","file":"server"}
+      ]
+    },
+    {
+      "label": "Bots",
+      "fields": [
+        {"at":"bot_maxallies","type":"number","min":0,"max":18,"unit":"bots","label":"Allied Bots","help":"Sets the number of bots on the friendly team (Multiplayer)","default":"0","file":"server"},
+        {"at":"bot_maxAxis","type":"number","min":0,"max":18,"unit":"bots","label":"Axis Bots","help":"Sets the number of bots on the enemy team (Multiplayer)","default":"0","file":"server"},
+        {"at":"bot_maxFree","type":"number","min":0,"max":18,"unit":"bots","label":"Free-For-All Bots","help":"Sets the number of bots in free-for-all modes (Multiplayer)","default":"0","file":"server"},
+        {"at":"bot_difficulty","type":"select","options":[["0","Easy","Leicht"],["1","Normal"],["2","Hard","Schwer"],["3","Veteran"]],"label":"Bot Difficulty","help":"Sets the skill level of bots","default":"1","file":"server"}
+      ]
+    }
+  ]
+}

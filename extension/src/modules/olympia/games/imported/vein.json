@@ -1,0 +1,25 @@
+{
+  "id": "vein",
+  "name": "VEIN",
+  "eggs": ["VEIN"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "game": {"format":"ini","path":["Vein/Saved/Config/LinuxServer/Game.ini","Vein/Saved/Config/WindowsServer/Game.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/Vein.VeinGameSession","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server that is shown in the server browser"},
+        {"at":["/Script/Vein.VeinGameSession","ServerDescription"],"type":"text","label":["Server Description","Beschreibung"],"help":"Sets the description of the server that is shown in the server browser"},
+        {"at":["/Script/Vein.VeinGameSession","bPublic"],"type":"switch","bools":["False","True"],"label":["Make Server Public","In der Serverliste zeigen"],"help":"If enabled, the server will be listed in the server browser","default":"True"},
+        {"at":["/Script/Vein.VeinGameSession","Password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password"},
+        {"at":["/Script/Engine.GameSession","MaxPlayers"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"16"},
+        {"at":["OnlineSubsystemSteam","bVACEnabled"],"type":"switch","bools":["0","1"],"label":"Enable Valve Anti-Cheat","help":"If set, Valve Anti-Cheat (VAC) will be enabled","default":"0"},
+        {"at":["/Script/Vein.VeinGameSession","HeartbeatInterval"],"type":"number","unit":"seconds","label":"Heartbeat Interval","help":"Sets the interval between server heartbeats","default":"5.0"},
+        {"at":["/Script/Vein.ServerSettings","GS_ShowScoreboardBadges"],"type":"switch","bools":["0","1"],"label":"Show Admin Scoreboard Badges","help":"If set, scoreboard badges will be shown for admins and super admins","default":"0"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "id": "barotrauma",
+  "name": "Barotrauma",
+  "eggs": ["Barotrauma"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "actions": {"kick":"kick \"{player}\"","ban":"ban \"{player}\"","say":"say {text}"},
+  "files": {
+    "serversettings": {"format":"xml","exclusive":true,"path":"serversettings.xml"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["serversettings","@autorestart"],"type":"text","label":"Auto Restart","default":"false"},
+        {"at":["serversettings","@name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as it appears in the server browser"},
+        {"at":["serversettings","@ServerMessage"],"type":"text","label":"Server Message","help":"Sets the text displayed in the server's info box","default":"Welcome to Barotrauma!"},
+        {"at":["serversettings","@IsPublic"],"type":"switch","bools":["False","True"],"label":["Make Server Public","In der Serverliste zeigen"],"help":"If enabled, the server will show on the server browser","default":"True"},
+        {"at":["serversettings","@Language"],"type":"select","options":[["Czech","čeština"],["Danish","dansk"],["German","Deutsch"],["English","English","Englisch"],["Spanish","Español"],["Finnish","suomi"],["French","Français"],["Italian","Italiano"],["Japanese","日本語"],["Korean","한국어"],["Dutch","Nederlands"],["Norwegian","norsk"],["Polish","Polski"],["European Portuguese","português"],["Brazilian Portuguese","português brasileiro"],["Russian","Русский"],["Swedish","Svenska"],["Turkish","Türkçe"],["Ukrainian","украї́нська мо́ва"],["Chinese","中文"]],"label":"Server Language","default":"English"},
+        {"at":["serversettings","@password"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server"},
+        {"at":["serversettings","@MaxPlayers"],"type":"number","min":1,"max":16,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the number of players allowed to join the server at one time","default":"10"},
+        {"at":["serversettings","@LevelDifficulty"],"type":"number","min":0,"max":100,"label":"Level Difficulty","help":"Sets the level difficulty. 0 = easiest, 100 = hellish","default":"20"},
+        {"at":["serversettings","@MissionType"],"type":"text","label":"Allowed Mission Types","help":"Sets a comma-separated list of mission types for the server. If multiple are selected the server randomly chooses one (PvP Game Mode can only run Combat). Select from Salvage, Monster, Cargo, Beacon, Nest, Mineral, Combat, AbandonedOutpost, Escort, Pirate, ScanAlienRuins, ClearAlienRuins, All","default":"All"},
+        {"at":["serversettings","@SelectedSubmarine"],"type":"text","label":"Selected Submarine","help":"Sets the submarine that will be used in a round. If empty, the server alphabetically picks the first submarine"},
+        {"at":["serversettings","@SubSelectionMode"],"type":"select","options":[["Manual","Manual (default)"],["Random","Random"],["Vote","Vote"]],"label":"Submarine Selection Mode","help":"Sets how the next submarine should be chosen. Manual = only a client with the SelectSub permission can select. Random = submarine is randomly picked. Vote = all players can vote","default":"Manual"},
+        {"at":["serversettings","@HiddenSubs"],"type":"text","label":"Hidden Submarines","help":"Sets a comma-separated list of submarines to be hidden from selection/purchase"},
+        {"at":["serversettings","@SelectedShuttle"],"type":"text","label":"Selected Shuttle","help":"Sets the respawn shuttle that will be used in a round. If empty, the server alphabetically picks the first shuttle"},
+        {"at":["serversettings","@GameModeIdentifier"],"type":"select","options":[["sandbox","Sandbox (default)"],["mission","Mission"],["pvp","PvP"],["multiplayercampaign","Campaign"]],"label":"Default Game Mode","help":"Sets the default game mode, which will apply unless changed via the method set under \"Game Mode Selection Method\"","default":"sandbox"},
+        {"at":["serversettings","@ModeSelectionMode"],"type":"select","options":[["Manual","Manual (default)"],["Random","Random"],["Vote","Vote"]],"label":"Game Mode Selection Method","help":"Sets how the game mode can be changed. Manual = only a client with the SelectMode permission can select. Random = game mode is randomised. Vote = all players can vote","default":"Manual"},
+        {"at":["serversettings","@VoiceChatEnabled"],"type":"switch","bools":["False","True"],"label":["Enable Voice Chat","Sprachchat"],"help":"If enabled, players will be able to use voice chat","default":"True"},
+        {"at":["serversettings","@StartWhenClientsReady"],"type":"switch","bools":["False","True"],"label":"Start When Players Ready","help":"If enabled, the server will automatically start a round if enough players are ready, based on the \"Minimum Player Ready Ratio\". Otherwise, the round must be manually started","default":"False"},
+        {"at":["serversettings","@StartWhenClientsReadyRatio"],"type":"number","min":0,"max":1,"label":"Minimum Player Ready Ratio","help":"Sets the minimum ratio of players required to be ready for a round to be automatically started, if \"Start When Ready\" is set","default":"0.8"},
+        {"at":["serversettings","@AllowSpectating"],"type":"switch","bools":["False","True"],"label":"Allow Spectating","help":"If enabled, dead players can spectate. Otherwise, they are sent into the lobby","default":"True"},
+        {"at":["serversettings","@KickAFKTime"],"type":"number","min":0,"unit":"seconds","label":"AFK Kick Time","help":"Sets the amount of time a player must be AFK to be auto-kicked","default":"600"},
+        {"at":["serversettings","@KillDisconnectedTime"],"type":"number","min":0,"unit":"seconds","label":"Kill Disconnection Time","help":"Sets the amount of time a player must be disconnected from their body for the character to be killed","default":"300"},
+        {"at":["serversettings","@RandomizeSeed"],"type":"switch","bools":["False","True"],"label":"Randomize Seed Between Rounds","help":"If enabled, the server will generate a new seed each round","default":"True"},
+        {"at":["serversettings","@AllowFileTransfers"],"type":"switch","bools":["False","True"],"label":"Share Files With Players","help":"If enabled, the server will send missing files to clients (currently only .sub files). Otherwise, if a client is missing required files they cannot spawn and will be sent back into the lobby","default":"True"},
+        {"at":["serversettings","@AllowModDownloads"],"type":"switch","bools":["False","True"],"label":"Allow Mod Downloads","help":"If enabled, clients will be able to download required mods from the server. Otherwise they will need to obtain the mods themselves","default":"True"},
+        {"at":["serversettings","@VoteTimeout"],"type":"number","min":1,"unit":"seconds","label":"Voting Timeout","help":"Sets the timeout that applies to voting","default":"30"},
+        {"at":["serversettings","@AllowedClientNameChars"],"type":"text","label":"Allowed Client Name Characters","help":"Sets the characters approved for use in a client name. Enter as UTF-16 character code ranges. More information can be found [here](https://barotraumagame.com/wiki/Serversettings.xml)","default":"32-33,38-46,48-57,65-90,91-91,93-93,95-122,192-255,384-591,1024-1279,4352-4607,44032-55215,19968-21327,21329-40959,13312-19903,131072-173791,173824-178207,178208-183983,63744-64255,194560-195103"},
+        {"at":["serversettings","@SaveServerLogs"],"type":"switch","bools":["False","True"],"label":"Save Server Logs","help":"If enabled, server logs will be saved in the ServerLogs folder upon server shutdown","default":"True"},
+        {"at":["serversettings","@LinesPerLogFile"],"type":"number","min":1,"label":"Log File Length","help":"Sets the number of lines generated in a log file before it is rotated","default":"800"},
+        {"at":["serversettings","@TickRate"],"type":"number","min":1,"label":"Server Tickrate","default":"20"},
+        {"at":["serversettings","@enableupnp"],"type":"switch","label":["Enable UPnP","UPnP"],"help":"If set, UPnP will be enabled on the server. Requires a UPnP-enabled router to function","default":"false"}
+      ]
+    },
+    {
+      "label": ["Gameplay","Spiel"],
+      "fields": [
+        {"at":["serversettings","@PlayStyle"],"type":"select","options":[["Serious","Serious"],["Casual","Casual (default)"],["Roleplay","Roleplay"],["Rampage","Rampage"],["SomethingDifferent","Something Different"]],"label":"Play Style","help":"Sets the server play style displayed in the server browser and lobby","default":"Casual"},
+        {"at":["serversettings","@AllowEndVoting"],"type":"switch","bools":["False","True"],"label":"Allow Round End Vote","help":"If enabled, players can vote to end the round","default":"True"},
+        {"at":["serversettings","@EndVoteRequiredRatio"],"type":"number","min":0,"max":1,"label":"Minimum Round End Vote Ratio","help":"Sets the minimum proportion of round end votes required to end a round (if Round End Vote is enabled)","default":"0.6"},
+        {"at":["serversettings","@AllowRespawn"],"type":"switch","bools":["False","True"],"label":"Allow Respawning","help":"If enabled, respawning of dead players will be allowed. Otherwise, dead players will have to spectate until the round ends","default":"True"},
+        {"at":["serversettings","@RespawnInterval"],"type":"number","min":1,"max":10000,"unit":"seconds","label":"Respawn Interval","help":"Sets the time between each respawn wave","default":"300"},
+        {"at":["serversettings","@MinRespawnRatio"],"type":"number","min":0,"max":1,"label":"Minimum Respawn Ratio","help":"Sets the minimum proportion of dead/spectating players required for the respawn timer to start","default":"0.2"},
+        {"at":["serversettings","@SkillLossPercentageOnDeath"],"type":"number","min":0,"max":100,"unit":"%","label":"Skill Loss On Death","help":"Sets the percentage of a player's skill level that is lost on death","default":"50"},
+        {"at":["serversettings","@UseRespawnShuttle"],"type":"switch","bools":["False","True"],"label":"Enable Respawn Shuttle","help":"If enabled, respawning players may spawn in a shuttle away from the main submarine and must dock or otherwise merge with the crew. Otherwise, players are spawned in the submarine on certain job spawnpoints, depending on their job","default":"True"},
+        {"at":["serversettings","@MaxTransportTime"],"type":"number","min":1,"max":10000,"unit":"seconds","label":"Maximum Respawn Transport Duration","help":"Sets the maximum time the respawn shuttle has to dock to the submarine. If time runs out before the shuttle docks it will automatically return to the first outpost","default":"180"},
+        {"at":["serversettings","@LosMode"],"type":"select","options":[["None","None","Keine"],["Transparent","Transparent (default)"],["Opaque","Opaque"]],"label":"Line Of Sight Effect Mode","help":"Sets the line of sight (LOS) effect mode","default":"Transparent"},
+        {"at":["serversettings","@ShowEnemyHealthBars"],"type":"select","options":[["Showall","Show all (default)"],["BossHealthBarsOnly","Show only boss health"],["HideAll","Hide all"]],"label":"Show Enemy Health Bars","help":"Sets whether enemies' health status is shown, via health bars above their heads","default":"Showall"},
+        {"at":["serversettings","@TraitorProbability"],"type":"number","min":0,"max":100,"unit":"%","label":"Traitor Probability","help":"Sets the percentage probability that a traitor will be on board","default":"0"},
+        {"at":["serversettings","@TraitorDangerLevel"],"type":"number","min":1,"label":"Traitor Danger Level","help":"Sets the severity of damage a traitor’s work is likely to cause during a round","default":"1"},
+        {"at":["serversettings","@TraitorsMinPlayerCount"],"type":"number","min":1,"unit":"players","label":"Traitor Minimum Player Count","help":"Sets the minimum number of players required for a traitor to be picked","default":"1"},
+        {"at":["serversettings","@MinPercentageOfPlayersForTraitorAccusation"],"type":"number","min":0,"max":100,"unit":"%","label":"Traitor Accusation Minimum Player Percentage","help":"Sets the minimum required percentage of players who must vote in favour to successfully accuse a traitor","default":"50"},
+        {"at":["serversettings","@MaximumMoneyTransferRequest"],"type":"number","min":0,"label":"Maximum Money Transfer Request","help":"Sets how much money players are allowed to request from the bank. 0 = money requests disabled","default":"999999"},
+        {"at":["serversettings","@LootedMoneyDestination"],"type":"select","options":[["Bank","Bank (default)"],["Wallet","Looter's personal wallet"]],"label":"Looted Money Destination","help":"Sets where looted money should be sent","default":"Bank"},
+        {"at":["serversettings","@AllowRagdollButton"],"type":"switch","bools":["False","True"],"label":"Allow Ragdoll Button","help":"If enabled, players can ragdoll on their own if they hold the button down. Otherwise, players must be stunned (or be dead) to ragdoll","default":"True"},
+        {"at":["serversettings","@BotCount"],"type":"number","min":0,"unit":"bots","label":"Bot Count","help":"Sets the number of bots that should be spawned in a round. This is limited by the \"Maximum Bot Count\"","default":"0"},
+        {"at":["serversettings","@MaxBotCount"],"type":"number","min":0,"max":16,"unit":"bots","label":"Maximum Bot Count","help":"Sets the maximum number of allowed bots in a round","default":"0"},
+        {"at":["serversettings","@BotSpawnMode"],"type":"select","options":[["Normal","Normal (default)","Normal (Standard)"],["Fill","Fill"]],"label":"Bot Spawn Mode","help":"Sets how bots should be spawned. Normal = bots fill the amount of slots set in \"Bot Count\". Fill = bots skip that value and fully fill empty player slots","default":"Normal"},
+        {"at":["serversettings","@DisableBotConversations"],"type":"switch","bools":["False","True"],"label":"Disable Bot Conversations","help":"If set, bot conversations will not be allowed","default":"False"}
+      ]
+    },
+    {
+      "label": "Anti-Griefing",
+      "fields": [
+        {"at":["serversettings","@AllowFriendlyFire"],"type":"switch","bools":["False","True"],"label":"Allow Friendly Fire","help":"If enabled, friendly fire between players will be allowed (they can deal damage to each other)","default":"True"},
+        {"at":["serversettings","@KillableNPCs"],"type":"switch","bools":["False","True"],"label":"Enable Killable Outpost NPCs","help":"If enabled, outpost NPCs will be able to be killed","default":"True"},
+        {"at":["serversettings","@DestructibleOutposts"],"type":"switch","bools":["False","True"],"label":"Enable Destructible Outposts","help":"If enabled, outposts will be destructible (able to take damage)","default":"False"},
+        {"at":["serversettings","@LockAllDefaultWires"],"type":"switch","bools":["False","True"],"label":"Lock All Default Wires","help":"If set, the ability to disconnect or change any default wires in a submarine will be disabled","default":"False"},
+        {"at":["serversettings","@AllowRewiring"],"type":"switch","bools":["False","True"],"label":"Allow Rewiring","help":"If enabled, players can rewire anything except if it has been set otherwise in the submarine","default":"True"},
+        {"at":["serversettings","@AllowLinkingWifiToChat"],"type":"switch","bools":["False","True"],"label":"Allow WiFi Linking To Chat","help":"If enabled, WiFi components on the submarine can be linked to chat","default":"False"},
+        {"at":["serversettings","@AllowDisguises"],"type":"switch","bools":["False","True"],"label":"Allow Disguises","help":"If enabled, players can disguise themselves by using another player's ID card. Otherwise, players will always have their names above them even when covering their face","default":"True"},
+        {"at":["serversettings","@AllowVoteKick"],"type":"switch","bools":["False","True"],"label":"Allow Vote Kicking","help":"If enabled, players can vote to kick others players","default":"True"},
+        {"at":["serversettings","@KickVoteRequiredRatio"],"type":"number","min":0,"max":1,"label":"Minimum Ratio For Vote Kicking","help":"Sets the minimum proportion of votes required to vote-kick a player (if Vote Kicking is enabled)","default":"0.6"},
+        {"at":["serversettings","@DisallowKickVoteTime"],"type":"number","min":0,"unit":"seconds","label":"Vote Kicking Disabled Period","help":"Sets the minimum time period that must pass before a player can be vote-kicked after joining","default":"120"},
+        {"at":["serversettings","@AutoBanTime"],"type":"number","min":1,"unit":"seconds","label":"Vote Kicking Ban Duration","help":"Sets the ban duration for players who are vote-kicked","default":"3600"},
+        {"at":["serversettings","@MaxAutoBanTime"],"type":"number","min":1,"unit":"seconds","label":"Maximum Ban Time","help":"Sets the maximum ban time that can be set in the lobby host UI","default":"86400"},
+        {"at":["serversettings","@BanAfterWrongPassword"],"type":"switch","bools":["False","True"],"label":"Enable Ban After Incorrect Password","help":"If enabled, players will be auto-banned after exceeding the maximum password retries set under \"Maximum Password Retries\"","default":"True"},
+        {"at":["serversettings","@MaxPasswordRetriesBeforeBan"],"type":"number","min":0,"unit":"retries","label":"Maximum Password Retries Before Ban","help":"Sets the maximum number of failed password attempts before a player is auto-banned. Requires \"Enable Failed Password Ban\" to be set","default":"3"},
+        {"at":["serversettings","@EnableDoSProtection"],"type":"switch","bools":["False","True"],"label":"Enable DOS Protection","help":"If set, the server will automatically kick players who are causing the server to perform poorly","default":"True"},
+        {"at":["serversettings","@MaxPacketAmount"],"type":"number","min":0,"unit":"packets/minute","label":"Maximum Packet Amount","help":"The server will automatically kick players who are sending more than the set amount of network packets per minute. 1200 or less = disabled","default":"4000"},
+        {"at":["serversettings","@KarmaEnabled"],"type":"switch","bools":["False","True"],"label":"Use Karma","help":"If set, the [Karma system](https://barotraumagame.com/wiki/Karma) will be enabled","default":"False"},
+        {"at":["serversettings","@KarmaPreset"],"type":"select","options":[["default","Default","Standard"],["strict","Strict"],["custom","Custom","Eigene Einstellungen"]],"label":"Karma Preset","help":"Sets the karma rules preset that should be used. Requires Karma to be enabled","default":"default"}
+      ]
+    }
+  ]
+}

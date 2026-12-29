@@ -1,0 +1,26 @@
+{
+  "id": "foundry",
+  "name": "FOUNDRY",
+  "eggs": ["FOUNDRY"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "app": {"format":"key-value","path":["App.cfg","app.cfg"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"server_name","type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the Steam server browser"},
+        {"at":"mapseed","type":"number","label":["World Seed","Seed der Welt"],"help":"Sets the map seed for generating a new world"},
+        {"at":"server_world_name","type":"text","label":"World Save Name","help":"Sets the name of the world save to load, or to create if it does not exist","default":"MyFancyFactory"},
+        {"at":"server_is_public","type":"switch","label":["Make Server Public","In der Serverliste zeigen"],"help":"If set, the server will appear in the Steam server browser","default":"true"},
+        {"at":"server_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password for players to join the server. Default is no password"},
+        {"at":"server_max_players","type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"32"},
+        {"at":"pause_server_when_empty","type":"switch","label":"Pause Server When Empty","help":"If set, the server will pause when no players are logged in","default":"true"},
+        {"at":"max_transfer_rate","type":"number","min":0,"max":32000,"unit":"kB/s","label":"Maximum Data Transfer Rate","help":"Sets the maximum rate for transfer of server data to clients. Higher values may be needed to avoid timeouts with larger world saves","default":"1024"},
+        {"at":"autosave_interval","type":"number","min":1,"unit":"seconds","label":["Autosave Interval","Automatisch speichern alle"],"help":"Sets the interval between server autosaves","default":"300"}
+      ]
+    }
+  ]
+}

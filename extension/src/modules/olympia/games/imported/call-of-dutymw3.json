@@ -1,0 +1,28 @@
+{
+  "id": "call-of-dutymw3",
+  "name": "Call of Duty: Modern Warfare 3 (2011)",
+  "eggs": ["Call of Duty: Modern Warfare 3 (2011)"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "server": {"format":"cvar","prefix":"seta","path":"admin/server.cfg"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"sv_hostname","type":"text","label":["Server Name","Servername"]},
+        {"at":"g_password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password to join the server"},
+        {"at":"rcon_password","type":"password","label":["RCON Password","RCON-Passwort"],"help":"Sets the RCON password to allow sending console commands in-game. Default is no password, disabling console commands"},
+        {"at":"sv_maxclients","type":"number","min":1,"max":18,"label":["Player Limit","Spielerplätze"],"help":"The maximum number of players allowed on the server","default":"16"},
+        {"at":"sv_privateClients","type":"number","min":0,"max":18,"label":"Private Player Limit","help":"The maximum number of private players allowed on the server (those that can use non-public reserved slots). Will be limited to the Player Limit","default":"0"},
+        {"at":"sv_privatePassword","type":"password","label":"Private Player Password","help":"Sets the password for private players to join the server. Private players entering this password have access to all slots on the server, otherwise the players only have access to the public slots (Player Limit less Private Player Limit)"},
+        {"at":"sv_maprotation","type":"text","label":"Map Rotation","help":"Sets the dedicated server play list (DSPL) for map rotation. Valid game options are controlled via the dedicated server recipe (DSR) specified in the DSPL","default":"default"},
+        {"at":"sv_voice","type":"select","options":[["0","No Chat"],["1","Free Chat"],["2","Team Chat (default)"]],"label":"Server Voice Chat","help":"Sets the server voice chat configuration","default":"2"},
+        {"at":"g_allowVote","type":"switch","bools":["0","1"],"label":"Enable Voting","help":"If enabled, voting is allowed for player kick, map restart and next map","default":"1"},
+        {"at":"g_deadChat","type":"switch","bools":["0","1"],"label":"Enable Dead Chat","help":"If enabled, dead players will be allowed to chat with living players","default":"0"},
+        {"at":"g_inactivity","type":"number","min":0,"max":10000,"unit":"seconds","label":"Inactivity Kick Period","help":"Time before the server will kick a player for inactivity","default":"120"}
+      ]
+    }
+  ]
+}

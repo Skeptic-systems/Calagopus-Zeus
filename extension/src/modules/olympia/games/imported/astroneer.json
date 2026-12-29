@@ -1,0 +1,27 @@
+{
+  "id": "astroneer",
+  "name": "Astroneer",
+  "eggs": ["Astroneer","Astroneer Dedicated Server"],
+  "files": {
+    "astroserversettings": {"format":"ini","path":["Astro/Saved/Config/LinuxServer/AstroServerSettings.ini","Astro/Saved/Config/WindowsServer/AstroServerSettings.ini"]}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["/Script/Astro.AstroServerSettings","ConsolePassword"],"type":"password","label":"Console Password","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as it appears publicly","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","ServerPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password required to connect to the server. Default is no password","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","OwnerName"],"type":"text","label":"Owner Name","help":"Sets the Steam name of the server owner (admin)","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroGameUserSettings","MaxPlayers"],"type":"number","min":2,"max":8,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"8","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","bLoadAutoSave"],"type":"switch","bools":["False","True"],"label":"Load Latest Auto Save","help":"If enabled, the server will load the most recent autosave on startup. Otherwise, the save specified under Active Save File Name will be loaded if it exists, or a new autosave will be created","default":"True","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","ActiveSaveFileDescriptiveName"],"type":"text","label":"Active Save File Name","help":"Sets the descriptive name of an existing save file to load, if Load Latest Auto Save is disabled","default":"SAVE_1","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","AutoSaveGameInterval"],"type":"number","unit":"seconds","label":"Game Save Interval","help":"Sets the interval between automatic server saves","default":"900","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","BackupSaveGamesInterval"],"type":"number","unit":"seconds","label":"Backup Save Interval","help":"Sets the interval between automatic server backups","default":"7200","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","DenyUnlistedPlayers"],"type":"switch","bools":["False","True"],"label":["Enable Whitelist","Whitelist"],"help":"If set, unlisted players will not be able to connect","default":"False","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","MaxServerFramerate"],"type":"number","unit":"fps","label":"Maximum Active Server Framerate","help":"Sets the maximum framerate that the server will allow when active","default":"30.000000","file":"astroserversettings"},
+        {"at":["/Script/Astro.AstroServerSettings","MaxServerIdleFramerate"],"type":"number","unit":"fps","label":"Maximum Idle Server Framerate","help":"Sets the maximum framerate that the server will allow when idle","default":"3.000000","file":"astroserversettings"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "cryofall",
+  "name": "CryoFall",
+  "eggs": ["CryoFall"],
+  "files": {
+    "settingsserver": {"format":"xml","path":"Data/SettingsServer.xml"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["settings","network","is_public_server"],"type":"switch","bools":["0","1"],"label":["Make Server Public","In der Serverliste zeigen"],"help":"If set, the server will be added to the public server list","default":"0"},
+        {"at":["settings","network","public_server_host_name"],"type":"text","label":"Public Server Domain Name","help":"Sets a domain name to display to clients instead of the server IP address. The domain name must match the server IP. May require the server binding to be changed"},
+        {"at":["settings","server","name"],"type":"text","label":["Server Name","Servername"],"help":"Sets the server name visible to clients. Maximum 64 characters"},
+        {"at":["settings","server","description"],"type":"text","label":["Server Description","Beschreibung"],"help":"Sets the server description visible to clients. Maximum 600 characters"},
+        {"at":["settings","server","welcome_message"],"type":"text","label":["Server MOTD","Willkommensnachricht"],"help":"Sets the player welcome message (MOTD) displayed on login. Maximum 4096 characters. Text formatting allowed: [b]Bold[/b], [u]underscore[/u], [color=#FF0000]colors[/color], [*] for list bullet points [*] and [br] for a new line","default":"Welcome to my CryoFall server!"},
+        {"at":["settings","server","savegame_slot_id"],"type":"number","min":0,"label":"Savegame Slot ID","help":"Sets the slot ID for the savegame. Each slot ID will be for a unique world. To start a new world for a given slot, delete the associated savegame in 'Data/Saves'","default":"0"},
+        {"at":["settings","server","server_operators_list"],"type":"text","label":"Server Operators/Admins","help":"Comma separated list of server operators (users with admin access). Use the in-game username as written in the bottom right corner of the main menu for each operator"},
+        {"at":["settings","server","server_moderators_list"],"type":"text","label":"Server Moderators","help":"Comma separated list of server moderators (users with moderator access). Use the in-game username as written in the bottom right corner of the main menu for each moderator. Operators already have moderator access"},
+        {"at":["settings","server","access_whitelist_enabled"],"type":"switch","bools":["0","1"],"label":"Enable Player Whitelist","help":"If set, the player whitelist will be enabled. Set the allowed players under Whitelisted Players","default":"0"},
+        {"at":["settings","server","access_whitelist"],"type":"text","label":"Whitelisted Players","help":"Comma separated list of whitelisted players. Requires Player Whitelist to be enabled"},
+        {"at":["settings","server","access_blacklist"],"type":"text","label":"Blacklisted Players","help":"Comma separated list of blacklisted players"},
+        {"at":["settings","server","players_max_count"],"type":"number","min":1,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"100"},
+        {"at":["settings","server","no_client_mods"],"type":"switch","bools":["0","1"],"label":"Prohibit Client Mods","help":"If set, client mods will be disallowed. Recommended to enable this setting for PvP servers","default":"0"},
+        {"at":["settings","server","autosave_interval"],"type":"number","min":1,"unit":"minutes","label":["Autosave Interval","Automatisch speichern alle"],"default":"60"},
+        {"at":["settings","server","save_backups_count"],"type":"number","min":3,"max":100,"unit":"backups","label":"Backup Limit","help":"Sets the limit on the number of backup copies to store for the savegame for each slot. Keep to a reasonable number as each savegame usually takes 20-40MB","default":"25"},
+        {"at":["settings","server","fps"],"type":"number","min":20,"max":60,"unit":"fps","label":"Server Framerate","help":"Sets the server framerate (tick rate). Recommended: 40","default":"40"},
+        {"at":["settings","server","fps_network_physics_update"],"type":"number","min":10,"max":60,"label":"Physics Update Rate","help":"Sets the rate at which physics updates are sent to players. Affects game latency. Recommended: 20. At least 10 for smooth movement required, higher than 30 not needed but possibly useful for fast-paced servers. Best to keep in exact ratio with Server Framerate (eg 1:1, 1:2)","default":"20"},
+        {"at":["settings","misc","min_log_severity"],"type":"select","options":[["Debug","Debug"],["Info","Info"],["Important","Important (default)"]],"label":"Minimum Logging Level","default":"Important"}
+      ]
+    }
+  ]
+}

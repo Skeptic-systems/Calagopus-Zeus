@@ -1,0 +1,22 @@
+{
+  "id": "rising-storm2-vietnam",
+  "name": "Rising Storm 2: Vietnam",
+  "eggs": ["Rising Storm 2: Vietnam"],
+  "query": {"protocol":"source"},
+  "connect": "steam://connect/{address}",
+  "files": {
+    "rogame": {"format":"ini","path":"ROGame/Config/ROGame.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["Engine.GameReplicationInfo","ServerName"],"type":"text","label":["Server Name","Servername"],"help":"Sets the name of the server as shown in the server browser","file":"rogame"},
+        {"at":["Engine.AccessControl","GamePassword"],"type":"password","label":["Server Password","Passwort"],"help":"Sets the password for players to join the server. Alpha-numeric characters only. Default is no password","file":"rogame"},
+        {"at":["Engine.AccessControl","AdminPassword"],"type":"password","label":["Admin Password","Admin-Passwort"],"help":"Sets the master server administrator password. Alpha-numeric characters only. Default is a strong random password","file":"rogame"},
+        {"at":["Engine.GameInfo","MaxPlayers"],"type":"number","min":1,"max":64,"unit":"players","label":["Player Limit","Spielerplätze"],"help":"Sets the maximum number of players that may connect to the server at one time","default":"32","file":"rogame"},
+        {"at":["IpDrv.WebServer","bEnabled"],"type":"switch","label":"Enable Web Admin Panel","default":"false","file":"rogame"}
+      ]
+    }
+  ]
+}

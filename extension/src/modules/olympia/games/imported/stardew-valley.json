@@ -1,0 +1,66 @@
+{
+  "id": "stardew-valley",
+  "name": "Stardew Valley",
+  "eggs": ["Stardew Valley"],
+  "files": {
+    "config": {"format":"json","path":"Mods/DedicatedServer/config.json"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":"FarmName","type":"text","label":"Farm Name","help":"Sets the name of the farm. If a farm with this name exists, it will automatically be loaded","default":"Stardew"},
+        {"at":"Password","type":"password","label":["Server Password","Passwort"],"help":"Sets the password used to log in on the server, which enables [password-protected commands](https://github.com/Chris82111/SMAPIDedicatedServerMod/tree/main#in-game-command) to be run in-game. To log in a player must run '/message ServerBot LogIn' followed by the password. Default is no password"},
+        {"at":["PasswordProtected","Pause"],"type":"switch","label":"Require Password For Pause Command","default":"true"},
+        {"at":["PasswordProtected","Build"],"type":"switch","label":"Require Password For Build Command","default":"true"},
+        {"at":["PasswordProtected","Demolish"],"type":"switch","label":"Require Password For Demolish Command","default":"true"},
+        {"at":["PasswordProtected","LetMePlay"],"type":"switch","label":"Require Password For LetMePlay Command","default":"true"},
+        {"at":["PasswordProtected","TakeOver"],"type":"switch","label":"Require Password For TakeOver Command","default":"true"},
+        {"at":["PasswordProtected","SafeInviteCode"],"type":"switch","label":"Require Password For SafeInviteCode Command","default":"true"},
+        {"at":["PasswordProtected","InviteCode"],"type":"switch","label":"Require Password For InviteCode Command","default":"true"},
+        {"at":["PasswordProtected","ForceInviteCode"],"type":"switch","label":"Require Password For ForceInviteCode Command","default":"true"},
+        {"at":["PasswordProtected","Invisible"],"type":"switch","label":"Require Password For Invisible Command","default":"true"},
+        {"at":["PasswordProtected","Sleep"],"type":"switch","label":"Require Password For Sleep Command","default":"true"},
+        {"at":["PasswordProtected","ForceSleep"],"type":"switch","label":"Require Password For ForceSleep Command","default":"true"},
+        {"at":["PasswordProtected","ForceResetDay"],"type":"switch","label":"Require Password For ForceResetDay Command","default":"true"},
+        {"at":["PasswordProtected","ForceShutdown"],"type":"switch","label":"Require Password For ForceShutdown Command","default":"true"},
+        {"at":["PasswordProtected","Wallet"],"type":"switch","label":"Require Password For Wallet Command","default":"true"},
+        {"at":["PasswordProtected","SpawnMonster"],"type":"switch","label":"Require Password For SpawnMonster Command","default":"true"},
+        {"at":["PasswordProtected","MoveBuildPermission"],"type":"switch","label":"Require Password For MoveBuildPermission Command","default":"true"},
+        {"at":["PasswordProtected","UpgradeHouseLevelBasedOnFarmhand"],"type":"switch","label":"Require Password For UpgradeHouseLevelBasedOnFarmhand Command","default":"true"}
+      ]
+    },
+    {
+      "label": "Farm Creation",
+      "fields": [
+        {"at":"StartingCabins","type":"select","options":[["0","0"],["1","1 (default)"],["2","2"],["3","3"]],"label":"Starting Cabins Number","help":"Sets the number of initial cabins for the farm","default":"1"},
+        {"at":"CabinLayout","type":"select","options":[["nearby","Nearby"],["separate","Separate (default)"]],"label":"Starting Cabins Layout","default":"separate"},
+        {"at":"ProfitMargin","type":"select","options":[["normal","Normal (default)","Normal (Standard)"],["75%","75%"],["50%","50%"],["25%","25%"]],"label":"Profit Margin","help":"Sets the farm's profit margin","default":"normal"},
+        {"at":"MoneyStyle","type":"select","options":[["shared","Shared (default)"],["separate","Separate"]],"label":"Money Style","help":"Sets whether money is shared or separate among farmers","default":"shared"},
+        {"at":"FarmType","type":"select","options":[["standard","Standard (default)"],["riverland","Riverland"],["forest","Forest"],["hilltop","Hilltop"],["wilderness","Wilderness"],["fourcorners","Four Corners"],["beach","Beach"],["meadowlands","Meadowlands"]],"label":"Farm Type","default":"standard"},
+        {"at":"CommunityCenterBundles","type":"select","options":[["normal","Normal (default)","Normal (Standard)"],["remixed","Remixed"]],"label":"Community Center Bundles","help":"Sets the community center bundle configuration","default":"normal"},
+        {"at":"GuaranteeYear1Completable","type":"switch","label":"Guarantee First Year Completable","help":"If set, ensures the community center can be completed in year one","default":"false"},
+        {"at":"MineRewards","type":"select","options":[["normal","Normal (default)","Normal (Standard)"],["remixed","Remixed"]],"label":"Mine Rewards","help":"Sets the mine rewards configuration","default":"normal"},
+        {"at":"SpawnMonstersOnFarmAtNight","type":"switch","label":"Spawn Monsters On Farm At Night","default":"false"},
+        {"at":"RandomSeed","type":"text","label":"Random Seed","help":"Sets the farm's random seed. Must be a number. Empty = randomly generated seed"}
+      ]
+    },
+    {
+      "label": "Host Automation",
+      "fields": [
+        {"at":"PetBreed","type":"select","options":[["0","0 (default)"],["1","1"],["2","2"],["3","3"],["4","4"],["5","5"],["6","6"],["7","7"],["8","8"],["9","9"],["-1","No pet"]],"label":"Pet Breed","help":"Sets the pet breed index","default":"0"},
+        {"at":"PetName","type":"text","label":"Pet Name","help":"Sets the name assigned to the host's pet","default":"Stella"},
+        {"at":"MushroomsOrBats","type":"select","options":[["Mushrooms","Mushroom cave (default)"],["Bats","Bat cave"]],"label":"Cave Type","default":"Mushrooms"}
+      ]
+    },
+    {
+      "label": ["Other","Sonstiges"],
+      "fields": [
+        {"at":"EnableCropSaver","type":"switch","label":"Enable Crop Saver","help":"If set, seasonal crops planted by players and fully grown before the season's end are guaranteed to give at least one more harvest","default":"true"},
+        {"at":"MoveBuildPermission","type":"select","options":[["off","Off (default)","Aus (Standard)"],["owned","Owned"],["on","On"]],"label":"Move Build Permission","help":"Sets the farmhand building relocation privileges at the Carpenter's shop","default":"off"},
+        {"at":"TryActivatingInviteCode","type":"switch","label":"Try Activating Invite Code","help":"If set, the server will attempt to activate the invite code on startup","default":"true"},
+        {"at":"UpgradeHouseLevelBasedOnFarmhand","type":"switch","label":"Upgrade House Level Based On Farmhand","help":"If set, enables automatic host farmhouse upgrades matching the highest farmhand level","default":"false"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "id": "craftopia",
+  "name": "Craftopia",
+  "eggs": ["Craftopia"],
+  "files": {
+    "serversetting": {"format":"ini","path":"ServerSetting.ini"}
+  },
+  "groups": [
+    {
+      "label": "Server",
+      "fields": [
+        {"at":["GameWorld","name"],"type":"text","label":["World Name","Name der Welt"]},
+        {"at":["GameWorld","difficulty"],"type":"select","options":[["0","Easy","Leicht"],["1","Normal"],["2","Hard","Schwer"],["3","Very Hard"]],"label":["Difficulty","Schwierigkeit"],"default":"1"},
+        {"at":["GameWorld","gameMode"],"type":"select","options":[["1","Normal World"],["2","Creative World - Build"],["3","Creative World - Play"]],"label":["Game Mode","Spielmodus"],"default":"1"},
+        {"at":["Host","usePassword"],"type":"switch","bools":["0","1"],"label":"Enable Password","default":"0"},
+        {"at":["Host","serverPassword"],"type":"password","label":["Server Password","Passwort"],"help":"Set the server password, up to 8 digit number pin."},
+        {"at":["Save","autoSaveSec"],"type":"number","unit":"sec","label":["Auto Save Interval","Abstand der Speicherungen"],"help":"Seconds between each save. Set to -1 to disable.","default":"300"},
+        {"at":["Save","autoSavePerHour"],"type":"switch","bools":["0","1"],"label":"Auto Save Per Hour","help":"Auto save every hour.","default":"1"},
+        {"at":["Save","savePath"],"type":"text","label":"Save Path","default":"DedicatedServerSave/"},
+        {"at":["CreativeModeSetting","ageLevel"],"type":"number","label":"Age Level","help":"Age Level of the game world, effects crafting recipes.","default":"7"},
+        {"at":["CreativeModeSetting","islandLevel"],"type":"number","label":"Island Level","help":"Island level override, effects monster and dungeon levels. Set to -1 to disable override.","default":"-1"},
+        {"at":["CreativeModeSetting","noDeath"],"type":"switch","bools":["0","1"],"label":"No Death","help":"Player character would not die.","default":"1"},
+        {"at":["CreativeModeSetting","noDamage"],"type":"switch","bools":["0","1"],"label":"No Damage","help":"Player character would not take damage.","default":"1"},
+        {"at":["CreativeModeSetting","noHunger"],"type":"switch","bools":["0","1"],"label":"No Hunger","help":"Player character would not be hungry.","default":"1"},
+        {"at":["CreativeModeSetting","infinitStamina"],"type":"switch","bools":["0","1"],"label":"Infinite Stamina","help":"Player character has infinite stamina.","default":"1"},
+        {"at":["CreativeModeSetting","forceDayTime"],"type":"number","label":"Force Day Time","help":"Game world day time override, 0 to 24, set to -1 to disable.","default":"-1"},
+        {"at":["CreativeModeSetting","buildingIgnoreDamage"],"type":"switch","bools":["0","1"],"label":"Building Ignore Damage","help":"Building would not take damage.","default":"0"},
+        {"at":["CreativeModeSetting","noBuild"],"type":"switch","bools":["0","1"],"label":"No Build","help":"Player can not place new building.","default":"0"},
+        {"at":["CreativeModePlStatus","Level"],"type":"number","label":"Level","help":"Override character level, set to 0 to disable.","default":"0"},
+        {"at":["CreativeModePlStatus","Health"],"type":"number","label":"Health","help":"Override character health, set to 0 to disable.","default":"0"},
+        {"at":["CreativeModePlStatus","Mana"],"type":"number","label":"Mana","help":"Override character mana, set to 0 to disable.","default":"0"},
+        {"at":["CreativeModePlStatus","Stamina"],"type":"number","label":"Stamina","help":"Override character stamia, set to 0 to disable.","default":"0"},
+        {"at":["CreativeModePlStatus","Money"],"type":"number","label":"Money","help":"Override character money.","default":"1000"},
+        {"at":["CreativeModePlStatus","SkillPoint"],"type":"number","label":"Skill Point","help":"Override character skill point.","default":"0"},
+        {"at":["CreativeModePlStatus","EnchantPoint"],"type":"number","label":"Enchant Point","help":"Override character enchant point.","default":"0"}
+      ]
+    }
+  ]
+}
