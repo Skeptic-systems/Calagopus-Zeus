@@ -149,6 +149,7 @@ const translations = defineTranslations({
       greeting: 'Greeting',
       greetingText: '{placeholder} becomes the username',
       greetingEmpty: 'Greets by time of day',
+      gravatarText: 'Picture of the email address for users who have not uploaded one',
       newAccount: 'New account sees',
       changed: 'changed their look',
       changedText: 'Their choices stay when you publish. Locked settings follow the panel default.',
@@ -630,6 +631,10 @@ const translations = defineTranslations({
         image: 'Images must be PNG, JPEG, GIF or WebP and at most 5 MB big.',
         answered: 'This request was already answered.',
       },
+    },
+    avatars: {
+      text: 'Without an uploaded picture, the panel shows the one that belongs to your email address at Gravatar.',
+      link: 'Change it on gravatar.com',
     },
     updates: {
       current: 'Zeus {version} is up to date.',

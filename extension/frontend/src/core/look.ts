@@ -64,6 +64,7 @@ export interface PanelAppearance {
   defaults: Look;
   locked: string[];
   greeting: string;
+  gravatar: boolean;
   eggs: Record<string, EggCard>;
   signIn: SignIn;
   customCss: string;
@@ -76,6 +77,7 @@ const EMPTY: PanelAppearance = {
   defaults: LOOK_FALLBACK,
   locked: [],
   greeting: '',
+  gravatar: true,
   eggs: {},
   signIn: { hero: 'temple', title: '', text: '' },
   customCss: '',

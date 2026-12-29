@@ -167,6 +167,7 @@
       "greeting": "Begrüßung",
       "greetingText": "{placeholder} wird zum Benutzernamen",
       "greetingEmpty": "Grüßt nach Tageszeit",
+      "gravatarText": "Bild zur E-Mail-Adresse für Benutzer, die keins hochgeladen haben",
       "newAccount": "Das sieht ein neues Konto",
       "changed": "haben ihr Aussehen geändert",
       "changedText": "Ihre Auswahl bleibt beim Veröffentlichen erhalten. Gesperrte Einstellungen folgen dem Panel-Standard.",
@@ -637,6 +638,10 @@
         "done": "Fertig. Der nächste Start fängt neu an.",
         "nothing": "Es gab nichts zu löschen."
       }
+    },
+    "avatars": {
+      "text": "Ohne hochgeladenes Bild zeigt das Panel das Bild, das bei Gravatar zu deiner E-Mail-Adresse gehört.",
+      "link": "Auf gravatar.com ändern"
     },
     "updates": {
       "current": "Zeus {version} ist aktuell.",

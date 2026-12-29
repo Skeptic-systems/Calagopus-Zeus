@@ -159,6 +159,23 @@ export default function DefaultsTab({ settings, change, readOnly, personalLooks 
             />
           </div>
         </div>
+        <div className='zx-row'>
+          <div>
+            <h3>Gravatar</h3>
+            <p>{z.t('admin.gravatarText', {})}</p>
+          </div>
+          <div className='zx-row-control'>
+            <label className='zx-toggle'>
+              <Switch
+                checked={settings.gravatar}
+                disabled={readOnly}
+                aria-label='Gravatar'
+                onChange={(event) => change({ gravatar: event.currentTarget.checked })}
+              />
+              <span>{z.t(settings.gravatar ? 'look.on' : 'look.off', {})}</span>
+            </label>
+          </div>
+        </div>
         {options('navigation', z.t('look.navigation', {}), z.t('look.navigationText', {}))}
         {options('cards', z.t('look.cards', {}), z.t('look.cardsText', {}))}
         {toggle('tint', z.t('look.tint', {}), z.t('look.tintText', {}))}

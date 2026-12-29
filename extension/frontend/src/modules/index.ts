@@ -1,8 +1,9 @@
 import type { ZeusModule } from '../core/types.ts';
 import { ai } from './ai/index.tsx';
 import { appearance } from './appearance/index.tsx';
+import { avatars } from './avatars/index.tsx';
 import { olympia } from './olympia/index.tsx';
 import { updates } from './updates/index.tsx';
 
 /** The features of Zeus. Add a folder next to `appearance` and list it here. */
-export const modules: readonly ZeusModule[] = [appearance, ai, olympia, updates];
+export const modules: readonly ZeusModule[] = [appearance, avatars, ai, olympia, updates];

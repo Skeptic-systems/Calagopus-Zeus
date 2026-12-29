@@ -102,6 +102,7 @@ mod put {
                     "defaults": data.defaults,
                     "locked": data.locked,
                     "greeting": data.greeting,
+                    "gravatar": data.gravatar,
                     "eggs": data.eggs.len(),
                     "pictures": data.pictures.len(),
                     "custom_css_bytes": data.custom_css.len(),

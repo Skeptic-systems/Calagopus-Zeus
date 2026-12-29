@@ -1,7 +1,7 @@
 //! Zeus is a small platform: `lib.rs` only wires modules together, every feature lives in
 //! `modules/`. A module brings its own settings, routes, permissions and index.html variables.
 
-use modules::{ai, appearance, olympia, updates};
+use modules::{ai, appearance, avatars, olympia, updates};
 use shared::{
     State,
     extensions::{
@@ -43,6 +43,9 @@ impl Extension for ExtensionStruct {
                 })
                 .add_admin_api_router(|router| {
                     router.nest("/zeus/appearance", appearance::routes::admin(&state))
+                })
+                .add_client_api_router(|router| {
+                    router.nest("/zeus/avatars", avatars::routes::client(&state))
                 });
         }
         if parts::has("ai") {

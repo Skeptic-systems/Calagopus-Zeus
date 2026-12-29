@@ -12,6 +12,7 @@
 Zeus extends the [Calagopus Panel](https://github.com/calagopus/panel). Pick what you need:
 
 - **Ember theme**: a dark look with a pixel island for every game. Admins set the default, users can make it their own.
+  Users without a picture get their Gravatar.
 - **AI chat**: Codex manages servers right from the panel, with a ChatGPT subscription instead of an API key.
 - **Game support**: players, settings, whitelists and wipes for 285 games, plus one-click mods for Minecraft, ARK, Rust, Valheim and Satisfactory.
 

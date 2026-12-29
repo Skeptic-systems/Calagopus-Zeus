@@ -99,7 +99,7 @@ impl Default for SignIn {
     }
 }
 
-#[derive(ToSchema, Validate, Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
+#[derive(ToSchema, Validate, Serialize, Deserialize, Clone, Debug, PartialEq)]
 #[serde(default, rename_all = "camelCase")]
 pub struct AppearanceSettings {
     #[garde(dive)]
@@ -111,6 +111,9 @@ pub struct AppearanceSettings {
     /// `{name}` is replaced with the name of the user. Empty means no greeting text of its own.
     #[garde(length(chars, max = 120))]
     pub greeting: CompactString,
+    /// Users without a picture get the one of their email address from Gravatar.
+    #[garde(skip)]
+    pub gravatar: bool,
     #[garde(custom(validate_eggs))]
     #[schema(value_type = BTreeMap<uuid::Uuid, EggCard>)]
     pub eggs: BTreeMap<uuid::Uuid, EggCard>,
@@ -127,6 +130,22 @@ pub struct AppearanceSettings {
     pub epoch: u32,
 }
 
+impl Default for AppearanceSettings {
+    fn default() -> Self {
+        Self {
+            defaults: Look::default(),
+            locked: BTreeSet::new(),
+            greeting: CompactString::default(),
+            gravatar: true,
+            eggs: BTreeMap::new(),
+            sign_in: SignIn::default(),
+            custom_css: String::new(),
+            pictures: BTreeMap::new(),
+            epoch: 0,
+        }
+    }
+}
+
 /// The part that is delivered with index.html. Pictures are loaded on demand.
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -134,6 +153,7 @@ pub struct PublicAppearance<'a> {
     defaults: &'a Look,
     locked: &'a BTreeSet<CompactString>,
     greeting: &'a str,
+    gravatar: bool,
     eggs: &'a BTreeMap<uuid::Uuid, EggCard>,
     sign_in: &'a SignIn,
     custom_css: &'a str,
@@ -166,6 +186,7 @@ impl AppearanceSettings {
             defaults: &self.defaults,
             locked: &self.locked,
             greeting: &self.greeting,
+            gravatar: self.gravatar,
             eggs: &self.eggs,
             sign_in: &self.sign_in,
             custom_css: &self.custom_css,
@@ -266,6 +287,7 @@ impl SettingsSerializeExt for AppearanceSettings {
             .write_serde_setting("defaults", &self.defaults)?
             .write_serde_setting("locked", &self.locked)?
             .write_serde_setting("greeting", &self.greeting)?
+            .write_serde_setting("gravatar", &self.gravatar)?
             .write_serde_setting("eggs", &self.eggs)?
             .write_serde_setting("sign_in", &self.sign_in)?
             .write_serde_setting("custom_css", &self.custom_css)?
@@ -288,6 +310,7 @@ impl SettingsDeserializeExt for AppearanceSettingsDeserializer {
             defaults: read(&deserializer, "defaults"),
             locked: read(&deserializer, "locked"),
             greeting: read(&deserializer, "greeting"),
+            gravatar: read::<Option<bool>>(&deserializer, "gravatar").unwrap_or(true),
             eggs: read(&deserializer, "eggs"),
             sign_in: read(&deserializer, "sign_in"),
             custom_css: read(&deserializer, "custom_css"),
