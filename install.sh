@@ -138,7 +138,8 @@ find_containers() {
   local id
   for id in $(docker ps -q 2>/dev/null); do
     container=$id
-    if [[ "$(env_of OCI_CONTAINER)" == official* ]]; then echo "$id"; fi
+    # Wings and its helpers have the same marker, but no database.
+    if [[ "$(env_of OCI_CONTAINER)" == official* ]] && [ -n "$(env_of DATABASE_URL)" ]; then echo "$id"; fi
   done
 }
 
