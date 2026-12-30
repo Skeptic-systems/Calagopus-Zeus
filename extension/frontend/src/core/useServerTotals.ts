@@ -1,16 +1,12 @@
 import type { z } from 'zod';
 import { useQuery } from '@tanstack/react-query';
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
-import { axiosInstance } from '@/api/axios.ts';
 import { mbToBytes } from '@/lib/format/size.ts';
 import { serverSchema } from '@/lib/schemas/server/server.ts';
-import { parsePaginationFromApi } from '@/lib/serialization/api-transform.ts';
 import { useUserStore } from '@/stores/user.ts';
+import { loadServers, useSeesAllServers } from './servers.ts';
 
 type Server = z.infer<typeof serverSchema>;
-
-/** The hero adds up the servers of one request. Accounts with more see the sum of these. */
-const MAX_SERVERS = 100;
 
 export interface Totals {
   /** Turns true once at least one node has answered. Until then nobody knows what is online. */
@@ -32,12 +28,10 @@ export interface Totals {
 const sumLimits = (limits: number[]) => (limits.includes(0) ? 0 : limits.reduce((sum, limit) => sum + limit, 0));
 
 export function useServerTotals(): Totals {
+  const whose = useSeesAllServers() ? 'all' : 'own';
   const { data } = useQuery({
-    queryKey: ['zeus', 'servers'],
-    queryFn: async () => {
-      const { data } = await axiosInstance.get('/api/client/servers', { params: { page: 1, per_page: MAX_SERVERS } });
-      return parsePaginationFromApi(serverSchema, data.servers);
-    },
+    queryKey: ['zeus', 'servers', whose],
+    queryFn: () => loadServers(whose),
     staleTime: 30_000,
   });
   const usage = useUserStore((state) => state.serverResourceUsage);

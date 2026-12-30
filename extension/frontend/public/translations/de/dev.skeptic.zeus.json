@@ -73,6 +73,9 @@
       "open": "{name} öffnen",
       "edit": "Bild ändern"
     },
+    "servers": {
+      "all": "Alle Server"
+    },
     "totals": {
       "online": "Server online",
       "cpu": "CPU",

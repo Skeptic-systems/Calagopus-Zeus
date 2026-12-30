@@ -596,39 +596,6 @@
       font-weight: 400;
     }
 
-    /* How long the confirmed identity lasts. The panel made it for a column, not for a row. */
-    .mantine-Alert-root {
-      flex: none;
-      margin: 0 0 0 0.4rem;
-      padding: 0.45rem 0.6rem;
-      border-radius: var(--z-radius-s);
-
-      .mantine-Alert-wrapper,
-      .mantine-Alert-body {
-        display: flex;
-        align-items: center;
-      }
-
-      .mantine-Alert-wrapper {
-        gap: 0.4rem;
-      }
-
-      .mantine-Alert-icon {
-        width: 1rem;
-        margin: 0;
-        font-size: 0.95rem;
-      }
-
-      .mantine-Alert-message > span {
-        font-size: 0;
-        white-space: nowrap;
-
-        > span {
-          font-size: 0.8125rem;
-        }
-      }
-    }
-
     #sidebar-account-card {
       gap: 0.1rem;
       margin-left: 0.4rem;
@@ -869,15 +836,6 @@
       }
     }
 
-    .mantine-Alert-root {
-      padding: 0.6rem 0.75rem;
-      font-size: 0.8125rem;
-
-      .mantine-Alert-message > span > span {
-        white-space: nowrap;
-      }
-    }
-
     #sidebar-account-card {
       border-width: 1px 0 0;
       border-color: var(--z-line);
@@ -954,6 +912,20 @@
     > .page-enter {
       padding: 1.25rem var(--z-side) 2rem;
     }
+  }
+
+  /* As far down as the buttons for the card layout next to it. */
+  .zeus-all-servers {
+    margin-top: 0.625rem;
+  }
+
+  .zeus-all-servers > h2 {
+    display: block;
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 2.25rem;
   }
 
   .zeus-hero {
@@ -1592,12 +1564,6 @@
     box-shadow: none;
   }
 
-  @container page (width < 30rem) {
-    .zeus-top-row:has(.mantine-Alert-root) .zeus-logo h1 {
-      display: none;
-    }
-  }
-
   @container page (width < 64rem) {
     .zeus-backdrop {
       top: -4.5rem;
@@ -1654,11 +1620,12 @@
       display: flex;
     }
 
-    div:has(> .zeus-hero) .sub-navigation {
+    div:has(> .zeus-hero) :is(.sub-navigation, .zeus-all-servers) {
       position: relative;
     }
 
-    div:has(> .zeus-hero) .sub-navigation-panel > .mantine-Group-root:first-child {
+    div:has(> .zeus-hero)
+      :is(.sub-navigation-panel > .mantine-Group-root:first-child, .zeus-all-servers > .mantine-Group-root) {
       position: absolute;
       top: 0;
       right: 0;
@@ -1666,7 +1633,8 @@
     }
 
     /* Room for the buttons that switch between the card layouts. */
-    div:has(> .zeus-hero > .zeus-view) .sub-navigation-panel > .mantine-Group-root:first-child {
+    div:has(> .zeus-hero > .zeus-view)
+      :is(.sub-navigation-panel > .mantine-Group-root:first-child, .zeus-all-servers > .mantine-Group-root) {
       right: 7.5rem;
     }
 

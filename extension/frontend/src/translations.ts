@@ -41,6 +41,9 @@ const translations = defineTranslations({
       open: 'Open {name}',
       edit: 'Edit hero',
     },
+    servers: {
+      all: 'All servers',
+    },
     totals: {
       online: 'Servers online',
       cpu: 'CPU',
