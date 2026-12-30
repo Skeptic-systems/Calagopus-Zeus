@@ -42,7 +42,13 @@ const translations = defineTranslations({
       edit: 'Edit hero',
     },
     servers: {
+      online: 'Online',
+      offline: 'Offline',
       all: 'All servers',
+      onlineEmpty: 'No server is online',
+      onlineEmptyText: 'Servers show up here as soon as they start.',
+      offlineEmpty: 'No server is offline',
+      offlineEmptyText: 'Servers show up here when they are stopped.',
     },
     totals: {
       online: 'Servers online',

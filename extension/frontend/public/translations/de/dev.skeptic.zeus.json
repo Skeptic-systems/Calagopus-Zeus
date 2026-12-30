@@ -74,7 +74,13 @@
       "edit": "Bild ändern"
     },
     "servers": {
-      "all": "Alle Server"
+      "online": "Online",
+      "offline": "Offline",
+      "all": "Alle Server",
+      "onlineEmpty": "Kein Server ist online",
+      "onlineEmptyText": "Sobald ein Server startet, erscheint er hier.",
+      "offlineEmpty": "Kein Server ist offline",
+      "offlineEmptyText": "Gestoppte Server erscheinen hier."
     },
     "totals": {
       "online": "Server online",

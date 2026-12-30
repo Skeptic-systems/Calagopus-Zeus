@@ -4,7 +4,7 @@ import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import { mbToBytes } from '@/lib/format/size.ts';
 import { serverSchema } from '@/lib/schemas/server/server.ts';
 import { useUserStore } from '@/stores/user.ts';
-import { loadServers, useSeesAllServers } from './servers.ts';
+import { isOn, loadServers, useNodeUsage, useSeesAllServers } from './servers.ts';
 
 type Server = z.infer<typeof serverSchema>;
 
@@ -35,15 +35,7 @@ export function useServerTotals(): Totals {
     staleTime: 30_000,
   });
   const usage = useUserStore((state) => state.serverResourceUsage);
-  const subscribeToNode = useUserStore((state) => state.subscribeToNode);
-
-  const nodes = [...new Set(data?.data.map((server) => server.nodeUuid))].sort().join(',');
-  useEffect(() => {
-    const stops = nodes ? nodes.split(',').map(subscribeToNode) : [];
-    return () => {
-      for (const stop of stops) stop();
-    };
-  }, [nodes, subscribeToNode]);
+  useNodeUsage(data?.data);
 
   return useMemo(() => {
     const servers = data?.data ?? [];
@@ -65,7 +57,7 @@ export function useServerTotals(): Totals {
     for (const server of servers) {
       const stats = usage[server.uuid];
       if (!stats) continue;
-      const on = stats.state === 'running' || stats.state === 'starting';
+      const on = isOn(stats.state);
       if (on) {
         totals.online++;
         totals.cpu += stats.cpuAbsolute;

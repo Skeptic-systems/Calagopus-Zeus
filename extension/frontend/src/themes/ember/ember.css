@@ -914,20 +914,6 @@
     }
   }
 
-  /* As far down as the buttons for the card layout next to it. */
-  .zeus-all-servers {
-    margin-top: 0.625rem;
-  }
-
-  .zeus-all-servers > h2 {
-    display: block;
-    margin-bottom: 1rem;
-    font-size: 1.25rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 2.25rem;
-  }
-
   .zeus-hero {
     position: relative;
   }
@@ -1620,12 +1606,11 @@
       display: flex;
     }
 
-    div:has(> .zeus-hero) :is(.sub-navigation, .zeus-all-servers) {
+    div:has(> .zeus-hero) .sub-navigation {
       position: relative;
     }
 
-    div:has(> .zeus-hero)
-      :is(.sub-navigation-panel > .mantine-Group-root:first-child, .zeus-all-servers > .mantine-Group-root) {
+    div:has(> .zeus-hero) .sub-navigation-panel > .mantine-Group-root:first-child {
       position: absolute;
       top: 0;
       right: 0;
@@ -1633,8 +1618,7 @@
     }
 
     /* Room for the buttons that switch between the card layouts. */
-    div:has(> .zeus-hero > .zeus-view)
-      :is(.sub-navigation-panel > .mantine-Group-root:first-child, .zeus-all-servers > .mantine-Group-root) {
+    div:has(> .zeus-hero > .zeus-view) .sub-navigation-panel > .mantine-Group-root:first-child {
       right: 7.5rem;
     }
 
