@@ -6,6 +6,7 @@ use crate::modules::{
     appearance::settings::{AppearanceSettings, AppearanceSettingsDeserializer},
     hypnos::settings::{HypnosSettings, HypnosSettingsDeserializer},
     olympia::settings::{OlympiaSettings, OlympiaSettingsDeserializer},
+    roles::settings::{RolesSettings, RolesSettingsDeserializer},
 };
 use shared::extensions::settings::{
     ExtensionSettings, SettingsDeserializeExt, SettingsDeserializer, SettingsSerializeExt,
@@ -18,6 +19,7 @@ pub struct ZeusSettings {
     pub appearance: AppearanceSettings,
     pub hypnos: HypnosSettings,
     pub olympia: OlympiaSettings,
+    pub roles: RolesSettings,
 }
 
 #[async_trait::async_trait]
@@ -34,6 +36,8 @@ impl SettingsSerializeExt for ZeusSettings {
             .nest("hypnos", &self.hypnos)
             .await?
             .nest("olympia", &self.olympia)
+            .await?
+            .nest("roles", &self.roles)
             .await
     }
 }
@@ -56,6 +60,9 @@ impl SettingsDeserializeExt for ZeusSettingsDeserializer {
                 .await?,
             olympia: deserializer
                 .nest("olympia", &OlympiaSettingsDeserializer)
+                .await?,
+            roles: deserializer
+                .nest("roles", &RolesSettingsDeserializer)
                 .await?,
         }))
     }

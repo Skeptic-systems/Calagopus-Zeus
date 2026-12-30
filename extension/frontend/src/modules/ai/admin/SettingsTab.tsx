@@ -5,6 +5,7 @@ import { type ReactNode, useState } from 'react';
 import { NavLink } from 'react-router';
 import Switch from '@/elements/input/Switch.tsx';
 import Popover from '@/elements/overlays/Popover.tsx';
+import { getRoles } from '../../../core/roles.ts';
 import Choice from '../../../core/ui/Choice.tsx';
 import translations from '../../../translations.ts';
 import {
@@ -19,7 +20,6 @@ import {
   queries,
 } from '../api.ts';
 import { ServerSearch } from '../chat/ServerPicker.tsx';
-import { getRoles } from './roles.ts';
 
 interface SettingsTabProps {
   settings: AiSettings;

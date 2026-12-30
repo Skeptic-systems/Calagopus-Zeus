@@ -31,6 +31,7 @@ const translations = defineTranslations({
       morning: 'Good morning, {name}.',
       day: 'Hello, {name}.',
       evening: 'Good evening, {name}.',
+      oneOnlineOf: 'One of {total} servers is online.',
       online: '{online} of {total} servers are online.',
       allOnline: 'All {total} servers are online.',
       oneOnline: 'Your server is online.',
@@ -693,6 +694,13 @@ const translations = defineTranslations({
       stopsIn: 'Will be stopped in {days}',
       suspendsIn: 'Will be suspended in {days}',
       soon: 'Will be suspended in a moment',
+    },
+    roles: {
+      default: 'Role for new users',
+      defaultText:
+        'Everybody gets it who signs up or is created without a role. Owners always have every permission on their own servers. On servers of others, the permissions of the role are added to the ones the owner gave.',
+      none: 'No role',
+      saved: 'Saved.',
     },
     updates: {
       current: 'Zeus {version} is up to date.',

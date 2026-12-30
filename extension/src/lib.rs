@@ -1,7 +1,7 @@
 //! Zeus is a small platform: `lib.rs` only wires modules together, every feature lives in
 //! `modules/`. A module brings its own settings, routes, permissions and index.html variables.
 
-use modules::{ai, appearance, avatars, hypnos, olympia, updates};
+use modules::{ai, appearance, avatars, hypnos, olympia, roles, updates};
 use shared::{
     State,
     extensions::{
@@ -22,6 +22,7 @@ pub struct ExtensionStruct;
 #[async_trait::async_trait]
 impl Extension for ExtensionStruct {
     async fn initialize(&mut self, _state: State) {
+        roles::register_handlers();
         if parts::has("ai") {
             ai::bridge::provide_files();
             tokio::spawn(ai::bridge::keep_current());
@@ -34,7 +35,9 @@ impl Extension for ExtensionStruct {
         builder: ExtensionRouteBuilder,
     ) -> ExtensionRouteBuilder {
         let mut builder = builder.add_admin_api_router(|router| {
-            router.nest("/zeus/updates", updates::routes::admin(&state))
+            router
+                .nest("/zeus/roles", roles::routes::admin(&state))
+                .nest("/zeus/updates", updates::routes::admin(&state))
         });
 
         if parts::has("theme") {

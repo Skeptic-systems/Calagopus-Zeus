@@ -13,6 +13,7 @@ Zeus extends the [Calagopus Panel](https://github.com/calagopus/panel). Pick wha
 - **Game support**: players, settings, whitelists and wipes for 285 games, plus one-click mods for Minecraft, ARK, Rust, Valheim and Satisfactory.
 - **Auto sleep (Hypnos)**: stops servers after 2 weeks without players and suspends them after 3, with their limits
   lowered to what they use. Admins choose the times.
+- **Default role**: every new user starts with the role you choose under **Admin > Roles**.
 
 ## Install
 
