@@ -197,6 +197,8 @@
     gap: 0.6rem;
     align-items: center;
     min-width: 0;
+    /* In line with the button above the list. */
+    min-height: 3rem;
     padding-bottom: 0.75rem;
 
     h1 {
@@ -585,7 +587,8 @@
     color: var(--x-text);
     font-size: 1rem;
     line-height: 1.5;
-    outline: none;
+    /* The frame around it shows the focus. */
+    outline: none !important;
     resize: none;
     scrollbar-width: thin;
   }

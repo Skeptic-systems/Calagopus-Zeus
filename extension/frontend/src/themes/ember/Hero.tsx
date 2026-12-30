@@ -121,6 +121,7 @@ export default function Hero() {
     if (total === 0) status = z.t('hero.empty', {});
     else if (online === 0) status = z.t('hero.noneOnline', {});
     else if (total === 1) status = z.t('hero.oneOnline', {});
+    else if (online === 1) status = z.t('hero.oneOnlineOf', { total });
     else status = online === total ? z.t('hero.allOnline', { total }) : z.t('hero.online', { online, total });
     if (totals.tight) status += ` ${z.t(`hero.${totals.tight.kind}`, { name: totals.tight.server.name })}`;
   }

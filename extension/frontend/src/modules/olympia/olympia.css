@@ -478,13 +478,15 @@
   max-height: 46rem;
   overflow-y: auto;
 
-  .zx-row {
-    grid-template-columns: minmax(0, 1fr) minmax(9rem, 18rem);
-  }
+  @container page (width >= 48rem) {
+    .zx-row {
+      grid-template-columns: minmax(0, 1fr) minmax(9rem, 18rem);
+    }
 
-  .zx-row-control {
-    grid-row: auto;
-    grid-column: auto;
+    .zx-row-control {
+      grid-row: auto;
+      grid-column: auto;
+    }
   }
 }
 

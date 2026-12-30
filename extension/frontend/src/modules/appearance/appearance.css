@@ -37,7 +37,7 @@
     min-width: 0;
     background: none;
     font-family: var(--mantine-font-family-monospace);
-    outline: none;
+    outline: none !important;
   }
 
   input[aria-invalid='true'] {
@@ -423,6 +423,10 @@
 }
 
 @container page (width >= 48rem) {
+  .zx-rows > .zx-row {
+    grid-template-columns: minmax(7rem, 1fr) minmax(17rem, 1.5fr) 5.5rem;
+  }
+
   .zx-eggs button {
     grid-template-columns: 5.25rem minmax(0, 1.2fr) minmax(0, 1fr) 6.5rem;
   }

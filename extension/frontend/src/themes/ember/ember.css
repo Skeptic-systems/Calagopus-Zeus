@@ -190,6 +190,23 @@
     outline-offset: 2px;
   }
 
+  /* Browsers count every click into a field as this, so there it stays on the border. */
+  :is(input:not([type='checkbox'], [type='radio'], [type='range']), textarea, select):focus-visible {
+    outline-width: 1px;
+    outline-offset: -1px;
+  }
+
+  /* These only get the focus so that the keys work inside of them. */
+  :is([role='menu'], [role='dialog'], [role='listbox'], [role='tabpanel']):focus-visible {
+    outline: none;
+  }
+
+  /* Boxes that scroll inside a page. */
+  .overflow-y-auto,
+  .overflow-auto {
+    scrollbar-width: thin;
+  }
+
   /* 3. Components --------------------------------------------------------------------------- */
   .zeus-dots {
     position: absolute;
@@ -282,6 +299,85 @@
     transform: translateY(1px);
   }
 
+  /* A label that is too long ends with dots instead of in the middle of a letter. */
+  .mantine-Button-label {
+    text-overflow: ellipsis;
+  }
+
+  /* A choice inside of a field, such as the unit of a size, is part of that field. */
+  .mantine-Input-section .mantine-Input-wrapper {
+    --input-right-section-size: 1.75rem;
+    margin-top: 0 !important;
+  }
+
+  .mantine-Input-section .mantine-Select-input {
+    padding-right: 1.75rem !important;
+    border-color: transparent;
+    background: transparent;
+  }
+
+  /* The chosen permissions, next to the list of all of them. */
+  .max-h-96.overflow-y-auto:has(> .space-y-1) {
+    margin-right: -0.5rem;
+    padding-right: 0.5rem;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+
+    /* The button stays next to a long name. */
+    .mantine-Group-root {
+      flex-wrap: nowrap;
+
+      > span {
+        min-width: 0;
+        font-size: 0.8125rem;
+        overflow-wrap: anywhere;
+      }
+    }
+
+    /* Entries fade out at an edge as long as there are more behind it. */
+    @supports (animation-timeline: scroll(self)) {
+      mask-image: linear-gradient(
+        transparent,
+        #000 var(--zeus-fade-top),
+        #000 calc(100% - var(--zeus-fade-end)),
+        transparent
+      );
+      animation:
+        zeus-fade-top linear both,
+        zeus-fade-end linear both;
+      animation-timeline: scroll(self), scroll(self);
+      animation-range:
+        0 3rem,
+        calc(100% - 3rem) 100%;
+    }
+  }
+
+  .max-h-96.overflow-y-auto + .mt-4.flex-row {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+
+    > * {
+      margin-left: 0;
+    }
+
+    > .mantine-ActionIcon-root {
+      border: 1px solid var(--z-line-strong);
+      background: var(--z-raised);
+      color: var(--z-text);
+
+      &:hover {
+        background: var(--z-raised-2);
+      }
+    }
+  }
+
+  /* The admin area has no bar at the top that this would have to stay clear of. */
+  @media (width >= 64rem) {
+    #admin-root .lg\:sticky.lg\:top-15 {
+      top: 1.5rem;
+    }
+  }
+
   .mantine-Card-root,
   .mantine-Paper-root:not(.mantine-Notification-root) {
     --paper-border-color: var(--z-line-strong);
@@ -341,6 +437,13 @@
     background: transparent;
     color: var(--z-text-3);
     font-weight: 400;
+  }
+
+  /* A key of a keyboard shortcut is as wide as its name. */
+  .inline-flex.w-11.h-8 {
+    width: auto;
+    min-width: 2.75rem;
+    padding-inline: 0.5rem;
   }
 
   .mantine-Badge-root {
@@ -652,6 +755,12 @@
       width: auto;
     }
 
+    /* On phones the row scrolls and starts at the page that is open. */
+    .active {
+      scroll-margin-inline: 1rem;
+      scroll-initial-target: nearest;
+    }
+
     /* The AI already has a link in the row above. */
     .mantine-Divider-root,
     a[href='/account/ai'] {
@@ -789,6 +898,18 @@
       scrollbar-width: none;
     }
 
+    /* Text can only end with dots in a block. The panel trims the line, which would lift it up. */
+    .mantine-Button-root > .mantine-Button-inner > .mantine-Button-label {
+      display: block;
+      align-content: center;
+      text-box: normal;
+    }
+
+    a > .mantine-Button-root > .mantine-Button-inner > .mantine-Button-label,
+    [data-with-right-section] > .mantine-Button-inner > .mantine-Button-label {
+      text-align: left;
+    }
+
     a > .mantine-Button-root {
       height: 2.35rem;
       padding: 0 0.75rem;
@@ -796,13 +917,9 @@
       font-size: 0.9375rem;
       font-weight: 500;
 
-      .mantine-Button-label {
-        display: flex;
-        align-items: center;
-      }
-
       svg {
         width: 1.15rem;
+        vertical-align: middle;
         margin-right: 0.75rem;
         color: var(--z-text-3);
         font-size: 1.05rem;
@@ -814,6 +931,7 @@
       }
 
       &.active {
+        padding-right: 1.9rem;
         background: var(--z-raised-2);
         color: var(--z-text);
 
@@ -848,8 +966,13 @@
     --tab-border-color: transparent;
   }
 
+  /* The panel adds up the widths of the tabs to see how many fit, so the space is part of them. */
   .sub-navigation .sub-navigation-list {
-    gap: 1.5rem;
+    gap: 0;
+
+    > * {
+      padding-right: 1.5rem;
+    }
   }
 
   .sub-navigation .sub-navigation-tab {
@@ -1253,6 +1376,10 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
+
+    @container page (width < 30rem) {
+      gap: 0.75rem;
+    }
   }
 
   .zeus-metric {
@@ -1261,6 +1388,10 @@
     dt {
       color: var(--z-text-3);
       font-size: 0.8125rem;
+
+      @container page (width < 30rem) {
+        font-size: 0.75rem;
+      }
     }
 
     dd {
@@ -1522,6 +1653,20 @@
     }
   }
 
+  /* Buttons without a colour of their own lie on top of the island. */
+  :is(#server-root, #admin-root) .mantine-Button-root[data-variant='outline'] {
+    background: var(--z-panel);
+
+    &:hover:not(:disabled) {
+      background: var(--z-raised-2);
+    }
+  }
+
+  /* The chat has its title and buttons where the island would be. */
+  #server-root:has(.za) .zeus-backdrop {
+    opacity: 0.25;
+  }
+
   .recharts-surface {
     mask:
       linear-gradient(#000 0 0) 0 0 / 4px 4px,
@@ -1558,6 +1703,16 @@
     .zeus-backdrop[data-size='large'] {
       height: 18rem;
       mask-image: linear-gradient(#000 80%, transparent);
+    }
+
+    /* Titles, tabs and buttons fill the whole width here, so they lie on top of the island. */
+    .zeus-backdrop[data-size='small'] {
+      opacity: 0.25;
+    }
+
+    #console-infobar .mantine-Group-root > .flex > .mantine-Button-root {
+      flex: 1 1 auto;
+      padding-inline: 0.5rem;
     }
   }
 
@@ -1776,5 +1931,29 @@
 @keyframes zeus-pulse {
   50% {
     opacity: 0.3;
+  }
+}
+
+@property --zeus-fade-top {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --zeus-fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes zeus-fade-top {
+  to {
+    --zeus-fade-top: 2.5rem;
+  }
+}
+
+@keyframes zeus-fade-end {
+  from {
+    --zeus-fade-end: 2.5rem;
   }
 }
