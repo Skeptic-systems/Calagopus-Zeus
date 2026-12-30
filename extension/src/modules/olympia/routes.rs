@@ -46,10 +46,14 @@ pub fn refuse(status: StatusCode, text: &str) -> ApiResponse {
 
 /// The game of a server, or `None` for everything that is not one.
 fn game_of(settings: &OlympiaSettings, server: &Server) -> Option<&'static Game> {
-    if !settings.enabled {
-        return None;
-    }
+    settings
+        .enabled
+        .then(|| recognised(settings, server))
+        .flatten()
+}
 
+/// The same, no matter whether the game support is switched on.
+pub fn recognised(settings: &OlympiaSettings, server: &Server) -> Option<&'static Game> {
     match settings.eggs.get(&server.egg.uuid) {
         Some(id) if id == NO_GAME => None,
         Some(id) if games::by_id(id).is_some() => games::by_id(id),

@@ -4,6 +4,7 @@
 use crate::modules::{
     ai::settings::{AiSettings, AiSettingsDeserializer},
     appearance::settings::{AppearanceSettings, AppearanceSettingsDeserializer},
+    hypnos::settings::{HypnosSettings, HypnosSettingsDeserializer},
     olympia::settings::{OlympiaSettings, OlympiaSettingsDeserializer},
 };
 use shared::extensions::settings::{
@@ -15,6 +16,7 @@ use shared::extensions::settings::{
 pub struct ZeusSettings {
     pub ai: AiSettings,
     pub appearance: AppearanceSettings,
+    pub hypnos: HypnosSettings,
     pub olympia: OlympiaSettings,
 }
 
@@ -28,6 +30,8 @@ impl SettingsSerializeExt for ZeusSettings {
             .nest("ai", &self.ai)
             .await?
             .nest("appearance", &self.appearance)
+            .await?
+            .nest("hypnos", &self.hypnos)
             .await?
             .nest("olympia", &self.olympia)
             .await
@@ -46,6 +50,9 @@ impl SettingsDeserializeExt for ZeusSettingsDeserializer {
             ai: deserializer.nest("ai", &AiSettingsDeserializer).await?,
             appearance: deserializer
                 .nest("appearance", &AppearanceSettingsDeserializer)
+                .await?,
+            hypnos: deserializer
+                .nest("hypnos", &HypnosSettingsDeserializer)
                 .await?,
             olympia: deserializer
                 .nest("olympia", &OlympiaSettingsDeserializer)

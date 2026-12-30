@@ -50,6 +50,10 @@ fn validate_games(eggs: &BTreeMap<uuid::Uuid, CompactString>, _context: &()) -> 
 }
 
 pub async fn current(state: &State) -> Result<OlympiaSettings, ApiResponse> {
+    Ok(saved(state).await?)
+}
+
+pub async fn saved(state: &State) -> Result<OlympiaSettings, anyhow::Error> {
     Ok(state
         .settings
         .get()

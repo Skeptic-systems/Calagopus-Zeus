@@ -2,7 +2,7 @@
 name = "dev_skeptic_zeus"
 description = "Themes, egg scenes and more for Calagopus."
 authors = ["Skeptic-systems"]
-version = "0.1.0"
+version = "0.2.0"
 edition = { workspace = true }
 
 [dependencies]

@@ -241,6 +241,25 @@ async fn ask_query(
     .await)
 }
 
+/// Only the number of players. The remote console is asked last, because every visit there ends up
+/// in the log of the game.
+pub async fn count(
+    state: &State,
+    server: &Server,
+    game: Option<&Game>,
+) -> Result<Option<u32>, anyhow::Error> {
+    if let Some(status) = ask_query(state, server, game).await? {
+        return Ok(Some(status.players));
+    }
+    let Some(rcon) = game.and_then(|game| game.rcon.as_ref()) else {
+        return Ok(None);
+    };
+
+    Ok(ask_rcon(state, server, rcon)
+        .await?
+        .map(|(list, _)| list.len() as u32))
+}
+
 /// `None` if the game does not answer. That is remembered as well, so a silent server is not
 /// asked by every visitor.
 pub async fn current(

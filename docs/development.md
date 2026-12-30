@@ -9,6 +9,7 @@ extension/
     modules/<id>/             API of one module
     modules/ai/host/          the AI service on the host (Python, no packages)
     modules/olympia/games/    one JSON file for each game
+  migrations/               tables in the database of the panel
   frontend/src/             React
     core/                     look, theme registry, slots, shared controls
     scenes/                   islands and pictures
@@ -34,7 +35,8 @@ Another extension can bring a theme too: answer the call `zeus_themes` in `proce
 ## Add a feature
 
 Create `modules/<id>/` with a `ZeusModule` and list it in `modules/index.ts`. If it needs an API, add
-`src/modules/<id>/` to `src/modules/mod.rs` and `src/lib.rs`. Modules must not use CSS classes of a theme.
+`src/modules/<id>/` to `src/modules/mod.rs` and `src/lib.rs`. For a table add `migrations/<date>_<name>/` with an
+`up.sql` and a `down.sql`. Modules must not use CSS classes of a theme.
 
 ## Add a game
 

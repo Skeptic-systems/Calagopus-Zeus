@@ -8,7 +8,7 @@ pub static FOLDER: LazyLock<PathBuf> = LazyLock::new(|| {
     std::env::var_os("ZEUS_DIR").map_or_else(|| "/var/lib/calagopus/zeus".into(), PathBuf::from)
 });
 
-const NAMES: [&str; 3] = ["theme", "ai", "games"];
+const NAMES: [&str; 4] = ["theme", "ai", "games", "sleep"];
 
 static CHOSEN: LazyLock<Vec<&'static str>> = LazyLock::new(|| {
     read(

@@ -29,6 +29,7 @@ add(path.join(source, 'Cargo.toml'), 'backend/Cargo.toml');
 add(path.join(source, 'build.rs'), 'backend/build.rs');
 add(path.join(source, 'src'), 'backend/src');
 add(path.join(source, 'frontend'), 'frontend');
+add(path.join(source, 'migrations'), 'migrations');
 
 // A fixed date, so the same source always gives the same file. 1980-01-01 is the zero of the format.
 const DATE = 0x21;

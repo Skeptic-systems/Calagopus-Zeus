@@ -15,6 +15,8 @@ Zeus extends the [Calagopus Panel](https://github.com/calagopus/panel). Pick wha
   Users without a picture get their Gravatar.
 - **AI chat**: Codex manages servers right from the panel, with a ChatGPT subscription instead of an API key.
 - **Game support**: players, settings, whitelists and wipes for 285 games, plus one-click mods for Minecraft, ARK, Rust, Valheim and Satisfactory.
+- **Auto sleep (Hypnos)**: stops servers after 2 weeks without players and suspends them after 3, with their limits
+  lowered to what they use. Admins choose the times.
 
 ## Install
 
@@ -44,6 +46,8 @@ New versions show up in the panel under **Admin > Updates** and are installed th
   Permission mode users only reach the panel, with their own rights.
 - Connect the AI under **Admin > AI > Connection**.
 - Searching mods for ARK: Survival Ascended needs a free CurseForge key (**Admin > Games**).
+- Hypnos asks the game who is playing. If a game does not tell, its network traffic decides, and in doubt a server
+  keeps running. Bots and other servers that are not games are never touched. Exempt servers under **Admin > Hypnos**.
 - If custom CSS broke the panel, open it with `?zeus-safe` at the end of the address.
 
 ## Screenshots

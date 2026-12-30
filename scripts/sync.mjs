@@ -53,7 +53,12 @@ const mirror = (from, to) => {
   }
 };
 
-const sync = () => mirror(source, target);
+/** Migrations are built into the panel from a folder of their own. */
+const migrations = path.resolve(panel, 'database', 'extension-migrations', ID);
+const sync = () => {
+  mirror(source, target);
+  mirror(path.join(source, 'migrations'), migrations);
+};
 sync();
 fs.writeFileSync(path.join(target, 'frontend', 'tsconfig.json'), `${JSON.stringify(TSCONFIG, null, 2)}\n`);
 

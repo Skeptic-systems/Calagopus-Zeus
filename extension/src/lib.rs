@@ -1,12 +1,13 @@
 //! Zeus is a small platform: `lib.rs` only wires modules together, every feature lives in
 //! `modules/`. A module brings its own settings, routes, permissions and index.html variables.
 
-use modules::{ai, appearance, avatars, olympia, updates};
+use modules::{ai, appearance, avatars, hypnos, olympia, updates};
 use shared::{
     State,
     extensions::{
         Extension, ExtensionPermissionsBuilder, ExtensionRouteBuilder, ExtensionUpdateInfo,
-        index_html::IndexHtmlBuilder, settings::ExtensionSettingsDeserializer,
+        background_tasks::BackgroundTaskBuilder, index_html::IndexHtmlBuilder,
+        settings::ExtensionSettingsDeserializer,
     },
 };
 use std::sync::Arc;
@@ -67,6 +68,23 @@ impl Extension for ExtensionStruct {
                     router.nest("/zeus/olympia", olympia::routes::server(&state))
                 });
         }
+        if parts::has("sleep") {
+            builder = builder.add_admin_api_router(|router| {
+                router.nest("/zeus/hypnos", hypnos::routes::admin(&state))
+            });
+        }
+
+        builder
+    }
+
+    async fn initialize_background_tasks(
+        &mut self,
+        _state: State,
+        builder: BackgroundTaskBuilder,
+    ) -> BackgroundTaskBuilder {
+        if parts::has("sleep") {
+            hypnos::register_tasks(&builder).await;
+        }
 
         builder
     }
@@ -98,6 +116,9 @@ impl Extension for ExtensionStruct {
         }
         if parts::has("games") {
             builder = olympia::register_permissions(builder);
+        }
+        if parts::has("sleep") {
+            builder = hypnos::register_permissions(builder);
         }
 
         builder

@@ -1,0 +1,37 @@
+.zh {
+  .zh-days {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    color: var(--x-dim);
+    font-size: 0.875rem;
+
+    input {
+      max-width: 7rem;
+    }
+  }
+
+  .zh-note {
+    padding: 1.1rem 1.25rem;
+  }
+
+  .zh-row {
+    h3 {
+      overflow-wrap: anywhere;
+    }
+
+    a:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .zx-row-control {
+      gap: 0.15rem;
+      font-size: 0.875rem;
+    }
+  }
+
+  .zh-action {
+    justify-self: end;
+  }
+}

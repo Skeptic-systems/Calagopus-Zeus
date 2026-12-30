@@ -56,7 +56,7 @@ export interface ZeusTheme {
 }
 
 /** What the installer asks for, see `src/parts.rs`. */
-export type Part = 'theme' | 'ai' | 'games';
+export type Part = 'theme' | 'ai' | 'games' | 'sleep';
 
 /** A feature of Zeus. Themes are looks, modules are functions. */
 export interface ZeusModule {

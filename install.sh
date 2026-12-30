@@ -4,7 +4,7 @@
 #   curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Zeus/main/install.sh | sudo bash
 #
 # Options, after "sudo bash -s --":
-#   --parts LIST   install these without asking, any of theme,ai,games
+#   --parts LIST   install these without asking, any of theme,ai,games,sleep
 #   --yes          answer every question with its default
 #   --nightly      allow the nightly version of the panel if the stable one is too old for Zeus
 #   --file PATH    use this archive instead of the latest release
@@ -19,7 +19,7 @@ DATA=/var/lib/calagopus            # the data of a panel without a container
 BUILD=/opt/zeus                    # everything needed to build a panel without a container
 UNIT=calagopus-panel.service
 DROP_IN=/etc/systemd/system/$UNIT.d/zeus.conf
-ALL=(theme ai games)
+ALL=(theme ai games sleep)
 
 parts='' yes='' nightly='' file='' remove='' service='' failure='' reported='' work=''
 
@@ -82,6 +82,7 @@ choose_parts() { # folder with the answer of the last time
       theme) question='Ember theme   - dark look with an island for every game' ;;
       ai)    question='AI chat       - Codex manages servers, runs as root on this host' ;;
       games) question='Game support  - players, settings and mods for 285 games' ;;
+      sleep) question='Auto sleep    - stops and suspends servers nobody plays on' ;;
     esac
     default=n
     if [[ " $before " == *" $name "* ]]; then default=y; fi
