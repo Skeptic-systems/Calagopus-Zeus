@@ -13,7 +13,7 @@ import '../../core/ui/ui.css';
 import './updates.css';
 
 /** What the names of all extensions of Zeus start with. */
-const FAMILY = 'dev.skeptic.zeus';
+const FAMILY = 'zeus.skeptic.';
 const INSTALLER =
   'curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Calagopus-Zeus/main/install.sh | sudo bash';
 const STEPS = ['queued', 'downloading', 'building', 'restarting'] as const;

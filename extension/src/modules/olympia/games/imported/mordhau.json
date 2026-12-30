@@ -3,6 +3,7 @@
   "name": "Mordhau",
   "eggs": ["Mordhau","Mordhau Wine"],
   "query": {"protocol":"source"},
+  "chat": {"command":"say {text}","remote":{"protocol":"source","files":["Mordhau/Saved/Config/LinuxServer/Game.ini","Mordhau/Saved/Config/WindowsServer/Game.ini"],"port":{"key":"RconPort"},"password":{"key":"RconPassword"}}},
   "connect": "steam://connect/{address}",
   "files": {
     "game": {"format":"ini","path":["Mordhau/Saved/Config/LinuxServer/Game.ini","Mordhau/Saved/Config/WindowsServer/Game.ini"]}

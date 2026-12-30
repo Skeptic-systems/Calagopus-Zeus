@@ -25,6 +25,9 @@ pub struct OlympiaSettings {
     /// Eggs whose game was picked by hand. All others are recognised by their name.
     #[garde(length(max = 5000), custom(validate_games))]
     pub eggs: BTreeMap<uuid::Uuid, CompactString>,
+    /// Servers get as many slots for backups as their default schedules need.
+    #[garde(skip)]
+    pub raise_backup_limit: bool,
     /// The key for the mods of CurseForge. Stored on its own and encrypted, never part of an answer.
     #[garde(skip)]
     #[serde(skip)]
@@ -36,6 +39,7 @@ impl Default for OlympiaSettings {
         Self {
             enabled: true,
             eggs: BTreeMap::new(),
+            raise_backup_limit: true,
             curseforge_key: CompactString::default(),
         }
     }
@@ -71,7 +75,7 @@ pub async fn saved(state: &State) -> Result<OlympiaSettings, anyhow::Error> {
 #[cfg(not(feature = "games"))]
 pub async fn saved(state: &State) -> Result<OlympiaSettings, anyhow::Error> {
     let settings: Option<String> = sqlx::query_scalar(
-        "SELECT value FROM settings WHERE key = 'dev.skeptic.zeusgames::olympia::settings'",
+        "SELECT value FROM settings WHERE key = 'zeus.skeptic.games::olympia::settings'",
     )
     .fetch_optional(state.database.read())
     .await?;

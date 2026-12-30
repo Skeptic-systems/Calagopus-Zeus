@@ -2,6 +2,7 @@
   "id": "cryofall",
   "name": "CryoFall",
   "eggs": ["CryoFall"],
+  "actions": {"say":"admin.notifyAll \"{text}\""},
   "files": {
     "settingsserver": {"format":"xml","path":"Data/SettingsServer.xml"}
   },

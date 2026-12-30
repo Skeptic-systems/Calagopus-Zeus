@@ -3,6 +3,7 @@
   "name": "Squad 44",
   "eggs": ["Squad 44","Post Scriptum"],
   "query": {"protocol":"source"},
+  "chat": {"command":"AdminBroadcast {text}","remote":{"protocol":"source","port":{"variable":"RCON_PORT"},"password":{"variable":"RCON_PASSWORD"}}},
   "connect": "steam://connect/{address}",
   "files": {
     "server": {"format":"key-value","path":"PostScriptum/ServerConfig/Server.cfg"}

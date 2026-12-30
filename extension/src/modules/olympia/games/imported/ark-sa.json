@@ -3,6 +3,7 @@
   "name": "ARK: Survival Ascended",
   "eggs": ["ARK: Survival Ascended","ARK Survival Ascended","ASA"],
   "rcon": {"talk":"ark","port":"RCON_PORT","password":"ARK_ADMIN_PASSWORD","max":"MAX_PLAYERS"},
+  "chat": {"command":"ServerChat {text}"},
   "hint": ["ARK: Survival Ascended only tells who is playing over RCON. Its port, found in the settings under Technical, also has to be an allocation of the server.","ARK: Survival Ascended verrät nur über RCON, wer spielt. Der Port dafür steht in den Einstellungen unter Technik und muss auch eine Allocation des Servers sein."],
   "actions": {"kick":"KickPlayer {id}","ban":"BanPlayer {id}","say":"Broadcast {text}","save":"SaveWorld","dinos":{"command":"DestroyWildDinos","label":["Respawn wild creatures","Wilde Dinos neu spawnen lassen"],"danger":true}},
   "lists": [{"id":"admins","path":"ShooterGame/Saved/AllowedCheaterAccountIDs.txt","hint":["One account ID per line","Eine Konto-ID pro Zeile"]}],

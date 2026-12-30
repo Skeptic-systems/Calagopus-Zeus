@@ -4,6 +4,7 @@
   "eggs": ["ARK: Survival Evolved","Ark: Survival Evolved","ARK Survival Evolved","ASE"],
   "query": {"protocol":"source"},
   "rcon": {"talk":"ark","port":"RCON_PORT","password":"ARK_ADMIN_PASSWORD","max":"MAX_PLAYERS"},
+  "chat": {"command":"ServerChat {text}"},
   "connect": "steam://connect/{address}",
   "actions": {"kick":"KickPlayer {id}","ban":"BanPlayer {id}","say":"Broadcast {text}","save":"SaveWorld","dinos":{"command":"DestroyWildDinos","label":["Respawn wild creatures","Wilde Dinos neu spawnen lassen"],"danger":true}},
   "lists": [{"id":"admins","path":"ShooterGame/Saved/AllowedCheaterSteamIDs.txt","hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]},{"id":"whitelist","path":["ShooterGame/Binaries/Linux/PlayersExclusiveJoinList.txt","ShooterGame/Binaries/Win64/PlayersExclusiveJoinList.txt"],"hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]},{"id":"bans","path":["ShooterGame/Binaries/Linux/BanList.txt","ShooterGame/Binaries/Win64/BanList.txt"],"hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]}],

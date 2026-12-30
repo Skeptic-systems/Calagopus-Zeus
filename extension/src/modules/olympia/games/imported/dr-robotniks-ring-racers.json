@@ -2,6 +2,7 @@
   "id": "dr-robotniks-ring-racers",
   "name": "Dr. Robotnik's Ring Racers",
   "eggs": ["Dr. Robotnik's Ring Racers"],
+  "actions": {"say":"say {text}"},
   "files": {
     "ringserv": {"format":"cvar","path":"ringserv.cfg"}
   },

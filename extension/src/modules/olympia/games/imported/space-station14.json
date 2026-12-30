@@ -2,6 +2,7 @@
   "id": "space-station14",
   "name": "Space Station 14",
   "eggs": ["Space Station 14","Spacestation 14","SS14"],
+  "actions": {"say":"announce \"{text}\""},
   "files": {
     "server-config": {"format":"toml","path":"server_config.toml"}
   },

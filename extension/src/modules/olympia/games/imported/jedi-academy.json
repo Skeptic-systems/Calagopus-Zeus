@@ -4,6 +4,7 @@
   "eggs": ["STAR WARS Jedi Knight - Jedi Academy"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"svsay {text}"},
   "files": {
 
   },

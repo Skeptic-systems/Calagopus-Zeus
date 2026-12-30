@@ -4,6 +4,7 @@
   "eggs": ["Dystopia"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"dystopia/cfg/server.cfg"}
   },

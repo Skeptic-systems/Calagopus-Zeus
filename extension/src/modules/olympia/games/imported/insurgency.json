@@ -4,6 +4,7 @@
   "eggs": ["Insurgency"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"insurgency/cfg/server.cfg"}
   },

@@ -24,7 +24,7 @@ mod resets;
 #[cfg(feature = "games")]
 pub mod routes;
 pub mod settings;
-mod status;
+pub mod status;
 #[cfg(feature = "games")]
 mod store;
 

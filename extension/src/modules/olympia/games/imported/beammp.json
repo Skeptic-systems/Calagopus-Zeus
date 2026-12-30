@@ -2,6 +2,7 @@
   "id": "beammp",
   "name": "BeamMP",
   "eggs": ["BeamMP","BeamMP Servers"],
+  "actions": {"say":"say {text}"},
   "files": {
     "serverconfig": {"format":"toml","path":"ServerConfig.toml"}
   },

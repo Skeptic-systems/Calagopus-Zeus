@@ -3,6 +3,7 @@
   "name": "Operation: Harsh Doorstop",
   "eggs": ["Operation: Harsh Doorstop"],
   "query": {"protocol":"source"},
+  "chat": {"command":"AdminBroadcast {text}","remote":{"protocol":"source","port":{"variable":"RCON_PORT"},"password":{"variable":"RCON_PASSWORD"}}},
   "connect": "steam://connect/{address}",
   "files": {
     "game": {"format":"ini","path":["HarshDoorstop/Saved/Config/LinuxServer/Game.ini","HarshDoorstop/Saved/Config/WindowsServer/Game.ini"]}

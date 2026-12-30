@@ -5,12 +5,13 @@
  *   node scripts/games/import.mjs <folder with AMPTemplates>
  *
  * They know the files, keys, limits and defaults of a few hundred games. What they do not know
- * (how to ask a game for its players, commands, lists, German) comes from `map.mjs` and
+ * (how to ask a game for its players, commands, lists, German) comes from `map.mjs`, `chat.mjs` and
  * `german.json`. Games that need more care are written by hand in `games/` and skipped here.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { chat, say } from './chat.mjs';
 import { games, skip } from './map.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -404,9 +405,10 @@ function convert(id) {
     eggs: [...new Set([name, ...(over.eggs ?? [])])],
     query: typeof query === 'string' ? { protocol: query } : (query ?? undefined),
     rcon: over.rcon,
+    chat: chat[id],
     hint: over.hint,
     connect: over.connect === undefined ? (steam ? 'steam://connect/{address}' : undefined) : (over.connect ?? undefined),
-    actions: over.actions,
+    actions: say[id] ? { ...over.actions, say: say[id] } : over.actions,
     lists: over.lists,
     mods: over.mods,
     resets: over.resets,

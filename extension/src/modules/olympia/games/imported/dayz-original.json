@@ -3,6 +3,7 @@
   "name": "DayZ",
   "eggs": ["DayZ","DayZ (Experimental)"],
   "query": {"protocol":"source"},
+  "chat": {"command":"say -1 {text}","remote":{"protocol":"battleye","files":["battleye/beserver_x64.cfg","beserver_x64.cfg","battleye/beserver.cfg"],"port":{"variable":"RCON_PORT","key":"RConPort"},"password":{"variable":"RCON_PASSWORD","key":"RConPassword"}}},
   "connect": "steam://connect/{address}",
   "lists": [{"id":"bans","path":"ban.txt","hint":["One player ID per line","Eine Spieler-ID pro Zeile"]},{"id":"whitelist","path":"whitelist.txt","hint":["One player ID per line","Eine Spieler-ID pro Zeile"]}],
   "files": {

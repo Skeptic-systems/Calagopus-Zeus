@@ -2,6 +2,7 @@
   "id": "kerbal-space-program",
   "name": "Kerbal Space Program (Luna Multiplayer)",
   "eggs": ["Kerbal Space Program (Luna Multiplayer)","KSP - LMP","Luna Multiplayer"],
+  "actions": {"say":"/say {text}"},
   "files": {
     "generalsettings": {"format":"xml","path":["LMPServer/Config/GeneralSettings.xml","Config/GeneralSettings.xml"]}
   },

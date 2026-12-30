@@ -10,11 +10,11 @@ own, so only what you install is part of your panel:
 
 | Extension | What it does | File |
 | --- | --- | --- |
-| **Zeus Ember** | A dark theme with a pixel island for every game. Admins set the default, users can make it their own. Users without a picture get their Gravatar. | `dev_skeptic_zeusember.c7s.zip` |
-| **Zeus AI** | Codex manages servers right from the panel, with a ChatGPT subscription instead of an API key. | `dev_skeptic_zeusai.c7s.zip` |
-| **Zeus Games** | Players, settings, whitelists and wipes for 285 games, plus one-click mods for Minecraft, ARK, Rust, Valheim and Satisfactory. | `dev_skeptic_zeusgames.c7s.zip` |
-| **Zeus Hypnos** | Stops servers after 2 weeks without players and suspends them after 3, with their limits lowered to what they use. Admins choose the times. | `dev_skeptic_zeushypnos.c7s.zip` |
-| **Zeus Roles** | Every new user starts with the role you choose under **Admin > Roles**. | `dev_skeptic_zeusroles.c7s.zip` |
+| **Zeus Ember** | A dark theme with a pixel island for every game. Admins set the default, users can make it their own. Users without a picture get their Gravatar. | `zeus_skeptic_ember.c7s.zip` |
+| **Zeus AI** | Codex manages servers right from the panel, with a ChatGPT subscription instead of an API key. | `zeus_skeptic_aichat.c7s.zip` |
+| **Zeus Games** | Players, settings, whitelists and wipes for 285 games, plus one-click mods for Minecraft, ARK, Rust, Valheim and Satisfactory. One button under **Schedules** creates a backup every 3 hours, and two restarts a day for Minecraft, with a warning in the chat of the game. | `zeus_skeptic_games.c7s.zip` |
+| **Zeus Hypnos** | Stops servers after 2 weeks without players and suspends them after 3, with their limits lowered to what they use. Admins choose the times. | `zeus_skeptic_hypnos.c7s.zip` |
+| **Zeus Roles** | Every new user starts with the role you choose under **Admin > Roles**. | `zeus_skeptic_roles.c7s.zip` |
 
 ## Install
 
@@ -42,8 +42,8 @@ Zeus needs panel 1.3.0. Until that is released, the installer offers the nightly
 
 New versions show up in the panel under **Admin > Updates**. One click updates all extensions of Zeus you have.
 
-Until 0.2 Zeus was a single extension. Run the installer once to switch: it replaces the old one with the same
-features and keeps all settings. If you do it by hand, remove "Zeus" before you upload the new files.
+The extensions got new names after 0.3, and until 0.2 Zeus was a single one. Run the installer once to switch: it
+replaces the old ones and keeps all settings. If you do it by hand, remove the old ones before you upload the new files.
 
 ## Good to know
 
@@ -53,6 +53,10 @@ features and keeps all settings. If you do it by hand, remove "Zeus" before you 
 - Searching mods for ARK: Survival Ascended needs a free CurseForge key (**Admin > Games**).
 - Hypnos asks the game who is playing. If a game does not tell, its network traffic decides, and in doubt a server
   keeps running. Bots and other servers that are not games are never touched. Exempt servers under **Admin > Hypnos**.
+- The default schedules are ordinary schedules, so everything about them can be changed. They keep 5 backups and raise
+  the backup limit of a server if it is too low. Admins turn that off under **Admin > Games**.
+- 95 games take the warnings from their console. 13 more, such as DayZ, Squad and V Rising, only over RCON, whose port
+  has to be an allocation of the server. Games like Valheim, Satisfactory and Enshrouded cannot be written to.
 - If custom CSS broke the panel, open it with `?zeus-safe` at the end of the address.
 
 ## Screenshots

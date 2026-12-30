@@ -125,6 +125,20 @@ export default function AdminPage() {
                   />
                 </label>
               </div>
+              <div>
+                <label className='zx-switch'>
+                  <span>
+                    <h3>{z.t('schedules.raise', {})}</h3>
+                    <p>{z.t('schedules.raiseText', {})}</p>
+                  </span>
+                  <Switch
+                    checked={settings.raise_backup_limit}
+                    disabled={!canUpdate || saving}
+                    aria-label={z.t('schedules.raise', {})}
+                    onChange={(event) => setChanges({ ...changes, raise_backup_limit: event.currentTarget.checked })}
+                  />
+                </label>
+              </div>
               <p>{z.t('olympia.admin.known', { count: known, total: data.eggs.length })}</p>
             </div>
           </section>

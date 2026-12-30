@@ -2,6 +2,7 @@
   "id": "openrct2",
   "name": "OpenRCT2",
   "eggs": ["OpenRCT2"],
+  "actions": {"say":"say {text}"},
   "files": {
     "config": {"format":"ini","path":["ServerData/config.ini","user-data/config.ini"]}
   },

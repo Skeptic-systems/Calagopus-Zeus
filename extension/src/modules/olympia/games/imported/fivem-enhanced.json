@@ -3,7 +3,7 @@
   "name": "FiveM Enhanced",
   "eggs": ["FiveM Enhanced"],
   "query": {"protocol":"fivem"},
-  "actions": {"kick":"clientkick {id} Kicked"},
+  "actions": {"kick":"clientkick {id} Kicked","say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":["server.cfg","server-data/server.cfg"]}
   },

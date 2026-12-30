@@ -4,6 +4,7 @@
   "eggs": ["open.mp","OpenMP","open.mp - Grand Theft Auto: San Andreas Server"],
   "query": {"protocol":"samp"},
   "connect": "samp://{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "config": {"format":"json","path":"config.json"}
   },

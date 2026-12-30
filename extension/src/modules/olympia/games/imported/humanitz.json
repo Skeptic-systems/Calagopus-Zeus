@@ -3,6 +3,7 @@
   "name": "HumanitZ",
   "eggs": ["HumanitZ"],
   "query": {"protocol":"source"},
+  "chat": {"command":"admin {text}","remote":{"protocol":"source","files":["HumanitZServer/GameServerSettings.ini"],"port":{"key":"RCONPort"},"password":{"key":"RCONPass"}}},
   "connect": "steam://connect/{address}",
   "files": {
     "gameserversettings": {"format":"ini","path":"HumanitZServer/GameServerSettings.ini"}

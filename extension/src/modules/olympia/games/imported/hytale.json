@@ -3,7 +3,7 @@
   "name": "Hytale",
   "eggs": ["Hytale"],
   "query": {"protocol":"source"},
-  "actions": {"kick":"/kick {player}","op":"/op add {player}","deop":"/op remove {player}"},
+  "actions": {"kick":"/kick {player}","op":"/op add {player}","deop":"/op remove {player}","say":"/say {text}"},
   "files": {
     "config": {"format":"json","exclusive":true,"path":["config.json","Server/config.json"]}
   },

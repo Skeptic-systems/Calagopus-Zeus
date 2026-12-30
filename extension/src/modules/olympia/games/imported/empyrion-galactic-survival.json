@@ -4,6 +4,7 @@
   "eggs": ["Empyrion Galactic Survival","Empyrion: Galactic Survival"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say '{text}'"},
   "files": {
     "dedicated": {"format":"yaml","path":"dedicated.yaml"}
   },

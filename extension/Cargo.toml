@@ -1,9 +1,9 @@
 [package]
 # Name, description and the default feature are set for every extension by `scripts/packages.mjs`.
-name = "dev_skeptic_zeus"
+name = "zeus_skeptic"
 description = ""
-authors = ["Skeptic-systems"]
-version = "0.3.0"
+authors = ["Skeptic"]
+version = "0.4.0"
 license = "MIT"
 edition = { workspace = true }
 

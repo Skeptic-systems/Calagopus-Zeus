@@ -3,6 +3,7 @@
   "name": "Minecraft",
   "eggs": ["Limbo", "PicoLimbo", "Cuberite", "Krypton", "VIAaaS", "Pumpkin", "Minestom", "Gate", "Infrared"],
   "query": { "protocol": "minecraft" },
+  "actions": {"say":"say {text}"},
   "files": {},
   "groups": []
 }

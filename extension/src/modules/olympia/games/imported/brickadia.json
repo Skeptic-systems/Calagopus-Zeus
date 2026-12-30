@@ -2,6 +2,7 @@
   "id": "brickadia",
   "name": "Brickadia",
   "eggs": ["Brickadia","Brickadia (Omegga)"],
+  "actions": {"say":"Chat.Broadcast \"{text}\""},
   "files": {
     "gameusersettings": {"format":"ini","path":["Data/Saved/Config/LinuxServer/GameUserSettings.ini",".config/Epic/Brickadia/Saved/Config/LinuxServer/GameUserSettings.ini"]}
   },

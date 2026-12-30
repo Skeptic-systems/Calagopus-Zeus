@@ -3,6 +3,7 @@
   "name": "Call of Duty 4: Modern Warfare",
   "eggs": ["Call of Duty 4: Modern Warfare","Call of Duty 4","CoD4x"],
   "query": {"protocol":"quake3"},
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","prefix":"set","path":"main/server.cfg"}
   },

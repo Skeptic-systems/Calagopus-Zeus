@@ -4,6 +4,7 @@
   "eggs": ["Half-Life Deathmatch: Source"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"hl1mp/cfg/server.cfg"}
   },

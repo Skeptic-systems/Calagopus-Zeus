@@ -2,6 +2,7 @@
   "id": "doom2",
   "name": "DOOM II (Zandronum Mod)",
   "eggs": ["DOOM II (Zandronum Mod)"],
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"server.cfg"}
   },

@@ -4,6 +4,7 @@
   "eggs": ["Zombie Panic!"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"zp/server.cfg"}
   },

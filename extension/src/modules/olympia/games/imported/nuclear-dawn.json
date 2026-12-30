@@ -4,6 +4,7 @@
   "eggs": ["Nuclear Dawn"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"nucleardawn/cfg/server.cfg"}
   },

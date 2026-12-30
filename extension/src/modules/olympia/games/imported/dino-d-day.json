@@ -4,6 +4,7 @@
   "eggs": ["Dino D-Day"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"dinodday/cfg/server.cfg"}
   },

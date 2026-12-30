@@ -4,6 +4,7 @@
   "eggs": ["Palworld","Palworld Proton"],
   "query": {"protocol":"palworld","password":"ADMIN_PASSWORD"},
   "rcon": {"talk":"palworld","port":"RCON_PORT","password":"ADMIN_PASSWORD","max":"MAX_PLAYERS"},
+  "chat": {"command":"Broadcast {text}","spaces":"_"},
   "hint": ["Palworld only tells who is playing over RCON or its REST API. The RCON port, found in the settings under Technical, also has to be an allocation of the server.","Palworld verrät nur über RCON oder seine REST-API, wer spielt. Der RCON-Port steht in den Einstellungen unter Technik und muss auch eine Allocation des Servers sein."],
   "actions": {"say":"Broadcast {text}","save":"Save","kick":"KickPlayer {id}","ban":"BanPlayer {id}"},
   "lists": [{"id":"bans","path":"Pal/Saved/SaveGames/banlist.txt","hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]}],

@@ -26,7 +26,10 @@ const STAGGER: Duration = Duration::from_millis(120);
 /// Variables that only eggs of games on Steam have. Most of those answer Valve's protocol.
 const STEAM: [&str; 3] = ["SRCDS_APPID", "STEAM_APPID", "APP_ID"];
 
-async fn variables(state: &State, server: &Server) -> Result<Vec<ServerVariable>, anyhow::Error> {
+pub async fn variables(
+    state: &State,
+    server: &Server,
+) -> Result<Vec<ServerVariable>, anyhow::Error> {
     Ok(
         ServerVariable::all_by_server_uuid_egg_uuid(&state.database, server.uuid, server.egg.uuid)
             .await?,
@@ -108,6 +111,30 @@ fn targets(
     targets
 }
 
+pub fn value_of(variables: &[ServerVariable], name: &str) -> Option<String> {
+    variables
+        .iter()
+        .find(|variable| variable.variable.env_variable == name)
+        .map(|variable| variable.value.trim().to_string())
+}
+
+/// Where a port of a server can be reached, nowhere if it does not belong to it.
+pub async fn reach(
+    state: &State,
+    server: &Server,
+    port: i32,
+    password: &str,
+) -> Result<Vec<Target>, anyhow::Error> {
+    let allocations = ServerAllocation::all_by_server_uuid(&state.database, server.uuid).await?;
+
+    Ok(targets(
+        server,
+        &allocations,
+        |own| (own == port).then_some(port),
+        Some(password),
+    ))
+}
+
 /// The first answer of any of them.
 async fn first<T, F: Future<Output = Option<T>>>(
     targets: &[Target],
@@ -173,24 +200,13 @@ async fn ask_rcon(
     rcon: &Rcon,
 ) -> Result<Option<(Vec<Player>, u32)>, anyhow::Error> {
     let variables = variables(state, server).await?;
-    let value = |name: &str| {
-        variables
-            .iter()
-            .find(|variable| variable.variable.env_variable == name)
-            .map(|variable| variable.value.trim().to_string())
-    };
+    let value = |name: &str| value_of(&variables, name);
     let port = value(&rcon.port).and_then(|port| port.parse::<i32>().ok());
     let password = value(&rcon.password).filter(|password| !password.is_empty());
     let (Some(port), Some(password)) = (port, password) else {
         return Ok(None);
     };
-    let allocations = ServerAllocation::all_by_server_uuid(&state.database, server.uuid).await?;
-    let targets = targets(
-        server,
-        &allocations,
-        |own| (own == port).then_some(port),
-        Some(&password),
-    );
+    let targets = reach(state, server, port, &password).await?;
     let max = value(&rcon.max)
         .and_then(|max| max.parse().ok())
         .unwrap_or(0);

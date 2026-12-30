@@ -3,6 +3,7 @@
   "name": "PixARK",
   "eggs": ["PixARK"],
   "query": {"protocol":"source"},
+  "chat": {"command":"ServerChat {text}","remote":{"protocol":"source","port":{"variable":"RCPORT"},"password":{"variable":"ARK_ADMIN_PASSWORD"}}},
   "connect": "steam://connect/{address}",
   "files": {
 

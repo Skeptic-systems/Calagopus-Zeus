@@ -721,6 +721,28 @@
       "none": "Keine Rolle",
       "saved": "Gespeichert."
     },
+    "schedules": {
+      "button": "Standard-Zeitpläne",
+      "title": "Standard-Zeitpläne",
+      "create": "Anlegen",
+      "created": "Die Standard-Zeitpläne wurden angelegt.",
+      "restart": "Neustart",
+      "backup": "Backup",
+      "daily": "jeden Tag um {times}",
+      "hourly": "alle {hours} Stunden",
+      "keep": "die neuesten {count} bleiben",
+      "exists": "schon vorhanden",
+      "warned": "Die Spieler werden 10 und 5 Minuten vorher im Chat gewarnt.",
+      "closed": "Dieses Spiel nimmt Nachrichten nur über RCON an. Schalte es ein, setze ein Passwort und gib dem Server den Port als Zuweisung, sonst wird niemand gewarnt.",
+      "silent": "In den Chat dieses Spiels kann man nicht schreiben, deshalb werden die Spieler nicht gewarnt.",
+      "offline": "Solange der Server aus ist, passiert nichts.",
+      "stay": "Deine anderen Zeitpläne bleiben, wie sie sind.",
+      "edit": "Du kannst danach alles ändern wie bei jedem anderen Zeitplan.",
+      "full": "Dieser Server hat keinen Platz für Backups. Ein Admin muss sein Limit erhöhen.",
+      "again": "Willst du einen wieder im Original, lösche ihn und drücke den Knopf noch einmal.",
+      "raise": "Mehr Backups für Standard-Zeitpläne",
+      "raiseText": "Die Standard-Zeitpläne behalten 5 Backups. Ist das Limit eines Servers dafür zu klein, wird es erhöht, sobald sie jemand anlegt."
+    },
     "updates": {
       "current": "Zeus {version} ist aktuell.",
       "unknown": "Zeus {version} ist installiert. Neue Versionen konnten nicht abgefragt werden.",

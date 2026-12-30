@@ -1,7 +1,7 @@
 /**
  * Packs every extension into a file that can be uploaded in the panel under Admin > Extensions.
  *
- *   node scripts/pack.mjs        ->  dist/dev_skeptic_zeusember.c7s.zip, dist/dev_skeptic_zeusai.c7s.zip, ...
+ *   node scripts/pack.mjs        ->  dist/zeus_skeptic_ember.c7s.zip, dist/zeus_skeptic_aichat.c7s.zip, ...
  */
 import fs from 'node:fs';
 import path from 'node:path';

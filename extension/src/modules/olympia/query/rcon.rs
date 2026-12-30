@@ -44,7 +44,7 @@ async fn receive(stream: &mut TcpStream) -> Option<(i32, i32, String)> {
     Some((number(0)?, number(4)?, text))
 }
 
-async fn ask(target: &Target, command: &str) -> Option<String> {
+async fn send(target: &Target, command: &str) -> Option<TcpStream> {
     let mut stream = TcpStream::connect(target.address().await?).await.ok()?;
     stream
         .write_all(&packet(1, LOGIN, target.password.as_deref()?))
@@ -59,6 +59,23 @@ async fn ask(target: &Target, command: &str) -> Option<String> {
         }
     }
     stream.write_all(&packet(2, COMMAND, command)).await.ok()?;
+
+    Some(stream)
+}
+
+/// Whether the game took the command. Some games never answer one like this.
+pub async fn run(target: &Target, command: &str) -> bool {
+    let Ok(Some(mut stream)) = timeout(PATIENCE * 2, send(target, command)).await else {
+        return false;
+    };
+    // Others forget the command if nobody waits for the answer.
+    let _ = timeout(PATIENCE, receive(&mut stream)).await;
+
+    true
+}
+
+async fn ask(target: &Target, command: &str) -> Option<String> {
+    let mut stream = send(target, command).await?;
     loop {
         let (id, _, text) = receive(&mut stream).await?;
         // ARK sends this whenever it likes.

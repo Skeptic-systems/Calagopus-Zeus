@@ -1,0 +1,38 @@
+.zd-plan {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.zd-list {
+  margin-bottom: 0.4rem;
+  border: 1px solid var(--x-line);
+  border-radius: var(--x-radius);
+  background: var(--x-panel);
+
+  > li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+  }
+
+  > li + li {
+    border-top: 1px solid var(--x-line);
+  }
+
+  b {
+    font-weight: 600;
+  }
+
+  b + span {
+    margin-left: auto;
+    text-align: right;
+  }
+
+  small {
+    display: block;
+    color: var(--x-dim);
+    font-size: 0.8125rem;
+  }
+}

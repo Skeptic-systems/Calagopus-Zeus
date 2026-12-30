@@ -4,7 +4,7 @@
   "eggs": ["FiveM","FiveM - Grand Theft Auto V Server"],
   "query": {"protocol":"fivem"},
   "connect": "fivem://connect/{address}",
-  "actions": {"kick":"clientkick {id} Kicked"},
+  "actions": {"kick":"clientkick {id} Kicked","say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":["server.cfg","server-data/server.cfg"]}
   },

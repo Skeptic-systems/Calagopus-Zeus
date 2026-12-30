@@ -2,6 +2,7 @@
   "id": "luanti",
   "name": "Luanti",
   "eggs": ["Luanti","Minetest"],
+  "actions": {"say":"{text}"},
   "files": {
     "minetest": {"format":"key-value","path":[".minetest/minetest.conf","minetest.conf"]}
   },

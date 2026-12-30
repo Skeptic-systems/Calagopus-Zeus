@@ -72,7 +72,18 @@ impl Extension for ExtensionStruct {
                 router.nest("/zeus/olympia", modules::olympia::routes::client(&state))
             })
             .add_client_server_api_router(|router| {
-                router.nest("/zeus/olympia", modules::olympia::routes::server(&state))
+                router
+                    .nest("/zeus/olympia", modules::olympia::routes::server(&state))
+                    .nest(
+                        "/zeus/schedules",
+                        modules::schedules::routes::server(&state),
+                    )
+            })
+            .add_global_router(|router| {
+                router.nest(
+                    "/api/zeus/schedules",
+                    modules::schedules::routes::public(&state),
+                )
             });
         #[cfg(feature = "sleep")]
         let builder = builder.add_admin_api_router(|router| {

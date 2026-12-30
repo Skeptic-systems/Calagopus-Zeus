@@ -3,6 +3,7 @@
   "name": "V Rising",
   "eggs": ["V Rising","V Rising BepInEx"],
   "query": {"protocol":"source"},
+  "chat": {"command":"announce {text}","remote":{"protocol":"source","files":["save-data/Settings/ServerHostSettings.json"],"after":"\"Rcon\"","port":{"key":"Port"},"password":{"key":"Password"}}},
   "connect": "steam://connect/{address}",
   "lists": [{"id":"admins","path":"save-data/Settings/adminlist.txt","hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]},{"id":"bans","path":"save-data/Settings/banlist.txt","hint":["One Steam ID per line","Eine Steam-ID pro Zeile"]}],
   "files": {

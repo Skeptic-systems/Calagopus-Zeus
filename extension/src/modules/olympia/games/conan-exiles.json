@@ -4,6 +4,7 @@
   "eggs": ["Conan Exiles Enhanced"],
   "query": { "protocol": "source" },
   "connect": "steam://connect/{address}",
+  "chat": {"command":"broadcast {text}","remote":{"protocol":"source","files":["ConanSandbox/Saved/Config/LinuxServer/Game.ini","ConanSandbox/Saved/Config/WindowsServer/Game.ini"],"after":"[RconPlugin]","port":{"variable":"RCON_PORT","key":"RconPort"},"password":{"variable":"RCON_PASSWORD","key":"RconPassword"}}},
   "lists": [
     { "id": "whitelist", "path": "ConanSandbox/Saved/whitelist.txt", "hint": ["One Steam ID per line", "Eine Steam-ID pro Zeile"] },
     { "id": "bans", "path": "ConanSandbox/Saved/blacklist.txt", "hint": ["One Steam ID per line", "Eine Steam-ID pro Zeile"] }

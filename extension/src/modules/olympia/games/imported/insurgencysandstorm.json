@@ -3,6 +3,7 @@
   "name": "Insurgency Sandstorm",
   "eggs": ["Insurgency Sandstorm","Insurgency: Sandstorm"],
   "query": {"protocol":"source"},
+  "chat": {"command":"say {text}","remote":{"protocol":"source","files":["Insurgency/Saved/Config/LinuxServer/Game.ini","Insurgency/Saved/Config/WindowsServer/Game.ini"],"after":"[Rcon]","port":{"key":"ListenPort"},"password":{"key":"Password"}}},
   "connect": "steam://connect/{address}",
   "files": {
     "game": {"format":"ini","path":["Insurgency/Saved/Config/LinuxServer/Game.ini","Insurgency/Saved/Config/WindowsServer/Game.ini"]}

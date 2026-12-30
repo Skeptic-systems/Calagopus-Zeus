@@ -71,6 +71,46 @@ pub struct Rcon {
     pub max: String,
 }
 
+/// How a message gets into the chat, if the action `say` is not the way for that.
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Chat {
+    pub command: String,
+    /// What has to stand between the words, for games that drop everything after the first one.
+    pub spaces: Option<String>,
+    /// For games whose console listens to nobody.
+    pub remote: Option<Remote>,
+}
+
+#[derive(Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum RemoteProtocol {
+    Source,
+    Battleye,
+}
+
+/// The remote console of a game. Its port has to be an allocation of the server.
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Remote {
+    pub protocol: RemoteProtocol,
+    /// The first one that exists is used.
+    #[serde(default)]
+    pub files: Vec<String>,
+    /// The keys are looked for behind this text.
+    pub after: Option<String>,
+    pub port: Lookup,
+    pub password: Lookup,
+}
+
+/// A value in a startup variable, or else in one of the files.
+#[derive(Deserialize, Debug)]
+#[serde(deny_unknown_fields)]
+pub struct Lookup {
+    pub variable: Option<String>,
+    pub key: Option<String>,
+}
+
 #[derive(Deserialize, Debug)]
 #[serde(untagged)]
 pub enum Action {
@@ -274,6 +314,7 @@ pub struct Game {
     pub eggs: Vec<String>,
     pub query: Option<Query>,
     pub rcon: Option<Rcon>,
+    pub chat: Option<Chat>,
     /// What has to be done so that the game tells who is playing.
     pub hint: Option<Label>,
     pub connect: Option<String>,
@@ -295,6 +336,24 @@ pub struct Game {
 }
 
 impl Game {
+    /// The command that writes this to all players, `None` if the game knows none.
+    pub fn say(&self, text: &str) -> Option<String> {
+        let command = match &self.chat {
+            Some(chat) => &chat.command,
+            None => self.actions.get("say")?.command(),
+        };
+        let text = match self.chat.as_ref().and_then(|chat| chat.spaces.as_deref()) {
+            Some(spaces) => text.replace(' ', spaces),
+            None => text.to_string(),
+        };
+
+        Some(command.replace("{text}", &text))
+    }
+
+    pub fn remote(&self) -> Option<&Remote> {
+        self.chat.as_ref()?.remote.as_ref()
+    }
+
     /// The file a field lives in, which only has to be named if there are several.
     pub fn file_of(&self, field: &Field) -> Option<(&str, &File)> {
         let (id, file) = match &field.file {
@@ -618,6 +677,30 @@ mod tests {
                 assert!(!reset.files.is_empty(), "{}: {}", game.id, reset.id);
                 if let Some(setting) = &reset.setting {
                     assert!(game.files.contains_key(&setting.file), "{}", game.id);
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn writes_to_the_players() {
+        let say = |id: &str| by_id(id).and_then(|game| game.say("Back in 5"));
+        assert_eq!(say("minecraft-java").as_deref(), Some("say Back in 5"));
+        assert_eq!(say("ark-sa").as_deref(), Some("ServerChat Back in 5"));
+        assert_eq!(say("palworld").as_deref(), Some("Broadcast Back_in_5"));
+        assert_eq!(say("enshrouded"), None);
+        for game in all() {
+            if let Some(command) = game.say("x") {
+                assert!(command.contains('x'), "{}: {command}", game.id);
+            }
+            if let Some(remote) = game.remote() {
+                for lookup in [&remote.port, &remote.password] {
+                    assert!(
+                        lookup.variable.is_some()
+                            || lookup.key.is_some() && !remote.files.is_empty(),
+                        "{}: {lookup:?} is nowhere",
+                        game.id
+                    );
                 }
             }
         }

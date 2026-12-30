@@ -13,4 +13,6 @@ pub mod hypnos;
 pub mod olympia;
 #[cfg(feature = "roles")]
 pub mod roles;
+#[cfg(feature = "games")]
+pub mod schedules;
 pub mod updates;

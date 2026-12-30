@@ -20,13 +20,21 @@ DROP_IN=/etc/systemd/system/$UNIT.d/zeus.conf
 # Each part is an extension of its own, see scripts/packages.mjs.
 ALL=(theme ai games sleep roles)
 declare -A ID=(
+  [theme]=zeus_skeptic_ember
+  [ai]=zeus_skeptic_aichat
+  [games]=zeus_skeptic_games
+  [sleep]=zeus_skeptic_hypnos
+  [roles]=zeus_skeptic_roles
+)
+# Until 0.3 they had these names, and until 0.2 all of them were this one.
+declare -A BEFORE=(
   [theme]=dev_skeptic_zeusember
   [ai]=dev_skeptic_zeusai
   [games]=dev_skeptic_zeusgames
   [sleep]=dev_skeptic_zeushypnos
   [roles]=dev_skeptic_zeusroles
 )
-OLD=dev_skeptic_zeus               # until 0.2 all of them were this one
+OLD=dev_skeptic_zeus
 
 parts='' yes='' nightly='' given='' remove='' service='' failure='' reported='' work=''
 
@@ -89,7 +97,8 @@ installed_parts() { # folder with the archives, folder with the choice that was 
     found="$(cat "$2/parts" 2>/dev/null || echo 'theme ai games sleep') roles"
   fi
   for name in "${ALL[@]}"; do
-    if [[ " $found " != *" $name "* ]] && [ -f "$1/$(archive "$name")" ]; then found+=" $name"; fi
+    if [[ " $found " == *" $name "* ]]; then continue; fi
+    if [ -f "$1/$(archive "$name")" ] || [ -f "$1/$(archive "${BEFORE[$name]}")" ]; then found+=" $name"; fi
   done
   echo $found
 }
@@ -104,7 +113,7 @@ choose_parts() { # what is installed already
     case $name in
       theme) question='Ember theme   - dark look with an island for every game' ;;
       ai)    question='AI chat       - Codex manages servers, runs as root on this host' ;;
-      games) question='Game support  - players, settings and mods for 285 games' ;;
+      games) question='Game support  - players, settings, mods and backups for 285 games' ;;
       sleep) question='Auto sleep    - stops and suspends servers nobody plays on' ;;
       roles) question='Default role  - every new user starts with the role you choose' ;;
     esac
@@ -123,7 +132,7 @@ put_archives() { # folder
   for name in "${ALL[@]}"; do
     if has "$name"; then install -m 644 "$work/$(archive "$name")" "$1/"; else rm -f -- "${1:?}/$(archive "$name")"; fi
   done
-  rm -f -- "${1:?}/$(archive $OLD)"
+  for name in $OLD "${BEFORE[@]}"; do rm -f -- "${1:?}/$(archive "$name")"; done
 }
 
 # The files are in the archive, so this does not have to wait for the panel.
@@ -449,7 +458,7 @@ build_panel() {
 
   step 'Building Zeus'
   # The old ones go first, because two extensions cannot have the same addresses.
-  for name in $OLD "${ALL[@]}"; do
+  for name in $OLD "${BEFORE[@]}" "${ALL[@]}"; do
     id="${ID[$name]:-$name}"
     if ! has "$name" && [ -f "backend-extensions/$id/Metadata.toml" ]; then
       run_logged panel "$BUILD/panel-cli" extensions remove "${id//_/.}"

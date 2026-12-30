@@ -2,6 +2,7 @@
   "id": "subnautica2",
   "name": "Subnautica (Nitrox)",
   "eggs": ["Subnautica (Nitrox)","Subnautica","Nitrox"],
+  "actions": {"say":"broadcast {text}"},
   "files": {
     "server": {"format":"key-value","path":"NitroxData/saves/nitrox_world/server.cfg","exclusive":true}
   },

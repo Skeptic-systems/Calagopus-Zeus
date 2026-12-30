@@ -2,6 +2,7 @@
   "id": "sonic-robo-blast2-kart",
   "name": "Sonic Robo Blast 2 Kart",
   "eggs": ["Sonic Robo Blast 2 Kart"],
+  "actions": {"say":"say {text}"},
   "files": {
     "kartserv": {"format":"cvar","path":"kartserv.cfg"}
   },

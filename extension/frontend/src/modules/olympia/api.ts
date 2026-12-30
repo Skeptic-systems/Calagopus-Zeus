@@ -179,6 +179,8 @@ export interface OlympiaSettings {
   enabled: boolean;
   /** Games picked by hand, `none` for eggs without one. */
   eggs: Record<string, string>;
+  /** The default schedules may give a server more room for backups. */
+  raise_backup_limit: boolean;
 }
 
 export interface OlympiaOverview {

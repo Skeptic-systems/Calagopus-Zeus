@@ -4,7 +4,7 @@
   "eggs": ["RedM"],
   "query": {"protocol":"fivem"},
   "connect": "redm://connect/{address}",
-  "actions": {"kick":"clientkick {id} Kicked"},
+  "actions": {"kick":"clientkick {id} Kicked","say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":["server.cfg","server-data/server.cfg"]}
   },

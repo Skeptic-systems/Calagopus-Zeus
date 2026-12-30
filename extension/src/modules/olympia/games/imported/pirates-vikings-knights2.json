@@ -4,6 +4,7 @@
   "eggs": ["Pirates, Vikings, & Knights II"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"pvkii/cfg/server.cfg"}
   },

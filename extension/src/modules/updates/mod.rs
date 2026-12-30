@@ -14,9 +14,9 @@ mod release;
 pub mod routes;
 
 /// What the names of all extensions of Zeus start with.
-const FAMILY: &str = "dev.skeptic.zeus";
+const FAMILY: &str = "zeus.skeptic.";
 
-/// The name of the package, `dev.skeptic.zeusai` for example.
+/// The name of the package, `zeus.skeptic.aichat` for example.
 pub fn own_name() -> String {
     env!("CARGO_PKG_NAME").replace('_', ".")
 }

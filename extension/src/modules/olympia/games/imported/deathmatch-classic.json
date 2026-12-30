@@ -4,6 +4,7 @@
   "eggs": ["Deathmatch Classic"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"dmc/server.cfg"}
   },

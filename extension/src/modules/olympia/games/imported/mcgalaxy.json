@@ -2,6 +2,7 @@
   "id": "mcgalaxy",
   "name": "MCGalaxy (ClassiCube)",
   "eggs": ["MCGalaxy (ClassiCube)","ClassiCube(MGC)","ClassiCube","MCGalaxy"],
+  "actions": {"say":"/say {text}"},
   "files": {
     "server": {"format":"key-value","path":"properties/server.properties"}
   },

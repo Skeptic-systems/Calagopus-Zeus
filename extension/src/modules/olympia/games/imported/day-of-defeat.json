@@ -4,6 +4,7 @@
   "eggs": ["Day of Defeat"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"dod/server.cfg"}
   },

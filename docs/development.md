@@ -28,7 +28,7 @@ scripts/
 
 Clone the panel, install its packages and run `node scripts/sync.mjs <panel-folder> --watch`, with
 `--parts theme,ai` for only some of them. Run `panel-rs extensions resync` once after the list changed. Then use the
-commands of the panel there, for example `cargo test -p dev_skeptic_zeusai`, `pnpm lint` and `pnpm build`.
+commands of the panel there, for example `cargo test -p zeus_skeptic_aichat`, `pnpm lint` and `pnpm build`.
 
 `src/index.ts` and `src/translations.ts` are written for each extension, so they are missing here.
 
@@ -56,7 +56,8 @@ add `migrations/<part>/<date>_<name>/` with an `up.sql` and a `down.sql`. Module
 ## Add a game
 
 Add `src/modules/olympia/games/<id>.json`. `minecraft-java.json` is a full example, `games.rs` explains the
-fields and the tests check every file. Do not edit `games/imported/`. Change `scripts/games/` instead and run
+fields and the tests check every file. How to write to its players is the action `say`, or `chat` if
+that needs more than a console command. Do not edit `games/imported/`. Change `scripts/games/` instead and run
 `node scripts/games/import.mjs <folder with AMPTemplates>`.
 
 ## Add an island

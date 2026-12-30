@@ -4,6 +4,7 @@
   "eggs": ["The Ship: Murder Party"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"ship/cfg/server.cfg"}
   },

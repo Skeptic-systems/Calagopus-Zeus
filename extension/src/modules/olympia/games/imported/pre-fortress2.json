@@ -4,6 +4,7 @@
   "eggs": ["Pre-Fortress 2"],
   "query": {"protocol":"source"},
   "connect": "steam://connect/{address}",
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"pf2/cfg/server.cfg"}
   },

@@ -3,6 +3,7 @@
   "name": "Arma 2: Operation Arrowhead",
   "eggs": ["Arma 2: Operation Arrowhead"],
   "query": {"protocol":"source"},
+  "chat": {"command":"say -1 {text}","remote":{"protocol":"battleye","files":["battleye/beserver_x64.cfg","beserver_x64.cfg","battleye/beserver.cfg"],"port":{"variable":"RCON_PORT","key":"RConPort"},"password":{"variable":"RCON_PASSWORD","key":"RConPassword"}}},
   "files": {
     "server": {"format":"code","path":"server.cfg"}
   },

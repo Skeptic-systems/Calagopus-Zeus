@@ -16,12 +16,13 @@ const translations = path.join(web, 'src/translations.ts');
 /**
  * - `part` is the feature in Cargo.toml, the name in the installer, and the name of the files in
  *   `frontend/src/entries`, `frontend/src/translations` and the folder in `migrations`.
- * - `id` must never change, the settings are stored under it.
+ * - `id` must never change, the settings are stored under it. The panel wants three parts in it, and
+ *   at most 6 letters in the first one.
  */
 export const packages = [
   {
     part: 'theme',
-    id: 'dev_skeptic_zeusember',
+    id: 'zeus_skeptic_ember',
     name: 'Zeus Ember',
     description: 'A dark theme with a pixel island for every game.',
     modules: ['appearance', 'avatars'],
@@ -29,28 +30,28 @@ export const packages = [
   },
   {
     part: 'ai',
-    id: 'dev_skeptic_zeusai',
+    id: 'zeus_skeptic_aichat',
     name: 'Zeus AI',
     description: 'A chat in which Codex manages your servers.',
     modules: ['ai'],
   },
   {
     part: 'games',
-    id: 'dev_skeptic_zeusgames',
+    id: 'zeus_skeptic_games',
     name: 'Zeus Games',
-    description: 'Players, settings, whitelists and mods for 285 games.',
-    modules: ['olympia'],
+    description: 'Players, settings, mods, restarts and backups for 285 games.',
+    modules: ['olympia', 'schedules'],
   },
   {
     part: 'sleep',
-    id: 'dev_skeptic_zeushypnos',
+    id: 'zeus_skeptic_hypnos',
     name: 'Zeus Hypnos',
     description: 'Stops and suspends servers nobody plays on.',
     modules: ['hypnos', 'olympia'],
   },
   {
     part: 'roles',
-    id: 'dev_skeptic_zeusroles',
+    id: 'zeus_skeptic_roles',
     name: 'Zeus Roles',
     description: 'A default role for new users.',
     modules: ['roles'],
@@ -133,7 +134,7 @@ export async function filesOf({ part, id, name, description, modules, web: extra
     for (const file of walk(path.join(source, 'src/modules', module))) add(file);
   if (modules.includes('olympia')) add(path.join(source, 'build.rs'));
   const migrations = path.join(source, 'migrations', part);
-  for (const file of walk(migrations)) {
+  for (const file of fs.existsSync(migrations) ? walk(migrations) : []) {
     files.set(`migrations/${slashes(path.relative(migrations, file))}`, fs.readFileSync(file));
   }
 

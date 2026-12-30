@@ -3,6 +3,7 @@
   "name": "Squad",
   "eggs": ["Squad"],
   "query": {"protocol":"source"},
+  "chat": {"command":"AdminBroadcast {text}","remote":{"protocol":"source","files":["SquadGame/ServerConfig/Rcon.cfg"],"port":{"key":"Port"},"password":{"key":"Password"}}},
   "connect": "steam://connect/{address}",
   "files": {
     "server": {"format":"key-value","quote":true,"path":"SquadGame/ServerConfig/Server.cfg"}

@@ -3,6 +3,7 @@
   "name": "Medal of Honor: Allied Assault",
   "eggs": ["Medal of Honor: Allied Assault","mohaa"],
   "query": {"protocol":"quake3"},
+  "actions": {"say":"say {text}"},
   "files": {
     "server": {"format":"cvar","path":"main/server.cfg"}
   },
