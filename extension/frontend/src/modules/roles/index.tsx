@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import type { ZeusModule } from '../../core/types.ts';
+import type { ZeusModule } from '../../core/modules.ts';
 
 const DefaultRoleCard = lazy(() => import('./DefaultRoleCard.tsx'));
 

@@ -1,19 +1,20 @@
-//! Zeus is a small platform: `lib.rs` only wires modules together, every feature lives in
-//! `modules/`. A module brings its own settings, routes, permissions and index.html variables.
+//! Every feature of Zeus is an extension of its own. They all are built from this source, and the
+//! feature that is on in `Cargo.toml` decides which one it becomes. `lib.rs` only wires modules
+//! together: a module brings its own settings, routes, permissions and index.html variables.
 
-use modules::{ai, appearance, avatars, hypnos, olympia, roles, updates};
+use modules::updates;
+#[cfg(feature = "theme")]
+use modules::{appearance, avatars};
 use shared::{
     State,
     extensions::{
         Extension, ExtensionPermissionsBuilder, ExtensionRouteBuilder, ExtensionUpdateInfo,
-        background_tasks::BackgroundTaskBuilder, index_html::IndexHtmlBuilder,
         settings::ExtensionSettingsDeserializer,
     },
 };
 use std::sync::Arc;
 
 pub mod modules;
-pub mod parts;
 pub mod settings;
 
 #[derive(Default)]
@@ -22,11 +23,13 @@ pub struct ExtensionStruct;
 #[async_trait::async_trait]
 impl Extension for ExtensionStruct {
     async fn initialize(&mut self, _state: State) {
-        roles::register_handlers();
-        if parts::has("ai") {
-            ai::bridge::provide_files();
-            tokio::spawn(ai::bridge::keep_current());
+        #[cfg(feature = "ai")]
+        {
+            modules::ai::bridge::provide_files();
+            tokio::spawn(modules::ai::bridge::keep_current());
         }
+        #[cfg(feature = "roles")]
+        modules::roles::register_handlers();
     }
 
     async fn initialize_router(
@@ -34,73 +37,73 @@ impl Extension for ExtensionStruct {
         state: State,
         builder: ExtensionRouteBuilder,
     ) -> ExtensionRouteBuilder {
-        let mut builder = builder.add_admin_api_router(|router| {
-            router
-                .nest("/zeus/roles", roles::routes::admin(&state))
-                .nest("/zeus/updates", updates::routes::admin(&state))
+        let builder = builder.add_admin_api_router(|router| {
+            router.nest(
+                &format!("/zeus/updates/{}", updates::own_name()),
+                updates::routes::admin(&state),
+            )
         });
 
-        if parts::has("theme") {
-            builder = builder
-                .add_global_router(|router| {
-                    router.nest("/api/zeus/appearance", appearance::routes::public(&state))
-                })
-                .add_admin_api_router(|router| {
-                    router.nest("/zeus/appearance", appearance::routes::admin(&state))
-                })
-                .add_client_api_router(|router| {
-                    router.nest("/zeus/avatars", avatars::routes::client(&state))
-                });
-        }
-        if parts::has("ai") {
-            builder = builder
-                .add_admin_api_router(|router| router.nest("/zeus/ai", ai::routes::admin(&state)))
-                .add_client_api_router(|router| {
-                    router.nest("/zeus/ai", ai::routes::client(&state))
-                });
-        }
-        if parts::has("games") {
-            builder = builder
-                .add_admin_api_router(|router| {
-                    router.nest("/zeus/olympia", olympia::routes::admin(&state))
-                })
-                .add_client_api_router(|router| {
-                    router.nest("/zeus/olympia", olympia::routes::client(&state))
-                })
-                .add_client_server_api_router(|router| {
-                    router.nest("/zeus/olympia", olympia::routes::server(&state))
-                });
-        }
-        if parts::has("sleep") {
-            builder = builder.add_admin_api_router(|router| {
-                router.nest("/zeus/hypnos", hypnos::routes::admin(&state))
+        #[cfg(feature = "theme")]
+        let builder = builder
+            .add_global_router(|router| {
+                router.nest("/api/zeus/appearance", appearance::routes::public(&state))
+            })
+            .add_admin_api_router(|router| {
+                router.nest("/zeus/appearance", appearance::routes::admin(&state))
+            })
+            .add_client_api_router(|router| {
+                router.nest("/zeus/avatars", avatars::routes::client(&state))
             });
-        }
+        #[cfg(feature = "ai")]
+        let builder = builder
+            .add_admin_api_router(|router| {
+                router.nest("/zeus/ai", modules::ai::routes::admin(&state))
+            })
+            .add_client_api_router(|router| {
+                router.nest("/zeus/ai", modules::ai::routes::client(&state))
+            });
+        #[cfg(feature = "games")]
+        let builder = builder
+            .add_admin_api_router(|router| {
+                router.nest("/zeus/olympia", modules::olympia::routes::admin(&state))
+            })
+            .add_client_api_router(|router| {
+                router.nest("/zeus/olympia", modules::olympia::routes::client(&state))
+            })
+            .add_client_server_api_router(|router| {
+                router.nest("/zeus/olympia", modules::olympia::routes::server(&state))
+            });
+        #[cfg(feature = "sleep")]
+        let builder = builder.add_admin_api_router(|router| {
+            router.nest("/zeus/hypnos", modules::hypnos::routes::admin(&state))
+        });
+        #[cfg(feature = "roles")]
+        let builder = builder.add_admin_api_router(|router| {
+            router.nest("/zeus/roles", modules::roles::routes::admin(&state))
+        });
 
         builder
     }
 
+    #[cfg(feature = "sleep")]
     async fn initialize_background_tasks(
         &mut self,
         _state: State,
-        builder: BackgroundTaskBuilder,
-    ) -> BackgroundTaskBuilder {
-        if parts::has("sleep") {
-            hypnos::register_tasks(&builder).await;
-        }
+        builder: shared::extensions::background_tasks::BackgroundTaskBuilder,
+    ) -> shared::extensions::background_tasks::BackgroundTaskBuilder {
+        modules::hypnos::register_tasks(&builder).await;
 
         builder
     }
 
+    #[cfg(feature = "theme")]
     async fn initialize_index_html(
         &mut self,
         _state: State,
-        builder: IndexHtmlBuilder,
-    ) -> IndexHtmlBuilder {
-        builder.add_variable("parts", |_| Ok(serde_json::json!(parts::chosen())));
-        if parts::has("theme") {
-            appearance::register_index_html(&builder);
-        }
+        builder: shared::extensions::index_html::IndexHtmlBuilder,
+    ) -> shared::extensions::index_html::IndexHtmlBuilder {
+        appearance::register_index_html(&builder);
 
         builder
     }
@@ -110,19 +113,14 @@ impl Extension for ExtensionStruct {
         _state: State,
         builder: ExtensionPermissionsBuilder,
     ) -> ExtensionPermissionsBuilder {
-        let mut builder = builder;
-        if parts::has("theme") {
-            builder = appearance::register_permissions(builder);
-        }
-        if parts::has("ai") {
-            builder = ai::register_permissions(builder);
-        }
-        if parts::has("games") {
-            builder = olympia::register_permissions(builder);
-        }
-        if parts::has("sleep") {
-            builder = hypnos::register_permissions(builder);
-        }
+        #[cfg(feature = "theme")]
+        let builder = appearance::register_permissions(builder);
+        #[cfg(feature = "ai")]
+        let builder = modules::ai::register_permissions(builder);
+        #[cfg(feature = "games")]
+        let builder = modules::olympia::register_permissions(builder);
+        #[cfg(feature = "sleep")]
+        let builder = modules::hypnos::register_permissions(builder);
 
         builder
     }

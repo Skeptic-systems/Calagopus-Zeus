@@ -1,5 +1,4 @@
 import type { ComponentProps, ComponentType, ReactElement, ReactNode } from 'react';
-import type { ExtensionContext } from 'shared';
 import type { IconLike } from '@/elements/data-display/Icon.tsx';
 import type ServerItem from '@/elements/servers/ServerItem.tsx';
 import type { LazyString } from '@/lib/lazy.ts';
@@ -53,15 +52,4 @@ export interface ZeusTheme {
   stylesheets?: ThemeVariantDefinition['stylesheets'];
   /** For everything else, such as icons. Undone automatically when the theme is left. */
   enter?: (scope: ThemeVariantScope) => void;
-}
-
-/** What the installer asks for, see `src/parts.rs`. */
-export type Part = 'theme' | 'ai' | 'games' | 'sleep';
-
-/** A feature of Zeus. Themes are looks, modules are functions. */
-export interface ZeusModule {
-  id: string;
-  /** The part of Zeus it belongs to. Left out, it is always there. */
-  part?: Part;
-  register(ctx: ExtensionContext): void;
 }

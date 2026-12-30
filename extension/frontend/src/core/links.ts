@@ -1,5 +1,6 @@
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core';
 import { create } from 'zustand';
+import { shared } from './shared.ts';
 
 /** An entry a module adds to the main navigation of the themes. */
 export interface MainLink {
@@ -11,7 +12,7 @@ export interface MainLink {
   count: number;
 }
 
-export const useMainLinks = create<{ links: readonly MainLink[] }>(() => ({ links: [] }));
+export const useMainLinks = shared('links', () => create<{ links: readonly MainLink[] }>(() => ({ links: [] })));
 
 export function setMainLink(link: MainLink) {
   useMainLinks.setState(({ links }) => ({ links: [...links.filter((other) => other.id !== link.id), link] }));

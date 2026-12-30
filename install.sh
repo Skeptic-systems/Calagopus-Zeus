@@ -4,24 +4,31 @@
 #   curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Calagopus-Zeus/main/install.sh | sudo bash
 #
 # Options, after "sudo bash -s --":
-#   --parts LIST   install these without asking, any of theme,ai,games,sleep
+#   --parts LIST   install these without asking, any of theme,ai,games,sleep,roles
 #   --yes          answer every question with its default
 #   --nightly      allow the nightly version of the panel if the stable one is too old for Zeus
-#   --file PATH    use this archive instead of the latest release
+#   --files DIR    use the archives in this folder instead of the latest release
 #   --remove       remove Zeus again, the settings stay in the database
 set -euo pipefail
 
 REPO=Skeptic-systems/Calagopus-Zeus
 PANEL_REPO=https://github.com/calagopus/panel
-ARCHIVE=dev_skeptic_zeus.c7s.zip
-FOLDER=dev_skeptic_zeus
 DATA=/var/lib/calagopus            # the data of a panel without a container
 BUILD=/opt/zeus                    # everything needed to build a panel without a container
 UNIT=calagopus-panel.service
 DROP_IN=/etc/systemd/system/$UNIT.d/zeus.conf
-ALL=(theme ai games sleep)
+# Each part is an extension of its own, see scripts/packages.mjs.
+ALL=(theme ai games sleep roles)
+declare -A ID=(
+  [theme]=dev_skeptic_zeusember
+  [ai]=dev_skeptic_zeusai
+  [games]=dev_skeptic_zeusgames
+  [sleep]=dev_skeptic_zeushypnos
+  [roles]=dev_skeptic_zeusroles
+)
+OLD=dev_skeptic_zeus               # until 0.2 all of them were this one
 
-parts='' yes='' nightly='' file='' remove='' service='' failure='' reported='' work=''
+parts='' yes='' nightly='' given='' remove='' service='' failure='' reported='' work=''
 
 # --- output -----------------------------------------------------------------
 
@@ -55,25 +62,41 @@ at_least() { [ "$(printf '%s\n%s\n' "$2" "$1" | sort -V | head -n1)" = "$2" ]; }
 has() { [[ " $parts " == *" $1 "* ]]; }
 free_gb() { df -BG --output=avail "$1" | tail -n1 | tr -dc 0-9; }
 
-get_archive() {
-  if [ -n "$file" ]; then
-    cp "$file" "$work/$ARCHIVE"
+archive() { echo "${ID[$1]:-$1}.c7s.zip"; } # part
+
+get_archives() { # of the chosen parts
+  local name base="https://github.com/$REPO/releases/latest/download"
+  if [ -n "$given" ]; then
+    for name in $parts; do cp "$given/$(archive "$name")" "$work/" || fail "$given/$(archive "$name") is missing"; done
   else
     step 'Downloading Zeus'
-    local base="https://github.com/$REPO/releases/latest/download"
-    curl -fsSL --retry 3 "$base/$ARCHIVE" -o "$work/$ARCHIVE" || fail 'the latest release could not be downloaded'
+    for name in $parts; do
+      curl -fsSL --retry 3 "$base/$(archive "$name")" -o "$work/$(archive "$name")" || fail 'the latest release could not be downloaded'
+    done
     curl -fsSL --retry 3 "$base/SHA256SUMS" -o "$work/SHA256SUMS" || fail 'the checksums could not be downloaded'
-    (cd "$work" && sha256sum --quiet -c SHA256SUMS) || fail 'the download is damaged, please try again'
+    (cd "$work" && sha256sum --quiet --ignore-missing -c SHA256SUMS) || fail 'the download is damaged, please try again'
   fi
-  version="$(unzip -p "$work/$ARCHIVE" backend/Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p')"
-  needs="$(unzip -p "$work/$ARCHIVE" Metadata.toml | sed -n 's/^panel_version = ">=\(.*\)"/\1/p')"
+  # All of them have the same version.
+  name="$work/$(archive "${parts%% *}")"
+  version="$(unzip -p "$name" backend/Cargo.toml | sed -n 's/^version = "\(.*\)"/\1/p')"
+  needs="$(unzip -p "$name" Metadata.toml | sed -n 's/^panel_version = ">=\(.*\)"/\1/p')"
   if [ -z "$version" ] || [ -z "$needs" ]; then fail 'the archive is not Zeus'; fi
 }
 
-choose_parts() { # folder with the answer of the last time
+installed_parts() { # folder with the archives, folder with the choice that was made until 0.2
+  local name found=''
+  if [ -f "$1/$(archive $OLD)" ]; then
+    found="$(cat "$2/parts" 2>/dev/null || echo 'theme ai games sleep') roles"
+  fi
+  for name in "${ALL[@]}"; do
+    if [[ " $found " != *" $name "* ]] && [ -f "$1/$(archive "$name")" ]; then found+=" $name"; fi
+  done
+  echo $found
+}
+
+choose_parts() { # what is installed already
   if [ -n "$parts" ]; then return; fi
-  local before="${ALL[*]}" name question default
-  if [ -f "$1/parts" ]; then before="$(cat "$1/parts")"; fi
+  local before="${1:-${ALL[*]}}" name question default
   if [ -n "$yes" ]; then parts="$before"; return; fi
   echo
   echo "  ${B}What do you want to install?${N}"
@@ -83,6 +106,7 @@ choose_parts() { # folder with the answer of the last time
       ai)    question='AI chat       - Codex manages servers, runs as root on this host' ;;
       games) question='Game support  - players, settings and mods for 285 games' ;;
       sleep) question='Auto sleep    - stops and suspends servers nobody plays on' ;;
+      roles) question='Default role  - every new user starts with the role you choose' ;;
     esac
     default=n
     if [[ " $before " == *" $name "* ]]; then default=y; fi
@@ -93,9 +117,13 @@ choose_parts() { # folder with the answer of the last time
   echo
 }
 
-save_parts() { # folder
-  mkdir -p "$1"
-  echo "$parts" > "$1/parts"
+# Puts the archives of the chosen parts into a folder and takes away the ones of all others.
+put_archives() { # folder
+  local name
+  for name in "${ALL[@]}"; do
+    if has "$name"; then install -m 644 "$work/$(archive "$name")" "$1/"; else rm -f -- "${1:?}/$(archive "$name")"; fi
+  done
+  rm -f -- "${1:?}/$(archive $OLD)"
 }
 
 # The files are in the archive, so this does not have to wait for the panel.
@@ -111,7 +139,7 @@ setup_ai() { # data folder of the panel, address of the panel
   fi
   step 'Setting up the AI service'
   mkdir -p "$setup"
-  unzip -qjo "$work/$ARCHIVE" 'backend/src/modules/ai/host/*' -d "$setup"
+  unzip -qjo "$work/$(archive ai)" 'backend/src/modules/ai/host/*' -d "$setup"
   bash "$setup/install.sh" --url "$2" || warn 'The AI service could not be installed. Run this installer again to retry.'
 }
 
@@ -274,13 +302,15 @@ install_container() {
     [ -n "$extensions" ] || fail 'this panel has no extensions'
     parts=none
     setup_ai "$data" ''
-    rm -f -- "${extensions:?}/${ARCHIVE:?}" "${data:?}/zeus/parts"
+    put_archives "$extensions"
+    rm -f -- "${data:?}/zeus/parts"
     restart_container
     good 'Zeus was removed. The panel now builds itself without it.'
     return
   fi
 
-  choose_parts "$data/zeus"
+  choose_parts "$(installed_parts "$(mount_of /app/extensions)" "$data/zeus")"
+  get_archives
   if [ "$(free_gb "$data")" -lt 10 ]; then warn "Only $(free_gb "$data") GB of disk space are free, 10 GB are recommended."; fi
   if [[ "$(env_of OCI_CONTAINER)" != *heavy* ]] || ! at_least "$(heavy_version "$(docker inspect -f '{{.Image}}' "$container")")" "$needs"; then
     [ -n "$project" ] || fail 'the panel was not started with docker compose. Switch it to the "heavy" image first:
@@ -291,8 +321,8 @@ install_container() {
 
   extensions="$(mount_of /app/extensions)"
   [ -n "$extensions" ] || fail 'the panel has no folder mounted at /app/extensions'
-  save_parts "$data/zeus"
-  install -m 644 "$work/$ARCHIVE" "$extensions/$ARCHIVE"
+  put_archives "$extensions"
+  rm -f -- "${data:?}/zeus/parts"
   restart_container
   setup_ai "$data" "$(container_address)"
   wait_for_build "$(mount_of /app/binaries)"
@@ -388,7 +418,7 @@ jobs_for_memory() { # 2 GB for each job, like the panel does it
 }
 
 build_panel() {
-  local bin=panel-rs built
+  local bin=panel-rs built name id action
   if grep -qa 'creating aio wings' "$stock"; then bin=panel-rs-aio; export WINGS_RELEASE=latest; fi
   : > "$BUILD/build.log"
 
@@ -418,11 +448,18 @@ build_panel() {
   fi
 
   step 'Building Zeus'
-  if [ -f "backend-extensions/$FOLDER/Metadata.toml" ]; then
-    run_logged panel "$BUILD/panel-cli" extensions update "$BUILD/$ARCHIVE"
-  else
-    run_logged panel "$BUILD/panel-cli" extensions add "$BUILD/$ARCHIVE"
-  fi
+  # The old ones go first, because two extensions cannot have the same addresses.
+  for name in $OLD "${ALL[@]}"; do
+    id="${ID[$name]:-$name}"
+    if ! has "$name" && [ -f "backend-extensions/$id/Metadata.toml" ]; then
+      run_logged panel "$BUILD/panel-cli" extensions remove "${id//_/.}"
+    fi
+  done
+  for name in $parts; do
+    action=add
+    if [ -f "backend-extensions/${ID[$name]}/Metadata.toml" ]; then action=update; fi
+    run_logged panel "$BUILD/panel-cli" extensions $action "$BUILD/archives/$(archive "$name")"
+  done
   run_logged panel "$BUILD/panel-cli" extensions apply --bin "$bin" --skip-replace-binary
   if [ -x "$BUILD/panel-zeus" ]; then cp -p "$BUILD/panel-zeus" "$BUILD/panel-zeus.old"; fi
   install -m 755 "target/heavy-release/$bin" "$BUILD/panel-zeus.new"
@@ -482,8 +519,8 @@ local_address() { # folder with the .env of the panel
 
 # The service on the host needs this script as well.
 save_installer() {
-  if [ -n "$file" ] && [ -f "${file%/*}/install.sh" ]; then
-    cp "${file%/*}/install.sh" "$BUILD/install.sh.new"
+  if [ -n "$given" ] && [ -f "$given/install.sh" ]; then
+    cp "$given/install.sh" "$BUILD/install.sh.new"
   else
     curl -fsSL "https://raw.githubusercontent.com/$REPO/main/install.sh" -o "$BUILD/install.sh.new" || fail 'the installer could not be saved'
   fi
@@ -506,7 +543,10 @@ install_local() {
     return
   fi
 
-  choose_parts "$DATA/zeus"
+  # Until 0.2 there was only one, and it was next to the folder.
+  if [ -f "$BUILD/$(archive $OLD)" ]; then mkdir -p "$BUILD/archives"; mv "$BUILD/$(archive $OLD)" "$BUILD/archives/"; fi
+  choose_parts "$(installed_parts "$BUILD/archives" "$DATA/zeus")"
+  get_archives
   if [ ! -d "$BUILD/panel" ]; then
     echo '  Without Docker the panel has to be built on this host. The tools for it go into /opt/zeus and'
     echo '  need about 15 GB of disk space and 4 GB of memory.'
@@ -516,14 +556,14 @@ install_local() {
       warn 'This host has less than 4 GB of memory, the build may fail. Adding swap helps.'
     fi
   fi
-  mkdir -p "$BUILD"
+  mkdir -p "$BUILD/archives"
   need git
   choose_source
   status running building
   get_tools
-  install -m 644 "$work/$ARCHIVE" "$BUILD/$ARCHIVE"
+  put_archives "$BUILD/archives"
   build_panel
-  save_parts "$DATA/zeus"
+  rm -f -- "$DATA/zeus/parts"
   setup_ai "$DATA" "$address"
   save_installer
   touch "$DATA/zeus/host"
@@ -545,7 +585,7 @@ main() {
   while [ $# -gt 0 ]; do
     case "$1" in
       --parts) parts="${2:?--parts needs a list}"; parts="${parts//,/ }"; shift 2 ;;
-      --file) file="$(realpath "${2:?--file needs a path}")"; shift 2 ;;
+      --files) given="$(realpath "${2:?--files needs a folder}")"; shift 2 ;;
       --yes | -y) yes=1; shift ;;
       --nightly) nightly=1; shift ;;
       --remove) remove=1; shift ;;
@@ -586,7 +626,7 @@ LOGO
       status running downloading
       rm -f -- "$DATA/zeus/update"
     else
-      file="$BUILD/$ARCHIVE"
+      given="$BUILD/archives"
     fi
   fi
   if [ ${#containers[@]} -gt 1 ]; then fail 'more than one panel runs on this host, stop the others first'; fi
@@ -603,7 +643,7 @@ LOGO
     fail 'no running panel was found. Install it first: https://calagopus.com/docs/panel/installation'
   fi
 
-  if [ -z "$remove" ]; then need curl unzip; get_archive; fi
+  if [ -z "$remove" ]; then need curl unzip; fi
   if [ ${#containers[@]} = 1 ]; then install_container; else install_local; fi
   if [ -n "$remove" ]; then return; fi
 

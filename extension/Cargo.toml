@@ -1,10 +1,19 @@
 [package]
+# Name, description and the default feature are set for every extension by `scripts/packages.mjs`.
 name = "dev_skeptic_zeus"
-description = "Themes, egg scenes and more for Calagopus."
+description = ""
 authors = ["Skeptic-systems"]
-version = "0.2.4"
+version = "0.3.0"
 license = "MIT"
 edition = { workspace = true }
+
+[features]
+default = []
+theme = []
+ai = []
+games = []
+sleep = []
+roles = []
 
 [dependencies]
 shared = { workspace = true }

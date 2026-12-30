@@ -1,6 +1,6 @@
 import { faPaintbrush } from '@fortawesome/free-solid-svg-icons';
 import { lazy } from 'react';
-import type { ZeusModule } from '../../core/types.ts';
+import type { ZeusModule } from '../../core/modules.ts';
 import { keepReachable } from '../../core/routes.ts';
 import translations from '../../translations.ts';
 
@@ -13,7 +13,6 @@ const CUSTOMIZE = '/customize';
 /** The page where people change their look, and the one where admins set it for everyone. */
 export const appearance: ZeusModule = {
   id: 'appearance',
-  part: 'theme',
   register(ctx) {
     ctx.extensionRegistry.enterRoutes((routes) => {
       routes.addAccountRoute({

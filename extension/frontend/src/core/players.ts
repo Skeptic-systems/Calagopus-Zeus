@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { create } from 'zustand';
 import { axiosInstance } from '@/api/axios.ts';
+import { hasModule } from './modules.ts';
 
 interface Count {
   players: number;
@@ -53,7 +54,7 @@ async function ask() {
 /** For the server cards of themes. Nothing while the server is off or does not tell. */
 export function usePlayerCount(server: string, running: boolean) {
   useEffect(() => {
-    if (!running) return;
+    if (!running || !hasModule('olympia')) return;
     wanted.set(server, (wanted.get(server) ?? 0) + 1);
     // A moment later, so that all cards of a page end up in the same request.
     plan(150);

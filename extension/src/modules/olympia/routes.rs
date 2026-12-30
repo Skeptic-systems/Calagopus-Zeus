@@ -9,7 +9,7 @@ use super::{
     files::{self, Content},
     format::{self, Style, Value as FileValue, WriteError, encoding::Encoding},
     games::{self, Action, File, Game, List, ListFormat, field_key},
-    mods, query, resets,
+    mods, query, recognised, resets,
     settings::{self, NO_GAME, OlympiaSettings},
     status,
 };
@@ -50,23 +50,6 @@ fn game_of(settings: &OlympiaSettings, server: &Server) -> Option<&'static Game>
         .enabled
         .then(|| recognised(settings, server))
         .flatten()
-}
-
-/// The same, no matter whether the game support is switched on.
-pub fn recognised(settings: &OlympiaSettings, server: &Server) -> Option<&'static Game> {
-    match settings.eggs.get(&server.egg.uuid) {
-        Some(id) if id == NO_GAME => None,
-        Some(id) if games::by_id(id).is_some() => games::by_id(id),
-        _ => games::detect(
-            &server.egg.name,
-            &server.egg.features,
-            server
-                .egg
-                .config_files
-                .iter()
-                .map(|file| file.file.as_str()),
-        ),
-    }
 }
 
 /// Whether the servers of this egg may be asked for their players at all.

@@ -12,7 +12,8 @@ import translations from '../../translations.ts';
 import '../../core/ui/ui.css';
 import './updates.css';
 
-const PACKAGE = 'dev.skeptic.zeus';
+/** What the names of all extensions of Zeus start with. */
+const FAMILY = 'dev.skeptic.zeus';
 const INSTALLER =
   'curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Calagopus-Zeus/main/install.sh | sudo bash';
 const STEPS = ['queued', 'downloading', 'building', 'restarting'] as const;
@@ -25,21 +26,27 @@ interface Status {
 
 const queryKey = ['zeus', 'updates'];
 
-export default function UpdateCard() {
+export default function UpdateCard({ packageName }: { packageName: string }) {
   const { user } = useAuth();
   const canManage = useAdminCan('extensions.manage');
-  return canManage && user?.admin ? <Card /> : null;
+  return canManage && user?.admin ? <Card packageName={packageName} /> : null;
 }
 
-function Card() {
+function Card({ packageName }: { packageName: string }) {
+  const address = `/api/admin/zeus/updates/${packageName}`;
   const z = translations.useTranslations();
   const { addToast } = useToast();
   const queryClient = useQueryClient();
-  const found = useAdminStore((state) => state.updateInformation?.extensions[PACKAGE]);
+  const found = useAdminStore((state) => {
+    const family = Object.entries(state.updateInformation?.extensions ?? {})
+      .filter(([name]) => name.startsWith(FAMILY))
+      .map(([, info]) => info);
+    return family.find((info) => info.type === 'update_available') ?? family.find((info) => info.type === 'error');
+  });
   const [starting, setStarting] = useState(false);
   const { data } = useQuery({
     queryKey,
-    queryFn: async () => (await axiosInstance.get<Status>('/api/admin/zeus/updates')).data,
+    queryFn: async () => (await axiosInstance.get<Status>(address)).data,
     // The panel is away for a moment while it restarts, so a failed request is no reason to stop.
     refetchInterval: ({ state }) => (state.data?.progress?.state === 'running' ? 3000 : 30_000),
   });
@@ -62,7 +69,7 @@ function Card() {
   const install = async () => {
     setStarting(true);
     try {
-      await axiosInstance.post('/api/admin/zeus/updates');
+      await axiosInstance.post(address);
       await queryClient.invalidateQueries({ queryKey });
     } catch (err) {
       addToast(httpErrorToHuman(err), 'error');

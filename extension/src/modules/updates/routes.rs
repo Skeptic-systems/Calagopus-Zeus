@@ -1,6 +1,6 @@
 //! Looks and works the same for both ways an update can be installed.
 
-use super::{host, release};
+use super::{FAMILY, archive, host, release};
 use axum::{extract::State as GetState, http::StatusCode, routing::get};
 use compact_str::CompactString;
 use serde::{Deserialize, Serialize};
@@ -60,10 +60,25 @@ fn builder(state: &State) -> Builder {
     }
 }
 
-fn current() -> semver::Version {
-    env!("CARGO_PKG_VERSION")
-        .parse()
-        .expect("cargo only accepts valid versions")
+/// The extensions of Zeus in this panel, and the oldest version among them.
+async fn installed(state: &State) -> (Vec<String>, semver::Version) {
+    let extensions = state.extensions.extensions().await;
+    let family: Vec<_> = extensions
+        .iter()
+        .filter(|extension| extension.package_name.starts_with(FAMILY))
+        .collect();
+
+    let archives = family
+        .iter()
+        .map(|extension| archive(extension.package_name))
+        .collect();
+    let oldest = family
+        .iter()
+        .map(|extension| extension.version.clone())
+        .min()
+        .unwrap_or_else(|| semver::Version::new(0, 0, 0));
+
+    (archives, oldest)
 }
 
 fn allowed(permissions: &PermissionManager) -> Result<(), ApiResponse> {
@@ -101,18 +116,24 @@ mod container {
         }
     }
 
-    /// The same as uploading the file on the page for extensions and pressing "build" there.
-    pub async fn start(archive: Vec<u8>) -> Result<(), anyhow::Error> {
-        let staged = stage_extension(&mut archive.as_slice()).await?;
-        anyhow::ensure!(
-            staged.distr.metadata_toml.package_name == "dev.skeptic.zeus",
-            "the file is not Zeus"
-        );
-        staged
-            .distr
-            .metadata_toml
-            .check_panel_version(Some(&shared::heavy::build_target_version().await))?;
-        staged.install().await?;
+    /// The same as uploading the files on the page for extensions and pressing "build" there.
+    pub async fn start(archives: Vec<Vec<u8>>) -> Result<(), anyhow::Error> {
+        let panel = shared::heavy::build_target_version().await;
+        let mut staged = Vec::new();
+        for archive in archives {
+            let extension = stage_extension(&mut archive.as_slice()).await?;
+            let metadata = &extension.distr.metadata_toml;
+            anyhow::ensure!(
+                metadata.package_name.starts_with(FAMILY),
+                "the file is not Zeus"
+            );
+            metadata.check_panel_version(Some(&panel))?;
+            staged.push(extension);
+        }
+        // Only when all of them are fine, so there is never a mix of versions.
+        for extension in staged {
+            extension.install().await?;
+        }
 
         match ask(&Request::RequestRebuild { force: false }).await? {
             Response::RebuildAccepted { .. } | Response::RebuildAlreadyRunning { .. } => Ok(()),
@@ -129,7 +150,7 @@ mod container {
         None
     }
 
-    pub async fn start(_archive: Vec<u8>) -> Result<(), anyhow::Error> {
+    pub async fn start(_archives: Vec<Vec<u8>>) -> Result<(), anyhow::Error> {
         Err(anyhow::anyhow!("there are no containers on this system"))
     }
 }
@@ -150,7 +171,7 @@ async fn status(
     let builder = builder(&state);
 
     ApiResponse::new_serialized(json!({
-        "version": current(),
+        "version": installed(&state).await.1,
         "builder": builder,
         "progress": progress(builder).await,
     }))
@@ -176,8 +197,9 @@ async fn install(
         ApiResponse::error(format!("the update could not be installed: {err}"))
             .with_status(StatusCode::BAD_GATEWAY)
     };
+    let (archives, current) = installed(&state).await;
     let releases = release::fetch(&state.client).await.map_err(failed)?;
-    let Some(update) = release::newer(&releases, &current()) else {
+    let Some(update) = release::newer(&releases, &current, &archives) else {
         return ApiResponse::error("this is already the newest version")
             .with_status(StatusCode::CONFLICT)
             .ok();
@@ -185,10 +207,15 @@ async fn install(
 
     match builder {
         Builder::Container => {
-            let archive = release::download(&state.client, &update)
-                .await
-                .map_err(failed)?;
-            container::start(archive).await.map_err(failed)?;
+            let mut files = Vec::new();
+            for asset in &update.assets {
+                files.push(
+                    release::download(&state.client, asset)
+                        .await
+                        .map_err(failed)?,
+                );
+            }
+            container::start(files).await.map_err(failed)?;
         }
         Builder::Host => host::start().map_err(|err| failed(err.into()))?,
         Builder::Nobody => {
@@ -201,7 +228,7 @@ async fn install(
     activity_logger
         .log(
             "zeus:update",
-            json!({ "from": current(), "to": update.version }),
+            json!({ "from": current, "to": update.version }),
         )
         .await;
 

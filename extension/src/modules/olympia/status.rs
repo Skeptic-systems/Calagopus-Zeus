@@ -11,9 +11,12 @@ use shared::{
         server::Server, server_allocation::ServerAllocation, server_variable::ServerVariable,
     },
 };
-use std::{net::IpAddr, time::Duration};
+#[cfg(feature = "games")]
+use std::net::IpAddr;
+use std::time::Duration;
 
 /// Everybody who looks at a server shares one answer for this many seconds.
+#[cfg(feature = "games")]
 const FRESH: u64 = 10;
 const MOST_PORTS: usize = 12;
 const MOST_TARGETS: usize = 36;
@@ -131,6 +134,7 @@ async fn first<T, F: Future<Output = Option<T>>>(
     None
 }
 
+#[cfg(feature = "games")]
 async fn ask(
     state: &State,
     server: &Server,
@@ -262,6 +266,7 @@ pub async fn count(
 
 /// `None` if the game does not answer. That is remembered as well, so a silent server is not
 /// asked by every visitor.
+#[cfg(feature = "games")]
 pub async fn current(
     state: &State,
     server: &Server,
@@ -284,6 +289,7 @@ pub async fn current(
 }
 
 /// The address players type in: the alias if there is one.
+#[cfg(feature = "games")]
 pub fn address(server: &Server) -> Option<String> {
     let allocation = &server.allocation.as_ref()?.allocation;
     let host = match &allocation.ip_alias {

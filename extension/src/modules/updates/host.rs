@@ -2,7 +2,12 @@
 //! as the file `update` appears and writes its progress into `status.json`.
 
 use super::routes::Progress;
-use crate::parts::FOLDER;
+use std::{path::PathBuf, sync::LazyLock};
+
+/// Next to the data of the panel, where the host can see it as well.
+static FOLDER: LazyLock<PathBuf> = LazyLock::new(|| {
+    std::env::var_os("ZEUS_DIR").map_or_else(|| "/var/lib/calagopus/zeus".into(), PathBuf::from)
+});
 
 pub fn is_there() -> bool {
     FOLDER.join("host").is_file()

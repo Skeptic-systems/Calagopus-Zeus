@@ -1,26 +1,27 @@
 /**
- * Copies the extension into a Calagopus source tree, for development.
+ * Copies the extensions into a Calagopus source tree, for development.
  *
- *   node scripts/sync.mjs <panel-folder> [--watch]
+ *   node scripts/sync.mjs <panel-folder> [--parts theme,ai] [--watch]
  *
  * It is a copy and not a link, because the panel's bundler resolves packages from the real
  * location of a file. Files that were deleted here are deleted there as well.
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseArgs } from 'node:util';
+import { filesOf, packages, source } from './packages.mjs';
 
-const ID = 'dev_skeptic_zeus';
-const args = process.argv.slice(2);
-const panel = args.find((arg) => !arg.startsWith('--'));
-const source = path.resolve(import.meta.dirname, '..', 'extension');
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { parts: { type: 'string' }, watch: { type: 'boolean' } },
+});
+const [panel] = positionals;
+const parts = values.parts?.split(',');
 
 if (!panel || !fs.existsSync(path.join(panel, 'backend-extensions', 'internal-list'))) {
-  console.error('usage: node scripts/sync.mjs <panel-folder> [--watch]');
+  console.error('usage: node scripts/sync.mjs <panel-folder> [--parts theme,ai] [--watch]');
   process.exit(1);
 }
-
-const target = path.resolve(panel, 'backend-extensions', ID);
-const KEEP = new Set(['node_modules', 'tsconfig.json']);
 
 /** The panel writes the same file when it installs an extension. Without it `@/` is not resolved. */
 const TSCONFIG = {
@@ -37,46 +38,65 @@ const TSCONFIG = {
   include: ['src'],
 };
 
-const mirror = (from, to) => {
-  fs.mkdirSync(to, { recursive: true });
-  const names = new Set(fs.readdirSync(from));
-  for (const name of fs.readdirSync(to)) {
-    if (!names.has(name) && !KEEP.has(name)) fs.rmSync(path.join(to, name), { recursive: true });
-  }
-  for (const name of names) {
-    if (KEEP.has(name)) continue;
-    const a = path.join(from, name);
-    const b = path.join(to, name);
-    if (fs.statSync(a).isDirectory()) mirror(a, b);
+const KEEP = new Set(['node_modules', 'tsconfig.json']);
+
+const mirror = (files, to) => {
+  const clean = (folder, prefix) => {
+    for (const entry of fs.existsSync(folder) ? fs.readdirSync(folder, { withFileTypes: true }) : []) {
+      if (KEEP.has(entry.name)) continue;
+      const name = prefix + entry.name;
+      const file = path.join(folder, entry.name);
+      if (entry.isDirectory() && [...files.keys()].some((other) => other.startsWith(`${name}/`)))
+        clean(file, `${name}/`);
+      else if (!files.has(name)) fs.rmSync(file, { recursive: true });
+    }
+  };
+  clean(to, '');
+  for (const [name, content] of files) {
+    const file = path.join(to, name);
     // Unchanged files keep their time stamp, so cargo and vite do not rebuild them.
-    else if (!fs.existsSync(b) || !fs.readFileSync(a).equals(fs.readFileSync(b))) fs.copyFileSync(a, b);
+    if (fs.existsSync(file) && fs.readFileSync(file).equals(content)) continue;
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, content);
   }
 };
 
-/** Migrations are built into the panel from a folder of their own. */
-const migrations = path.resolve(panel, 'database', 'extension-migrations', ID);
-const sync = () => {
-  mirror(source, target);
-  mirror(path.join(source, 'migrations'), migrations);
-};
-sync();
-fs.writeFileSync(path.join(target, 'frontend', 'tsconfig.json'), `${JSON.stringify(TSCONFIG, null, 2)}\n`);
+const sync = async () => {
+  for (const extension of packages) {
+    const target = path.resolve(panel, 'backend-extensions', extension.id);
+    // Migrations are built into the panel from a folder of their own.
+    const migrations = path.resolve(panel, 'database', 'extension-migrations', extension.id);
+    const link = path.resolve(panel, 'frontend', 'extensions', extension.id);
+    if (parts && !parts.includes(extension.part)) {
+      for (const folder of [link, target, migrations]) fs.rmSync(folder, { recursive: true, force: true });
+      continue;
+    }
 
-const link = path.resolve(panel, 'frontend', 'extensions', ID);
-if (!fs.existsSync(link)) fs.symlinkSync(path.join(target, 'frontend'), link, 'junction');
+    const files = await filesOf(extension);
+    mirror(files, target);
+    mirror(
+      new Map(
+        [...files]
+          .filter(([name]) => name.startsWith('migrations/'))
+          .map(([name, content]) => [name.slice(11), content]),
+      ),
+      migrations,
+    );
+    fs.writeFileSync(path.join(target, 'frontend', 'tsconfig.json'), `${JSON.stringify(TSCONFIG, null, 2)}\n`);
+    if (!fs.existsSync(link)) fs.symlinkSync(path.join(target, 'frontend'), link, 'junction');
+    console.log(`synced to ${target}`);
+  }
+};
+await sync();
 
 // Extensions use the packages of the panel. This link is also made by the panel's own installer.
 const modules = path.resolve(panel, 'backend-extensions', 'node_modules');
 if (!fs.existsSync(modules)) fs.symlinkSync(path.resolve(panel, 'frontend', 'node_modules'), modules, 'junction');
-console.log(`synced to ${target}`);
 
-if (args.includes('--watch')) {
+if (values.watch) {
   let timer;
   fs.watch(source, { recursive: true }, () => {
     clearTimeout(timer);
-    timer = setTimeout(() => {
-      sync();
-      console.log(`synced ${new Date().toLocaleTimeString()}`);
-    }, 80);
+    timer = setTimeout(() => sync().catch((err) => console.error(err.message)), 80);
   });
 }

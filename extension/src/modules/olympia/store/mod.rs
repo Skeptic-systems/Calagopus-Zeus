@@ -13,6 +13,7 @@ mod thunderstore;
 mod umod;
 mod workshop;
 
+pub use super::games::Source;
 pub use modrinth::by_hash;
 
 pub const PAGE: usize = 20;
@@ -20,17 +21,6 @@ pub const PAGE: usize = 20;
 const SEARCH_FRESH: u64 = 300;
 const ITEM_FRESH: u64 = 1800;
 const MAX_ANSWER: usize = 8 * 1024 * 1024;
-
-#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
-#[serde(rename_all = "lowercase")]
-pub enum Source {
-    Modrinth,
-    Umod,
-    Thunderstore,
-    Ficsit,
-    Workshop,
-    Curseforge,
-}
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]
 pub struct Item {

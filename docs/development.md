@@ -1,27 +1,39 @@
 # Development
 
+All extensions are built from the one source in `extension/`. `scripts/packages.mjs` lists them and picks the files
+each one gets, so none of them contains code of another.
+
 ```
 install.sh                  installer and updater
 extension/
   src/                      Rust
-    parts.rs                  which parts were chosen in the installer
-    settings.rs               settings of all modules
+    lib.rs, settings.rs       wire up the modules of the extension, chosen by a feature in Cargo.toml
     modules/<id>/             API of one module
     modules/ai/host/          the AI service on the host (Python, no packages)
     modules/olympia/games/    one JSON file for each game
-  migrations/               tables in the database of the panel
+  migrations/<part>/        tables in the database of the panel
+  frontend/translations/    German texts, packing fails if one is missing
   frontend/src/             React
+    entries/<part>.ts         the start of each extension
+    translations/<part>.ts    its English texts
     core/                     look, theme registry, slots, shared controls
     scenes/                   islands and pictures
     modules/<id>/             one feature
     themes/<id>/              one theme
 scripts/
-  sync.mjs, pack.mjs        copy into a panel, build the archive
+  packages.mjs              the list of extensions
+  sync.mjs, pack.mjs        copy into a panel, build the archives
   games/                    builds the game data from the AMP templates
 ```
 
-Clone the panel, install its packages and run `node scripts/sync.mjs <panel-folder> --watch`. Then use the
-commands of the panel there, for example `cargo test -p dev_skeptic_zeus`, `pnpm lint` and `pnpm build`.
+Clone the panel, install its packages and run `node scripts/sync.mjs <panel-folder> --watch`, with
+`--parts theme,ai` for only some of them. Run `panel-rs extensions resync` once after the list changed. Then use the
+commands of the panel there, for example `cargo test -p dev_skeptic_zeusai`, `pnpm lint` and `pnpm build`.
+
+`src/index.ts` and `src/translations.ts` are written for each extension, so they are missing here.
+
+Extensions of Zeus must not need each other. What they share when several are installed, such as links in the
+navigation, goes through `core/shared.ts`.
 
 ## Add a theme
 
@@ -34,9 +46,12 @@ Another extension can bring a theme too: answer the call `zeus_themes` in `proce
 
 ## Add a feature
 
-Create `modules/<id>/` with a `ZeusModule` and list it in `modules/index.ts`. If it needs an API, add
-`src/modules/<id>/` to `src/modules/mod.rs` and `src/lib.rs`. For a table add `migrations/<date>_<name>/` with an
-`up.sql` and a `down.sql`. Modules must not use CSS classes of a theme.
+Create `modules/<id>/` with a `ZeusModule`. Then either add it to the entry of an extension, or make it one of its
+own: a new part in `scripts/packages.mjs`, `install.sh` and the features of `Cargo.toml`, with files in `entries/`
+and `translations/`. The `id` in the list becomes the package name and must never change, settings are stored under it.
+
+If it needs an API, add `src/modules/<id>/` to `src/modules/mod.rs`, `src/settings.rs` and `src/lib.rs`. For a table
+add `migrations/<part>/<date>_<name>/` with an `up.sql` and a `down.sql`. Modules must not use CSS classes of a theme.
 
 ## Add a game
 

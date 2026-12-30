@@ -1,13 +1,16 @@
-//! All settings of Zeus. Each module owns one nested block, so that modules cannot get into
-//! each other's way in the database.
+//! The settings of this extension. Each module owns one nested block, so that modules cannot get
+//! into each other's way in the database.
 
-use crate::modules::{
-    ai::settings::{AiSettings, AiSettingsDeserializer},
-    appearance::settings::{AppearanceSettings, AppearanceSettingsDeserializer},
-    hypnos::settings::{HypnosSettings, HypnosSettingsDeserializer},
-    olympia::settings::{OlympiaSettings, OlympiaSettingsDeserializer},
-    roles::settings::{RolesSettings, RolesSettingsDeserializer},
-};
+#[cfg(feature = "ai")]
+use crate::modules::ai::settings::{AiSettings, AiSettingsDeserializer};
+#[cfg(feature = "theme")]
+use crate::modules::appearance::settings::{AppearanceSettings, AppearanceSettingsDeserializer};
+#[cfg(feature = "sleep")]
+use crate::modules::hypnos::settings::{HypnosSettings, HypnosSettingsDeserializer};
+#[cfg(feature = "games")]
+use crate::modules::olympia::settings::{OlympiaSettings, OlympiaSettingsDeserializer};
+#[cfg(feature = "roles")]
+use crate::modules::roles::settings::{RolesSettings, RolesSettingsDeserializer};
 use shared::extensions::settings::{
     ExtensionSettings, SettingsDeserializeExt, SettingsDeserializer, SettingsSerializeExt,
     SettingsSerializer,
@@ -15,10 +18,15 @@ use shared::extensions::settings::{
 
 #[derive(Default)]
 pub struct ZeusSettings {
+    #[cfg(feature = "ai")]
     pub ai: AiSettings,
+    #[cfg(feature = "theme")]
     pub appearance: AppearanceSettings,
+    #[cfg(feature = "sleep")]
     pub hypnos: HypnosSettings,
+    #[cfg(feature = "games")]
     pub olympia: OlympiaSettings,
+    #[cfg(feature = "roles")]
     pub roles: RolesSettings,
 }
 
@@ -28,17 +36,18 @@ impl SettingsSerializeExt for ZeusSettings {
         &self,
         serializer: SettingsSerializer,
     ) -> Result<SettingsSerializer, anyhow::Error> {
-        serializer
-            .nest("ai", &self.ai)
-            .await?
-            .nest("appearance", &self.appearance)
-            .await?
-            .nest("hypnos", &self.hypnos)
-            .await?
-            .nest("olympia", &self.olympia)
-            .await?
-            .nest("roles", &self.roles)
-            .await
+        #[cfg(feature = "ai")]
+        let serializer = serializer.nest("ai", &self.ai).await?;
+        #[cfg(feature = "theme")]
+        let serializer = serializer.nest("appearance", &self.appearance).await?;
+        #[cfg(feature = "sleep")]
+        let serializer = serializer.nest("hypnos", &self.hypnos).await?;
+        #[cfg(feature = "games")]
+        let serializer = serializer.nest("olympia", &self.olympia).await?;
+        #[cfg(feature = "roles")]
+        let serializer = serializer.nest("roles", &self.roles).await?;
+
+        Ok(serializer)
     }
 }
 
@@ -51,16 +60,21 @@ impl SettingsDeserializeExt for ZeusSettingsDeserializer {
         mut deserializer: SettingsDeserializer<'_>,
     ) -> Result<ExtensionSettings, anyhow::Error> {
         Ok(Box::new(ZeusSettings {
+            #[cfg(feature = "ai")]
             ai: deserializer.nest("ai", &AiSettingsDeserializer).await?,
+            #[cfg(feature = "theme")]
             appearance: deserializer
                 .nest("appearance", &AppearanceSettingsDeserializer)
                 .await?,
+            #[cfg(feature = "sleep")]
             hypnos: deserializer
                 .nest("hypnos", &HypnosSettingsDeserializer)
                 .await?,
+            #[cfg(feature = "games")]
             olympia: deserializer
                 .nest("olympia", &OlympiaSettingsDeserializer)
                 .await?,
+            #[cfg(feature = "roles")]
             roles: deserializer
                 .nest("roles", &RolesSettingsDeserializer)
                 .await?,

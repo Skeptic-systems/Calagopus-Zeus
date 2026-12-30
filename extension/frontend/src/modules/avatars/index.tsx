@@ -1,6 +1,6 @@
 import { lazy } from 'react';
 import Avatar from '@/elements/data-display/Avatar.tsx';
-import type { ZeusModule } from '../../core/types.ts';
+import type { ZeusModule } from '../../core/modules.ts';
 import { useAppearanceStore } from '../../core/look.ts';
 
 const GravatarCard = lazy(() => import('./GravatarCard.tsx'));
@@ -8,7 +8,6 @@ const GravatarCard = lazy(() => import('./GravatarCard.tsx'));
 /** Shows the Gravatar of users who have not uploaded a picture. Without one, the initials stay. */
 export const avatars: ZeusModule = {
   id: 'avatars',
-  part: 'theme',
   register(ctx) {
     Avatar.addPropsInterceptor((props) =>
       props.src || !props.name || !useAppearanceStore.getState().panel.gravatar

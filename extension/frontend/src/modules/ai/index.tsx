@@ -1,5 +1,5 @@
 import { lazy } from 'react';
-import type { ZeusModule } from '../../core/types.ts';
+import type { ZeusModule } from '../../core/modules.ts';
 import { keepReachable } from '../../core/routes.ts';
 import translations from '../../translations.ts';
 import { AI_ICON, AiAccess, mayHaveAccess } from './status.tsx';
@@ -15,7 +15,6 @@ const PATH = '/ai';
 /** An assistant that manages servers. Codex runs on the host, see `src/modules/ai/host`. */
 export const ai: ZeusModule = {
   id: 'ai',
-  part: 'ai',
   register(ctx) {
     const name = () => translations.getTranslations().t('ai.nav', {});
 

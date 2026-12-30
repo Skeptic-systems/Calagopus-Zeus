@@ -1,4 +1,4 @@
-CREATE TABLE "zeus_hypnos_servers" (
+CREATE TABLE IF NOT EXISTS "zeus_hypnos_servers" (
 	"server_uuid" uuid PRIMARY KEY REFERENCES "servers"("uuid") ON DELETE CASCADE,
 	"exempt" boolean DEFAULT false NOT NULL,
 	"seen" text DEFAULT 'unclear' NOT NULL,

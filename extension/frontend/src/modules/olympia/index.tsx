@@ -1,6 +1,6 @@
 import { faGamepad } from '@fortawesome/free-solid-svg-icons';
 import { lazy } from 'react';
-import type { ZeusModule } from '../../core/types.ts';
+import type { ZeusModule } from '../../core/modules.ts';
 import translations from '../../translations.ts';
 import { GameAccess, PlayerIndicator } from './presence.tsx';
 import './menu.css';
@@ -13,7 +13,6 @@ const PATH = '/game';
 /** Knows the games behind the servers. What it knows is in `src/modules/olympia/games`. */
 export const olympia: ZeusModule = {
   id: 'olympia',
-  part: 'games',
   register(ctx) {
     ctx.extensionRegistry.enterRoutes((routes) => {
       routes.addServerRoute({

@@ -3,13 +3,24 @@
 use super::{
     format::{Format, Value},
     query::{Protocol, Talk},
-    store::Source,
 };
 use include_dir::{Dir, include_dir};
 use indexmap::IndexMap;
 use regex::Regex;
 use serde::{Deserialize, Serialize};
 use std::{collections::HashMap, sync::LazyLock};
+
+/// The stores mods come from, see `store/`.
+#[derive(Serialize, Deserialize, Clone, Copy, Debug, PartialEq, Eq)]
+#[serde(rename_all = "lowercase")]
+pub enum Source {
+    Modrinth,
+    Umod,
+    Thunderstore,
+    Ficsit,
+    Workshop,
+    Curseforge,
+}
 
 static FILES: Dir = include_dir!("$CARGO_MANIFEST_DIR/src/modules/olympia/games");
 

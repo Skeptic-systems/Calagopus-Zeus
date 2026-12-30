@@ -1,13 +1,14 @@
 use compact_str::CompactString;
 use garde::Validate;
 use serde::{Deserialize, Serialize};
+#[cfg(feature = "games")]
+use shared::response::ApiResponse;
 use shared::{
     State,
     extensions::settings::{
         ExtensionSettings, SettingsDeserializeExt, SettingsDeserializer, SettingsSerializeExt,
         SettingsSerializer,
     },
-    response::ApiResponse,
 };
 use std::collections::BTreeMap;
 
@@ -49,10 +50,12 @@ fn validate_games(eggs: &BTreeMap<uuid::Uuid, CompactString>, _context: &()) -> 
     Err(garde::Error::new("this game does not exist"))
 }
 
+#[cfg(feature = "games")]
 pub async fn current(state: &State) -> Result<OlympiaSettings, ApiResponse> {
     Ok(saved(state).await?)
 }
 
+#[cfg(feature = "games")]
 pub async fn saved(state: &State) -> Result<OlympiaSettings, anyhow::Error> {
     Ok(state
         .settings
@@ -61,6 +64,22 @@ pub async fn saved(state: &State) -> Result<OlympiaSettings, anyhow::Error> {
         .find_extension_settings::<crate::settings::ZeusSettings>()?
         .olympia
         .clone())
+}
+
+/// They belong to the extension for games. What was picked there by hand also counts here, and still
+/// does after that extension was removed.
+#[cfg(not(feature = "games"))]
+pub async fn saved(state: &State) -> Result<OlympiaSettings, anyhow::Error> {
+    let settings: Option<String> = sqlx::query_scalar(
+        "SELECT value FROM settings WHERE key = 'dev.skeptic.zeusgames::olympia::settings'",
+    )
+    .fetch_optional(state.database.read())
+    .await?;
+
+    Ok(match settings {
+        Some(settings) => serde_json::from_str(&settings)?,
+        None => OlympiaSettings::default(),
+    })
 }
 
 #[async_trait::async_trait]

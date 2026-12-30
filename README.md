@@ -5,15 +5,16 @@
   </picture>
 </h1>
 
-Zeus extends the [Calagopus Panel](https://github.com/calagopus/panel). Pick what you need:
+Zeus is a set of extensions for the [Calagopus Panel](https://github.com/calagopus/panel). Each one works on its
+own, so only what you install is part of your panel:
 
-- **Ember theme**: a dark look with a pixel island for every game. Admins set the default, users can make it their own.
-  Users without a picture get their Gravatar.
-- **AI chat**: Codex manages servers right from the panel, with a ChatGPT subscription instead of an API key.
-- **Game support**: players, settings, whitelists and wipes for 285 games, plus one-click mods for Minecraft, ARK, Rust, Valheim and Satisfactory.
-- **Auto sleep (Hypnos)**: stops servers after 2 weeks without players and suspends them after 3, with their limits
-  lowered to what they use. Admins choose the times.
-- **Default role**: every new user starts with the role you choose under **Admin > Roles**.
+| Extension | What it does | File |
+| --- | --- | --- |
+| **Zeus Ember** | A dark theme with a pixel island for every game. Admins set the default, users can make it their own. Users without a picture get their Gravatar. | `dev_skeptic_zeusember.c7s.zip` |
+| **Zeus AI** | Codex manages servers right from the panel, with a ChatGPT subscription instead of an API key. | `dev_skeptic_zeusai.c7s.zip` |
+| **Zeus Games** | Players, settings, whitelists and wipes for 285 games, plus one-click mods for Minecraft, ARK, Rust, Valheim and Satisfactory. | `dev_skeptic_zeusgames.c7s.zip` |
+| **Zeus Hypnos** | Stops servers after 2 weeks without players and suspends them after 3, with their limits lowered to what they use. Admins choose the times. | `dev_skeptic_zeushypnos.c7s.zip` |
+| **Zeus Roles** | Every new user starts with the role you choose under **Admin > Roles**. | `dev_skeptic_zeusroles.c7s.zip` |
 
 ## Install
 
@@ -26,6 +27,10 @@ curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Calagopus-Zeus/main
 The installer finds the panel, with or without Docker, and asks what to install. Run it again to change
 your choice. To remove Zeus, put `-s -- --remove` at the end.
 
+With the `heavy` image you can also download single files from the
+[latest release](https://github.com/Skeptic-systems/Calagopus-Zeus/releases/latest) and upload them under
+**Admin > Extensions**. Only Zeus AI needs the installer, because it sets up a service on the host.
+
 | | Docker | Without Docker |
 | --- | --- | --- |
 | How it works | Uses the `heavy` image, and switches to it if you agree | Builds the panel with Zeus in `/opt/zeus` |
@@ -35,7 +40,10 @@ Zeus needs panel 1.3.0. Until that is released, the installer offers the nightly
 
 ## Updates
 
-New versions show up in the panel under **Admin > Updates** and are installed there with one click.
+New versions show up in the panel under **Admin > Updates**. One click updates all extensions of Zeus you have.
+
+Until 0.2 Zeus was a single extension. Run the installer once to switch: it replaces the old one with the same
+features and keeps all settings. If you do it by hand, remove "Zeus" before you upload the new files.
 
 ## Good to know
 
@@ -56,8 +64,8 @@ New versions show up in the panel under **Admin > Updates** and are installed th
 ## Development
 
 ```sh
-node scripts/sync.mjs <panel-folder> --watch   # copy the extension into a clone of the panel
-node scripts/pack.mjs                          # build dist/dev_skeptic_zeus.c7s.zip
+node scripts/sync.mjs <panel-folder> --watch   # copy the extensions into a clone of the panel
+node scripts/pack.mjs                          # build all archives in dist/
 ```
 
 A higher version in `extension/Cargo.toml` on `main` becomes a release. How to add themes, features and
