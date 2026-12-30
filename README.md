@@ -1,13 +1,9 @@
-# Zeus
-
-```
-       __
-      / /
-     / /__
-    /__  /     Z E U S
-      / /      for Calagopus
-     /_/
-```
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
+    <img src="docs/images/logo-light.png" alt="Zeus" width="360">
+  </picture>
+</h1>
 
 Zeus extends the [Calagopus Panel](https://github.com/calagopus/panel). Pick what you need:
 
