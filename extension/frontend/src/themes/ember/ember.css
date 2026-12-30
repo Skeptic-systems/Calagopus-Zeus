@@ -480,13 +480,6 @@
     > div {
       flex: 1;
     }
-
-    /* In line with the bar above. The pages of Zeus use the whole width. */
-    > div:not(:has(.zeus-hero, .zx)) {
-      width: 100%;
-      max-width: 84rem;
-      margin-inline: auto;
-    }
   }
 
   .zeus-top {
@@ -502,9 +495,7 @@
     display: flex;
     gap: 1rem;
     align-items: center;
-    max-width: 84rem;
     height: 4rem;
-    margin: 0 auto;
     padding: 0 var(--z-side);
 
     > nav {
@@ -685,8 +676,6 @@
   .zeus-top-pages {
     display: flex;
     gap: 0.25rem;
-    max-width: 84rem;
-    margin: 0 auto;
     padding: 0 calc(var(--z-side) - 0.75rem) 0.6rem;
     overflow-x: auto;
     scrollbar-width: none;
@@ -955,7 +944,7 @@
   /* 5. Dashboard ---------------------------------------------------------------------------- */
   div:has(> .zeus-hero) {
     position: relative;
-    margin: 0 auto;
+    margin: 0;
     padding: 0;
 
     > div:not(.zeus-hero, .page-enter) {
@@ -1098,7 +1087,7 @@
   }
 
   .grid:has(> .zeus-card-slot, > * > .zeus-card-slot, > * > * > .zeus-card-slot) {
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 24.5rem), 1fr));
     gap: var(--z-gap);
   }
 
@@ -1751,11 +1740,6 @@
 
     div:has(> .zeus-tabs) > :is(#dashboard-root, #server-root) {
       padding-bottom: 0;
-    }
-
-    div:has(> .zeus-hero) {
-      max-width: 84rem;
-      border-inline: 1px solid var(--z-line);
     }
 
     .zeus-hero-picture {
