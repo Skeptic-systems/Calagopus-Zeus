@@ -1,7 +1,7 @@
-<h1>
+<h1 align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo-dark.png">
-    <img src="docs/images/logo-light.png" alt="Zeus" width="360">
+    <img src="docs/images/logo-light.png" alt="Zeus" width="520">
   </picture>
 </h1>
 
