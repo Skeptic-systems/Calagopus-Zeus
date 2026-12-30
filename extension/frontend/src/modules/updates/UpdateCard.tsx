@@ -13,7 +13,8 @@ import '../../core/ui/ui.css';
 import './updates.css';
 
 const PACKAGE = 'dev.skeptic.zeus';
-const INSTALLER = 'curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Zeus/main/install.sh | sudo bash';
+const INSTALLER =
+  'curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Calagopus-Zeus/main/install.sh | sudo bash';
 const STEPS = ['queued', 'downloading', 'building', 'restarting'] as const;
 
 interface Status {

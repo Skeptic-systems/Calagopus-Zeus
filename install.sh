@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Installs, updates and removes Zeus for the Calagopus Panel on Ubuntu and Debian.
 #
-#   curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Zeus/main/install.sh | sudo bash
+#   curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Calagopus-Zeus/main/install.sh | sudo bash
 #
 # Options, after "sudo bash -s --":
 #   --parts LIST   install these without asking, any of theme,ai,games,sleep
@@ -11,7 +11,7 @@
 #   --remove       remove Zeus again, the settings stay in the database
 set -euo pipefail
 
-REPO=Skeptic-systems/Zeus
+REPO=Skeptic-systems/Calagopus-Zeus
 PANEL_REPO=https://github.com/calagopus/panel
 ARCHIVE=dev_skeptic_zeus.c7s.zip
 FOLDER=dev_skeptic_zeus

@@ -23,7 +23,7 @@ Zeus extends the [Calagopus Panel](https://github.com/calagopus/panel). Pick wha
 On Ubuntu or Debian, on the host of the panel:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Zeus/main/install.sh | sudo bash
+curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Calagopus-Zeus/main/install.sh | sudo bash
 ```
 
 The installer finds the panel, with or without Docker, and asks what to install. Run it again to change

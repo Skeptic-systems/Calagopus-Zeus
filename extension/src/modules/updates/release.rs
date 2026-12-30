@@ -4,7 +4,7 @@ use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::time::Duration;
 
-const RELEASES: &str = "https://api.github.com/repos/Skeptic-systems/Zeus/releases";
+const RELEASES: &str = "https://api.github.com/repos/Skeptic-systems/Calagopus-Zeus/releases";
 const ARCHIVE: &str = "dev_skeptic_zeus.c7s.zip";
 const MAX_ARCHIVE: usize = 64 * 1024 * 1024;
 
