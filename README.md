@@ -66,5 +66,7 @@ node scripts/pack.mjs                          # build dist/dev_skeptic_zeus.c7s
 A higher version in `extension/Cargo.toml` on `main` becomes a release. How to add themes, features and
 games is in [docs/development.md](docs/development.md).
 
-Game data is based on the [AMP templates](https://github.com/CubeCoders/AMPTemplates) (MIT). Fonts are under
-the SIL Open Font License, icons are from Phosphor (MIT).
+## License
+
+[MIT](LICENSE), like the Calagopus Panel. Fonts, icons and game data of others are credited in
+[THIRD_PARTY.md](THIRD_PARTY.md).

@@ -24,6 +24,8 @@ const add = (from, to) => {
     if (!SKIP.has(name)) add(path.join(from, name), `${to}/${name}`);
   }
 };
+// The licenses want to be passed on together with the work.
+for (const name of ['LICENSE', 'THIRD_PARTY.md']) add(path.join(root, name), name);
 entries.push(['backend/', null]);
 add(path.join(source, 'Cargo.toml'), 'backend/Cargo.toml');
 add(path.join(source, 'build.rs'), 'backend/build.rs');
