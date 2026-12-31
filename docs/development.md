@@ -63,3 +63,21 @@ that needs more than a console command. Do not edit `games/imported/`. Change `s
 ## Add an island
 
 Add a `scene(...)` with the names of its eggs to a file in `scenes/library/`.
+
+## Website
+
+`website/` is https://zeus.skeptic-systems.de, made with Next.js. The islands come straight from
+`extension/frontend/src/scenes`, so new ones show up there on their own.
+
+The demo below `/demo` is the real panel with the real extensions. Only the server behind it is made up:
+`website/demo/src` answers every request inside of the browser, and starts from `website/demo/data/panel.json`, the
+recorded answers of a panel that was filled with invented servers. A new address of an extension therefore needs an
+answer in `website/demo/src/zeus.ts`. Pages that do not matter for Zeus are left out, the lists are in
+`website/demo/build.mjs`. The image builds the demo by itself. To see it with `pnpm dev`, build it once
+from a panel tree with installed packages, as described above:
+
+```sh
+node scripts/sync.mjs ../panel && node website/demo/build.mjs ../panel
+cd website && pnpm install && pnpm dev                     # http://localhost:3000
+docker build -f website/Dockerfile -t zeus-website .       # from the root of the repository
+```

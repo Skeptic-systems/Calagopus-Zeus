@@ -1,9 +1,9 @@
 """Makes `zeus-sans-*.woff2` from Hubot Sans: the bar inside of the zero is taken out.
 
 Next to numbers it reads as if they were crossed out. The licence reserves the name "Hubot" for the
-original, so the changed font has a name of its own.
+original, so the changed font has a name of its own. The website uses the version with adjustable width.
 
-    python scripts/make-font.py <folder with hubot-sans-latin(-ext)-wght-normal.woff2>
+    python scripts/make-font.py <folder with the hubot-sans-*.woff2 below>
 
 Needs: fonttools, brotli
 """
@@ -17,7 +17,13 @@ from fontTools.ttLib.tables import ttProgram
 from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 
 source = Path(sys.argv[1])
-target = Path(__file__).parent.parent / "extension/frontend/src/themes/ember/fonts"
+root = Path(__file__).parent.parent
+theme = root / "extension/frontend/src/themes/ember/fonts"
+FONTS = {
+    "hubot-sans-latin-wght-normal.woff2": theme / "zeus-sans-latin-wght-normal.woff2",
+    "hubot-sans-latin-ext-wght-normal.woff2": theme / "zeus-sans-latin-ext-wght-normal.woff2",
+    "hubot-sans-latin-wdth-normal.woff2": root / "website/app/fonts/zeus-sans-wide.woff2",
+}
 
 
 def zeros(font):
@@ -57,16 +63,19 @@ def open_zero(font, name):
     glyph.recalcBounds(font["glyf"])
 
 
-for part in ("latin", "latin-ext"):
-    font = TTFont(source / f"hubot-sans-{part}-wght-normal.woff2")
-    if part == "latin":
-        for name in zeros(font):
-            open_zero(font, name)
+for name, target in FONTS.items():
+    if not (source / name).exists():
+        print("skipped", name)
+        continue
+    font = TTFont(source / name)
+    if "latin-ext" not in name:
+        for zero in zeros(font):
+            open_zero(font, zero)
     for record in list(font["name"].names):
         if record.nameID in (0, 7, 8, 9, 10, 11, 12, 13, 14):
             continue  # Copyright, authors and licence stay as they are.
-        name = record.toUnicode().replace("Hubot", "Zeus")
-        font["name"].setName(name, record.nameID, record.platformID, record.platEncID, record.langID)
+        text = record.toUnicode().replace("Hubot", "Zeus")
+        font["name"].setName(text, record.nameID, record.platformID, record.platEncID, record.langID)
     font.flavor = "woff2"
-    font.save(target / f"zeus-sans-{part}-wght-normal.woff2")
-    print(part, font["name"].getDebugName(4))
+    font.save(target)
+    print(target.name, font["name"].getDebugName(4))

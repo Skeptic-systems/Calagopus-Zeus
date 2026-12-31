@@ -8,15 +8,18 @@ own license.
 | What | Used for | License |
 | --- | --- | --- |
 | [AMP Templates](https://github.com/CubeCoders/AMPTemplates) by CubeCoders Limited | Settings, limits and defaults of most games, converted by `scripts/games/import.mjs` | [MIT](extension/src/modules/olympia/games/imported/LICENSE) |
-| [Phosphor Icons](https://phosphoricons.com) by Phosphor Icons | Icons of the Ember theme | [MIT](#phosphor-icons) |
-| [Hubot Sans](https://github.com/github/hubot-sans) by The Hubot Sans Project Authors | Text of the Ember theme. Changed by `scripts/make-font.py` and therefore renamed to "Zeus Sans" | [OFL 1.1](extension/frontend/src/themes/ember/fonts/HUBOT-SANS-LICENSE) |
-| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) by The JetBrains Mono Project Authors | Code and console of the Ember theme | [OFL 1.1](extension/frontend/src/themes/ember/fonts/JETBRAINS-MONO-LICENSE) |
+| [Phosphor Icons](https://phosphoricons.com) by Phosphor Icons | Icons of the Ember theme and the website | [MIT](#phosphor-icons) |
+| [Hubot Sans](https://github.com/github/hubot-sans) by The Hubot Sans Project Authors | Text of the Ember theme and the website. Changed by `scripts/make-font.py` and therefore renamed to "Zeus Sans" | [OFL 1.1](extension/frontend/src/themes/ember/fonts/HUBOT-SANS-LICENSE) |
+| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) by The JetBrains Mono Project Authors | Code and console of the Ember theme and the website | [OFL 1.1](extension/frontend/src/themes/ember/fonts/JETBRAINS-MONO-LICENSE) |
 
 ## Built on
 
 Zeus is an extension of the [Calagopus Panel](https://github.com/calagopus/panel) by Calagopus and 0x7d8 (MIT). It
 is compiled together with the panel and uses its interface and libraries, among them React, Mantine, TanStack Query,
 Font Awesome, Axum, Tokio and SQLx.
+
+The website is built with [Next.js](https://nextjs.org) and React (MIT). Its demo contains the interface of the
+Calagopus Panel (MIT), with the license next to it in `/demo/LICENSE`.
 
 ## Downloaded when needed
 

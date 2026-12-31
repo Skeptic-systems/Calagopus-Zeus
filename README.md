@@ -6,7 +6,8 @@
 </h1>
 
 Zeus is a set of extensions for the [Calagopus Panel](https://github.com/calagopus/panel). Each one works on its
-own, so only what you install is part of your panel:
+own, so only what you install is part of your panel. Try them in the
+[live demo](https://zeus.skeptic-systems.de/demo).
 
 | Extension | What it does | File |
 | --- | --- | --- |
