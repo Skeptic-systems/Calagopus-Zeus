@@ -20,17 +20,6 @@ curl -fsSL https://raw.githubusercontent.com/Skeptic-systems/Calagopus-Zeus/main
 The installer finds the panel, with or without Docker, and asks what to install. Run it again to change
 your choice. To remove Zeus, put `-s -- --remove` at the end.
 
-With the `heavy` image you can also download single files from the
-[latest release](https://github.com/Skeptic-systems/Calagopus-Zeus/releases/latest) and upload them under
-**Admin > Extensions**. Only Zeus AI needs the installer, because it sets up a service on the host.
-
-| | Docker | Without Docker |
-| --- | --- | --- |
-| How it works | Uses the `heavy` image, and switches to it if you agree | Builds the panel with Zeus in `/opt/zeus` |
-| Free disk space | 10 GB | 15 GB |
-
-Zeus needs panel 1.3.0. Until that is released, the installer offers the nightly version.
-
 ## Updates
 
 New versions show up in the panel under **Admin > Updates**. One click updates all extensions of Zeus you have.
@@ -50,11 +39,20 @@ games is in [docs/development.md](docs/development.md).
 
 ## Screenshots
 
-|  |  |
-| :---: | :---: |
-| ![Dashboard](docs/images/dashboard.png)<br>**Dashboard**: all servers, each with the island of its game | ![Console](docs/images/console.png)<br>**Console**: live output, load and players in the color of the game |
-| ![Mods](docs/images/mods.png)<br>**Mods**: find, install and remove mods and plugins | ![AI](docs/images/ai.png)<br>**AI**: a chat that knows the server and can fix it |
-| ![Appearance](docs/images/appearance.png)<br>**Appearance**: theme, colors and pictures with a live preview | ![Hypnos](docs/images/hypnos.png)<br>**Hypnos**: stops and suspends servers nobody plays on |
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/dashboard.png" alt="Dashboard"><br><b>Dashboard</b>: all servers, each with the island of its game</td>
+    <td width="50%" align="center"><img src="docs/images/console.png" alt="Console"><br><b>Console</b>: live output, load and players in the color of the game</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/mods.png" alt="Mods"><br><b>Mods</b>: find, install and remove mods and plugins</td>
+    <td width="50%" align="center"><img src="docs/images/ai.png" alt="AI"><br><b>AI</b>: a chat that knows the server and can fix it</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/appearance.png" alt="Appearance"><br><b>Appearance</b>: theme, colors and pictures with a live preview</td>
+    <td width="50%" align="center"><img src="docs/images/hypnos.png" alt="Hypnos"><br><b>Hypnos</b>: stops and suspends servers nobody plays on</td>
+  </tr>
+</table>
 
 ## License
 
