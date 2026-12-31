@@ -1,0 +1,11 @@
+{
+  "items": {},
+  "translations": {
+    "roles": {
+      "default": "Rolle für neue Benutzer",
+      "defaultText": "Bekommt jeder, der sich registriert oder ohne Rolle angelegt wird. Besitzer haben auf ihren eigenen Servern immer alle Rechte. Auf Servern von anderen kommen die Rechte der Rolle zu denen dazu, die der Besitzer vergeben hat.",
+      "none": "Keine Rolle",
+      "saved": "Gespeichert."
+    }
+  }
+}

@@ -1,4 +1,4 @@
-# A new version in extension/Cargo.toml becomes a release with every extension. Panels then offer it as an update.
+# A new version in core/Cargo.toml becomes a release with every extension. Panels then offer it as an update.
 name: Release
 
 on:
@@ -21,7 +21,7 @@ jobs:
       - name: Look for a new version
         id: version
         run: |
-          version="$(sed -n 's/^version = "\(.*\)"/\1/p' extension/Cargo.toml)"
+          version="$(sed -n 's/^version = "\(.*\)"/\1/p' core/Cargo.toml)"
           if [ -n "$(git tag --list "v$version")" ]; then
             echo "v$version is already released"
           else

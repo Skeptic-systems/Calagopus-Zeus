@@ -18,11 +18,11 @@ from fontTools.ttLib.tables._g_l_y_f import GlyphCoordinates
 
 source = Path(sys.argv[1])
 root = Path(__file__).parent.parent
-theme = root / "extension/frontend/src/themes/ember/fonts"
+theme = root / "apps/themes/ember/frontend/theme/fonts"
 FONTS = {
     "hubot-sans-latin-wght-normal.woff2": theme / "zeus-sans-latin-wght-normal.woff2",
     "hubot-sans-latin-ext-wght-normal.woff2": theme / "zeus-sans-latin-ext-wght-normal.woff2",
-    "hubot-sans-latin-wdth-normal.woff2": root / "website/app/fonts/zeus-sans-wide.woff2",
+    "hubot-sans-latin-wdth-normal.woff2": root / "apps/website/app/fonts/zeus-sans-wide.woff2",
 }
 
 

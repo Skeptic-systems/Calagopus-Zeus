@@ -1,5 +1,5 @@
 /**
- * Builds the game descriptions in `extension/src/modules/olympia/games/imported` from the
+ * Builds the game descriptions in `apps/extensions/games/backend/olympia/games/imported` from the
  * templates of CubeCoders AMP (https://github.com/CubeCoders/AMPTemplates, MIT license).
  *
  *   node scripts/games/import.mjs <folder with AMPTemplates>
@@ -16,7 +16,7 @@ import { games, skip } from './map.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const source = process.argv[2];
-const target = path.join(here, '../../extension/src/modules/olympia/games/imported');
+const target = path.join(here, '../../apps/extensions/games/backend/olympia/games/imported');
 if (!source || !fs.existsSync(path.join(source, 'valheim.kvp'))) {
   console.error('Usage: node scripts/games/import.mjs <folder with AMPTemplates>');
   process.exit(1);

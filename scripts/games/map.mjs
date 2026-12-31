@@ -1,6 +1,6 @@
 /** What the templates of AMP do not know about a game. See `import.mjs`. */
 
-/** Not games, or written by hand in `extension/src/modules/olympia/games`. */
+/** Not games, or written by hand in `apps/extensions/games/backend/olympia/games`. */
 export const skip = new Set(
   `bun-app-runner deno-app-runner dotnet-app-runner go-app-runner java-app-runner node python-app-runner
   code-server dokuwiki elasticsearch forgejo garage gitea grafana iw4madmin languagetool loki mariadb meilisearch

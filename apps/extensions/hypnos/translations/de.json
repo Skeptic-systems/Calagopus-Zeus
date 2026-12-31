@@ -1,0 +1,72 @@
+{
+  "items": {
+    "day": {
+      "zero": "{count} Tage",
+      "one": "{count} Tag",
+      "two": "{count} Tage",
+      "few": "{count} Tage",
+      "many": "{count} Tage",
+      "other": "{count} Tage"
+    },
+    "player": {
+      "zero": "{count} Spieler",
+      "one": "{count} Spieler",
+      "two": "{count} Spieler",
+      "few": "{count} Spieler",
+      "many": "{count} Spieler",
+      "other": "{count} Spieler"
+    }
+  },
+  "translations": {
+    "admin": {
+      "discard": "Verwerfen",
+      "onlyRead": "Du kannst diese Seite ansehen, aber nichts ändern."
+    },
+    "hypnos": {
+      "nav": "Hypnos",
+      "text": "Legt Server schlafen, auf denen niemand spielt.",
+      "saved": "Gespeichert.",
+      "save": "Speichern",
+      "days": "Tage ohne Spieler",
+      "enabled": "Automatischer Schlaf",
+      "enabledText": "Prüft jede Minute, ob jemand auf einem Server spielt.",
+      "stop": "Ausschalten",
+      "stopText": "Der Server wird gestoppt und kann jederzeit wieder gestartet werden. Bei 0 passiert das nie.",
+      "suspend": "Suspendieren",
+      "suspendText": "Nur ein Admin kann den Server zurückholen. Bei 0 passiert das nie.",
+      "order": "Ein Server kann nicht vor dem Ausschalten suspendiert werden.",
+      "shrink": "Ressourcen freigeben",
+      "shrinkText": "Senkt vor dem Suspendieren das Speicherplatz-Limit auf den belegten Platz und RAM und CPU auf ein Minimum. Beim Aufwecken gelten wieder die alten Limits.",
+      "traffic": "Netzwerkverkehr auswerten",
+      "trafficText": "Für Spiele, die nicht verraten, wer spielt. Ohne das schlafen solche Server nie ein.",
+      "servers": "Server",
+      "search": "Server suchen",
+      "none": "Keine Server gefunden.",
+      "more": "{count} weitere, nutze die Suche.",
+      "wake": "Aufwecken",
+      "woken": "{name} ist wieder verfügbar.",
+      "exempt": "Ausnehmen",
+      "include": "Wieder prüfen",
+      "asleep": "Suspendiert seit {date}",
+      "shrunk": "Speicherplatz {before} → {now}",
+      "unlimited": "unbegrenzt",
+      "otherwise": "Suspendiert, nicht durch Hypnos",
+      "isExempt": "Ausgenommen",
+      "seen": {
+        "no-game": "Kein Spiel, wird nicht geprüft",
+        "offline": "Offline",
+        "players": "{players} online",
+        "empty": "Leer",
+        "quiet": "Kein Netzwerkverkehr",
+        "busy": "Netzwerkverkehr, anscheinend spielt jemand",
+        "unclear": "Unklar"
+      },
+      "idle": "{days} ohne Spieler",
+      "idleToday": "weniger als ein Tag ohne Spieler",
+      "paused": "Zählt nicht mit, bis es wieder klar ist",
+      "stopsIn": "Noch {days} bis zum Ausschalten",
+      "suspendsIn": "Noch {days} bis zum Suspendieren",
+      "soon": "Wird gleich suspendiert"
+    }
+  }
+}

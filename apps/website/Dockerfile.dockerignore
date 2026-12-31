@@ -1,0 +1,9 @@
+*
+!apps
+!core
+!scripts
+!LICENSE
+**/node_modules
+**/target
+apps/website/.next
+apps/website/public/demo

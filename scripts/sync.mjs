@@ -9,7 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { filesOf, packages, source } from './packages.mjs';
+import { filesOf, packages, sources } from './packages.mjs';
 
 const { values, positionals } = parseArgs({
   allowPositionals: true,
@@ -95,8 +95,10 @@ if (!fs.existsSync(modules)) fs.symlinkSync(path.resolve(panel, 'frontend', 'nod
 
 if (values.watch) {
   let timer;
-  fs.watch(source, { recursive: true }, () => {
-    clearTimeout(timer);
-    timer = setTimeout(() => sync().catch((err) => console.error(err.message)), 80);
-  });
+  for (const source of sources) {
+    fs.watch(source, { recursive: true }, () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => sync().catch((err) => console.error(err.message)), 80);
+    });
+  }
 }

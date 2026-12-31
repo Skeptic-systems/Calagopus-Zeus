@@ -1,0 +1,9 @@
+{
+  "part": "sleep",
+  "id": "zeus_skeptic_hypnos",
+  "name": "Zeus Hypnos",
+  "description": "Stops and suspends servers nobody plays on.",
+  "borrows": [
+    "apps/extensions/games/backend/olympia"
+  ]
+}

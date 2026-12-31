@@ -73,7 +73,7 @@ node scripts/sync.mjs <panel-folder> --watch   # copy the extensions into a clon
 node scripts/pack.mjs                          # build all archives in dist/
 ```
 
-A higher version in `extension/Cargo.toml` on `main` becomes a release. How to add themes, features and
+A higher version in `core/Cargo.toml` on `main` becomes a release. How to add themes, features and
 games is in [docs/development.md](docs/development.md).
 
 ## License

@@ -7,10 +7,10 @@ own license.
 
 | What | Used for | License |
 | --- | --- | --- |
-| [AMP Templates](https://github.com/CubeCoders/AMPTemplates) by CubeCoders Limited | Settings, limits and defaults of most games, converted by `scripts/games/import.mjs` | [MIT](extension/src/modules/olympia/games/imported/LICENSE) |
+| [AMP Templates](https://github.com/CubeCoders/AMPTemplates) by CubeCoders Limited | Settings, limits and defaults of most games, converted by `scripts/games/import.mjs` | [MIT](apps/extensions/games/backend/olympia/games/imported/LICENSE) |
 | [Phosphor Icons](https://phosphoricons.com) by Phosphor Icons | Icons of the Ember theme and the website | [MIT](#phosphor-icons) |
-| [Hubot Sans](https://github.com/github/hubot-sans) by The Hubot Sans Project Authors | Text of the Ember theme and the website. Changed by `scripts/make-font.py` and therefore renamed to "Zeus Sans" | [OFL 1.1](extension/frontend/src/themes/ember/fonts/HUBOT-SANS-LICENSE) |
-| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) by The JetBrains Mono Project Authors | Code and console of the Ember theme and the website | [OFL 1.1](extension/frontend/src/themes/ember/fonts/JETBRAINS-MONO-LICENSE) |
+| [Hubot Sans](https://github.com/github/hubot-sans) by The Hubot Sans Project Authors | Text of the Ember theme and the website. Changed by `scripts/make-font.py` and therefore renamed to "Zeus Sans" | [OFL 1.1](apps/themes/ember/frontend/theme/fonts/HUBOT-SANS-LICENSE) |
+| [JetBrains Mono](https://github.com/JetBrains/JetBrainsMono) by The JetBrains Mono Project Authors | Code and console of the Ember theme and the website | [OFL 1.1](apps/themes/ember/frontend/theme/fonts/JETBRAINS-MONO-LICENSE) |
 
 ## Built on
 

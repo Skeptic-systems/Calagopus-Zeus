@@ -1,9 +1,0 @@
-*
-!extension
-!scripts
-!website
-!LICENSE
-**/node_modules
-**/target
-website/.next
-website/public/demo

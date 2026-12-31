@@ -1,0 +1,19 @@
+{
+  "translations": {
+    "updates": {
+      "current": "Zeus {version} ist aktuell.",
+      "unknown": "Zeus {version} ist installiert. Neue Versionen konnten nicht abgefragt werden.",
+      "available": "Zeus {version} ist verfügbar, installiert ist {current}.",
+      "install": "Update installieren",
+      "patience": "Das dauert ein paar Minuten. Das Panel bleibt erreichbar und startet am Ende von selbst neu.",
+      "failed": "Das Update konnte nicht installiert werden. Die alte Version läuft weiter.",
+      "manual": "Zum Aktualisieren auf dem Host ausführen:",
+      "step": {
+        "queued": "Das Update beginnt gleich.",
+        "downloading": "Das Update wird heruntergeladen.",
+        "building": "Das Panel wird mit dem Update gebaut.",
+        "restarting": "Das Panel startet neu."
+      }
+    }
+  }
+}
